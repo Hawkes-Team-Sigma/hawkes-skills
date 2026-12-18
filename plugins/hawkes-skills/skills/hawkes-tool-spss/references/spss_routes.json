@@ -1471,6 +1471,7 @@
     "Inverse t  (t critical value)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: IDF.T",
     "Transform > Compute Variable"
    ],
@@ -1500,16 +1501,16 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
     "8.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",

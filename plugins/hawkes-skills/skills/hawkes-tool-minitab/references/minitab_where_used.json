@@ -1316,16 +1316,18 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "8.2.2": "not walked",
-    "8.2.3": "not walked",
-    "8.2.4": "not walked",
-    "8.2.5": "not walked",
-    "8.2.6": "not walked"
+    "8.2.2": "walked",
+    "8.2.3": "walked",
+    "8.2.4": "walked",
+    "8.2.5": "walked",
+    "8.2.6": "walked"
    },
    "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/plot-with-shaded-areas/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/select-a-probability-distribution-plot/"
    ],
    "tool_docs_keys": [
+    "minitab_pdp_shaded_areas",
     "minitab_prob_dist_plot"
    ],
    "tpl": [

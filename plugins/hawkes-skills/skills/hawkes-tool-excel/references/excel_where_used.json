@@ -2634,8 +2634,8 @@
     "10.3.2": "not walked",
     "10.3.3": "not walked",
     "11.2.2": "walked",
-    "8.2.2": "not walked",
-    "8.2.3": "not walked"
+    "8.2.2": "walked",
+    "8.2.3": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/t-inv-function",
@@ -2705,9 +2705,9 @@
    ],
    "ot_walk": {
     "10.3.4": "not walked",
-    "8.2.4": "not walked",
-    "8.2.5": "not walked",
-    "8.2.6": "not walked",
+    "8.2.4": "walked",
+    "8.2.5": "walked",
+    "8.2.6": "walked",
     "9.2.2": "not walked",
     "9.2.3": "not walked"
    },

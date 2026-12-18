@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-17",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-c630f622",
+  "desmos_version_now": "bundle-0f975d71",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -1481,18 +1481,19 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-0f975d71",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
-   ],
-   "ot_not_walked": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -1501,7 +1502,7 @@
     "8.5.5"
    ],
    "status": "walked",
-   "why": "walked in 1 of 12 OT panels"
+   "why": "walked in 6 of 12 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1757,18 +1758,19 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-0f975d71",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
-   ],
-   "ot_not_walked": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -1778,7 +1780,7 @@
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 13 OT panels"
+   "why": "walked in 6 of 13 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1844,18 +1846,19 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-0f975d71",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
-   ],
-   "ot_not_walked": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -1865,7 +1868,7 @@
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 13 OT panels"
+   "why": "walked in 6 of 13 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -3528,18 +3531,19 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-0f975d71",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
-   ],
-   "ot_not_walked": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -3549,7 +3553,7 @@
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 13 OT panels"
+   "why": "walked in 6 of 13 OT panels"
   },
   {
    "operation": "Filtering Data",
@@ -4486,18 +4490,19 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
+    "bundle-0f975d71",
     "bundle-c630f622",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
-   ],
-   "ot_not_walked": [
+    "8.1.8",
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a",
     "8.5.2",
@@ -4507,7 +4512,7 @@
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 13 OT panels"
+   "why": "walked in 6 of 13 OT panels"
   },
   {
    "operation": "Holt-Winters Seasonal Smoothing",

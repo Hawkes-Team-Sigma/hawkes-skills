@@ -1395,7 +1395,10 @@
     "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Graph > Probability Distribution Plot"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/plot-with-shaded-areas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/select-a-probability-distribution-plot/"
+   ],
    "ot_examples": [
     "8.2.2",
     "8.2.3",
@@ -1418,18 +1421,19 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.4.5",
     "8.4.6a"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 5 of 7 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -4128,7 +4132,10 @@
    "key_routes": [
     "Graph > Probability Distribution Plot"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/plot-with-shaded-areas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/probability-distribution-plot/create-the-graph/select-a-probability-distribution-plot/"
+   ],
    "ot_examples": [
     "8.2.2",
     "8.2.3",
@@ -4147,16 +4154,16 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
     "8.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Holt-Winters Seasonal Smoothing",

@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 26, built, not walked 25, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 80 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-17.
+Operations: 94 (Function Finder). walked 28, built, not walked 23, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 85 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-17.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -60,9 +60,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (0) | 8 | built, not walked: no OT panel walked yet |
 | t-Interval (mean, sigma unknown) | 8 | Stat > Basic Statistics > 1-Sample t | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -92,7 +90,9 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
+| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (5) | 8 | walked: walked in 5 of 7 OT panels |
 | Minimum Sample Size | 8 | Calc > Calculator; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Stat > Power and Sample Size > Sample Size for Estimation | 4 (1) | 3 | walked: walked in 1 of 4 OT panels |
+| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Stat > Basic Statistics > 1-Sample Z | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
 | ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |

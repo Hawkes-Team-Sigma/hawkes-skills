@@ -7,7 +7,7 @@
   "findings": {
    "R": 41,
    "E": 2,
-   "D": 11,
+   "D": 12,
    "C": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -170,7 +170,7 @@
     "t-Probability (cdf)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {
@@ -623,7 +623,9 @@
    "operations": [
     "t-Probability (cdf)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (t-Probability (cdf)); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "2.1_frequency_distribution_ff",
@@ -872,7 +874,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {
@@ -973,7 +975,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {

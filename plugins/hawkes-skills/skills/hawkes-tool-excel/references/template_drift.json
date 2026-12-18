@@ -180,7 +180,7 @@
     "Inverse t  (t critical value)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {
@@ -939,7 +939,7 @@
     "Two-Sample t-Test (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {
@@ -1055,7 +1055,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: \\); check <b>Graph</b> to shade the region\\. The value appea"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_welch_critical_t: post_re pattern not found: Read\\ <b>Value</b>\\ beneath\\ the\\ options"
    ]
   },
   {

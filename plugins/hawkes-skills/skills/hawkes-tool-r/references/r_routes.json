@@ -1296,7 +1296,9 @@
    "key_routes": [
     "qt"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/TDist.html"
+   ],
    "ot_examples": [
     "8.2.2",
     "8.2.3",
@@ -1313,18 +1315,18 @@
     "BEG_4e_8_3_TH5"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
     "8.2.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1420,19 +1422,21 @@
     "BEG_4e_8_3_TH5"
    ],
    "ot_versions": [
+    "4.6.2",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6",
+    "8.2.6"
+   ],
+   "ot_not_walked": [
     "8.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 5 of 6 OT panels"
   },
   {
    "operation": "Confidence Interval: Proportion",

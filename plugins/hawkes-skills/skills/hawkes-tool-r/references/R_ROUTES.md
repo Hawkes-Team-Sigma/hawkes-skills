@@ -1,6 +1,6 @@
 # R routes (built 2026-12-17)
 
-Operations: 94 (Function Finder). walked 24, built, not walked 32, FF only 38, gap 0, not in R 0. OT R panels walked: 80 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 26, built, not walked 30, FF only 38, gap 0, not in R 0. OT R panels walked: 85 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -56,9 +56,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Confidence Interval: Proportion | 8 | Arithmetic, qnorm, sqrt | 2 (0) | 7 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Inverse t  (t critical value) | 8 | Arithmetic, qt | 5 (0) | 6 | built, not walked: no OT panel walked yet |
 | Minimum Sample Size | 8 | install.packages, min, pchisq | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 6 (0) | 6 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Arithmetic, c, qnorm, sqrt | 3 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, c, diff, length, mean, qt, sd, sqrt, t.test | 6 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | c, mean, sd, t.test | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -93,6 +91,8 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Poisson Distribution | 5 | data.frame, dpois, ppois | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
+| Inverse t  (t critical value) | 8 | Arithmetic, qt | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
+| t-Interval (mean, sigma unknown) | 8 | Arithmetic, c, qt, sqrt, t.test | 6 (5) | 6 | walked: walked in 5 of 6 OT panels |
 | z-Interval (mean, sigma known) | 8 | install.packages, length, mean, BSDA::zsum.test | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | aov, c, factor, qf, rep, summary | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
