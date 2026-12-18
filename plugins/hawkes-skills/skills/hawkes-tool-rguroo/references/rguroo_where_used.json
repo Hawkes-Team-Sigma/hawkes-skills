@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -135,8 +135,8 @@
    ],
    "ot_walk": {
     "8.1.8": "walked",
-    "8.4.5": "not walked",
-    "8.4.6a": "not walked"
+    "8.4.5": "walked",
+    "8.4.6a": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/applets.html"
@@ -1689,8 +1689,8 @@
     "10.4.2": "not walked",
     "10.4.3": "not walked",
     "10.4.4": "not walked",
-    "8.4.4": "not walked",
-    "8.4.6c": "not walked",
+    "8.4.4": "walked",
+    "8.4.6c": "walked",
     "9.4.1": "not walked"
    },
    "rguroo_help": [

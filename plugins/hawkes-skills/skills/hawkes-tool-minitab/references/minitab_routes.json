@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "qb_books": "BEG4",
   "minitab_version_now": "web-2026-12-17",
   "ot_panels_no_route": [],
@@ -1419,21 +1419,21 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-17"
    ],
    "ot_walked": [
     "8.2.2",
     "8.2.3",
     "8.2.4",
     "8.2.5",
-    "8.2.6"
-   ],
-   "ot_not_walked": [
+    "8.2.6",
     "8.4.5",
     "8.4.6a"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 5 of 7 OT panels"
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1558,7 +1558,11 @@
    "key_routes": [
     "Stat > Basic Statistics > 1 Proportion"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-proportion/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-proportion/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-proportion/perform-the-analysis/select-the-analysis-options/"
+   ],
    "ot_examples": [
     "8.4.4",
     "8.4.6c"
@@ -1568,15 +1572,15 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-17"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -3221,15 +3225,15 @@
     "web-2026-12-17"
    ],
    "ot_walked": [
-    "8.1.8"
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
    ],
    "ot_not_walked": [
-    "8.4.5",
-    "8.4.6a",
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 4 OT panels"
+   "why": "walked in 3 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

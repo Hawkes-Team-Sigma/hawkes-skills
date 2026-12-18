@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -1770,7 +1770,8 @@
     "Proportion Inference > One Population"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/proportion-inference.html#test-of-hypothesis-for-a-single-population-proportion"
+    "http://files.rguroo.com/guides/proportion-inference.html#with-raw-data",
+    "http://files.rguroo.com/guides/proportion-inference.html#with-summary-statistics"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1782,15 +1783,15 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -3191,15 +3192,15 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "8.1.8"
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
    ],
    "ot_not_walked": [
-    "8.4.5",
-    "8.4.6a",
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 1 of 4 OT panels"
+   "why": "walked in 3 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

@@ -8,6 +8,13 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-18: Minimum Sample Size row, the proportion route (OT walk 8.4 T11, Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: the difference cell adds "Proportion:
+  Analyze > Power Analysis > Proportions > One-Sample Binomial Test with Precision, Wald; gives the textbook formula's
+  n." (live SPSS 32.0.0.0: Wald N 4121 for 8.4.5 and 382 for 8.4.6a; OT walk 8.4 findings_spss.md SP-1). Sources add
+  IBM "Power Analysis of One-Sample Binomial Test". PDF reprinted with Edge headless (`--print-to-pdf
+  --no-pdf-header-footer`). Audit after: see the 8.4 close.
+
 ## 2026-12-17: 8.3 row names the summary-statistics route (OT walk 8.3 T14, Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.3 t-Interval (mean, sigma unknown): the tool cell adds "(raw data); from summary
   statistics, syntax MATRIX DATA then ONEWAY /STATISTICS DESCRIPTIVES /CRITERIA CILEVEL /MATRIX = IN(*)"; the difference cell,

@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-17)
+# Rguroo routes (built 2026-12-18)
 
-Operations: 94 (Function Finder). walked 29, built, not walked 22, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 87 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 30, built, not walked 21, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 91 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -58,7 +58,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Box Plot | 3 | Boxplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Import Dataset, Numerical Summaries, Summary Statistic | 17 (0) | 10 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (0) | 11 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Standard Deviation | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Confidence Interval: Variance | 8 | Variance Inference > One Population | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -89,8 +88,9 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
 | Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (22) | 33 | walked: walked in 22 of 31 OT panels |
+| Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
-| Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (1) | 2 | walked: walked in 1 of 4 OT panels |
+| Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (3) | 2 | walked: walked in 3 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Create New Dataset, Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |

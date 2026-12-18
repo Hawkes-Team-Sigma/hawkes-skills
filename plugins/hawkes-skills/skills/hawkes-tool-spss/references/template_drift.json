@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "tool": "SPSS",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 46,
    "E": 2,
-   "D": 15
+   "D": 19
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -213,7 +213,7 @@
     "Confidence Interval: Proportion"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: post_re pattern not found: replace <b>Confidence level</b> with (<span style=\"backgroun"
    ]
   },
   {
@@ -719,7 +719,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -736,7 +738,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.2_z_test_ff",
@@ -812,7 +816,9 @@
    "operations": [
     "One-Proportion z-Test"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
+   ]
   },
   {
    "template": "11.4_two_proportion_z_statistic",
@@ -1333,7 +1339,9 @@
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
+   ]
   },
   {
    "template": "12.4_multiple_regression_ff",

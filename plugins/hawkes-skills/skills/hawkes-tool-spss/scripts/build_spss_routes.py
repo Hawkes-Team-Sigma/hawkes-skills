@@ -42,6 +42,9 @@ DIALOGS = [
     ('Analyze > Compare Means and Proportions > One-Sample T Test', 'analyze', ['spss_one_sample_t'], r'(?<!Power Analysis›Means›)One-Sample T Test'),
     # OT walk 8.1 T10 (SP-2): SPSS's own sample-size-for-precision procedure (t-based)
     ('Analyze > Power Analysis > Means > One-Sample T Test > Precision', 'analyze', ['spss_power_precision'], r'Power Analysis›Means›One-Sample T Test'),
+    # OT walk 8.4 T10 (SP-1): the proportion sample size from Precision with the Wald interval (8.4.5, 8.4.6a)
+    ('Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision', 'analyze',
+     ['spss_power_onesample_binomial', 'spss_power_prop_precision'], r'Power Analysis›Proportions›One-Sample Binomial Test'),
     ('Analyze > Compare Means and Proportions > Independent-Samples T Test', 'analyze', ['spss_independent_samples_t'],
      r'(?<!Summary )Independent-Samples T Test'),
     ('Analyze > Compare Means and Proportions > Summary Independent-Samples T Test', 'analyze',

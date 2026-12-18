@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "qb_books": "BEG4",
-  "spss_version_now": "32.0.0.0",
+  "spss_version_now": "32.0.0.0 (134)",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [],
@@ -1545,9 +1545,7 @@
    "typed_inference": [],
    "ot_examples": [
     "8.1.6",
-    "8.1.8",
-    "8.4.5",
-    "8.4.6a"
+    "8.1.8"
    ],
    "qb_files": [
     "BEG_4e_8_1_RD1",
@@ -1557,19 +1555,15 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "32.0.0.0",
-    "unknown (before manifest)"
+    "32.0.0.0"
    ],
    "ot_walked": [
     "8.1.6",
     "8.1.8"
    ],
-   "ot_not_walked": [
-    "8.4.5",
-    "8.4.6a"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "t-Interval (mean, sigma unknown)",
@@ -1670,15 +1664,15 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0 (134)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -3171,6 +3165,7 @@
     "Minimum Sample Size"
    ],
    "routes": [
+    "Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision",
     "File > New > Data",
     "File > New > Syntax",
     "Function: IDF.NORMAL",
@@ -3183,6 +3178,7 @@
     "Transform > Compute Variable"
    ],
    "key_routes": [
+    "Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision",
     "Function: IDF.NORMAL",
     "Function: SIG.CHISQ",
     "Syntax: DESCRIPTIVES",
@@ -3193,7 +3189,9 @@
    "sources": [
     "https://public.dhe.ibm.com/software/analytics/spss/documentation/statistics/27.0/en/client/Manuals/IBM_SPSS_Statistics_Command_Syntax_Reference.pdf",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=expressions-arithmetic-functions",
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=onesample-precision-subcommand-power-proportions-command",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-power-analysis-one-sample-binomial-test"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -3213,20 +3211,21 @@
    ],
    "ot_versions": [
     "32.0.0.0",
+    "32.0.0.0 (134)",
     "unknown (before manifest)"
    ],
    "ot_walked": [
     "8.1.6",
     "8.1.8",
-    "8.3.3"
+    "8.3.3",
+    "8.4.5",
+    "8.4.6a"
    ],
    "ot_not_walked": [
-    "8.4.5",
-    "8.4.6a",
     "8.5.6"
    ],
    "status": "walked",
-   "why": "walked in 3 of 6 OT panels"
+   "why": "walked in 5 of 6 OT panels"
   },
   {
    "operation": "Filtering Data",

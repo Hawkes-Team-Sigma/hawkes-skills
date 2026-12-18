@@ -1,17 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-17",
+  "built": "2026-12-18",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "functions_not_in_catalog": {
-   "ff": {
-    "BSDA::nsize": 2
-   },
-   "ot": {
-    "BSDA::nsize": 3
-   },
+   "ff": {},
+   "ot": {},
    "qb": {
     "scan": 8,
     "vvpnorm": 1
@@ -1448,13 +1444,18 @@
    ],
    "routes": [
     "Arithmetic",
+    "c",
     "qnorm",
     "sqrt"
    ],
    "key_routes": [
     "qnorm"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/stats/html/Normal.html",
+    "https://search.r-project.org/R/refmans/stats/html/binom.test.html",
+    "https://search.r-project.org/R/refmans/stats/html/prop.test.html"
+   ],
    "ot_examples": [
     "8.4.4",
     "8.4.6c"
@@ -1469,15 +1470,15 @@
     "BEG_4e_8_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.4.4",
     "8.4.6c"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Interval: Standard Deviation",
@@ -2961,9 +2962,11 @@
    "routes": [
     "install.packages",
     "min",
+    "BSDA::nsize",
     "pchisq"
    ],
    "key_routes": [
+    "BSDA::nsize",
     "pchisq"
    ],
    "sources": [
@@ -2974,18 +2977,26 @@
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html"
    ],
    "ot_examples": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a",
     "8.5.6"
    ],
    "qb_files": [],
    "ot_versions": [
+    "4.6.2",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "8.1.8",
+    "8.4.5",
+    "8.4.6a"
+   ],
    "ot_not_walked": [
     "8.5.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 3 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

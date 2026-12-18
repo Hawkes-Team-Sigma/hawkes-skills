@@ -67,7 +67,8 @@ _C = {
         'dotchart': 'dotchart',
     },
     'utils': {'install.packages': 'install.packages', 'read.table': 'read.csv read.table', 'head': 'head'},
-    'BSDA': {'zsum.test': 'zsum.test', 'tsum.test': 'tsum.test', 'z.test': 'z.test'},
+    'BSDA': {'zsum.test': 'zsum.test', 'tsum.test': 'tsum.test', 'z.test': 'z.test',
+             'nsize': 'nsize'},   # OT walk 8.4 T4 (R-8): 8.1.8, 8.4.5, 8.4.6a
     'mosaic': {'fav_stats': 'favstats'},
     'randtests': {'runs.test': 'runs.test'},   # also in tseries; the FF card names both
     'choroplethr': {'county_choropleth': 'county_choropleth'},
