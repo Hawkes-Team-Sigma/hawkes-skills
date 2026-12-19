@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 105 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
+Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 107 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -74,8 +74,8 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (1) | 0 | walked: walked in 1 of 2 OT panels |
-| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (6) | 4 | walked: walked in 6 of 12 OT panels |
-| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (2) | 2 | walked: walked in 2 of 6 OT panels |
+| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (7) | 4 | walked: walked in 7 of 12 OT panels |
+| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (3) | 2 | walked: walked in 3 of 6 OT panels |
 | Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |

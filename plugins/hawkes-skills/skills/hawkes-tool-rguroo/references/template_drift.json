@@ -6,7 +6,7 @@
   "with_card": 106,
   "findings": {
    "R": 63,
-   "D": 20,
+   "D": 23,
    "E": 4,
    "C": 2
   },
@@ -60,7 +60,7 @@
     "Percentile"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
    ]
   },
   {
@@ -1666,6 +1666,7 @@
     "Combination  (nCr)"
    ],
    "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.7_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_combinations_ot",
     "E: BEG_4e_4_5_TB58 shares Scientific Calculator (Desmos) but also teaches ! (advisory)"
    ]
   },
@@ -1682,6 +1683,7 @@
     "Permutation  (nPr)"
    ],
    "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.6_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_permutations_ot",
     "E: BEG_4e_4_5_TB58 shares Scientific Calculator (Desmos) but also teaches ! (advisory)"
    ]
   },
@@ -1699,7 +1701,9 @@
     "Permutation  (nPr)",
     "Distinguishable Permutations"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_factorial_ot"
+   ]
   }
  ]
 }

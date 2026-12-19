@@ -93,7 +93,7 @@
    "ot_walk": {
     "3.1.3a": "walked",
     "3.1.3b": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "3.3.1": "not walked",
     "3.3.2": "not walked",
     "4.5.10": "walked",
@@ -139,6 +139,7 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/mean-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/standard-deviation-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/sum-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
    ],
@@ -149,6 +150,7 @@
     "minitab_calc_n",
     "minitab_calc_percentile",
     "minitab_calc_sqrt",
+    "minitab_calc_stdev",
     "minitab_calc_sum",
     "minitab_calculator_formula",
     "minitab_ceiling",
@@ -867,7 +869,7 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "3.3.2": "not walked"
    },
    "minitab_support": [
@@ -959,7 +961,7 @@
     "Grouped Data"
    ],
    "ot_walk": {
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "5.1.4": "walked",
     "9.1.1": "not walked"
    },
@@ -989,12 +991,14 @@
    "ff": [],
    "ff_desktop": [],
    "ot_walk": {
-    "3.2.3": "not walked"
+    "3.2.3": "walked"
    },
    "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/standard-deviation-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
    ],
    "tool_docs_keys": [
+    "minitab_calc_stdev",
     "minitab_calculator_formula",
     "minitab_weighted_mean"
    ],
@@ -1100,7 +1104,7 @@
    "ot_walk": {
     "3.1.3a": "walked",
     "3.1.3b": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "3.3.1": "not walked",
     "3.3.10": "not walked",
     "3.3.2": "not walked",
@@ -1939,7 +1943,7 @@
     "3.1.6": "walked",
     "3.1.7": "walked",
     "3.1.8a": "walked",
-    "3.2.2": "not walked",
+    "3.2.2": "walked",
     "3.3.3": "not walked",
     "3.3.4a": "not walked",
     "3.3.4b": "not walked",

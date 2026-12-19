@@ -562,6 +562,10 @@
     "https://support.microsoft.com/en-us/excel/functions/median-function",
     "https://support.microsoft.com/en-us/excel/functions/mode-mult-function",
     "https://support.microsoft.com/en-us/excel/functions/mode-sngl-function",
+    "https://support.microsoft.com/en-us/excel/functions/stdev-p-function",
+    "https://support.microsoft.com/en-us/excel/functions/stdev-s-function",
+    "https://support.microsoft.com/en-us/excel/functions/var-p-function",
+    "https://support.microsoft.com/en-us/excel/functions/var-s-function",
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
@@ -599,11 +603,11 @@
     "3.1.6",
     "3.1.7",
     "3.1.8a",
-    "3.1.8b"
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3"
    ],
    "ot_not_walked": [
-    "3.2.2",
-    "3.2.3",
     "3.3.3",
     "3.3.4a",
     "3.3.4b",
@@ -611,7 +615,7 @@
     "3.3.8"
    ],
    "status": "walked",
-   "why": "walked in 7 of 14 OT panels"
+   "why": "walked in 9 of 14 OT panels"
   },
   {
    "operation": "Percentile",

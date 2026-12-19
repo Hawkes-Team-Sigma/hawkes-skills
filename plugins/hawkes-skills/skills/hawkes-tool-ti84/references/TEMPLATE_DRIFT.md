@@ -24,7 +24,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
-- 3.2_sample_variance_ot: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste 
+- 3.2_sample_variance_ot: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \(<b>Ctrl</
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX
 - 7.2_sample_mean_right: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD
 - 7.2_sample_mean_left: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF

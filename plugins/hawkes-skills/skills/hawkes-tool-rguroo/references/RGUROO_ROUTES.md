@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 34, built, not walked 17, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 105 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 34, built, not walked 17, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 107 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -74,8 +74,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Pie Chart | 2 | Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Descriptive Statistics: One Variable | 3 | Create New Dataset, Numerical Summaries | 17 (8) | 10 | walked: walked in 8 of 17 OT panels |
-| Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (8) | 11 | walked: walked in 8 of 18 OT panels |
+| Descriptive Statistics: One Variable | 3 | Create New Dataset, Numerical Summaries | 17 (10) | 10 | walked: walked in 10 of 17 OT panels |
+| Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 18 (10) | 11 | walked: walked in 10 of 18 OT panels |
 | Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |

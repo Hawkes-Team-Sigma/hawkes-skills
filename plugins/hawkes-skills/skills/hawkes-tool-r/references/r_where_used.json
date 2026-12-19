@@ -601,8 +601,8 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.1.8b": "walked",
-    "3.2.2": "not walked",
-    "3.2.3": "not walked",
+    "3.2.2": "walked",
+    "3.2.3": "walked",
     "3.3.1": "not walked",
     "3.3.10": "not walked",
     "3.3.4a": "not walked",
@@ -845,10 +845,12 @@
    ],
    "ot_walk": {},
    "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/cor.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
    ],
    "tool_docs_keys": [
-    "r_help_cor"
+    "r_help_cor",
+    "r_var"
    ],
    "tpl": [
     "12.1_correlation_ff"
@@ -1652,7 +1654,7 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.1.8b": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "9.3.2": "not walked",
     "9.3.3": "not walked",
     "9.3.4": "not walked"
@@ -2929,7 +2931,7 @@
     "9.3.4": "not walked"
    },
    "r_help": [
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html"
+    "https://search.r-project.org/R/refmans/stats/html/sd.html"
    ],
    "tool_docs_keys": [
     "r_sd"
@@ -3094,7 +3096,7 @@
     "10.4.4": "not walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "5.1.4": "walked",
     "6.5.3": "walked",
     "6.5.4": "walked",
@@ -3490,13 +3492,15 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.2.2": "not walked"
+    "3.2.2": "walked"
    },
    "r_help": [
+    "https://search.r-project.org/R/refmans/stats/html/cor.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
    ],
    "tool_docs_keys": [
-    "r_help_cor"
+    "r_help_cor",
+    "r_var"
    ],
    "tpl": [
     "3.2_sample_variance_ot"

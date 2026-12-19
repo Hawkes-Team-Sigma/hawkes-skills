@@ -7,7 +7,7 @@
   "findings": {
    "R": 63,
    "E": 2,
-   "D": 10,
+   "D": 13,
    "C": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -53,7 +53,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
    ]
   },
   {
@@ -1562,7 +1562,9 @@
    "operations": [
     "Combination  (nCr)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.7_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_combinations_ot"
+   ]
   },
   {
    "template": "4.5_permutations_ot",
@@ -1576,7 +1578,9 @@
    "operations": [
     "Permutation  (nPr)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.6_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_permutations_ot"
+   ]
   },
   {
    "template": "4.5_factorial_ot",
@@ -1591,7 +1595,9 @@
     "Factorial  (n!)",
     "Distinguishable Permutations"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_factorial_ot"
+   ]
   }
  ]
 }

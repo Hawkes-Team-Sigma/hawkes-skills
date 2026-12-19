@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-19",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-856b26f4",
+  "desmos_version_now": "bundle-ceccc175",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -533,8 +533,8 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.1.8b": "walked",
-    "3.2.2": "not walked",
-    "3.2.3": "not walked",
+    "3.2.2": "walked",
+    "3.2.3": "walked",
     "3.3.1": "not walked",
     "3.3.2": "not walked",
     "3.3.3": "not walked",
@@ -3230,7 +3230,7 @@
    "ot_walk": {
     "3.1.7": "walked",
     "3.1.8a": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "3.3.3": "not walked",
     "3.3.4a": "not walked",
     "3.3.4b": "not walked",
@@ -3309,7 +3309,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.2.3": "not walked"
+    "3.2.3": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
@@ -3449,7 +3449,7 @@
     "Discrete Random Variable"
    ],
    "ot_walk": {
-    "3.2.2": "not walked",
+    "3.2.2": "walked",
     "5.1.4": "walked"
    },
    "desmos_help": [

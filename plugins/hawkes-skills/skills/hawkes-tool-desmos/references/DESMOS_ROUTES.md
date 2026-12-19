@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 28, built, not walked 20, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 105 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 28, built, not walked 20, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 107 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -78,7 +78,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Histogram | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Pareto Chart | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Quantitative Frequency Distribution | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (6) | 6 | walked: walked in 6 of 13 OT panels |
+| Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (8) | 6 | walked: walked in 8 of 13 OT panels |
 | Combination  (nCr) | 4 | nCr | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |

@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 32, built, not walked 26, FF only 36, gap 0. OT Excel panels walked: 105 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 94 (Function Finder). walked 32, built, not walked 26, FF only 36, gap 0. OT Excel panels walked: 107 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 
 ## Operations
 
@@ -75,7 +75,7 @@ Operations: 94 (Function Finder). walked 32, built, not walked 26, FF only 36, g
 | Pie Chart | 2 | SUM, Chart: Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Stacked Bar Chart | 2 | Chart: Stacked Column | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (7) | 6 | walked: walked in 7 of 14 OT panels |
+| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (9) | 6 | walked: walked in 9 of 14 OT panels |
 | Combination  (nCr) | 4 | COMBIN | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |

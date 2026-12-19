@@ -56,7 +56,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
    ]
   },
   {

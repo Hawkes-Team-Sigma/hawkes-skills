@@ -535,11 +535,11 @@
     "3.1.5b",
     "3.1.6",
     "3.1.7",
-    "3.1.8a"
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3"
    ],
    "ot_not_walked": [
-    "3.2.2",
-    "3.2.3",
     "3.3.1",
     "3.3.10",
     "3.3.3",
@@ -549,7 +549,7 @@
     "3.3.8"
    ],
    "status": "walked",
-   "why": "walked in 8 of 17 OT panels"
+   "why": "walked in 10 of 17 OT panels"
   },
   {
    "operation": "Percentile",
@@ -627,11 +627,11 @@
     "3.1.5b",
     "3.1.6",
     "3.1.7",
-    "3.1.8a"
+    "3.1.8a",
+    "3.2.2",
+    "3.2.3"
    ],
    "ot_not_walked": [
-    "3.2.2",
-    "3.2.3",
     "3.3.1",
     "3.3.10",
     "3.3.2",
@@ -642,7 +642,7 @@
     "3.3.8"
    ],
    "status": "walked",
-   "why": "walked in 8 of 18 OT panels"
+   "why": "walked in 10 of 18 OT panels"
   },
   {
    "operation": "Box Plot",

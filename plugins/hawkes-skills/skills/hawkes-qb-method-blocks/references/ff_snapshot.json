@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-19",
- "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "eca08d2efe55d653ba3b68f566a96df0e42d7c08e40ec8857aa0957715f03c80",
+ "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\stat-tools/BEG_Function_Finder.html",
+ "sha256": "0a39531fae56589899b31f0375fec5580f4f19b001b9c67d151d5e746f930a08",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -3334,7 +3334,7 @@
       "cap": "Excel worksheet with AVERAGE"
      },
      {
-      "t": "<p class=\"sact\">Spread &mdash; sample: <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S</span><span class=\"sr-only\">equals VAR dot S</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=STDEV.S</span><span class=\"sr-only\">equals STDEV dot S</span></kbd>.</p><p class=\"stail\">Population: <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.P</span><span class=\"sr-only\">equals VAR dot P</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=STDEV.P</span><span class=\"sr-only\">equals STDEV dot P</span></kbd>. Range: <kbd class=\"kbd\"><span aria-hidden=\"true\">=MAX(A2:An)-MIN(A2:An)</span><span class=\"sr-only\">equals MAX open parenthesis A2 to An close parenthesis minus MIN open parenthesis A2 to An close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Spread &mdash; sample: <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S(A2:An)</span><span class=\"sr-only\">equals VAR dot S open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=STDEV.S(A2:An)</span><span class=\"sr-only\">equals STDEV dot S open parenthesis A2 to An close parenthesis</span></kbd>.</p><p class=\"stail\">Population: <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.P(A2:An)</span><span class=\"sr-only\">equals VAR dot P open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=STDEV.P(A2:An)</span><span class=\"sr-only\">equals STDEV dot P open parenthesis A2 to An close parenthesis</span></kbd>. Range: <kbd class=\"kbd\"><span aria-hidden=\"true\">=MAX(A2:An)-MIN(A2:An)</span><span class=\"sr-only\">equals MAX open parenthesis A2 to An close parenthesis minus MIN open parenthesis A2 to An close parenthesis</span></kbd>.</p>",
       "img": null
      },
      {
@@ -3416,13 +3416,13 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Open the on-screen keyboard, click <span class=\"mono\">functions</span>, and choose <span class=\"mono\">stats</span> from the <b>STATISTICS</b> section &mdash; or type <kbd class=\"kbd\"><span aria-hidden=\"true\">stats(L)</span><span class=\"sr-only\">stats open parenthesis L close parenthesis</span></kbd>. It gives count, mean, median, <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation</span>, population <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation</span>, and a Five-Number Summary.</p>",
+      "t": "<p class=\"sact\">Click the <b>Show Keypad</b> button, the keyboard icon at the lower left. Click <span class=\"mono\">functions</span> and choose <span class=\"mono\">stats</span> from the <b>STATISTICS</b> section, or type <kbd class=\"kbd\"><span aria-hidden=\"true\">stats(L)</span><span class=\"sr-only\">stats open parenthesis L close parenthesis</span></kbd>. It gives count, mean, median, <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation</span>, population <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation</span>, and a Five-Number Summary.</p>",
       "img": "img/desmos/fn_menu_statistics.png",
       "alt": "The Desmos on-screen keyboard's functions menu, STATISTICS section: eighteen buttons in three columns, mean, median, min, max, quartile, quantile, stdev, stdevp, var, varp, cov, covp, mad, corr, spearman, stats, count and total.",
       "cap": "Desmos functions menu, STATISTICS"
      },
      {
-      "t": "<p class=\"sact\">Or use single functions: <kbd class=\"kbd\"><span aria-hidden=\"true\">mean(L)</span><span class=\"sr-only\">mean open parenthesis L close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">median(L)</span><span class=\"sr-only\">median open parenthesis L close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">stdev(L)</span><span class=\"sr-only\">stdev open parenthesis L close parenthesis&nbsp;</span></kbd> (sample) / <kbd class=\"kbd\"><span aria-hidden=\"true\">stdevp(L)</span><span class=\"sr-only\">stdevp open parenthesis L close parenthesis&nbsp;</span></kbd> (population), <kbd class=\"kbd\"><span aria-hidden=\"true\">var(L)</span><span class=\"sr-only\">var open parenthesis L close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Or use single functions: <kbd class=\"kbd\"><span aria-hidden=\"true\">mean(L)</span><span class=\"sr-only\">mean open parenthesis L close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">median(L)</span><span class=\"sr-only\">median open parenthesis L close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">stdev(L)</span><span class=\"sr-only\">stdev open parenthesis L close parenthesis&nbsp;</span></kbd> (sample) / <kbd class=\"kbd\"><span aria-hidden=\"true\">stdevp(L)</span><span class=\"sr-only\">stdevp open parenthesis L close parenthesis&nbsp;</span></kbd> (population), <kbd class=\"kbd\"><span aria-hidden=\"true\">var(L)</span><span class=\"sr-only\">var open parenthesis L close parenthesis&nbsp;</span></kbd> (sample variance).</p>",
       "img": "img/desmos/descriptive.mp4",
       "alt": "Desmos screen recording. It ends with a ten-element list L and four results: \"stats(L)\" giving Min 17, Q1 19, Median 26, Q3 35 and Max 61; \"mean(L)\" equal to 29.4; \"median(L)\" equal to 26; and \"stdev(L)\" equal to 13.4263422669.",
       "cap": "Desmos recording, descriptive statistics"
@@ -3448,7 +3448,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Compute other statistics individually: mean as <kbd class=\"kbd\"><span aria-hidden=\"true\">mean(list)</span><span class=\"sr-only\">mean open parenthesis list close parenthesis</span></kbd>, median as <kbd class=\"kbd\"><span aria-hidden=\"true\">median(list)</span><span class=\"sr-only\">median open parenthesis list close parenthesis</span></kbd>, standard deviation as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)</span><span class=\"sr-only\">sd open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">var(list)</span><span class=\"sr-only\">var open parenthesis list close parenthesis</span></kbd>, range as <kbd class=\"kbd\"><span aria-hidden=\"true\">max(list)-min(list)</span><span class=\"sr-only\">max open parenthesis list close parenthesis minus min open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">sum(list)</span><span class=\"sr-only\">sum open parenthesis list close parenthesis</span></kbd>, and standard error as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)/sqrt(length(list))</span><span class=\"sr-only\">sd open parenthesis list close parenthesis divided by the square root of open parenthesis length open parenthesis list close parenthesis close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Compute other statistics individually: mean as <kbd class=\"kbd\"><span aria-hidden=\"true\">mean(list)</span><span class=\"sr-only\">mean open parenthesis list close parenthesis</span></kbd>, median as <kbd class=\"kbd\"><span aria-hidden=\"true\">median(list)</span><span class=\"sr-only\">median open parenthesis list close parenthesis</span></kbd>, sample standard deviation as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)</span><span class=\"sr-only\">sd open parenthesis list close parenthesis</span></kbd>, sample variance as <kbd class=\"kbd\"><span aria-hidden=\"true\">var(list)</span><span class=\"sr-only\">var open parenthesis list close parenthesis</span></kbd>, population standard deviation as <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt(mean((list - mean(list))^2))</span><span class=\"sr-only\">the square root of open parenthesis mean open parenthesis open parenthesis list minus mean open parenthesis list close parenthesis close parenthesis to the power of 2 close parenthesis close parenthesis</span></kbd>, range as <kbd class=\"kbd\"><span aria-hidden=\"true\">max(list)-min(list)</span><span class=\"sr-only\">max open parenthesis list close parenthesis minus min open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">sum(list)</span><span class=\"sr-only\">sum open parenthesis list close parenthesis</span></kbd>, and standard error as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)/sqrt(length(list))</span><span class=\"sr-only\">sd open parenthesis list close parenthesis divided by the square root of open parenthesis length open parenthesis list close parenthesis close parenthesis</span></kbd>.</p>",
       "img": null
      },
      {
@@ -3658,13 +3658,25 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Descriptive Statistics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Population Descriptives</b>, move x into <b>Variables to Summarize</b>, and click <kbd class=\"kbd\">Run</kbd>.</p>",
+      "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Descriptive Statistics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Population Descriptives</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Move <span class=\"mono\">x</span> into <b>Variables to Summarize</b>.</p>",
       "img": "img/spss/descriptive_statistics_one_varia_popd_dlg.png",
       "alt": "The SPSS Population Descriptives dialog with the variable x in the Variables to Summarize box. Below it the dialog states that statistics are calculated assuming a population rather than a sample.",
       "cap": "SPSS Population Descriptives dialog"
      },
      {
-      "t": "<p class=\"sact\">Double-click the table to open it in the <b>Pivot Table</b> window (widen the window if a column is hidden), select the <b>Std. Deviation</b> and <b>Variance</b> cells (Ctrl+click the second one), and set <b>Decimals</b> to 4 on the <b>Cell Format</b> tab of the side panel. <b>Std. Deviation</b> is <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span>; the note below the table reads \"Standard Deviation and Variance use N, not N-1, in the denominator.\"</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Run</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Double-click the table to open it in the <b>Pivot Table</b> window (widen the window if a column is hidden), select the <b>Std. Deviation</b> and <b>Variance</b> cells (Ctrl+click the second one), and set <b>Decimals</b> to 4 on the <b>Cell Format</b> tab of the side panel.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Read <span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma&nbsp;</span> under <b>Std. Deviation</b>. The note below the table reads \"Standard Deviation and Variance use N, not N-1, in the denominator.\"</p>",
       "img": "img/spss/descriptive_statistics_one_varia_popd_out_decimals.png",
       "alt": "SPSS Descriptive Statistics table for x: N 12, Minimum 11.00, Maximum 60.00, Mean 34.4167, Std. Deviation 15.2122, Variance 231.4097; Valid N (listwise) 12. The note below reads: Standard Deviation and Variance use N, not N-1, in the denominator.",
       "cap": "SPSS Descriptive Statistics output"
@@ -3704,7 +3716,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Add <b>Corrected SS</b> (= <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#931;</mi></math></span><span class=\"sr-only\">the sum of&nbsp;</span>(x minus <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mover accent=\"true\"><mrow><mi>x</mi></mrow><mo>&#175;</mo></mover></math></span><span class=\"sr-only\">x bar</span>)<span aria-hidden=\"true\"><sup>2</sup></span><span class=\"sr-only\"> squared</span>) through <b>Customize Summary Statistics</b>, then <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi><mo>=</mo><msqrt><mrow><mtext>Corrected SS</mtext><mo>&#247;</mo><mi>N</mi></mrow></msqrt></math></span><span class=\"sr-only\">sigma equals the square root of C o r r e c t e d S S divided by N</span>.</p>",
+      "t": "<p class=\"sact\">Add <b>Corrected SS</b> (= <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#931;</mi></math></span><span class=\"sr-only\">the sum of&nbsp;</span>(x minus <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#956;</mi></math></span><span class=\"sr-only\">mu</span>)<span aria-hidden=\"true\"><sup>2</sup></span><span class=\"sr-only\"> squared</span>) through <b>Customize Summary Statistics</b>, then <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi><mo>=</mo><msqrt><mrow><mtext>Corrected SS</mtext><mo>&#247;</mo><mi>N</mi></mrow></msqrt></math></span><span class=\"sr-only\">sigma equals the square root of, open parenthesis, Corrected SS divided by N, close parenthesis</span>.</p>",
       "img": "img/jmp/descriptive_d5_popsd.png",
       "alt": "JMP Summary Statistics for Streams (millions) with N 7 and Corrected SS 8.8685714.",
       "cap": "JMP Summary Statistics with Corrected SS"
@@ -3722,9 +3734,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">It takes one value per line or any common delimiter, and a header row is detected automatically.</p><p class=\"stail\">One panel returns <b>N</b>, <b>Mean</b>, <b>Standard Deviation</b>, <b>Variance</b>, <b>Population Standard Deviation</b>, <b>Population Variance</b>, <b>Standard Error</b>, <b>Minimum</b>, <b>Q1</b>, <b>Median</b>, <b>Q3</b>, <b>Maximum</b> and <b>Mode</b> together.</p>",
+      "t": "<p class=\"sact\">Paste the data into the box, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">It takes one value per line or any common delimiter, and a header row is detected automatically.</p><p class=\"stail\">One panel returns <b><var>n</var></b>, <b>Mean</b>, <b>Standard Deviation</b>, <b>Variance</b>, <b>Population Standard Deviation</b>, <b>Population Variance</b>, <b>Standard Error</b>, <b>Minimum</b>, <b>Q1</b>, <b>Median</b>, <b>Q3</b>, <b>Maximum</b> and <b>Mode</b> together. <b>Standard Deviation</b> and <b>Variance</b> are the sample values.</p>",
       "img": "img/hawkes/descriptives_onevar_out.png",
-      "alt": "Hawkes Statistics Calculator, One Variable Statistics, for the 14 pasted values 60 through 81. The results panel reads N 14, mean 70.5, standard deviation 7.1333, variance 50.8846, population standard deviation 6.8739, population variance 47.25, standard error 1.9065, minimum 60, Q1 65, median 70.5, Q3 78, maximum 81, and mode 65 and 71.",
+      "alt": "Hawkes Statistics Calculator, One Variable Statistics, for the 14 pasted values 60 through 81. The results panel reads n 14, mean 70.5, standard deviation 7.1333, variance 50.8846, population standard deviation 6.8739, population variance 47.25, standard error 1.9065, minimum 60, Q1 65, median 70.5, Q3 78, maximum 81, and mode 65 and 71.",
       "cap": "Hawkes Statistics Calculator, One Variable Statistics"
      },
      {
@@ -4067,7 +4079,7 @@
        "cap": "R console with weighted.mean"
       },
       {
-       "t": "<p class=\"sact\">For the standard deviation, store the mean as <b>xbar &lt;- weighted.mean(x, w)</b>, then type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt(sum(w*(x-xbar)^2)/(sum(w)-1))</span><span class=\"sr-only\">the square root of open parenthesis sum open parenthesis w times open parenthesis x minus xbar close parenthesis to the power of 2 close parenthesis divided by open parenthesis sum open parenthesis w close parenthesis minus 1 close parenthesis close parenthesis</span></kbd>.</p>",
+       "t": "<p class=\"sact\">For the <b>sample</b> standard deviation, store the mean as <b>xbar &lt;- weighted.mean(x, w)</b>, then type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt(sum(w*(x-xbar)^2)/(sum(w)-1))</span><span class=\"sr-only\">the square root of open parenthesis sum open parenthesis w times open parenthesis x minus xbar close parenthesis to the power of 2 close parenthesis divided by open parenthesis sum open parenthesis w close parenthesis minus 1 close parenthesis close parenthesis</span></kbd>.</p>",
        "img": null
       }
      ],
@@ -5038,13 +5050,13 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Open the on-screen keyboard, click <span class=\"mono\">functions</span>, and choose <span class=\"mono\">boxplot</span> from the <b>VISUALIZATIONS</b> section.</p>",
+      "t": "<p class=\"sact\">Click the <b>Show Keypad</b> button, the keyboard icon at the lower left. Click <span class=\"mono\">functions</span> and choose <span class=\"mono\">boxplot</span> from the <b>VISUALIZATIONS</b> section.</p>",
       "img": "img/desmos/fn_menu_visualizations.png",
       "alt": "The Desmos on-screen keyboard's functions menu, VISUALIZATIONS section: three buttons, histogram, dotplot and boxplot.",
       "cap": "Desmos functions menu, VISUALIZATIONS"
      },
      {
-      "t": "<p class=\"sact\">Put <span class=\"mono\">L</span> inside the parentheses. The plot appears on the graph. Prefer to type it? Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">boxplot(L)</span><span class=\"sr-only\">boxplot open parenthesis L close parenthesis&nbsp;</span></kbd> in an expression line instead.</p>",
+      "t": "<p class=\"sact\">Type <kbd class=\"kbd\">L</kbd> inside the parentheses. The plot appears on the graph. Prefer to type it? Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">boxplot(L)</span><span class=\"sr-only\">boxplot open parenthesis L close parenthesis&nbsp;</span></kbd> in an expression line instead.</p>",
       "img": "img/desmos/boxplot_s3_outliers.png",
       "alt": "Desmos with boxplot(L) in line 2, its display properties Offset 1, Height 1 and Show Outliers as Dots ticked. The box runs from 3.9 to 22.1 with the median line at 12.8; the left whisker starts at 0.8, the right whisker stops at 39.8, and 49.6 is drawn as a separate dot.",
       "cap": "Desmos box plot with the outlier as a dot"
@@ -26050,13 +26062,13 @@
       "cap": "Rguroo Numerical Summaries window"
      },
      {
-      "t": "<p class=\"sact\">In the <b>Summary_</b> panel tick <b>Mean</b>, <b>Population Variance</b> and <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation</span></b></p>",
+      "t": "<p class=\"sact\">Click <b>Univariate</b>. The <b>Summary_</b> panel opens. Tick <b>Mean</b>, <b>Population Variance</b> and <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation</span></b></p>",
       "img": "img/rguroo/discrete_rv_rg_summary_panel.png",
       "alt": "Rguroo Summary panel with Mean, Population Variance and Population Std. Dev. checked.",
       "cap": "Rguroo Summary panel"
      },
      {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd>.</p><p class=\"stail\">One table reports <b>Mean</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#956;</mi></math></span><span class=\"sr-only\">mu</span>, <b>Population Variance</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#963;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">sigma to the power of 2&nbsp;</span> and <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation&nbsp;</span></b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi></math></span><span class=\"sr-only\">sigma</span>.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>).</p><p class=\"stail\">One table reports <b>Mean</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#956;</mi></math></span><span class=\"sr-only\">mu</span>, <b>Population Variance</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#963;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">sigma to the power of 2&nbsp;</span> and <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation&nbsp;</span></b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi></math></span><span class=\"sr-only\">sigma</span>.</p>",
       "img": "img/rguroo/discrete_rv_rg_out.png",
       "alt": "Rguroo numerical summary for outcome over 5 values: mean 322, population variance 745,036 and population standard deviation 863.1547.",
       "cap": "Rguroo numerical summary"
@@ -26118,7 +26130,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">For the variance, choose <b>Customize Summary Statistics</b> on the Summary Statistics red triangle, tick <b>Corrected SS</b> (N is already shown), and click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p class=\"sact\">For the variance, choose <b>Customize Summary Statistics</b> on the <b>Summary Statistics</b> red triangle, tick <b>Corrected SS</b> (N is already shown), and click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": null
      },
      {
@@ -26128,7 +26140,7 @@
       "cap": "JMP Distribution report"
      },
      {
-      "t": "<p class=\"sact\"><b>Corrected SS</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#931;</mi><mi>f</mi></math></span><span class=\"sr-only\">the sum of f&nbsp;</span>(x minus <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#956;</mi></math></span><span class=\"sr-only\">mu</span>)<span aria-hidden=\"true\"><sup>2</sup></span><span class=\"sr-only\"> squared</span>, and with N = 1 that IS <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#963;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">sigma to the power of 2</span>.</p><p class=\"stail\">Then <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi><mo>=</mo><msqrt><mrow><mtext>Corrected SS</mtext></mrow></msqrt></math></span><span class=\"sr-only\">sigma equals the square root of C o r r e c t e d S S</span>. JMP has no population standard deviation, so do not look for one.</p>",
+      "t": "<p class=\"sact\"><b>Corrected SS</b> = <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#931;</mi><mi>f</mi></math></span><span class=\"sr-only\">the sum of f&nbsp;</span>(x minus <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#956;</mi></math></span><span class=\"sr-only\">mu</span>)<span aria-hidden=\"true\"><sup>2</sup></span><span class=\"sr-only\"> squared</span>, and with N = 1 that IS <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#963;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">sigma to the power of 2</span>.</p><p class=\"stail\">Then <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>&#963;</mi><mo>=</mo><msqrt><mrow><mtext>Corrected SS</mtext></mrow></msqrt></math></span><span class=\"sr-only\">sigma equals the square root of Corrected SS</span>. JMP has no population standard deviation, so do not look for one.</p>",
       "img": null
      }
     ],

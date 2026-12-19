@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-19",
   "qb_books": "BEG4",
-  "spss_version_now": "32.0.0.0 (134)",
+  "spss_version_now": "32.0.0.0.0",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [],
@@ -434,7 +434,7 @@
     "3.1.6": "walked",
     "3.1.7": "walked",
     "3.1.8a": "walked",
-    "3.2.2": "not walked",
+    "3.2.2": "walked",
     "3.3.2": "not walked"
    },
    "ibm_help": [
@@ -506,12 +506,12 @@
     "Discrete Random Variable"
    ],
    "ot_walk": {
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
    },
    "ibm_help": [
-    "record: spss_population_descriptives"
+    "https://github.com/IBMPredictiveAnalytics/STATS_POPULATION_DESCRIPTIVES"
    ],
    "tool_docs_keys": [
     "spss_population_descriptives"
@@ -1490,8 +1490,8 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.1.8b": "walked",
-    "3.2.2": "not walked",
-    "3.2.3": "not walked",
+    "3.2.2": "walked",
+    "3.2.3": "walked",
     "3.3.1": "not walked",
     "3.3.2": "not walked",
     "3.3.3": "not walked",
@@ -3063,14 +3063,14 @@
     "11.4.1": "walked",
     "11.4.2": "walked",
     "11.6.2": "walked",
-    "3.2.3": "not walked",
+    "3.2.3": "walked",
     "5.1.4": "walked",
     "9.2.2": "not walked",
     "9.2.3": "not walked"
    },
    "ibm_help": [
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=properties-cell-format-value",
-    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=tables-cell-properties"
+    "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=tables-cell-properties",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=properties-cell-format-value"
    ],
    "tool_docs_keys": [
     "spss_cell_properties",

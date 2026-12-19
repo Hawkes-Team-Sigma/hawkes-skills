@@ -6,7 +6,7 @@
   "with_card": 106,
   "findings": {
    "R": 63,
-   "D": 21,
+   "D": 25,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -63,7 +63,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
    ]
   },
   {
@@ -1321,7 +1321,9 @@
     "Template 5whlbposov"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_sd_ratio_interval_ot",
@@ -1334,7 +1336,9 @@
     "sqrt"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "11.6_anova_ff",
@@ -1768,7 +1772,9 @@
     "sort"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot"
+   ]
   },
   {
    "template": "3.3_percentile_value_file_ot",
@@ -1798,7 +1804,9 @@
     "count"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot"
+   ]
   },
   {
    "template": "3.3_percentile_rank_file_ot",

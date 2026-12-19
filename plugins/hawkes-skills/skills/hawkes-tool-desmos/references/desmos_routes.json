@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-19",
   "qb_books": "BEG4",
-  "desmos_version_now": "bundle-856b26f4",
+  "desmos_version_now": "bundle-ceccc175",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "ot_panels_typed_inference": [
@@ -542,7 +542,8 @@
    "sources": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
     "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations",
-    "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio"
+    "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio",
+    "https://help.desmos.com/hc/en-us/articles/4405633253389-Statistics"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -569,6 +570,7 @@
     "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -577,11 +579,11 @@
     "3.1.5b",
     "3.1.7",
     "3.1.8a",
-    "3.1.8b"
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3"
    ],
    "ot_not_walked": [
-    "3.2.2",
-    "3.2.3",
     "3.3.3",
     "3.3.4a",
     "3.3.4b",
@@ -589,7 +591,7 @@
     "3.3.8"
    ],
    "status": "walked",
-   "why": "walked in 6 of 13 OT panels"
+   "why": "walked in 8 of 13 OT panels"
   },
   {
    "operation": "Percentile",

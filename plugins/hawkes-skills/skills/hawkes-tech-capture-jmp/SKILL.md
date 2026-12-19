@@ -172,7 +172,7 @@ The documented route uses two statistics JMP itself prints:
 > the mean"* = Σ(x − x̄)²
 
 so **σ = √(Corrected SS ÷ N)**, which is the textbook's own definition applied to JMP's
-own output. Tick `Corrected SS` and `N` via Customize Summary Statistics. Verified on
+own output. Tick `Corrected SS` via Customize Summary Statistics; `N` is already ticked (OT walk 3.2). Verified on
 BEG 3.2.3: Corrected SS 2776.9167, N 12, σ = 15.2122; JMP's Std Dev 15.88858 is *s*.
 
 This mirrors the rule in `hawkes-tech-capture-spss`, with the opposite answer: **confirm

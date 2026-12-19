@@ -1,6 +1,6 @@
 # R routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 31, built, not walked 25, FF only 38, gap 0, not in R 0. OT R panels walked: 105 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 31, built, not walked 25, FF only 38, gap 0, not in R 0. OT R panels walked: 107 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -77,7 +77,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Pie Chart | 2 | c, factor, pie, table | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
 | Stacked Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
-| Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, mean, median, min, quantile, sd, sqrt, sum, summary, table, var | 15 (7) | 8 | walked: walked in 7 of 15 OT panels |
+| Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, mean, median, min, quantile, sd, sqrt, sum, summary, table, var | 15 (9) | 8 | walked: walked in 9 of 15 OT panels |
 | Combination  (nCr) | 4 | choose | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | Factorial  (n!) | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |

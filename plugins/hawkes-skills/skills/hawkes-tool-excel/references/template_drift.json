@@ -7,7 +7,7 @@
   "findings": {
    "R": 63,
    "E": 2,
-   "D": 6,
+   "D": 10,
    "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -56,7 +56,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
    ]
   },
   {
@@ -1028,7 +1028,9 @@
     "Two-Sample z-Interval (means)",
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.1_two_z_interval_ot",
@@ -1090,7 +1092,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.2.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.3_paired_interval_ot",
@@ -1137,7 +1141,9 @@
    "operations": [
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_variance_ratio_interval_ot",
@@ -1638,7 +1644,9 @@
    "operations": [
     "Factorial  (n!)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch04/Example_4.5.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_factorial_ot"
+   ]
   }
  ]
 }

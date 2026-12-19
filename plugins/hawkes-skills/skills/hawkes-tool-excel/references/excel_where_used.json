@@ -2333,7 +2333,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.2.3": "not walked"
+    "3.2.3": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/stdev-p-function"
@@ -2373,6 +2373,7 @@
     "9.3.4": "not walked"
    },
    "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/stdev-s-function",
     "https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23"
    ],
    "tool_docs_key": "excel_stdev_s",
@@ -2827,8 +2828,8 @@
     "3.1.6": "walked",
     "3.1.7": "walked",
     "3.1.8a": "walked",
-    "3.2.2": "not walked",
-    "3.2.3": "not walked",
+    "3.2.2": "walked",
+    "3.2.3": "walked",
     "8.3.4": "walked"
    },
    "microsoft": [
@@ -3004,9 +3005,6 @@
    ],
    "tool_docs_key": "excel_var_p",
    "mentioned_only": {
-    "ot": [
-     "3.2.2"
-    ],
     "ff": [
      "xl | Subset Calculations"
     ]
@@ -3026,7 +3024,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.2.2": "not walked"
+    "3.2.2": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/var-s-function"

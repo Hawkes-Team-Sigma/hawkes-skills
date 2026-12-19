@@ -5879,73 +5879,16 @@
       "ex_8_1_6b",
       "ex_8_1_6b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the z-test from the summary statistics and reports its confidence interval.",
-     "steps": [
-      "Click + › inference › z-test above the expression list.",
-      "Click the Stats tab, which takes summary statistics.",
-      "Fill in sample size 431 , mean 24.3 and pop stdev 0.36 , and click Create Test .",
-      "Expand Confidence Interval . Confidence level is already 0.95 .",
-      "Click the three-dot button beside the interval to read Lower bound and Upper bound to more decimal places.",
-      "To enter the expression directly, type ztest(431,24.3,0.36) Copy in an expression line."
-     ],
-     "syntax": [
-      "431",
-      "24.3",
-      "0.36",
-      "Create Test",
-      "0.95",
-      "ztest(431,24.3,0.36)"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (24.266, 24.334)",
-     "values": [
-      "24.266",
-      "24.334"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "The inference menu builds the z-test from the summary statistics and reports its confidence interval."
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1-Sample Z dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1-Sample Z . The One-Sample Z for the Mean dialog opens.",
-      "Set the form of input to Summarized data .",
-      "Replace Sample size with 431 .",
-      "Replace Sample mean with 24.3 .",
-      "Replace Known standard deviation with 0.36 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Leave Confidence level 95.0 and Alternative hypothesis Mean ≠ hypothesized mean (the defaults).",
-      "Click OK .",
-      "Click OK in the One-Sample Z for the Mean dialog.",
-      "Read the interval under 95% CI for μ in the Descriptive Statistics table."
-     ],
-     "syntax": [
-      "431",
-      "24.3",
-      "0.36",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (24.2660, 24.3340) To show more decimal places, point to the Descriptive Statistics table, click the arrow that appears at its top-right, choose Table Options , and under Column Options choose Custom and replace any number in its box with the number of decimal places you want and press Enter . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.) Dialog Options Result Minitab dialog",
-     "values": [
-      "24.2660",
-      "24.3340",
-      "10"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1-Sample Z dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -5993,32 +5936,8 @@
       "ex_8_1_6b_dialog",
       "ex_8_1_6b_output"
      ],
-     "documented": true,
-     "lead": "Use Mean Inference › One Population with the z-statistic.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Mean Inference › One Population . The One Population Mean Inference window opens.",
-      "Type Sample Mean 24.3 , Pop. S.d. 0.36 and Sample Size 431 . Leave Sample S.d. empty.",
-      "Type head circumference in μ = Mean of .",
-      "Leave Confidence Level 0.95 (the default) and tick z-statistic .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Normal-Based Confidence Interval table."
-     ],
-     "syntax": [
-      "24.3",
-      "0.36",
-      "431",
-      "head circumference",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (24.266, 24.334)",
-     "values": [
-      "24.266",
-      "24.334"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Mean Inference › One Population with the z-statistic."
     },
     "sp": {
      "label": "SPSS",
@@ -6032,71 +5951,16 @@
       "ex_8_1_6b",
       "ex_8_1_6b_dialog"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Normal .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type endpoint .",
-      "Lower endpoint In Numeric Expression , type 24.3 - IDF.NORMAL(1-(1-0.95)/2,0,1)*0.36/SQRT(431) , then click OK .",
-      "Read endpoint in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "endpoint",
-      "24.3 - IDF.NORMAL(1-(1-0.95)/2,0,1)*0.36/SQRT(431)",
-      "OK",
-      "endpoint"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (24.27, 24.33)",
-     "values": [
-      "24.27",
-      "24.33"
-     ],
-     "warn": "Be aware! SPSS provides no z confidence interval procedure. It provides IDF.NORMAL for the critical value z α/2 , and the interval is x̄ − z · σ / √ n to x̄ + z · σ / √ n . Follow the steps below to compute the interval, or choose a tool that has a z interval function: the TI-84, Desmos, Minitab, R, Rguroo, JMP, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS provides no z confidence interval procedure. It provides IDF.NORMAL for the critical value z α/2 , and the interval is x̄ − z · σ / √ n to x̄ + z · σ / √ n . Follow the steps below to compute the interval, or choose a tool that has a z interval function: the TI-84, Desmos, Minitab, R,"
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Two routes: the Confidence Intervals for the Mean calculator, and Analyze › Distribution with a known sigma.",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Calculators .",
-      "Open ConfidenceIntervalsForTheMean.jsl .",
-      "When it asks Choose input method , select Summary Statistics and click OK .",
-      "Under Choose Interval Type leave z selected (the default), because the population standard deviation is given.",
-      "Type Sample Average 24.3 , Population Standard Deviation 0.36 and Sample Size 431 , then press Tab .",
-      "Leave Confidence Level at 0.95 (the default).",
-      "Read Lower Limit and Upper Limit ."
-     ],
-     "syntax": [
-      "OK",
-      "24.3",
-      "0.36",
-      "431",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (24.26601, 24.33399)",
-     "values": [
-      "24.26601",
-      "24.33399"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Two routes: the Confidence Intervals for the Mean calculator, and Analyze › Distribution with a known sigma."
     },
     "hk": {
      "label": "Hawkes",
@@ -6229,37 +6093,8 @@
       "ex_8_1_8_options",
       "ex_8_1_8_output"
      ],
-     "documented": true,
-     "lead": "Use the Sample Size for Estimation dialog with the population standard deviation known.",
-     "steps": [
-      "Choose Stat › Power and Sample Size › Sample Size for Estimation .",
-      "Leave Parameter Mean (Normal) and Estimate sample sizes (the defaults).",
-      "Replace Standard deviation under Planning Value with 8.4 .",
-      "Type 2 in Margins of error for confidence intervals .",
-      "Click Options .",
-      "Replace Confidence level with 90 .",
-      "Leave Confidence interval Two-sided (the default).",
-      "Tick Assume population standard deviation is known .",
-      "Click OK .",
-      "Click OK in the Sample Size for Estimation dialog.",
-      "Read Sample Size in the Results table."
-     ],
-     "syntax": [
-      "8.4",
-      "2",
-      "90",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 48",
-     "values": [
-      "48"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Sample Size for Estimation dialog with the population standard deviation known."
     },
     "r": {
      "label": "R",
@@ -6298,29 +6133,8 @@
       "ex_8_1_8_aos_dialog",
       "ex_8_1_8_aos_output"
      ],
-     "documented": true,
-     "lead": "Use the Art of Stat applet that comes with Rguroo.",
-     "steps": [
-      "Open Applets-Calculators › Art of Stat › Confidence Intervals & Significance Tests › Inference for a Mean and click the Find Sample Size tab.",
-      "Move the Desired Confidence Level slider to 90 (drag it, or click it and use the arrow keys).",
-      "Type 2 in Desired Margin of Error .",
-      "Leave Specify Directly selected (the default) and type 8.4 in Provide Guess for σ .",
-      "Leave Interval selected under Interval, Lower or Upper Bound? (the default).",
-      "Read Necessary Sample Size ."
-     ],
-     "syntax": [
-      "2",
-      "8.4"
-     ],
-     "result": "Result: minimum sample size ( n ) = 48",
-     "values": [
-      "48"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Art of Stat applet that comes with Rguroo."
     },
     "sp": {
      "label": "SPSS",
@@ -6332,34 +6146,8 @@
       "ex_8_1_8_output",
       "ex_8_1_8_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Normal .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type n .",
-      "In Numeric Expression , type (IDF.NORMAL(1-(1-0.90)/2,0,1)*8.4/2)**2 , then click OK .",
-      "Read n in Data View (47.73) and round it up to the next whole number."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "n",
-      "(IDF.NORMAL(1-(1-0.90)/2,0,1)*8.4/2)**2",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 48",
-     "values": [
-      "48"
-     ],
-     "warn": "Be aware! SPSS's own sample-size procedure, Analyze › Power Analysis › Means › One-Sample T Test with Precision , uses the t distribution and gives n = 50 here. With σ known, the book uses z : n = ( z α/2 · σ / E ) ² , rounded up to the next whole number. SPSS provides IDF.NORMAL for the critical value z α/2 and no function that rounds up. Follow the steps below to compute it and round up, or choose a tool that has a z minimum sample size function: Minitab, R, Rguroo, JMP, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS's own sample-size procedure, Analyze › Power Analysis › Means › One-Sample T Test with Precision , uses the t distribution and gives n = 50 here. With σ known, the book uses z : n = ( z α/2 · σ / E ) ² , rounded up to the next whole number. SPSS provides IDF.NORMAL for the critical va"
     },
     "jmp": {
      "label": "JMP",
@@ -6368,31 +6156,8 @@
      "captures": [
       "ex_8_1_8_explorer"
      ],
-     "documented": true,
-     "lead": "Use the Sample Size Explorer for a mean with the population standard deviation known.",
-     "steps": [
-      "Choose DOE › Sample Size Explorers › Confidence Intervals › Confidence Interval for One Sample Mean .",
-      "Under Explorer Settings , keep Interval and type 0.9 in Confidence Level .",
-      "Set Is population standard deviation assumed to be known? to Yes .",
-      "In the Profiler , click the Std Dev value under its plot and type 8.4 .",
-      "Keep Target Variable on Sample Size , type 2 in Margin of Error and click Go .",
-      "Read Sample Size (47.725787) and round it up to the next whole number."
-     ],
-     "syntax": [
-      "0.9",
-      "8.4",
-      "2",
-      "Go"
-     ],
-     "result": "Result: minimum sample size ( n ) = 48",
-     "values": [
-      "48"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Sample Size Explorer for a mean with the population standard deviation known."
     },
     "hk": {
      "label": "Hawkes",
@@ -6521,39 +6286,8 @@
       "ex_8_2_2_options",
       "ex_8_2_2_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Distribution Plot to view the t value for a given area.",
-     "steps": [
-      "Choose Graph › Probability Distribution Plot .",
-      "Click View Probability .",
-      "Click OK . The Probability Distribution Plot: View Probability dialog opens.",
-      "Set Distribution to t .",
-      "Replace Degrees of freedom with 11 .",
-      "Click Options .",
-      "Select A specified probability .",
-      "Click Left Tail .",
-      "Replace Probability with 0.05 .",
-      "Click OK .",
-      "Click OK in the Probability Distribution Plot: View Probability dialog.",
-      "Read t on the X axis at the edge of the shaded area."
-     ],
-     "syntax": [
-      "OK",
-      "11",
-      "0.05",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: t with area 0.05 to the left ≈ −1.796",
-     "values": [
-      "0.05",
-      "1.796"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Distribution Plot to view the t value for a given area."
     },
     "r": {
      "label": "R",
@@ -6591,35 +6325,8 @@
       "ex_8_2_2_dialog",
       "ex_8_2_2_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area.",
-     "steps": [
-      "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
-      "Select Probability ⇒ Values .",
-      "Choose Student t from the Distribution dropdown.",
-      "Type 11 in DF ( ν ) .",
-      "Leave NCP 0, Center 0 and Scale 1 (the defaults).",
-      "Leave Lower Tail selected (the default) and enter 0.05 , the area to the left of t .",
-      "Tick Graph so the output shows the shaded curve.",
-      "Click Preview (the eye, Alt + P ) and read the value in the box at the top of the panel."
-     ],
-     "syntax": [
-      "11",
-      "0.05",
-      "Preview",
-      "Alt",
-      "P"
-     ],
-     "result": "Result: t with area 0.05 to the left ≈ −1.7959",
-     "values": [
-      "0.05",
-      "1.7959"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area."
     },
     "sp": {
      "label": "SPSS",
@@ -6631,41 +6338,8 @@
       "ex_8_2_2_output",
       "ex_8_2_2_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.T .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type t .",
-      "In Function group , choose Inverse DF , then double-click Idf.T in Functions and Special Variables ; IDF.T(?,?) appears in Numeric Expression .",
-      "Complete the expression so it reads IDF.T(0.05,11) , then click OK .",
-      "In Variable View , click the Decimals cell for t , select its value, type 6 and press Enter ; then read the value in column t in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "t",
-      "IDF.T(?,?)",
-      "IDF.T(0.05,11)",
-      "OK",
-      "t",
-      "6",
-      "Enter",
-      "t"
-     ],
-     "result": "Result: t with area 0.05 to the left ≈ −1.795885",
-     "values": [
-      "0.05",
-      "1.795885"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Transform › Compute Variable with the Inverse DF function Idf.T ."
     },
     "jmp": {
      "label": "JMP",
@@ -6674,60 +6348,16 @@
      "captures": [
       "ex_8_2_2_calc"
      ],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to t .",
-      "Type 11 in DF , then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Left tail probability and type 0.05 in Probability , then press Tab .",
-      "Read Value beneath the options: -1.7959 ."
-     ],
-     "syntax": [
-      "11",
-      "Tab",
-      "Tab"
-     ],
-     "result": "Result: t with area 0.05 to the left ≈ −1.7959",
-     "values": [
-      "0.05",
-      "1.7959"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Distribution Calculator with Input probability and calculate values ."
     },
     "hk": {
      "label": "Hawkes",
      "tier": "C",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "The Region dropdown names where the area lies, and the area box is renamed to match.",
-     "steps": [
-      "Choose Continuous Distributions › Student t (inverse) .",
-      "Choose Left tail from Region , type 0.05 in Area in the left tail and 11 in Degrees of freedom (df) , and click Calculate ."
-     ],
-     "syntax": [
-      "0.05",
-      "11",
-      "Calculate"
-     ],
-     "result": "Result: t with area 0.05 to the left ≈ −1.795885",
-     "values": [
-      "0.05",
-      "1.795885"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "The Region dropdown names where the area lies, and the area box is renamed to match."
     }
    }
   },
@@ -6830,39 +6460,8 @@
       "ex_8_2_3_options",
       "ex_8_2_3_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Distribution Plot to view the t value for a given area.",
-     "steps": [
-      "Choose Graph › Probability Distribution Plot .",
-      "Click View Probability .",
-      "Click OK . The Probability Distribution Plot: View Probability dialog opens.",
-      "Set Distribution to t .",
-      "Replace Degrees of freedom with 17 .",
-      "Click Options .",
-      "Select A specified probability .",
-      "Click Right Tail .",
-      "Replace Probability with 0.10 .",
-      "Click OK .",
-      "Click OK in the Probability Distribution Plot: View Probability dialog.",
-      "Read t on the X axis at the edge of the shaded area."
-     ],
-     "syntax": [
-      "OK",
-      "17",
-      "0.10",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: t with area 0.10 to the right ≈ 1.333",
-     "values": [
-      "0.10",
-      "1.333"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Distribution Plot to view the t value for a given area."
     },
     "r": {
      "label": "R",
@@ -6900,35 +6499,8 @@
       "ex_8_2_3_dialog",
       "ex_8_2_3_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area.",
-     "steps": [
-      "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
-      "Select Probability ⇒ Values .",
-      "Choose Student t from the Distribution dropdown.",
-      "Type 17 in DF ( ν ) .",
-      "Leave NCP 0, Center 0 and Scale 1 (the defaults).",
-      "Leave Lower Tail selected (the default) and enter 0.9 , the area to the left of t ( 1 − 0.10 = 0.9 ).",
-      "Tick Graph so the output shows the shaded curve.",
-      "Click Preview (the eye, Alt + P ) and read the value in the box at the top of the panel."
-     ],
-     "syntax": [
-      "17",
-      "0.9",
-      "Preview",
-      "Alt",
-      "P"
-     ],
-     "result": "Result: t with area 0.10 to the right ≈ 1.3334",
-     "values": [
-      "0.10",
-      "1.3334"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area."
     },
     "sp": {
      "label": "SPSS",
@@ -6940,41 +6512,8 @@
       "ex_8_2_3_output",
       "ex_8_2_3_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.T .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type t .",
-      "In Function group , choose Inverse DF , then double-click Idf.T in Functions and Special Variables ; IDF.T(?,?) appears in Numeric Expression .",
-      "The area to the left of t is 1 − 0.10 = 0.90 , so complete the expression so it reads IDF.T(1-0.10,17) , then click OK .",
-      "In Variable View , click the Decimals cell for t , select its value, type 6 and press Enter ; then read the value in column t in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "t",
-      "IDF.T(?,?)",
-      "IDF.T(1-0.10,17)",
-      "OK",
-      "t",
-      "6",
-      "Enter",
-      "t"
-     ],
-     "result": "Result: t with area 0.10 to the right ≈ 1.333379",
-     "values": [
-      "0.10",
-      "1.333379"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Transform › Compute Variable with the Inverse DF function Idf.T ."
     },
     "jmp": {
      "label": "JMP",
@@ -6983,60 +6522,16 @@
      "captures": [
       "ex_8_2_3_calc"
      ],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to t .",
-      "Type 17 in DF , then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Right tail probability and type 0.1 in Probability , then press Tab .",
-      "Read Value beneath the options: 1.3334 ."
-     ],
-     "syntax": [
-      "17",
-      "Tab",
-      "Tab"
-     ],
-     "result": "Result: t with area 0.10 to the right ≈ 1.3334",
-     "values": [
-      "0.10",
-      "1.3334"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Distribution Calculator with Input probability and calculate values ."
     },
     "hk": {
      "label": "Hawkes",
      "tier": "C",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "The Region dropdown names where the area lies, and the area box is renamed to match.",
-     "steps": [
-      "Choose Continuous Distributions › Student t (inverse) .",
-      "Choose Right tail from Region , type 0.10 in Area in the right tail and 17 in Degrees of freedom (df) , and click Calculate ."
-     ],
-     "syntax": [
-      "0.10",
-      "17",
-      "Calculate"
-     ],
-     "result": "Result: t with area 0.10 to the right ≈ 1.333379",
-     "values": [
-      "0.10",
-      "1.333379"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "The Region dropdown names where the area lies, and the area box is renamed to match."
     }
    }
   },
@@ -7102,32 +6597,8 @@
       "ex_8_2_4_dist",
       "ex_8_2_4_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the t distribution and reports the bound for a given area.",
-     "steps": [
-      "Click + › inference › Probability Distribution above the expression list.",
-      "Choose t-distribution from the drop-down, fill in degrees of freedom 7 , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Outer region, and switch COMPUTE from Area to Bounds .",
-      "Type 0.02 as the area . The two bounds are − t and t . Click the caret beside the upper bound, t , to show the full value.",
-      "To enter the expression directly, type tdist(7).inversecdf(1-0.01) Copy in an expression line. inversecdf takes the area to the left of t : each tail holds half of 0.02, 0.01, so that area is 1 − 0.01 ."
-     ],
-     "syntax": [
-      "7",
-      "Create Distribution",
-      "0.02",
-      "tdist(7).inversecdf(1-0.01)",
-      "inversecdf"
-     ],
-     "result": "Result: t for 0.02 in two tails ≈ 2.99795156687",
-     "values": [
-      "0.02",
-      "2.99795156687"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "The inference menu builds the t distribution and reports the bound for a given area."
     },
     "mt": {
      "label": "Minitab",
@@ -7139,39 +6610,8 @@
       "ex_8_2_4_options",
       "ex_8_2_4_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Distribution Plot to view the t value for a given area.",
-     "steps": [
-      "Choose Graph › Probability Distribution Plot .",
-      "Click View Probability .",
-      "Click OK . The Probability Distribution Plot: View Probability dialog opens.",
-      "Set Distribution to t .",
-      "Replace Degrees of freedom with 7 .",
-      "Click Options .",
-      "Select A specified probability .",
-      "Click Equal Tails . Minitab splits the 0.02 between the two tails; the plot labels each tail 0.01.",
-      "Replace Probability with 0.02 .",
-      "Click OK .",
-      "Click OK in the Probability Distribution Plot: View Probability dialog.",
-      "Read t , the positive value marked on the X axis; the other mark is − t , because the curve is symmetric."
-     ],
-     "syntax": [
-      "OK",
-      "7",
-      "0.02",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: t for 0.02 in two tails ≈ 2.998",
-     "values": [
-      "0.02",
-      "2.998"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Distribution Plot to view the t value for a given area."
     },
     "r": {
      "label": "R",
@@ -7209,35 +6649,8 @@
       "ex_8_2_4_dialog",
       "ex_8_2_4_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area.",
-     "steps": [
-      "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
-      "Select Probability ⇒ Values .",
-      "Choose Student t from the Distribution dropdown.",
-      "Type 7 in DF ( ν ) .",
-      "Leave NCP 0, Center 0 and Scale 1 (the defaults).",
-      "Leave Lower Tail selected (the default) and enter 0.99 , the area to the left of t ( 1 − 0.02 / 2 = 0.99 ).",
-      "Tick Graph so the output shows the shaded curve.",
-      "Click Preview (the eye, Alt + P ) and read the value in the box at the top of the panel."
-     ],
-     "syntax": [
-      "7",
-      "0.99",
-      "Preview",
-      "Alt",
-      "P"
-     ],
-     "result": "Result: t for 0.02 in two tails ≈ 2.998",
-     "values": [
-      "0.02",
-      "2.998"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area."
     },
     "sp": {
      "label": "SPSS",
@@ -7249,41 +6662,8 @@
       "ex_8_2_4_output",
       "ex_8_2_4_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.T .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type t .",
-      "In Function group , choose Inverse DF , then double-click Idf.T in Functions and Special Variables ; IDF.T(?,?) appears in Numeric Expression .",
-      "The area to the left of t is 1 − 0.02 / 2 = 0.99 , so complete the expression so it reads IDF.T(1-0.02/2,7) , then click OK .",
-      "In Variable View , click the Decimals cell for t , select its value, type 6 and press Enter ; then read the value in column t in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "t",
-      "IDF.T(?,?)",
-      "IDF.T(1-0.02/2,7)",
-      "OK",
-      "t",
-      "6",
-      "Enter",
-      "t"
-     ],
-     "result": "Result: t for 0.02 in two tails ≈ 2.997952",
-     "values": [
-      "0.02",
-      "2.997952"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Transform › Compute Variable with the Inverse DF function Idf.T ."
     },
     "jmp": {
      "label": "JMP",
@@ -7292,33 +6672,8 @@
      "captures": [
       "ex_8_2_4_calc"
      ],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to t .",
-      "Type 7 in DF , then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose 2-tail probability and type 0.02 in Probability , then press Tab .",
-      "Read high in Values beneath the options: 2.9980."
-     ],
-     "syntax": [
-      "7",
-      "Tab",
-      "Tab"
-     ],
-     "result": "Result: t for 0.02 in two tails ≈ 2.9980",
-     "values": [
-      "0.02",
-      "2.9980"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Distribution Calculator with Input probability and calculate values ."
     },
     "hk": {
      "label": "Hawkes",
@@ -7448,41 +6803,8 @@
       "ex_8_2_5_options",
       "ex_8_2_5_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Distribution Plot to view the t value for a given area.",
-     "steps": [
-      "Choose Graph › Probability Distribution Plot .",
-      "Click View Probability .",
-      "Click OK . The Probability Distribution Plot: View Probability dialog opens.",
-      "Set Distribution to t .",
-      "Replace Degrees of freedom with 29 .",
-      "Click Options .",
-      "Select A specified probability .",
-      "Click Middle .",
-      "Replace Probability 1 with 0.005 , the area to the left of − t ( ( 1 − 0.99 ) / 2 = 0.005 ).",
-      "Replace Probability 2 with 0.005 , the area to the right of t .",
-      "Click OK .",
-      "Click OK in the Probability Distribution Plot: View Probability dialog.",
-      "Read t , the positive value marked on the X axis; the other mark is − t , because the curve is symmetric."
-     ],
-     "syntax": [
-      "OK",
-      "29",
-      "0.005",
-      "0.005",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: t with 0.99 between −t and t ≈ 2.756",
-     "values": [
-      "0.99",
-      "2.756"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Distribution Plot to view the t value for a given area."
     },
     "r": {
      "label": "R",
@@ -7520,35 +6842,8 @@
       "ex_8_2_5_dialog",
       "ex_8_2_5_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area.",
-     "steps": [
-      "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
-      "Select Probability ⇒ Values .",
-      "Choose Student t from the Distribution dropdown.",
-      "Type 29 in DF ( ν ) .",
-      "Leave NCP 0, Center 0 and Scale 1 (the defaults).",
-      "Leave Lower Tail selected (the default) and enter 0.995 , the area to the left of t ( 1 − ( 1 − 0.99 ) / 2 = 0.995 ).",
-      "Tick Graph so the output shows the shaded curve.",
-      "Click Preview (the eye, Alt + P ) and read the value in the box at the top of the panel."
-     ],
-     "syntax": [
-      "29",
-      "0.995",
-      "Preview",
-      "Alt",
-      "P"
-     ],
-     "result": "Result: t with 0.99 between −t and t ≈ 2.7564",
-     "values": [
-      "0.99",
-      "2.7564"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area."
     },
     "sp": {
      "label": "SPSS",
@@ -7560,41 +6855,8 @@
       "ex_8_2_5_output",
       "ex_8_2_5_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.T .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type t .",
-      "In Function group , choose Inverse DF , then double-click Idf.T in Functions and Special Variables ; IDF.T(?,?) appears in Numeric Expression .",
-      "The area to the left of t is 1 − ( 1 − 0.99 ) / 2 = 0.995 , so complete the expression so it reads IDF.T(1-(1-0.99)/2,29) , then click OK .",
-      "In Variable View , click the Decimals cell for t , select its value, type 6 and press Enter ; then read the value in column t in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "t",
-      "IDF.T(?,?)",
-      "IDF.T(1-(1-0.99)/2,29)",
-      "OK",
-      "t",
-      "6",
-      "Enter",
-      "t"
-     ],
-     "result": "Result: t with 0.99 between −t and t ≈ 2.756386",
-     "values": [
-      "0.99",
-      "2.756386"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Transform › Compute Variable with the Inverse DF function Idf.T ."
     },
     "jmp": {
      "label": "JMP",
@@ -7603,35 +6865,8 @@
      "captures": [
       "ex_8_2_5_calc"
      ],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to t .",
-      "Type 29 in DF , then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.99 in Probability , then press Tab .",
-      "Read high in Values beneath the options: 2.7564."
-     ],
-     "syntax": [
-      "29",
-      "Tab",
-      "0.99",
-      "Tab"
-     ],
-     "result": "Result: t with 0.99 between −t and t ≈ 2.7564",
-     "values": [
-      "0.99",
-      "2.7564"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Distribution Calculator with Input probability and calculate values ."
     },
     "hk": {
      "label": "Hawkes",
@@ -7761,41 +6996,8 @@
       "ex_8_2_6_options",
       "ex_8_2_6_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Distribution Plot to view the t value for a given area.",
-     "steps": [
-      "Choose Graph › Probability Distribution Plot .",
-      "Click View Probability .",
-      "Click OK . The Probability Distribution Plot: View Probability dialog opens.",
-      "Set Distribution to t .",
-      "Replace Degrees of freedom with 24 .",
-      "Click Options .",
-      "Select A specified probability .",
-      "Click Middle .",
-      "Replace Probability 1 with 0.025 , the area to the left of − t ( ( 1 − 0.95 ) / 2 = 0.025 ).",
-      "Replace Probability 2 with 0.025 , the area to the right of t .",
-      "Click OK .",
-      "Click OK in the Probability Distribution Plot: View Probability dialog.",
-      "Read t , the positive value marked on the X axis; the other mark is − t , because the curve is symmetric."
-     ],
-     "syntax": [
-      "OK",
-      "24",
-      "0.025",
-      "0.025",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: critical t for a 0.95 confidence interval ≈ 2.064",
-     "values": [
-      "0.95",
-      "2.064"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Distribution Plot to view the t value for a given area."
     },
     "r": {
      "label": "R",
@@ -7833,35 +7035,8 @@
       "ex_8_2_6_dialog",
       "ex_8_2_6_output"
      ],
-     "documented": true,
-     "lead": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area.",
-     "steps": [
-      "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
-      "Select Probability ⇒ Values .",
-      "Choose Student t from the Distribution dropdown.",
-      "Type 24 in DF ( ν ) .",
-      "Leave NCP 0, Center 0 and Scale 1 (the defaults).",
-      "Leave Lower Tail selected (the default) and enter 0.975 , the area to the left of t ( 1 − ( 1 − 0.95 ) / 2 = 0.975 ).",
-      "Tick Graph so the output shows the shaded curve.",
-      "Click Preview (the eye, Alt + P ) and read the value in the box at the top of the panel."
-     ],
-     "syntax": [
-      "24",
-      "0.975",
-      "Preview",
-      "Alt",
-      "P"
-     ],
-     "result": "Result: critical t for a 0.95 confidence interval ≈ 2.0639",
-     "values": [
-      "0.95",
-      "2.0639"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Probability Calculator's continuous Student t distribution, with Probability ⇒ Values , for the value with a given area."
     },
     "sp": {
      "label": "SPSS",
@@ -7873,41 +7048,8 @@
       "ex_8_2_6_output",
       "ex_8_2_6_output_full"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.T .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type t .",
-      "In Function group , choose Inverse DF , then double-click Idf.T in Functions and Special Variables ; IDF.T(?,?) appears in Numeric Expression .",
-      "The area to the left of t is 1 − ( 1 − 0.95 ) / 2 = 0.975 , so complete the expression so it reads IDF.T(1-(1-0.95)/2,24) , then click OK .",
-      "In Variable View , click the Decimals cell for t , select its value, type 6 and press Enter ; then read the value in column t in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "t",
-      "IDF.T(?,?)",
-      "IDF.T(1-(1-0.95)/2,24)",
-      "OK",
-      "t",
-      "6",
-      "Enter",
-      "t"
-     ],
-     "result": "Result: critical t for a 0.95 confidence interval ≈ 2.063899",
-     "values": [
-      "0.95",
-      "2.063899"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Transform › Compute Variable with the Inverse DF function Idf.T ."
     },
     "jmp": {
      "label": "JMP",
@@ -7916,35 +7058,8 @@
      "captures": [
       "ex_8_2_6_calc"
      ],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to t .",
-      "Type 24 in DF , then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.95 in Probability , then press Tab .",
-      "Read high in Values beneath the options: 2.0639."
-     ],
-     "syntax": [
-      "24",
-      "Tab",
-      "0.95",
-      "Tab"
-     ],
-     "result": "Result: critical t for a 0.95 confidence interval ≈ 2.0639",
-     "values": [
-      "0.95",
-      "2.0639"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Distribution Calculator with Input probability and calculate values ."
     },
     "hk": {
      "label": "Hawkes",
@@ -8034,77 +7149,16 @@
       "ex_8_3_3b",
       "ex_8_3_3b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the t-test from the summary statistics and reports its confidence interval.",
-     "steps": [
-      "Click + › inference › t-test above the expression list.",
-      "Click the Stats tab, which takes summary statistics.",
-      "Fill in sample size 20 , mean 216.53 and stdev 15.86 , and click Create Test .",
-      "Expand Confidence Interval .",
-      "Change Confidence level from 0.95 to 0.98 .",
-      "Click the three-dot button beside the interval to read Lower bound and Upper bound to more decimal places.",
-      "To enter the expression directly, type ttest(20,216.53,15.86) Copy in an expression line."
-     ],
-     "syntax": [
-      "20",
-      "216.53",
-      "15.86",
-      "Create Test",
-      "0.95",
-      "0.98",
-      "ttest(20,216.53,15.86)"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (207.524, 225.536)",
-     "values": [
-      "207.524",
-      "225.536"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "The inference menu builds the t-test from the summary statistics and reports its confidence interval."
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1-Sample t dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1-Sample t . The One-Sample t for the Mean dialog opens.",
-      "Set the form of input to Summarized data .",
-      "Replace Sample size with 20 .",
-      "Replace Sample mean with 216.53 .",
-      "Replace Standard deviation with 15.86 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Replace Confidence level with 98.0 .",
-      "Leave Alternative hypothesis Mean ≠ hypothesized mean (the default).",
-      "Click OK .",
-      "Click OK in the One-Sample t for the Mean dialog.",
-      "Read the interval under 98% CI for μ in the Descriptive Statistics table."
-     ],
-     "syntax": [
-      "20",
-      "216.53",
-      "15.86",
-      "98.0",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (207.52, 225.54) To show more decimal places, point to the Descriptive Statistics table, click the arrow that appears at its top-right, choose Table Options , and under Column Options choose Custom and replace any number in its box with the number of decimal places you want and press Enter . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.) Dialog Options Result Minitab dialog",
-     "values": [
-      "207.52",
-      "225.54",
-      "10"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1-Sample t dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -8145,34 +7199,8 @@
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use Mean Inference › One Population with the t-statistic.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Mean Inference › One Population . The One Population Mean Inference window opens.",
-      "Type Sample Mean 216.53 , Sample S.d. 15.86 and Sample Size 20 . Leave Pop. S.d. empty.",
-      "Type repair cost in μ = Mean of .",
-      "Replace the 0.95 in Confidence Level with 0.98 .",
-      "Tick t-statistic .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the t-Based Confidence Interval table."
-     ],
-     "syntax": [
-      "216.53",
-      "15.86",
-      "20",
-      "repair cost",
-      "0.98",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (207.524, 225.536)",
-     "values": [
-      "207.524",
-      "225.536"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Mean Inference › One Population with the t-statistic."
     },
     "sp": {
      "label": "SPSS",
@@ -8206,37 +7234,8 @@
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Confidence Intervals for the Mean calculator with summary statistics.",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Calculators .",
-      "Open ConfidenceIntervalsForTheMean.jsl .",
-      "When it asks Choose input method , select Summary Statistics and click OK .",
-      "Under Choose Interval Type select t , because the population standard deviation is not given. The standard deviation box is then labeled Sample Standard Deviation .",
-      "Type Sample Average 216.53 , Sample Standard Deviation 15.86 and Sample Size 20 , then press Tab .",
-      "Type 0.98 in Confidence Level , then press Tab .",
-      "Read Lower Limit and Upper Limit ."
-     ],
-     "syntax": [
-      "OK",
-      "216.53",
-      "15.86",
-      "20",
-      "Tab",
-      "0.98",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (207.524, 225.536)",
-     "values": [
-      "207.524",
-      "225.536"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Confidence Intervals for the Mean calculator with summary statistics."
     },
     "hk": {
      "label": "Hawkes",
@@ -8298,16 +7297,9 @@
      "documented": true,
      "lead": "Two routes: the Data Analysis ToolPak's Descriptive Statistics , and CONFIDENCE.T with AVERAGE .",
      "steps": [
-      "Choose Data › Data Analysis .",
-      "Select Descriptive Statistics and click OK .",
-      "Set Input Range to $A$1:$A$41 .",
-      "Tick Labels in first row .",
-      "Tick Summary statistics .",
-      "Tick Confidence Level for Mean .",
-      "Replace the value in its box with 99 .",
-      "Choose Output Range .",
-      "Click the box beside it and type an empty cell to the right of the data, such as C1 .",
-      "Click OK .",
+      "Choose Data › Data Analysis , select Descriptive Statistics , and click OK .",
+      "Set Input Range to $A$1:$A$41 . Tick Labels in first row , Summary statistics and Confidence Level for Mean , and replace the value in its box with 99 .",
+      "Choose Output Range , click the box beside it, type an empty cell such as C1 , and click OK .",
       "Double-click the right border of the column heading over the output's labels to show them in full.",
       "Read Mean and Confidence Level(99.0%) in the output.",
       "Add Confidence Level(99.0%) to Mean and subtract it from Mean for the two endpoints."
@@ -8379,42 +7371,8 @@
       "ex_8_3_4_output",
       "ex_8_3_4_tablemenu"
      ],
-     "documented": true,
-     "lead": "Use the 1-Sample t dialog with the data in a column.",
-     "steps": [
-      "Click + ( Add a worksheet ) beside the worksheet tab to add an empty worksheet.",
-      "Choose Stat › Basic Statistics › 1-Sample t . The One-Sample t for the Mean dialog opens.",
-      "Set the form of input to One or more samples, each in a column .",
-      "Replace the text in the box under the form of input with C1 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Replace Confidence level with 99.0 .",
-      "Leave Alternative hypothesis Mean ≠ hypothesized mean.",
-      "Click OK .",
-      "Click OK in the One-Sample t for the Mean dialog.",
-      "To show six decimal places, point to the Descriptive Statistics table in the output, click the arrow that appears at its top-right and choose Table Options . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.)",
-      "Under Column Options , choose Custom and replace any number in its box with 6 and press Enter .",
-      "Read the interval under 99% CI for μ in the Descriptive Statistics table."
-     ],
-     "syntax": [
-      "C1",
-      "99.0",
-      "OK",
-      "OK",
-      "Shift+F10",
-      "6",
-      "Enter"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (5.749508, 7.314492)",
-     "values": [
-      "5.749508",
-      "7.314492"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1-Sample t dialog with the data in a column."
     },
     "r": {
      "label": "R",
@@ -8455,33 +7413,8 @@
       "ex_8_3_4_dialog",
       "ex_8_3_4_output"
      ],
-     "documented": true,
-     "lead": "Use Mean Inference › One Population with the t-statistic.",
-     "steps": [
-      "Make the dataset In the Data toolbox open Data Import › Create New Dataset .",
-      "Replace No. of Rows with 40 .",
-      "Click Create Dataset .",
-      "Point to the Var1 header, click the three-line icon (☰) that appears, and choose Rename .",
-      "Type nitrate and press Enter .",
-      "Replace the name in the box beside Save As... with nitrate_wells and click Save As... ."
-     ],
-     "syntax": [
-      "40",
-      "Create Dataset",
-      "nitrate",
-      "Enter",
-      "nitrate_wells"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (5.74951, 7.31449)",
-     "values": [
-      "5.74951",
-      "7.31449"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Mean Inference › One Population with the t-statistic."
     },
     "sp": {
      "label": "SPSS",
@@ -8492,43 +7425,8 @@
       "ex_8_3_4_dialog",
       "ex_8_3_4_output"
      ],
-     "documented": true,
-     "lead": "Use Analyze › Descriptive Statistics › Explore .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable nitrate .",
-      "Click the Decimals cell for nitrate , select its value, type 4 and press Enter (so the output shows six decimal places).",
-      "In Data View , click the first cell under nitrate .",
-      "Choose Analyze › Descriptive Statistics › Explore… .",
-      "Move nitrate into Dependent List .",
-      "Click Statistics… .",
-      "Leave Descriptives ticked (the default).",
-      "Replace Confidence Interval for Mean with 99 .",
-      "Click Continue .",
-      "Click OK .",
-      "In the Descriptives table, read Lower Bound and Upper Bound under “99% Confidence Interval for Mean”."
-     ],
-     "syntax": [
-      "nitrate",
-      "nitrate",
-      "4",
-      "Enter",
-      "nitrate",
-      "nitrate",
-      "99",
-      "Continue",
-      "OK"
-     ],
-     "result": "Result: confidence interval (mean) ≈ (5.749508, 7.314492)",
-     "values": [
-      "5.749508",
-      "7.314492"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Analyze › Descriptive Statistics › Explore ."
     },
     "jmp": {
      "label": "JMP",
@@ -8565,22 +7463,8 @@
      "tier": "C",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the One Population Mean (t) page.",
-     "steps": [
-      "Choose Parameter Estimation › One Population Mean (t) ."
-     ],
-     "syntax": [],
-     "result": "Result: confidence interval (mean) ≈ (5.749508, 7.314492)",
-     "values": [
-      "5.749508",
-      "7.314492"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the One Population Mean (t) page."
     }
    }
   },
@@ -8675,39 +7559,8 @@
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Proportion dialog with the Normal approximation method.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Proportion . The One-Sample Proportion dialog opens.",
-      "Set the form of input to Summarized data .",
-      "Replace Number of events with 500 . 500 is 61 % of 820, rounded to a whole number, the count the book's TI steps use.",
-      "Replace Number of trials with 820 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Leave Confidence level 95.0 and Alternative hypothesis Proportion ≠ hypothesized proportion (the defaults).",
-      "Set Method to Normal approximation .",
-      "Click OK .",
-      "Click OK in the One-Sample Proportion dialog.",
-      "Read the interval under 95% CI for p in the Descriptive Statistics table.",
-      "Check that Method above the table reads Normal approximation."
-     ],
-     "syntax": [
-      "500",
-      "820",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.576368, 0.643144) To show more decimal places, point to the Descriptive Statistics table, click the arrow that appears at its top-right, choose Table Options , and under Column Options choose Custom and replace any number in its box with the number of decimal places you want and press Enter . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.) Dialog Options Result Minitab dialog",
-     "values": [
-      "0.576368",
-      "0.643144",
-      "10"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Proportion dialog with the Normal approximation method."
     },
     "r": {
      "label": "R",
@@ -8756,107 +7609,24 @@
       "ex_8_4_4a_dialog",
       "ex_8_4_4a_output"
      ],
-     "documented": true,
-     "lead": "Use Proportion Inference › One Population with Large Sample z.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Proportion Inference › One Population . The One Population Proportion Inference window opens.",
-      "Type Sample Size 820 and # of Success 500 . 500 is 61 % of 820, rounded to a whole number, the count the book's TI steps use.",
-      "Type medical care in Factor , delayed or skipped in Success , and did not in the failure box beside Frequency .",
-      "Leave Confidence Level 0.95 (the default).",
-      "Tick Large Sample z .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Confidence Interval: medical care table."
-     ],
-     "syntax": [
-      "820",
-      "500",
-      "medical care",
-      "delayed or skipped",
-      "did not",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.576368, 0.643144)",
-     "values": [
-      "0.576368",
-      "0.643144"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Proportion Inference › One Population with Large Sample z."
     },
     "sp": {
      "label": "SPSS",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use Analyze › Compare Means and Proportions › One-Sample Proportions with the Wald interval.",
-     "steps": [
-      "Choose File › New › Data .",
-      "Choose Data › Weight Cases .",
-      "Choose Weight cases by .",
-      "Move wt to Frequency Variable .",
-      "Click OK .",
-      "Choose Analyze › Compare Means and Proportions › One-Sample Proportions .",
-      "Move outcome to Test Variable(s) .",
-      "Keep Define Success on Last Value .",
-      "Click Confidence Intervals .",
-      "Check that Coverage Level is 95.",
-      "Make sure Wald is the only interval type ticked. Why Wald? The lesson computes the sample proportion plus or minus the critical z times the standard error. That is the interval SPSS calls Wald . It ticks Agresti-Coull , Jeffreys , and Wilson Score by default, and each uses a different formula, so Wald has to be chosen for the answer to match the lesson.",
-      "Click Continue .",
-      "Click OK .",
-      "In the One-Sample Proportions Confidence Intervals table, read Lower and Upper in the Wald row."
-     ],
-     "syntax": [
-      "OK",
-      "Continue",
-      "OK"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.576, 0.643)",
-     "values": [
-      "0.576",
-      "0.643"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Analyze › Compare Means and Proportions › One-Sample Proportions with the Wald interval."
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Confidence Intervals for Proportion calculator with summary statistics.",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Calculators .",
-      "Open ConfidenceIntervalsForProportion.jsl .",
-      "When it asks Choose input method , select Summary Statistics and click OK .",
-      "Under Sample Statistic leave Normal Approximation selected (the default).",
-      "Type Number of Successes 500 and Sample Size 820 , then press Tab . 500 is 61 % of 820, rounded to a whole number, the count the book's TI steps use.",
-      "Leave Confidence Level at 0.95 (the default).",
-      "Read Lower Limit and Upper Limit ."
-     ],
-     "syntax": [
-      "OK",
-      "500",
-      "820",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.57637, 0.64314)",
-     "values": [
-      "0.57637",
-      "0.64314"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Confidence Intervals for Proportion calculator with summary statistics."
     },
     "hk": {
      "label": "Hawkes",
@@ -8990,42 +7760,8 @@
       "ex_8_4_5_m2_options",
       "ex_8_4_5_m2_output"
      ],
-     "documented": true,
-     "lead": "Two routes: the lesson's formula, with the Inverse Cumulative Distribution Function and the Calculator , and Minitab's Sample Size for Estimation .",
-     "steps": [
-      "Start a new project (click + beside the project tab), so that Minitab stores z α/2 in K1 .",
-      "Choose Calc › Probability Distributions › Inverse Cumulative Distribution Function… The Inverse Cumulative Probability window opens.",
-      "Set Form of input to A single value .",
-      "Replace Value with 0.995 , the area to the left of z α/2 ( 1 − (1 − 0.99)/2 = 0.995 ).",
-      "Set Distribution to Normal .",
-      "Leave Mean 0.0 and Standard deviation 1.0 (the defaults).",
-      "Choose Store inverse cumulative probabilities in a constant .",
-      "Click OK . Minitab stores z α/2 in the constant K1 .",
-      "Choose Calc › Calculator .",
-      "Replace the text in Store result in variable with C1 .",
-      "Replace the text in Expression with CEIL(0.54*(1-0.54)*(K1/0.02)^2, 0) .",
-      "Click OK .",
-      "Read the answer in C1 ."
-     ],
-     "syntax": [
-      "0.995",
-      "OK",
-      "C1",
-      "CEIL(0.54*(1-0.54)*(K1/0.02)^2, 0)",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 4121 (Method 1) and 4186 (Method 2)",
-     "values": [
-      "4121",
-      "1",
-      "4186",
-      "2"
-     ],
-     "warn": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a binomial confidence interval, not the book's normal approximation, and gives n = 4186 here (Method 2). Method 1 computes the book's formula, n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number, and gives 4121.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a binomial confidence interval, not the book's normal approximation, and gives n = 4186 here (Method 2). Method 1 computes the book's formula, n = p (1 − p )( z α/2 / E ) "
     },
     "r": {
      "label": "R",
@@ -9064,27 +7800,8 @@
       "ex_8_4_5_aos_dialog",
       "ex_8_4_5_aos_output"
      ],
-     "documented": true,
-     "lead": "Use the Art of Stat applet that comes with Rguroo.",
-     "steps": [
-      "Open Applets-Calculators › Art of Stat › Confidence Intervals & Significance Tests › Inference for a Proportion and click the Find Sample Size tab.",
-      "Move the Desired Confidence Level slider to 99 % (drag it, or click it and use the arrow keys).",
-      "Move the Desired Margin of Error slider to ± 2 % .",
-      "Untick Use Conservative Approach (p=0.5) .",
-      "Move the Provide Guess for Population Proportion p slider to 0.54 .",
-      "Leave Interval selected under Interval, Lower or Upper Bound? (the default).",
-      "Read Necessary Sample Size ."
-     ],
-     "syntax": [],
-     "result": "Result: minimum sample size ( n ) = 4121",
-     "values": [
-      "4121"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Art of Stat applet that comes with Rguroo."
     },
     "sp": {
      "label": "SPSS",
@@ -9097,38 +7814,8 @@
       "ex_8_4_5_output_full",
       "ex_8_4_5_precision"
      ],
-     "documented": true,
-     "lead": "Use Analyze › Power Analysis › Proportions › One-Sample Binomial Test with Precision and the Wald interval.",
-     "steps": [
-      "Choose Analyze › Power Analysis › Proportions › One-Sample Binomial Test… .",
-      "Replace Single power value with 0.8 .",
-      "Replace Population proportion with 0.54 .",
-      "Replace Significance level with 0.01 . The significance level is 1 − 0.99 = 0.01 .",
-      "Click Precision… .",
-      "Make sure Wald is ticked.",
-      "Type 0.02 in Specify the half-width of confidence interval .",
-      "Click Add .",
-      "Click Continue .",
-      "Click OK .",
-      "In the Sample Size Based on Confidence Interval table, read N in the Wald row whose Assumed CI Half Width is .02 (4121)."
-     ],
-     "syntax": [
-      "0.8",
-      "0.54",
-      "0.01",
-      "0.02",
-      "Continue",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 4121",
-     "values": [
-      "4121"
-     ],
-     "warn": "Be aware! SPSS sizes a sample in Power Analysis , which also asks for a power value for a test. The power value does not change the sample size Precision gives, and with the Wald interval that sample size is the book's n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS sizes a sample in Power Analysis , which also asks for a power value for a test. The power value does not change the sample size Precision gives, and with the Wald interval that sample size is the book's n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number."
     },
     "jmp": {
      "label": "JMP",
@@ -9297,42 +7984,8 @@
       "ex_8_4_6a_m2_options",
       "ex_8_4_6a_m2_output"
      ],
-     "documented": true,
-     "lead": "Two routes: the lesson's formula, with the Inverse Cumulative Distribution Function and the Calculator , and Minitab's Sample Size for Estimation .",
-     "steps": [
-      "Start a new project (click + beside the project tab), so that Minitab stores z α/2 in K1 .",
-      "Choose Calc › Probability Distributions › Inverse Cumulative Distribution Function… The Inverse Cumulative Probability window opens.",
-      "Set Form of input to A single value .",
-      "Replace Value with 0.925 , the area to the left of z α/2 ( 1 − (1 − 0.85)/2 = 0.925 ).",
-      "Set Distribution to Normal .",
-      "Leave Mean 0.0 and Standard deviation 1.0 (the defaults).",
-      "Choose Store inverse cumulative probabilities in a constant .",
-      "Click OK . Minitab stores z α/2 in the constant K1 .",
-      "Choose Calc › Calculator .",
-      "Replace the text in Store result in variable with C1 .",
-      "Replace the text in Expression with CEIL(0.21*(1-0.21)*(K1/0.03)^2, 0) .",
-      "Click OK .",
-      "Read the answer in C1 . The book's table value z = 1.44 gives n ≈ 382.2336, which rounds up to 383."
-     ],
-     "syntax": [
-      "0.925",
-      "OK",
-      "C1",
-      "CEIL(0.21*(1-0.21)*(K1/0.03)^2, 0)",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 382 (Method 1) and 447 (Method 2)",
-     "values": [
-      "382",
-      "1",
-      "447",
-      "2"
-     ],
-     "warn": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a binomial confidence interval, not the book's normal approximation, and gives n = 447 here (Method 2). Method 1 computes the book's formula, n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number, and gives 382.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a binomial confidence interval, not the book's normal approximation, and gives n = 447 here (Method 2). Method 1 computes the book's formula, n = p (1 − p )( z α/2 / E ) ²"
     },
     "r": {
      "label": "R",
@@ -9371,27 +8024,8 @@
       "ex_8_4_6a_aos_dialog",
       "ex_8_4_6a_aos_output"
      ],
-     "documented": true,
-     "lead": "Use the Art of Stat applet that comes with Rguroo.",
-     "steps": [
-      "Open Applets-Calculators › Art of Stat › Confidence Intervals & Significance Tests › Inference for a Proportion and click the Find Sample Size tab.",
-      "Move the Desired Confidence Level slider to 85 % (drag it, or click it and use the arrow keys).",
-      "Move the Desired Margin of Error slider to ± 3 % .",
-      "Untick Use Conservative Approach (p=0.5) .",
-      "Move the Provide Guess for Population Proportion p slider to 0.21 .",
-      "Leave Interval selected under Interval, Lower or Upper Bound? (the default).",
-      "Read Necessary Sample Size . The book's table value z = 1.44 gives n ≈ 382.2336, which rounds up to 383."
-     ],
-     "syntax": [],
-     "result": "Result: minimum sample size ( n ) = 382",
-     "values": [
-      "382"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Art of Stat applet that comes with Rguroo."
     },
     "sp": {
      "label": "SPSS",
@@ -9404,38 +8038,8 @@
       "ex_8_4_6a_output_full",
       "ex_8_4_6a_precision"
      ],
-     "documented": true,
-     "lead": "Use Analyze › Power Analysis › Proportions › One-Sample Binomial Test with Precision and the Wald interval.",
-     "steps": [
-      "Choose Analyze › Power Analysis › Proportions › One-Sample Binomial Test… .",
-      "Replace Single power value with 0.8 .",
-      "Replace Population proportion with 0.21 .",
-      "Replace Significance level with 0.15 . The significance level is 1 − 0.85 = 0.15 .",
-      "Click Precision… .",
-      "Make sure Wald is ticked.",
-      "Type 0.03 in Specify the half-width of confidence interval .",
-      "Click Add .",
-      "Click Continue .",
-      "Click OK .",
-      "In the Sample Size Based on Confidence Interval table, read N in the Wald row whose Assumed CI Half Width is .03 (382). The book's table value z = 1.44 gives n ≈ 382.2336, which rounds up to 383."
-     ],
-     "syntax": [
-      "0.8",
-      "0.21",
-      "0.15",
-      "0.03",
-      "Continue",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 382",
-     "values": [
-      "382"
-     ],
-     "warn": "Be aware! SPSS sizes a sample in Power Analysis , which also asks for a power value for a test. The power value does not change the sample size Precision gives, and with the Wald interval that sample size is the book's n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS sizes a sample in Power Analysis , which also asks for a power value for a test. The power value does not change the sample size Precision gives, and with the Wald interval that sample size is the book's n = p (1 − p )( z α/2 / E ) ² , rounded up to the next whole number."
     },
     "jmp": {
      "label": "JMP",
@@ -9590,41 +8194,8 @@
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Proportion dialog with the Normal approximation method.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Proportion . The One-Sample Proportion dialog opens.",
-      "Set the form of input to Summarized data .",
-      "Replace Number of events with 84 .",
-      "Replace Number of trials with 383 . 383 is the book's minimum sample size from part a.",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Replace Confidence level with 85.0 .",
-      "Leave Alternative hypothesis Proportion ≠ hypothesized proportion (the default).",
-      "Set Method to Normal approximation .",
-      "Click OK .",
-      "Click OK in the One-Sample Proportion dialog.",
-      "Read the interval under 85% CI for p in the Descriptive Statistics table.",
-      "Check that Method above the table reads Normal approximation."
-     ],
-     "syntax": [
-      "84",
-      "383",
-      "85.0",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.188884, 0.249758) To show more decimal places, point to the Descriptive Statistics table, click the arrow that appears at its top-right, choose Table Options , and under Column Options choose Custom and replace any number in its box with the number of decimal places you want and press Enter . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.) Dialog Options Result Minitab dialog",
-     "values": [
-      "0.188884",
-      "0.249758",
-      "10"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Proportion dialog with the Normal approximation method."
     },
     "r": {
      "label": "R",
@@ -9676,111 +8247,24 @@
       "ex_8_4_6cb_dialog",
       "ex_8_4_6cb_output"
      ],
-     "documented": true,
-     "lead": "Use Proportion Inference › One Population with Large Sample z.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Proportion Inference › One Population . The One Population Proportion Inference window opens.",
-      "Type Sample Size 383 and # of Success 84 . 383 is the book's minimum sample size from part a.",
-      "Type reading level in Factor , at or below eighth grade in Success , and above eighth grade in the failure box beside Frequency .",
-      "Replace the 0.95 in Confidence Level with 0.85 .",
-      "Tick Large Sample z .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Confidence Interval: reading level table."
-     ],
-     "syntax": [
-      "383",
-      "84",
-      "reading level",
-      "at or below eighth grade",
-      "above eighth grade",
-      "0.85",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.188884, 0.249758)",
-     "values": [
-      "0.188884",
-      "0.249758"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Proportion Inference › One Population with Large Sample z."
     },
     "sp": {
      "label": "SPSS",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use Analyze › Compare Means and Proportions › One-Sample Proportions with the Wald interval.",
-     "steps": [
-      "Choose File › New › Data .",
-      "Choose Data › Weight Cases .",
-      "Choose Weight cases by .",
-      "Move wt to Frequency Variable .",
-      "Click OK .",
-      "Choose Analyze › Compare Means and Proportions › One-Sample Proportions .",
-      "Move outcome to Test Variable(s) .",
-      "Keep Define Success on Last Value .",
-      "Click Confidence Intervals .",
-      "Replace Coverage Level with 85 .",
-      "Make sure Wald is the only interval type ticked. Why Wald? The lesson computes the sample proportion plus or minus the critical z times the standard error. That is the interval SPSS calls Wald . It ticks Agresti-Coull , Jeffreys , and Wilson Score by default, and each uses a different formula, so Wald has to be chosen for the answer to match the lesson.",
-      "Click Continue .",
-      "Click OK .",
-      "In the One-Sample Proportions Confidence Intervals table, read Lower and Upper in the Wald row."
-     ],
-     "syntax": [
-      "OK",
-      "85",
-      "Continue",
-      "OK"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.189, 0.250)",
-     "values": [
-      "0.189",
-      "0.250"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Analyze › Compare Means and Proportions › One-Sample Proportions with the Wald interval."
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Confidence Intervals for Proportion calculator with summary statistics.",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Calculators .",
-      "Open ConfidenceIntervalsForProportion.jsl .",
-      "When it asks Choose input method , select Summary Statistics and click OK .",
-      "Under Sample Statistic leave Normal Approximation selected (the default).",
-      "Type Number of Successes 84 and Sample Size 383 , then press Tab . 383 is the book's minimum sample size from part a.",
-      "Type 0.85 in Confidence Level , then press Tab .",
-      "Read Lower Limit and Upper Limit ."
-     ],
-     "syntax": [
-      "OK",
-      "84",
-      "383",
-      "Tab",
-      "0.85",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (proportion) ≈ (0.18888, 0.24976)",
-     "values": [
-      "0.18888",
-      "0.24976"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the Confidence Intervals for Proportion calculator with summary statistics."
     },
     "hk": {
      "label": "Hawkes",
@@ -9871,76 +8355,16 @@
       "ex_8_5_2b",
       "ex_8_5_2b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the chi-square distribution and reports the two critical values, and the expression list divides ( n − 1) s ² by each.",
-     "steps": [
-      "Click + › inference › Probability Distribution above the expression list.",
-      "Choose χ ² distribution from the drop-down, fill in degrees of freedom 14 , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Inner region, and switch COMPUTE from Area to Bounds .",
-      "Type 0.95 as the area. The two bounds are the left and right critical values.",
-      "Click the caret beside the first bound, then click the Export to the expression list icon. The new line shows 5.62872610304.",
-      "Click in front of that value and type L= .",
-      "Click the caret beside the second bound, then click the Export to the expression list icon. The new line shows 26.118948045.",
-      "Click in front of that value and type U= .",
-      "On the next line type 14*3.4/U . This is the lower endpoint, ( n − 1) s ² divided by the right critical value.",
-      "On the next line type 14*3.4/L . This is the upper endpoint."
-     ],
-     "syntax": [
-      "14",
-      "Create Distribution",
-      "0.95",
-      "L=",
-      "U=",
-      "14*3.4/U",
-      "14*3.4/L"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (1.82243174258, 8.45662040196)",
-     "values": [
-      "1.82243174258",
-      "8.45662040196"
-     ],
-     "warn": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to build the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n"
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Variance dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Variance . The One-Sample Variance dialog opens.",
-      "Set the form of input to Sample variance .",
-      "Replace Sample size with 15 .",
-      "Replace Sample variance with 3.4 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Leave Confidence level 95.0 and Alternative hypothesis Standard deviation ≠ hypothesized standard deviation (the defaults).",
-      "Click OK .",
-      "Click OK in the One-Sample Variance dialog.",
-      "Read the interval under 95% CI for σ ² using Chi-Square in the Descriptive Statistics table; the notes about the Bonett method and the normal distribution do not change it."
-     ],
-     "syntax": [
-      "15",
-      "3.4",
-      "OK",
-      "OK"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (1.82, 8.46) To show more decimal places, point to the Descriptive Statistics table, click the arrow that appears at its top-right, choose Table Options , and under Column Options choose Custom and replace any number in its box with the number of decimal places you want and press Enter . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.) Dialog Options Result Minitab dialog",
-     "values": [
-      "1.82",
-      "8.46",
-      "10"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Variance dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -9991,33 +8415,8 @@
       "ex_8_5_2b_dialog",
       "ex_8_5_2b_output"
      ],
-     "documented": true,
-     "lead": "Use Variance Inference › One Population with Chi-Square.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Variance Inference › One Population . The One Population Standard Deviation window opens.",
-      "Type Sample S.d. 1.8439088915 and Sample Size 15 . 1.8439088915 is the square root of the variance 3.4.",
-      "Click σ ² in Population Parameter .",
-      "Type cookie weight in σ ² = Variance of .",
-      "Leave Confidence Level 0.95 (the default).",
-      "Tick Chi-Square .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Chi-Square-based Confidence Interval table."
-     ],
-     "syntax": [
-      "1.8439088915",
-      "15",
-      "cookie weight",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (1.82243, 8.45662)",
-     "values": [
-      "1.82243",
-      "8.45662"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Variance Inference › One Population with Chi-Square."
     },
     "sp": {
      "label": "SPSS",
@@ -10031,72 +8430,16 @@
       "ex_8_5_2b",
       "ex_8_5_2b_dialog"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Chisq .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type endpoint .",
-      "Lower endpoint In Numeric Expression , type (15-1)*3.4/IDF.CHISQ(1-(1-0.95)/2,14) , then click OK .",
-      "Read endpoint in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "endpoint",
-      "(15-1)*3.4/IDF.CHISQ(1-(1-0.95)/2,14)",
-      "OK",
-      "endpoint"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (1.82, 8.46)",
-     "values": [
-      "1.82",
-      "8.46"
-     ],
-     "warn": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to compute the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to "
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to Chi Square .",
-      "Type 14 in DF (that is n − 1), then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.95 in Probability , then press Tab .",
-      "Read Values beneath the options: low = 5.6287, high = 26.1189. These are the two critical values.",
-      "Divide (15 − 1)(3.4) = 47.6 by each critical value: lower endpoint = 47.6 ÷ 26.1189 = 1.822435; upper endpoint = 47.6 ÷ 5.6287 = 8.456660."
-     ],
-     "syntax": [
-      "14",
-      "Tab",
-      "0.95",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (1.822435, 8.456660)",
-     "values": [
-      "1.822435",
-      "8.456660"
-     ],
-     "warn": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to build the interval, or choose a tool that takes summary statistics: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval r"
     },
     "hk": {
      "label": "Hawkes",
@@ -10187,80 +8530,16 @@
       "ex_8_5_3b",
       "ex_8_5_3b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the chi-square distribution and reports the two critical values, and the expression list divides ( n − 1) s ² by each.",
-     "steps": [
-      "Click + › inference › Probability Distribution above the expression list.",
-      "Choose χ ² distribution from the drop-down, fill in degrees of freedom 14 , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Inner region, and switch COMPUTE from Area to Bounds .",
-      "Type 0.95 as the area. The two bounds are the left and right critical values.",
-      "Click the caret beside the first bound, then click the Export to the expression list icon. The new line shows 5.62872610304.",
-      "Click in front of that value and type L= .",
-      "Click the caret beside the second bound, then click the Export to the expression list icon. The new line shows 26.118948045.",
-      "Click in front of that value and type U= .",
-      "On the next line type sqrt(14*3.4/U) . This is the lower endpoint, the square root of ( n − 1) s ² divided by the right critical value.",
-      "On the next line type sqrt(14*3.4/L) . This is the upper endpoint."
-     ],
-     "syntax": [
-      "14",
-      "Create Distribution",
-      "0.95",
-      "L=",
-      "U=",
-      "sqrt(14*3.4/U)",
-      "sqrt(14*3.4/L)"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (1.34997471924, 2.90802689155)",
-     "values": [
-      "1.34997471924",
-      "2.90802689155"
-     ],
-     "warn": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to build the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n"
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Variance dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Variance . The One-Sample Variance dialog opens.",
-      "Set the form of input to Sample standard deviation .",
-      "Replace Sample size with 15 .",
-      "Replace Sample standard deviation with 1.843909 ( 3.4 , typed to six decimal places because this field takes a number only).",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Leave Confidence level 95.0 and Alternative hypothesis Standard deviation ≠ hypothesized standard deviation (the defaults).",
-      "Click OK .",
-      "Click OK in the One-Sample Variance dialog.",
-      "To show six decimal places, point to the Descriptive Statistics table in the output, click the arrow that appears at its top-right and choose Table Options . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.)",
-      "Under Column Options , choose Custom and replace any number in its box with 6 and press Enter .",
-      "Read the interval under 95% CI for σ using Chi-Square in the Descriptive Statistics table; the notes about the Bonett method and the normal distribution do not change it."
-     ],
-     "syntax": [
-      "15",
-      "1.843909",
-      "OK",
-      "OK",
-      "Shift+F10",
-      "6",
-      "Enter"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (1.349975, 2.908027)",
-     "values": [
-      "1.349975",
-      "2.908027"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Variance dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -10311,33 +8590,8 @@
       "ex_8_5_3b_dialog",
       "ex_8_5_3b_output"
      ],
-     "documented": true,
-     "lead": "Use Variance Inference › One Population with Chi-Square.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Variance Inference › One Population . The One Population Standard Deviation window opens.",
-      "Type Sample S.d. 1.8439088915 and Sample Size 15 . 1.8439088915 is the square root of the variance 3.4.",
-      "Leave σ selected in Population Parameter (the default).",
-      "Type cookie weight in σ = S.d. of .",
-      "Leave Confidence Level 0.95 (the default).",
-      "Tick Chi-Square .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Chi-Square-based Confidence Interval table."
-     ],
-     "syntax": [
-      "1.8439088915",
-      "15",
-      "cookie weight",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (1.34997, 2.90803)",
-     "values": [
-      "1.34997",
-      "2.90803"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Variance Inference › One Population with Chi-Square."
     },
     "sp": {
      "label": "SPSS",
@@ -10351,76 +8605,16 @@
       "ex_8_5_3b",
       "ex_8_5_3b_dialog"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Chisq .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type endpoint .",
-      "Lower endpoint In Numeric Expression , type SQRT((15-1)*3.4/IDF.CHISQ(1-(1-0.95)/2,14)) , then click OK .",
-      "In Variable View , click the Decimals cell for endpoint , select its value, type 6 and press Enter .",
-      "Read endpoint in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "endpoint",
-      "SQRT((15-1)*3.4/IDF.CHISQ(1-(1-0.95)/2,14))",
-      "OK",
-      "endpoint",
-      "6",
-      "Enter",
-      "endpoint"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (1.349975, 2.908027)",
-     "values": [
-      "1.349975",
-      "2.908027"
-     ],
-     "warn": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to compute the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation"
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to Chi Square .",
-      "Type 14 in DF (that is n − 1), then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.95 in Probability , then press Tab .",
-      "Read Values beneath the options: low = 5.6287, high = 26.1189. These are the two critical values.",
-      "Divide (15 − 1)(3.4) = 47.6 by each critical value and take the square root: lower endpoint = √ (47.6 ÷ 26.1189) = 1.349976; upper endpoint = √ (47.6 ÷ 5.6287) = 2.908034."
-     ],
-     "syntax": [
-      "14",
-      "Tab",
-      "0.95",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (1.349976, 2.908034)",
-     "values": [
-      "1.349976",
-      "2.908034"
-     ],
-     "warn": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to build the interval, or choose a tool that takes summary statistics: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval r"
     },
     "hk": {
      "label": "Hawkes",
@@ -10511,82 +8705,16 @@
       "ex_8_5_4b",
       "ex_8_5_4b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the chi-square distribution and reports the two critical values, and the expression list divides ( n − 1) s ² by each.",
-     "steps": [
-      "Click + › inference › Probability Distribution above the expression list.",
-      "Choose χ ² distribution from the drop-down, fill in degrees of freedom 74 , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Inner region, and switch COMPUTE from Area to Bounds .",
-      "Type 0.90 as the area. The two bounds are the left and right critical values.",
-      "Click the caret beside the first bound, then click the Export to the expression list icon. The new line shows 55.189231082.",
-      "Click in front of that value and type L= .",
-      "Click the caret beside the second bound, then click the Export to the expression list icon. The new line shows 95.0814666692.",
-      "Click in front of that value and type U= .",
-      "On the next line type 74*0.0225/U . This is the lower endpoint, ( n − 1) s ² divided by the right critical value.",
-      "On the next line type 74*0.0225/L . This is the upper endpoint. The book's table has no row for df = 74 , so the book uses the row for df = 70 ; its chi-square values 90.531 and 51.739 give (0.0184, 0.0322)."
-     ],
-     "syntax": [
-      "74",
-      "Create Distribution",
-      "0.90",
-      "L=",
-      "U=",
-      "74*0.0225/U",
-      "74*0.0225/L"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (0.017511299082, 0.0301689291073)",
-     "values": [
-      "0.017511299082",
-      "0.0301689291073"
-     ],
-     "warn": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to build the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n"
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Variance dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Variance . The One-Sample Variance dialog opens.",
-      "Set the form of input to Sample variance .",
-      "Replace Sample size with 75 .",
-      "Replace Sample variance with 0.0225 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Replace Confidence level with 90.0 .",
-      "Leave Alternative hypothesis Standard deviation ≠ hypothesized standard deviation (the default).",
-      "Click OK .",
-      "Click OK in the One-Sample Variance dialog.",
-      "To show four decimal places, point to the Descriptive Statistics table in the output, click the arrow that appears at its top-right and choose Table Options . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.)",
-      "Under Column Options , choose Custom and replace any number in its box with 4 and press Enter .",
-      "Read the interval under 90% CI for σ ² using Chi-Square in the Descriptive Statistics table; the notes about the Bonett method and the normal distribution do not change it. The book's table has no row for df = 74 , so the book uses the row for df = 70 ; its chi-square values 90.531 and 51.739 give (0.0184, 0.0322)."
-     ],
-     "syntax": [
-      "75",
-      "0.0225",
-      "90.0",
-      "OK",
-      "OK",
-      "Shift+F10",
-      "4",
-      "Enter"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (0.0175, 0.0302)",
-     "values": [
-      "0.0175",
-      "0.0302"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Variance dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -10637,34 +8765,8 @@
       "ex_8_5_4b_dialog",
       "ex_8_5_4b_output"
      ],
-     "documented": true,
-     "lead": "Use Variance Inference › One Population with Chi-Square.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Variance Inference › One Population . The One Population Standard Deviation window opens.",
-      "Type Sample S.d. 0.15 and Sample Size 75 . 0.15 is the square root of the variance 0.0225.",
-      "Click σ ² in Population Parameter .",
-      "Type fill volume in σ ² = Variance of .",
-      "Replace the 0.95 in Confidence Level with 0.90 .",
-      "Tick Chi-Square .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Chi-Square-based Confidence Interval table. The book's table has no row for df = 74 , so the book uses the row for df = 70 ; its chi-square values 90.531 and 51.739 give (0.0184, 0.0322)."
-     ],
-     "syntax": [
-      "0.15",
-      "75",
-      "fill volume",
-      "0.90",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (0.0175113, 0.0301689)",
-     "values": [
-      "0.0175113",
-      "0.0301689"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Variance Inference › One Population with Chi-Square."
     },
     "sp": {
      "label": "SPSS",
@@ -10678,76 +8780,16 @@
       "ex_8_5_4b",
       "ex_8_5_4b_dialog"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Chisq .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type endpoint .",
-      "Lower endpoint In Numeric Expression , type (75-1)*0.0225/IDF.CHISQ(1-(1-0.90)/2,74) , then click OK .",
-      "In Variable View , click the Decimals cell for endpoint , select its value, type 6 and press Enter .",
-      "Read endpoint in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "endpoint",
-      "(75-1)*0.0225/IDF.CHISQ(1-(1-0.90)/2,74)",
-      "OK",
-      "endpoint",
-      "6",
-      "Enter",
-      "endpoint"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (0.017511, 0.030169)",
-     "values": [
-      "0.017511",
-      "0.030169"
-     ],
-     "warn": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to compute the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to "
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to Chi Square .",
-      "Type 74 in DF (that is n − 1), then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.9 in Probability , then press Tab .",
-      "Read Values beneath the options: low = 55.1892, high = 95.0815. These are the two critical values.",
-      "Divide (75 − 1)(0.0225) = 1.665 by each critical value: lower endpoint = 1.665 ÷ 95.0815 = 0.017511; upper endpoint = 1.665 ÷ 55.1892 = 0.030169. The book's table has no row for df = 74 , so the book uses the row for df = 70 ; its chi-square values 90.531 and 51.739 give (0.0184, 0.0322)."
-     ],
-     "syntax": [
-      "74",
-      "Tab",
-      "0.9",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (variance) ≈ (0.017511, 0.030169)",
-     "values": [
-      "0.017511",
-      "0.030169"
-     ],
-     "warn": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. Follow the steps below to build the interval, or choose a tool that takes summary statistics: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample variance and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval r"
     },
     "hk": {
      "label": "Hawkes",
@@ -10838,82 +8880,16 @@
       "ex_8_5_5b",
       "ex_8_5_5b_menu"
      ],
-     "documented": true,
-     "lead": "The inference menu builds the chi-square distribution and reports the two critical values, and the expression list divides ( n − 1) s ² by each.",
-     "steps": [
-      "Click + › inference › Probability Distribution above the expression list.",
-      "Choose χ ² distribution from the drop-down, fill in degrees of freedom 85 , and click Create Distribution .",
-      "Expand Cumulative Probability , click the Inner region, and switch COMPUTE from Area to Bounds .",
-      "Type 0.99 as the area. The two bounds are the left and right critical values.",
-      "Click the caret beside the first bound, then click the Export to the expression list icon. The new line shows 55.1696042784.",
-      "Click in front of that value and type L= .",
-      "Click the caret beside the second bound, then click the Export to the expression list icon. The new line shows 122.324580699.",
-      "Click in front of that value and type U= .",
-      "On the next line type sqrt(85*0.14*0.14/U) . This is the lower endpoint, the square root of ( n − 1) s ² divided by the right critical value.",
-      "On the next line type sqrt(85*0.14*0.14/L) . This is the upper endpoint."
-     ],
-     "syntax": [
-      "85",
-      "Create Distribution",
-      "0.99",
-      "L=",
-      "U=",
-      "sqrt(85*0.14*0.14/U)",
-      "sqrt(85*0.14*0.14/L)"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (0.11670262658, 0.173775106806)",
-     "values": [
-      "0.11670262658",
-      "0.173775106806"
-     ],
-     "warn": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to build the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "video"
-     ]
+     "documented": false,
+     "reason": "Be aware! Desmos provides no confidence interval for a variance; its inference tests give an interval only for a mean or a proportion. It provides the χ ² distribution , which gives the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n"
     },
     "mt": {
      "label": "Minitab",
      "tier": "B",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the 1 Variance dialog with summarized data.",
-     "steps": [
-      "Choose Stat › Basic Statistics › 1 Variance . The One-Sample Variance dialog opens.",
-      "Set the form of input to Sample standard deviation .",
-      "Replace Sample size with 86 .",
-      "Replace Sample standard deviation with 0.1400 .",
-      "Leave Perform hypothesis test unticked.",
-      "Click Options .",
-      "Replace Confidence level with 99.0 .",
-      "Leave Alternative hypothesis Standard deviation ≠ hypothesized standard deviation (the default).",
-      "Click OK .",
-      "Click OK in the One-Sample Variance dialog.",
-      "To show four decimal places, point to the Descriptive Statistics table in the output, click the arrow that appears at its top-right and choose Table Options . With the keyboard, Tab to the table (not into its cells), press Shift+F10 and choose Table Options . (Right-clicking a number changes only its column.)",
-      "Under Column Options , choose Custom and replace any number in its box with 4 and press Enter .",
-      "Read the interval under 99% CI for σ using Chi-Square in the Descriptive Statistics table; the notes about the Bonett method and the normal distribution do not change it."
-     ],
-     "syntax": [
-      "86",
-      "0.1400",
-      "99.0",
-      "OK",
-      "OK",
-      "Shift+F10",
-      "4",
-      "Enter"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (0.1167, 0.1738)",
-     "values": [
-      "0.1167",
-      "0.1738"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use the 1 Variance dialog with summarized data."
     },
     "r": {
      "label": "R",
@@ -10964,34 +8940,8 @@
       "ex_8_5_5b_dialog",
       "ex_8_5_5b_output"
      ],
-     "documented": true,
-     "lead": "Use Variance Inference › One Population with Chi-Square.",
-     "steps": [
-      "Open the Analytics toolbox, then Analysis › Variance Inference › One Population . The One Population Standard Deviation window opens.",
-      "Type Sample S.d. 0.1400 and Sample Size 86 .",
-      "Leave σ selected in Population Parameter (the default).",
-      "Type fill volume in σ = S.d. of .",
-      "Replace the 0.95 in Confidence Level with 0.99 .",
-      "Tick Chi-Square .",
-      "Click Preview (the eye), then read Lower CL and Upper CL in the Chi-Square-based Confidence Interval table."
-     ],
-     "syntax": [
-      "0.1400",
-      "86",
-      "fill volume",
-      "0.99",
-      "Preview"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (0.116703, 0.173775)",
-     "values": [
-      "0.116703",
-      "0.173775"
-     ],
-     "warn": "",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Use Variance Inference › One Population with Chi-Square."
     },
     "sp": {
      "label": "SPSS",
@@ -11005,76 +8955,16 @@
       "ex_8_5_5b",
       "ex_8_5_5b_dialog"
      ],
-     "documented": true,
-     "lead": "Use Transform › Compute Variable with the Inverse DF function Idf.Chisq .",
-     "steps": [
-      "Choose File › New › Data .",
-      "In Variable View , name a variable v .",
-      "In Data View , type 1 in row 1 (Compute Variable needs at least one case).",
-      "Choose Transform › Compute Variable… ; if the boxes are not empty, click Reset .",
-      "In Target Variable , type endpoint .",
-      "Lower endpoint In Numeric Expression , type SQRT((86-1)*0.1400**2/IDF.CHISQ(1-(1-0.99)/2,85)) , then click OK .",
-      "In Variable View , click the Decimals cell for endpoint , select its value, type 6 and press Enter .",
-      "Read endpoint in Data View ."
-     ],
-     "syntax": [
-      "v",
-      "1",
-      "Reset",
-      "endpoint",
-      "SQRT((86-1)*0.1400**2/IDF.CHISQ(1-(1-0.99)/2,85))",
-      "OK",
-      "endpoint",
-      "6",
-      "Enter",
-      "endpoint"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (0.116703, 0.173775)",
-     "values": [
-      "0.116703",
-      "0.173775"
-     ],
-     "warn": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to compute the interval, or choose a tool that has one: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! SPSS provides no chi-square confidence interval procedure for a variance. It provides IDF.CHISQ for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation"
     },
     "jmp": {
      "label": "JMP",
      "tier": "A",
      "evidence": "screenshot",
      "captures": [],
-     "documented": true,
-     "lead": "Use the Distribution Calculator with Input probability and calculate values .",
-     "steps": [
-      "Choose Help › Sample Index .",
-      "Set Content Type to Tool and Tool Type to Teaching Modules .",
-      "Open DistributionCalculator.jsl .",
-      "Set Distribution to Chi Square .",
-      "Type 85 in DF (that is n − 1), then press Tab .",
-      "Select Input probability and calculate values .",
-      "Under Percentile Options choose Central probability .",
-      "Type 0.99 in Probability , then press Tab .",
-      "Read Values beneath the options: low = 55.1696, high = 122.3246. These are the two critical values.",
-      "Divide (86 − 1)(0.1400 ² ) = 1.666 by each critical value and take the square root: lower endpoint = √ (1.666 ÷ 122.3246) = 0.116703; upper endpoint = √ (1.666 ÷ 55.1696) = 0.173775."
-     ],
-     "syntax": [
-      "85",
-      "Tab",
-      "0.99",
-      "Tab"
-     ],
-     "result": "Result: confidence interval (std dev) ≈ (0.116703, 0.173775)",
-     "values": [
-      "0.116703",
-      "0.173775"
-     ],
-     "warn": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample standard deviation and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the interval runs from ( n − 1) s ² divided by the right critical value to ( n − 1) s ² divided by the left critical value. For the standard deviation, take the square root of each endpoint. Follow the steps below to build the interval, or choose a tool that takes summary statistics: Minitab, Rguroo, or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! JMP's confidence interval for a standard deviation, Analyze › Distribution › Confidence Interval , works from a column of data values, and this example gives only the sample standard deviation and n . JMP provides the Distribution Calculator for the two chi-square critical values, and the "
     },
     "hk": {
      "label": "Hawkes",
@@ -11198,50 +9088,8 @@
       "ex_8_5_6_m1_worksheet",
       "ex_8_5_6_m2_dialog"
      ],
-     "documented": true,
-     "lead": "Two routes: the table's rule, with Make Patterned Data and the Calculator , and Minitab's Sample Size for Estimation .",
-     "steps": [
-      "Start a new project (click + beside the project tab).",
-      "Choose Calc › Make Patterned Data › Simple Set of Numbers .",
-      "Replace the text in Store patterned data in with C1 .",
-      "Replace From first value with 2 .",
-      "Replace To last value with 5001 .",
-      "Leave In steps of 1 (the default).",
-      "Click OK .",
-      "Choose Calc › Calculator .",
-      "Replace the text in Store result in variable with C2 .",
-      "Replace the text in Expression with 1 - IGAMMA((C1-1)*(1+0.05)^2/2, (C1-1)/2) .",
-      "Click OK .",
-      "Choose Calc › Calculator .",
-      "Replace the text in Store result in variable with C3 .",
-      "Replace the text in Expression with MIN(IF(C2 <= 0.005, C1, 99999)) .",
-      "Click OK .",
-      "Read the answer in C3 ."
-     ],
-     "syntax": [
-      "C1",
-      "2",
-      "5001",
-      "OK",
-      "C2",
-      "1 - IGAMMA((C1-1)*(1+0.05)^2/2, (C1-1)/2)",
-      "OK",
-      "C3",
-      "MIN(IF(C2 <= 0.005, C1, 99999))",
-      "OK"
-     ],
-     "result": "Result: minimum sample size ( n ) = 1337 (Method 1) and 1455 (Method 2)",
-     "values": [
-      "1337",
-      "1",
-      "1455",
-      "2"
-     ],
-     "warn": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a chi-square confidence interval for σ around a planning value, not the book's table, and gives n = 1455 here (Method 2). Method 1 finds the table's n , the smallest n for which the chance that s comes out more than 5 % above σ is at most 0.005, and gives 1337.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! Minitab's own sample-size procedure, Stat › Power and Sample Size › Sample Size for Estimation , sizes the sample from a chi-square confidence interval for σ around a planning value, not the book's table, and gives n = 1455 here (Method 2). Method 1 finds the table's n , the smallest n for"
     },
     "r": {
      "label": "R",
@@ -11281,31 +9129,8 @@
       "ex_8_5_6_transform_dialog",
       "ex_8_5_6_transform_output"
      ],
-     "documented": true,
-     "lead": "Use Transform to run the R code. The dataset's values are not used, so any dataset in your account will do.",
-     "steps": [
-      "Open the Data toolbox, then Functions › Transform . The Data Transform window opens.",
-      "Choose any dataset from Dataset .",
-      "Click the plus sign in the Variable column. Rguroo names the new variable Transform_1 .",
-      "In the Transformation box, type n <- 2:5000 and press Enter .",
-      "Type min(n[pchisq((n - 1)*(1 + 0.05)^2, n - 1, lower.tail = FALSE) <= (1 - 0.99)/2]) .",
-      "Click Preview (the eye). Every row of Transform_1 shows the minimum sample size."
-     ],
-     "syntax": [
-      "n <- 2:5000",
-      "Enter",
-      "min(n[pchisq((n - 1)*(1 + 0.05)^2, n - 1, lower.tail = FALSE) <= (1 - 0.99)/2])",
-      "Preview"
-     ],
-     "result": "Result: minimum sample size ( n ) = 1337",
-     "values": [
-      "1337"
-     ],
-     "warn": "Be aware! Rguroo has no minimum sample size function for a standard deviation. Its Transform function runs R code, including pchisq , the chi-square probability. The table's n is the smallest n for which P ( χ 2 > ( n − 1 ) ( 1 + d ) 2 ) , with n − 1 degrees of freedom, is at most (1 − c ) / 2, where c = 0.99 is the confidence level and d = 0.05 is 5 % as a decimal: the chance that s comes out more than 5 % above σ . The R code below checks every n from 2 to 5000 and returns the smallest that passes. Or choose a tool that has a minimum sample size function for a standard deviation: JMP or the Hawkes Tool.",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! Rguroo has no minimum sample size function for a standard deviation. Its Transform function runs R code, including pchisq , the chi-square probability. The table's n is the smallest n for which P ( χ 2 > ( n − 1 ) ( 1 + d ) 2 ) , with n − 1 degrees of freedom, is at most (1 − c ) / 2, wher"
     },
     "sp": {
      "label": "SPSS",
@@ -11345,29 +9170,8 @@
       "ex_8_5_6_formula",
       "ex_8_5_6_table"
      ],
-     "documented": true,
-     "lead": "Use the Sample Size Explorer for one sample variance.",
-     "steps": [
-      "Choose DOE › Sample Size Explorers › Confidence Intervals › Confidence Interval for One Sample Variance .",
-      "Under Explorer Settings , choose Lower Bound in Interval Type .",
-      "Type 0.995 in Confidence Level . The area is 1 − (1 − 0.99)/2 = 0.995 .",
-      "Keep Target Variable on Sample Size , type 0.092971 in Relative Size and click Go . 0.092971 is 1 − 1/(1 + 0.05)² ; the box then shows 0.093.",
-      "Read Sample Size (1336.2673) and round it up to the next whole number."
-     ],
-     "syntax": [
-      "0.995",
-      "0.092971",
-      "Go"
-     ],
-     "result": "Result: minimum sample size ( n ) = 1337",
-     "values": [
-      "1337"
-     ],
-     "warn": "Be aware! JMP's sample-size explorer works with the variance, so the book's 'within d of σ ' becomes a one-sided lower bound on the variance. Use confidence level 1 − (1 − c )/2 . Relative Size is how far the bound sits below the variance, as a fraction of it: 1 − 1/(1 + d )² .",
-     "verified": true,
-     "media": [
-      "image"
-     ]
+     "documented": false,
+     "reason": "Be aware! JMP's sample-size explorer works with the variance, so the book's 'within d of σ ' becomes a one-sided lower bound on the variance. Use confidence level 1 − (1 − c )/2 . Relative Size is how far the bound sits below the variance, as a fraction of it: 1 − 1/(1 + d )² ."
     },
     "hk": {
      "label": "Hawkes",
