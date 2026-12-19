@@ -395,7 +395,18 @@ def quantities(q, row, spec):
             out.append(_q('ci_other', 'ci', 'wrong', (po - Eo, po + Eo), 'the interval for the other group'))
         return dict(out)
     if t == 'ch8_sd_ci':
-        return dict(variance_ci.quantities(q, row, spec))
+        Q = dict(variance_ci.quantities(q, row, spec))
+        # n used as the degrees of freedom in BOTH places (the numerator and the table row). variance_ci tests each
+        # alone; together they can round to the key (8.5.CQ5 versions 3 and 6, walk 2026-12-19).
+        n, var, cl = variance_ci.inputs(q, row, spec)
+        a = 1 - cl
+        num = float(n * var)
+        sides = [(variance_ci.table_value(n, a / 2)[0], variance_ci.table_value(n, 1 - a / 2)[0]),
+                 (stats.chi2.isf(a / 2, n), stats.chi2.isf(1 - a / 2, n))]
+        for nm, (R, L) in zip(('ci_n_both', 'ci_n_both_tech'), sides):
+            Q.update([_q(nm, 'ci', 'wrong', (math.sqrt(num / float(R)), math.sqrt(num / float(L))),
+                         'n used as the degrees of freedom in the numerator and the critical values')])
+        return Q
     return {}
 
 
@@ -1196,7 +1207,8 @@ def check_choice(q, row, unit, spec, lab):
                   (r'poor sampling techniques', F), (r'biased estimator', F)],
                  [(r'more reliable (?:if we increase the sample size|as the sample size increases)', True),
                   (r'more reliable (?:if we decrease|as the sample size decreases)', F),
-                  (r'^Nothing can be done', F), (r'should be thrown out', F)]]
+                  (r'^Nothing can be done', F), (r'^The estimate is reliable for any sample size', F),
+                  (r'should be (?:thrown out|removed)', F)]]
         return _judge(ch, _rules(rules[part]), 's^2 varies a lot for small n')
     if t == 'ch8_var_ci_why':
         rules = [(r'is not centered around the respective estimate', True), (r'is based o(?:ff|n) an asymmetric distribution', True),
@@ -1211,6 +1223,8 @@ def check_choice(q, row, unit, spec, lab):
             return D(m.group(1)) == count and m.group(2).lower() == when and D(m.group(3)) == df
         rules = [(r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance estimate uses n.1 degrees of freedom', stated),
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance estimate uses (\d+) observations, and the degrees of freedom are one fewer',
+                  lambda m: stated(m) and D(m.group(4)) == df + 1),
+                 (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance uses (\d+) observations and has one fewer degree of freedom',
                   lambda m: stated(m) and D(m.group(4)) == df + 1),
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the estimate of the variance uses n.1 degrees of freedom', stated),
                  (r'the same number of degrees of freedom as the number of observations', F),
@@ -1250,7 +1264,7 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^Sign the contract, because the entire interval is below', below),
                      (r'^Collect a larger sample before signing the contract, because the interval includes', inside),
                      (r'^Adjust the process .* because the entire interval is above', above),
-                     (r'because the sample is too small to trust', F),
+                     (r'because the sample is too small(?: to trust)?', F),
                      (r'^Sign the contract, because the sample standard deviation is below', F),
                      (r'^Sign the contract, because the lower endpoint is close', F)]
         else:
@@ -1258,6 +1272,7 @@ def check_choice(q, row, unit, spec, lab):
                      (r'^Book the venue with indoor space, because the interval includes', inside),
                      (r'^Book the venue with indoor space, because the entire interval is above', above),
                      (r'these years are too few to trust', F),
+                     (r'^Book the open-air patio, because the interval includes', F),
                      (r'^Book the open-air patio, because the lower endpoint', F)]
         return _judge(ch, _rules(rules), 'interval %s vs limit %s' % (sorted(ivs), lim))
     if t == 'ch8_sd_compare':
@@ -1282,7 +1297,7 @@ def check_choice(q, row, unit, spec, lab):
     if t == 'ch8_chi_conditions':
         normal = bool(re.search(r'symmetric and bell-shaped|approximately normal', txt(q, row, spec, 'shape'), re.I))
         if part == 0:
-            rules = [(r'^No, because the population is not approximately normal, whatever the size of the sample', not normal),
+            rules = [(r'^No, because the population (?:is not approximately normal, whatever the size of the sample|does not appear to be approximately normal)', not normal),
                      (r'^Yes, because the sample is random and the population appears to be approximately normal', normal),
                      (r'^Yes, because the sample is large enough', F), (r'^Yes, because the sample was randomly selected', F),
                      (r'^Yes, because the sample variance is unbiased', F), (r'^No, because the sample is too small', F)]
@@ -1296,10 +1311,12 @@ def check_choice(q, row, unit, spec, lab):
         R = variance_ci.table_value(n - 1, a / 2)[0]
         if part == 0:
             rules = [(r'^The chi-square distribution is not symmetric, so the two critical values must be found separately', True),
+                     (r'^The two critical values give the margin of error', F),
                      (r'^The left critical value is the negative', F), (r'^One critical value is for the population variance', F),
                      (r'use different degrees of freedom', F)]
         else:
-            rules = [(r'^χ ([\d.]+) 2 = ([\d.]+)$', lambda m: abs(float(m.group(1)) - a / 2) < 1e-9 and D(m.group(2)) == R),
+            rules = [(r'^([\d.]+)$', lambda m: D(m.group(1)) == R),
+                     (r'^χ ([\d.]+) 2 = ([\d.]+)$', lambda m: abs(float(m.group(1)) - a / 2) < 1e-9 and D(m.group(2)) == R),
                      (r'^The mean of the two critical values', F)]
         return _judge(ch, _rules(rules), 'df %s, chi-square(alpha/2) = %s' % (n - 1, R))
     return None

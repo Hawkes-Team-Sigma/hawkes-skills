@@ -4014,13 +4014,17 @@ def check_earlier_value_stated(q, warnings):
             # a condition check (n >= 30, np >= 10) compares no earlier result (BEG4 7.2.TB32, 2026-12-16)
             if re.search(r'\\geq?\s*(?:30|10|5)\s*$', val.strip()):
                 continue
+            # an interval stated right after "From Part 1, the confidence interval, in grams, is" IS the stated
+            # value (it holds "<" itself); the comparison is the expression after it (BEG4 8.5.CQ5/RD1, 2026-12-19)
+            if re.search(r'\b(?:From|In) Part \d+,[^.<]{0,80}$', re.sub(r'@Variable\.', '@', sol[start:start + m.start()])):
+                continue
             if _CMP_VALUE.search(val) and (not earlier_cols or earlier_cols & set(
                     re.findall(r'\\variable\[\w+\]\[([A-Z]+)\]', val))):
                 cmp_pos = start + m.start()
                 break
         if cmp_pos is None:
             continue
-        before = sol[start:cmp_pos]
+        before = re.sub(r'@Variable\.', '@', sol[start:cmp_pos])   # a unit column's dot ends no sentence
         if not re.search(r'\b(?:From|In) Part \d+,[^.<]{0,80}@Expression\[\d+\]', before):
             warnings.append(f"steps[{si}].solution: compares an earlier part's result but never "
                             f"states the earlier part's value first -- write \"From Part N, "

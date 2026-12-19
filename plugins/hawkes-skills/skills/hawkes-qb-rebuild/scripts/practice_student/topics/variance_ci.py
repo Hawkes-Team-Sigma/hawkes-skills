@@ -86,6 +86,8 @@ def inputs(q, row, spec):
     sn = spec.get('set') or next(iter(q.sets))
 
     def c(k):
+        if str(spec[k]).startswith('='):          # a literal: the same value in every version
+            return _num(spec[k][1:])
         return _num(q.cell(sn, spec[k], row))
     n = int(spec['n_value']) if spec.get('n_value') else int(round(c('n')))     # n_value: the same n in every version
     var = c('s2') if spec.get('s2') else c('s') ** 2
