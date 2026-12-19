@@ -3995,6 +3995,17 @@
    "source": "seed"
   },
   {
+   "objective": "Construct a confidence interval for a population standard deviation and decide on an appropriate course of action based on the result",
+   "objectiveId": "EP-20-R-03",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Variance or Standard Deviation",
+   "cognitiveType": "Reasoning",
+   "gaise": "Communicating Results",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Construct a confidence interval for a population variance",
    "objectiveId": "EP-20-A-03",
    "unit": "EP",
@@ -4226,17 +4237,6 @@
    "source": "seed"
   },
   {
-   "objective": "Evaluate a claim about a population standard deviation using a confidence interval, and decide on an appropriate course of action",
-   "objectiveId": "EP-20-R-03",
-   "unit": "EP",
-   "topic": "Estimation: One Population",
-   "subtopic": "Interval for a Variance or Standard Deviation",
-   "cognitiveType": "Reasoning",
-   "gaise": "Communicating Results",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Evaluate interpretations of the level of confidence and of a reported confidence interval for a population mean",
    "objectiveId": "EP-40-R-05",
    "unit": "EP",
@@ -4303,7 +4303,7 @@
    "source": "seed"
   },
   {
-   "objective": "Explain why a confidence interval for a population variance uses two different chi-square critical values",
+   "objective": "Explain why a confidence interval for a population variance uses two different chi-square critical values, and identify which one gives each endpoint",
    "objectiveId": "EP-20-U-02",
    "unit": "EP",
    "topic": "Estimation: One Population",
