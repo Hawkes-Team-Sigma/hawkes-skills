@@ -7061,6 +7061,8 @@ def check_abbrev_minorm(q, warnings):
         plain = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
         plain = re.sub(r"<svg.*?</svg>", "", plain, flags=re.S)
         plain = re.sub(r"<[^>]+>", "", plain)
+        # a column reference is not typed text: @Variable.VAR[CV] (8.5.CQ5, 2026-12-19)
+        plain = re.sub(r"@Variable\.\w+\[\w+\]", "", plain)
         for ab in _MINORM_ABBREV:
             if re.search(r"(?<![A-Za-z\\])%s(?![A-Za-z])" % ab, plain):
                 warnings.append(
