@@ -102,7 +102,8 @@ def render(seg, E, row, unbraced=False, lt_safe=False):
     # spoken copy beside it. Read the <code> as the typed token and drop the spoken copy; without this every R and
     # SPSS command on the C9 templates read as 'no command found' and the tool check went blind.
     seg = re.sub(r'<span aria-hidden="true">\s*<code[^>]*>(.*?)</code>\s*</span>\s*<span class="sr-only">.*?</span>',
-                 lambda m: ' @@CODE%s@@ ' % html.unescape(re.sub(r'<[^>]+>', '', m.group(1))), seg, flags=re.S)
+                 # a typed '<' ('mass <- c(...)') stays escaped: the tag strip below would eat the command
+                 lambda m: ' @@CODE%s@@ ' % html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).replace('<', '&lt;'), seg, flags=re.S)
     t = html_text(seg, lt_safe) if lt_safe else html_text(seg)
     t = re.sub(r'@@CODE(.*?)@@', lambda m: ' ⟦%s⟧ ' % m.group(1), t, flags=re.S)
     t = re.sub(r'@Expression\[(\d+)\]', lambda m: ' ⟦%s⟧ ' % html.unescape(fill(plain(E[int(m.group(1))]), row)) if row

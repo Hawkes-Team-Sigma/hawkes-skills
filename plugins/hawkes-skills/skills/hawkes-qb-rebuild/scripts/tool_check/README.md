@@ -148,3 +148,19 @@ to `data_t_manual.json` with the card's value and the keys.
 Learned on the first run: JMP Matched Pairs reports the SECOND Y column minus the first ("Difference: C2-C1"), and
 shows the interval at 4-5 places (Best format), not 6; SPSS 31 puts Levene's test in its own table, so the
 Independent Samples Test table holds two rows of 8 number cells.
+
+## After the 2026-12 template wording (BEG4 Chapter 8 and threads, 2026-12-19)
+
+The reader skipped 22 cards and half-read the R z-interval card because the template wording had changed. `ci_cards.py`
+now reads: Excel data pasted in `B2:Bn`; R lines with `<-` in `<code>`, "Type" in either case, `install.packages`
+passed over; SPSS Explore, One-Sample Proportions and Power Analysis, and the "set Decimals" step number; the Desmos
+z / t tests and the Inner-bounds export; JMP's chi-square and proportion calculators; table cells held as
+`@Expression`. Check that `jobs` reads every card: rows = card versions x tools, 0 SKIP. A skip means the wording
+changed, not that the card is right.
+
+- R package cards (`BSDA::nsize`, `BSDA::zsum.test`) need the package. Put it in its own library folder and set
+  `TOOL_CHECK_RLIB` to it. Running the plain formula instead does not check the command the student types.
+- Hawkes one-population proportion page: `which='x'`, and the count goes in `ci-stat`.
+- `minitab_ch8_capture.py --check` drives the real dialogs; it is not a dry run. It runs hidden while the saved
+  sign-in holds.
+- An earlier run counts as evidence only when the question, tool and result are the same; list the rest and run them.

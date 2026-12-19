@@ -127,6 +127,8 @@ def data_of(q, row):
     Set cell it references), each cell rendered for this version."""
     s = (q.get('questionStatement') or '')
     s = re.sub(r'@Variable\.\w+\[([A-Z]+)\]', lambda m: str(row[colidx(m.group(1))]) if row else '', s)
+    E = {str(e['index']): str(e['value']) for e in q.get('expressions') or []}     # table cells held as expressions (TH1)
+    s = re.sub(r'@Expression\[(\d+)\]', lambda m: DC.fill(DC.plain(E[m.group(1)]), row) if row else DC.plain(E[m.group(1)]), s)
     m = re.search(r'<table[^>]*class="[^"]*\bdata-table\b[^"]*"[^>]*>.*?<tbody>(.*?)</tbody>', s, re.S)
     if not m:
         return None
@@ -171,13 +173,24 @@ def parse_xl(t, data):
     if not forms:
         return 'no Excel formula found'
     m = re.search('type the ⟦(\\d+)⟧ values in ⟦A1:A(\\d+)⟧', t)
+    # since 2026-12-18: Copy Data pasted at A1, 'the column names fill row 1, and the 22 values fill B2:B23'
+    pasted = re.search('the ⟦(\\d+)⟧ values fill ⟦B2:B(\\d+)⟧', t)
+    if pasted:
+        if int(pasted.group(2)) != int(pasted.group(1)) + 1:
+            return 'Excel range B2:B%s does not hold %s values' % (pasted.group(2), pasted.group(1))
+        m = pasted
     if m:
         if not data or len(data) != int(m.group(1)):
             return 'card types %s data values, the question table has %s' % (m.group(1), len(data or []))
     need = set(re.findall(r'(?<![A-Z:])B\d+', ''.join(f for _, f in forms)))
+    if pasted:
+        rng = 'B2:B' + pasted.group(2)
+        if any(r != rng for _, f in forms for r in re.findall(r'[A-Z]+\d+:[A-Z]+\d+', f)):
+            return 'Excel formula range is not the pasted range %s' % rng
+        need = set()
     if need - set(cells):
         return 'cells %s have no value in the card' % sorted(need - set(cells))
-    return dict(cells=cells, formulas=forms, data=data if m else None,
+    return dict(cells=cells, formulas=forms, data=data if m else None, data_at='B2' if pasted else 'A1',
                 cmd=['%s=%s' % kv for kv in sorted(cells.items())] + (['A1:A%d = data' % len(data)] if m else []) +
                 ['%s: %s' % cf for cf in forms])
 
@@ -191,7 +204,7 @@ def parse_r(t, data):
         if data and vals != data:
             return 'R data list on the card differs from the question table'
         cmds.append('%s <- c( %s )' % (m.group(1), m.group(2).strip()))     # exactly as the card has it typed
-    for raw in re.findall(r'type (⟦[^⟧]+⟧(?: with the ⟦\d+⟧ [^,;]*? in place of the dots)?|t\.test\(.*?\)\$conf\.int)\s*,?\s*and press Enter', t):
+    for raw in re.findall(r'[Tt]ype (⟦[^⟧]+⟧(?: with the ⟦\d+⟧ [^,;]*? in place of the dots)?|t\.test\(.*?\)\$conf\.int)\s*,?\s*and press Enter', t):
         if raw.startswith('t.test'):
             c = typeable(raw.replace('⟦', '').replace('⟧', ''))
         else:
@@ -202,6 +215,11 @@ def parse_r(t, data):
                 c = c.replace('...', ','.join(data))
         if not c:
             return 'R command not typeable: %r' % raw
+        if c.startswith('install.packages'):      # 'if there is no package called BSDA': set-up, not a value
+            continue
+        dl = re.fullmatch(r'\w+<-c\(([-\d.,]+)\)', c)      # since 2026-12-18 the data line is one typed <code>
+        if dl and data and dl.group(1).split(',') != data:
+            return 'R data list on the card differs from the question table'
         cmds.append(c)
     if not cmds:
         return 'no R command found'
@@ -211,10 +229,20 @@ def parse_r(t, data):
 def parse_sp(t, data):
     low = t.lower()
     if 'Explore' in t and 'Confidence Interval for Mean' in t:
-        m = re.search('Confidence Interval for Mean to ⟦(%s)⟧' % NUM, t)
+        m = re.search('Confidence Interval for Mean (?:to|with|is) ⟦(%s)⟧' % NUM, t)
         if not data or not m:
             return 'SPSS Explore card: no data table or no confidence level'
         return dict(explore=data, level=m.group(1), cmd=['EXAMINE x, %s%% CI (%d values)' % (m.group(1), len(data))])
+    if 'One-Sample Proportions' in t:
+        return sp_stated(t, data)
+    if 'Power Analysis' in t and 'One-Sample Binomial Test' in t:     # 8.4 minimum n, since 2026-12-18
+        v = re.search('Single power value is ⟦(%s)⟧ , Population proportion is ⟦(%s)⟧ , Null value is ⟦(%s)⟧ and '
+                      'Significance level is ⟦(%s)⟧' % (NUM, NUM, NUM, NUM), t)
+        h = re.search('type ⟦(%s)⟧ in Specify the half-width' % NUM, t)
+        if not v or not h or 'Wald' not in t:
+            return 'SPSS Power card: inputs, half-width or Wald step not found'
+        return dict(power1=list(v.groups()) + [h.group(1)],
+                    cmd=['POWER PROPORTIONS ONESAMPLE power %s p %s null %s alpha %s, Wald half-width %s' % (v.groups() + (h.group(1),))])
     exprs = []
     for e in re.findall(r'(?:type|with|so) ⟦([^⟧]*(?:IDF|SQRT|CDF)[^⟧]*)⟧', t):
         e = typeable(e)
@@ -233,7 +261,11 @@ def parse_sp(t, data):
         exprs = [exprs[0].replace('(?,?,?)', '(%s,%s,%s)' % (a.group(1), ms.group(1), ms.group(2)))]
     if not exprs:
         return 'no SPSS expression found'
-    p = dict(exprs=exprs, cmd=list(exprs), widen='widen decimals' in low, op=None)
+    # the Decimals step: "set Decimals for t to 6" / "for n enter the value: Decimals is 6" (2026-12 wording); the
+    # number is kept, so the value is judged as Data View shows it after that step
+    ds = re.search(r'set Decimals for (?:⟦\w+⟧|\w+) to ⟦?(\d+)⟧?|Decimals is ⟦?(\d+)⟧?', t)
+    p = dict(exprs=exprs, cmd=list(exprs), widen='widen decimals' in low or bool(ds), op=None,
+             dec=int(ds.group(1) or ds.group(2)) if ds else None)
     # "Read n in Data View (X) and round it up", or since 2026-11-21 "Read n in Data View (widen Decimals in
     # Variable View to see the full value), X, and round it up" (the student then sees X at the card's places)
     # and since Hala's option 2 (2026-11-21): "Read n in Data View, X (widen Decimals in Variable View to see the
@@ -278,6 +310,37 @@ def parse_ds(t, data):
         return dict(lines=[latex(a)] + [latex(b) for b in bs], read=[latex(a).split('=')[0], latex(bs[-1])],
                     cmd=[a] + bs, parts_from=0)
     # menu routes since 2026-12-15 (item 7 dropped the typed line): the reader rebuilds what the menu computes
+    if 'z-test for proportions' in t:
+        return ds_stated(t, data)
+    # 2026-12-18: Inner region, 'Enter 0.95 as the area', the second bound exported and named z, then n and ceil(n)
+    inner = re.search('Inner region and switch COMPUTE from Area to Bounds ; Enter ⟦(%s)⟧ as the area' % NUM, t)
+    shown = re.findall('The new line shows ⟦(%s)⟧ ; Click in front of that value and type ⟦(\\w+)=⟧' % NUM, t)
+    nxts = [typeable(x) for x in re.findall(r'On the next line type ⟦([^⟧]+)⟧', t)]
+    if inner and shown and nxts:
+        if not all(nxts):
+            return 'Desmos line not typeable'
+        a = inner.group(1)
+        ms = re.search('mean is ⟦(%s)⟧ and stdev is ⟦(%s)⟧' % (NUM, NUM), t)
+        df = re.search('degrees of freedom is ⟦(\\d+)⟧', t)
+        if 'Normal distribution' in t and ms and len(shown) == 1:
+            bounds = ['normaldist(%s,%s).inversecdf((1+%s)/2)' % (ms.group(1), ms.group(2), a)]
+        elif 'χ' in t and df and len(shown) == 2:
+            bounds = ['chisqdist(%s).inversecdf((1%s%s)/2)' % (df.group(1), s, a) for s in '-+']
+        else:
+            return 'Desmos Inner Bounds card: distribution values not found'
+        # the exported line holds the value as the card prints it; the menu's own bound is read beside it (parts)
+        named = ['%s=%s' % (n, v) for v, n in shown]
+        ends = nxts if len(shown) == 2 else nxts[-1:]
+        return dict(lines=[latex(x) for x in named + nxts if '=' in x], read=[latex(x) for x in bounds + ends],
+                    parts_card=[v for v, _ in shown], cmd=['menu: ' + b for b in bounds] + named + nxts)
+    if 't-test' in t and 'Data tab' in t and 'y_1' in t:     # pasted table, list of data y_1
+        cl = re.search('(?:make sure Confidence level is|replace the value in Confidence level with) ⟦(%s)⟧' % NUM, t, re.I)
+        if not data or not cl:
+            return 'Desmos t-test Data card: no data table or no confidence level'
+        return dict(lines=['N=[%s]' % ','.join(data), r'T_{1}=\operatorname{ttest}(N)'], level=cl.group(1),
+                    read=[r'T_{1}.\operatorname{conf}(%s).\operatorname{lower}' % cl.group(1),
+                          r'T_{1}.\operatorname{conf}(%s).\operatorname{upper}' % cl.group(1)],
+                    cmd=['y_1 = %d values; t-test Data tab (level %s)' % (len(data), cl.group(1))])
     if 'Probability Distribution' in t and 'Normal distribution' in t and 'Bounds' in t:
         ms = re.search('mean is ⟦(%s)⟧ and stdev is ⟦(%s)⟧' % (NUM, NUM), t)
         a = re.search('Type the area ⟦(%s)⟧' % NUM, t)
@@ -322,7 +385,7 @@ def parse_ds(t, data):
     # menu route only (8.2 walk 2026-12-05 removed the typed line; desmos-menu-functions-only): t-distribution,
     # Cumulative Probability, Inner region, COMPUTE Bounds, "Area is 0.98": the bounds are the
     # (1 -/+ area)/2 quantiles; the card reads the upper one (the lower one with its sign changed)
-    m = re.search('t-distribution .*?degrees of freedom (?:is )?⟦(\d+)⟧ .*?Inner region.*?Area is ⟦(%s)⟧' % NUM, t)
+    m = re.search('t-distribution .*?degrees of freedom (?:is )?⟦(\\d+)⟧ .*?Inner region.*?Area is ⟦(%s)⟧' % NUM, t)
     if m and 'Bounds' in t:
         df, a = m.group(1), m.group(2)
         e = 'tdist(%s).inversecdf((1+%s)/2)' % (df, a)
@@ -335,6 +398,7 @@ def latex(e):
     e = re.sub(r'\b(normaldist|tdist|chisqdist|ztest|ttest)\b', r'\\operatorname{\1}', e)
     e = e.replace('.inversecdf', '.\\operatorname{inversecdf}')
     e = re.sub(r'\bceil\(', r'\\operatorname{ceil}(', e)
+    e = re.sub(r'^sqrt\(([^()]*)\)$', r'\\sqrt{\1}', e)
     e = re.sub(r'\^(\d+)', r'^{\1}', e)
     return e
 
@@ -346,6 +410,8 @@ def parse_jmp(t, data):
         if not f:
             return 'JMP formula not typeable'
         return dict(jsl=f, cmd=[f])
+    if 'ConfidenceIntervalsForProportion' in t:
+        return jmp_stated(t, data)
     if 'DistributionCalculator' in t and 'Leave Distribution on Normal' in t:
         # 8.1 critical z since 2026-12-15: Normal, Mean is 0 and Std. Dev. is 1, Left tail probability p
         ms = re.search('Mean is ⟦(%s)⟧ and Std\\. Dev\\. is ⟦(%s)⟧' % (NUM, NUM), t)
@@ -356,7 +422,7 @@ def parse_jmp(t, data):
         return dict(jsl=f, cmd=[f])
     if 'DistributionCalculator' in t:
         # "Set Distribution to t and DF to 9" or, since 2026-11-21, "Distribution is t and DF is 9"
-        dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and (?:enter the value: )?DF (?:to|is) ⟦(\d+)⟧', t)
+        dist = re.search(r'(?:Set Distribution to|Distribution is) (t|Chi Square) and (?:enter the value: |make sure )?DF (?:to|is) ⟦(\d+)⟧', t)
         # "... Central probability and type 0.98 in Probability" or, since the 8.2 walk (2026-12-05),
         # "choose Central probability ; Probability is 0.98"
         p = re.search('Central probability (?:and type ⟦(%s)⟧ in Probability|; (?:enter the value: )?Probability is ⟦(%s)⟧)' % (NUM, NUM), t)
@@ -365,8 +431,9 @@ def parse_jmp(t, data):
         pv = p.group(1) or p.group(2)
         out = dict(calc=dist.group(1), df=dist.group(2), p=pv, cmd=['%s DF %s central %s' % (dist.group(1), dist.group(2), pv)])
         if dist.group(1) == 'Chi Square':
-            k = re.search('Divide ⟦\\(\\d+-1\\)\\([^⟧]*\\)=(%s)⟧' % NUM, t)
-            v = re.search('⟦low=(%s)⟧ , ⟦high=(%s)⟧' % (NUM, NUM), t)
+            k = re.search('Divide ⟦\\(\\d+-1\\)\\([^⟧]*\\)(?:\\^\\{2\\})?=(%s)⟧' % NUM, t)
+            v = (re.search('⟦low=(%s)⟧ , ⟦high=(%s)⟧' % (NUM, NUM), t)
+                 or re.search('low = ⟦(%s)⟧ , high = ⟦(%s)⟧' % (NUM, NUM), t))
             if not k or not v:
                 return 'JMP chi-square card: (n-1)s^2 or the read values not found'
             out.update(K=k.group(1), parts_card=[v.group(1), v.group(2)])
@@ -620,13 +687,18 @@ def make_jobs(files):
 def write_r(jobs):
     with open(os.path.join(OUT, 'ci_r.R'), 'w', encoding='utf-8') as fh:
         fh.write('options(digits = 7)\n')
+        fh.write('if (nzchar(Sys.getenv("TOOL_CHECK_RLIB"))) .libPaths(c(Sys.getenv("TOOL_CHECK_RLIB"), .libPaths()))\n')
         for k, j in enumerate(x for x in jobs if x['tool'] == 'r'):
             for pi, c in enumerate(j['cmds']):
                 if '<-' in c:
-                    fh.write('%s\n' % c)
+                    fh.write('try(%s)\n' % c if 'BSDA::' in c else '%s\n' % c)
                     continue
-                fh.write('local({x <- %s; cat("P%d_%d", paste(format(as.numeric(x), digits = 15), collapse = ";"), "|", '
-                         'sub("^\\\\[1\\\\] *", "", capture.output(print(x))[1]), "\\n")})\n' % (c, k, pi))
+                if 'nsize(' in c:       # nsize prints a sentence ending in the sample size and returns nothing
+                    fh.write('try(local({o <- capture.output(%s); n <- tail(regmatches(paste(o, collapse = " "), gregexpr("[0-9]+(?![0-9.]*[0-9])", paste(o, collapse = " "), perl = TRUE))[[1]], 1); '
+                             'cat("P%d_%d", n, "|", n, "\\n"); cat("# ", o, "\\n")}))\n' % (c, k, pi))
+                    continue
+                fh.write('try(local({x <- %s; cat("P%d_%d", paste(format(as.numeric(x), digits = 15), collapse = ";"), "|", '
+                         'sub("^\\\\[1\\\\] *", "", capture.output(print(x))[1]), "\\n")}))\n' % (c, k, pi))
 
 
 # ---- Desmos ----------------------------------------------------------------------------------------------------
@@ -726,7 +798,7 @@ def run_excel():
             ws.Cells.Clear()
             ws.Columns.ColumnWidth = ws.StandardWidth
             for r, v in enumerate(j.get('data') or []):
-                ws.Cells(r + 1, 1).Value = float(v)
+                (ws.Cells(r + 2, 2) if j.get('data_at') == 'B2' else ws.Cells(r + 1, 1)).Value = float(v)
             for c, v in j['cells'].items():
                 ws.Range(c).Formula = v
             fulls, showns = [], []
@@ -807,6 +879,15 @@ def run_spss():
         txt = open(outf, encoding='utf-8', errors='replace').read()
         xml = open(outx, encoding='utf-8', errors='replace').read()
         res.append(dict(j, oms=txt[-3000:], oxml=xml[-20000:]))
+    for j in jobs:          # 8.4 minimum n: Power Analysis > One-Sample Binomial Test, Precision, Wald
+        if 'power1' not in j:
+            continue
+        pw, p, p0, al, h = j['power1']
+        outf = os.path.join(tempfile.gettempdir(), 'ci_spss_pow_%d.txt' % os.getpid())
+        spss.Submit(['OMS /SELECT ALL /DESTINATION FORMAT=TEXT OUTFILE="%s" /TAG="t".' % outf,
+                     'POWER PROPORTIONS ONESAMPLE /PARAMETERS TEST=NONDIRECTIONAL POWER=%s NULL=%s ALTERNATIVE=%s '
+                     'SIGNIFICANCE=%s /PRECISION HALFWIDTH=%s CITYPES=WALD.' % (pw, p0, p, al, h), 'OMSEND TAG="t".'])
+        res.append(dict(j, oms=open(outf, encoding='utf-8', errors='replace').read()))
     json.dump(res, open(os.path.join(OUT, 'ci_spss.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
     print('spss', len(res), 'jobs; new computed variable format', fmt)
 
@@ -893,6 +974,10 @@ def compare():
                     out.append(row_out(r, 'sp', [str(D(m.group(1))) for m in cells], sh,
                                        note='One-Sample Proportions, Wald row: printed %s, full value from OMS OXML'
                                             % ' / '.join(m.group(2) for m in cells)))
+            elif 'power1' in r:     # Sample Size Based on Confidence Interval, the Wald row's N
+                m = re.search(r'Sample Size Based on Confidence Interval.*?Wald\s+([\d,]+)', r['oms'], re.S)
+                out.append(row_out(r, 'sp', [m.group(1).replace(',', '')], None, note='Power Analysis, Precision, Wald row N') if m
+                           else dict(base(r, 'sp'), status='ERROR: Wald row N not found'))
             elif 'explore' in r:
                 sh, fu = r['showns'], r.get('fulls') or [None, None]
                 if None in sh or None in fu:
@@ -907,7 +992,7 @@ def compare():
                 dec = int(re.search(r'\.(\d+)', fmt).group(1)) if re.search(r'\.(\d+)', fmt) else 2
                 if r.get('op') == 'CEIL':
                     # with the Decimals step the student widens n to the card's places
-                    shown_n = str(qz(f[-1], places(r['shown_card']) if r.get('widen') else dec))
+                    shown_n = str(qz(f[-1], (r.get('dec') or places(r['shown_card'])) if r.get('widen') else dec))
                     st_mid = DC.judge(r['shown_card'], str(f[-1]), shown_n)
                     rr = row_out(r, 'sp', [str(ceil_(f[-1]))], [str(ceil_(f[-1]))],
                                  note='Data View shows n as %s (%s); card says %s: %s' % (
@@ -919,7 +1004,7 @@ def compare():
                         rr['status'] = 'narrow'
                     out.append(rr)
                 else:
-                    sh = [None] * len(f) if r.get('widen') else [str(qz(x, dec)) for x in f]
+                    sh = [None] * len(f) if r.get('widen') and not r.get('dec') else [str(qz(x, r.get('dec') or dec)) for x in f]
                     out.append(row_out(r, 'sp', [str(x) for x in f], sh,
                                        note='card has the Decimals step' if r.get('widen') else 'shown at %s' % fmt))
             done.add(('sp', r['q'], r['part'], r['block'], r['v']))
@@ -965,7 +1050,7 @@ def compare():
             vals = [str(D(x)) for x in g]
             r = row_out(j, 'ds', vals, None, note='desmos.com Calc.HelperExpression')
             if j.get('parts_card'):
-                ps = [DC.judge(c, f, None) for c, f in zip(j['parts_card'], vals[:2])]
+                ps = [DC.judge(c, f, None) for c, f in zip(j['parts_card'], vals)]
                 if 'WRONG' in ps:
                     r['status'] = 'WRONG (critical values)'
                 r['parts'] = list(zip(j['parts_card'], vals[:2], ps))
