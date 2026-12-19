@@ -1071,13 +1071,17 @@ def check_choice(q, row, unit, spec, lab):
     # ---------------- 8.4 ----------------
     if t == 'ch8_prop_point_conf':
         rules = [(r'confidence should refer to the interval', True), (r'inaccurate to apply a level of confidence to a point estimate', True),
-                 (r'impossible to achieve', F), (r'large enough percentage of the total', F)]
+                 (r'impossible to achieve', F), (r'large enough percentage of the total', F),
+                 # 8.4 walk 2026-12-18: the level of confidence is never the sample proportion
+                 (r'^The level of confidence should be [\d.]+ ?%, the same as the sample proportion', F)]
         return _judge(ch, _rules(rules), 'confidence belongs to an interval')
     if t == 'ch8_prop_majority':
         lo, hi = v('lo'), v('hi')
         st = stem(q, row)
-        mp = re.search(r'(\w+ \w)\. cites the sample proportion', st)
-        mc_ = re.search(r'(\w+ \w)\. says it.s too close to call', st)
+        # first names only and 'does not settle the question' since the 8.4 walk of 2026-12-18
+        mp = re.search(r'(\w+ \w)\. cites the sample proportion', st) or re.search(r'(\w+) cites the sample proportion', st)
+        mc_ = (re.search(r'(\w+ \w)\. says it.s too close to call', st)
+               or re.search(r'(\w+) says the poll does not settle the question', st))
         if not (mp and mc_):
             return [('ERROR', 'cannot-read-scenario', 'the calculator could not read who says what.', st[:300])]
         proof, close = mp.group(1), mc_.group(1)
@@ -1086,15 +1090,20 @@ def check_choice(q, row, unit, spec, lab):
         # 8.4.CQ2 wording of 2026-11-21: names keep their period; 'we cannot conclude that there is'
         rules = [(r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we (?:can.t say for certain|cannot conclude that) there is (no )?a? ?majority',
                   lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)),
-                 (r'^(\w+ \w)\.? is correct; since p \^ = ([\d.]+) ?%, it proves', F),
+                 (r'^(\w+(?: \w)?)\.? is correct; since p \^ = ([\d.]+) ?%, it proves', F),
+                 (r'^(\w+) is correct; the interval contains values (above|below) 50 ?%, so we cannot conclude most (oppose|favor) it',
+                  lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)
+                  and (m.group(2) == 'above') == (m.group(3) == 'oppose')),
+                 (r'^(\w+) is correct; a poll can never show a majority', F),
                  (r'^(\w+ \w)\.? is correct; since the interval contains values (above|below) 50 ?%, we cannot conclude that most adults (oppose|favor) the policy',
                   lambda m: m.group(1) == close and spans and (m.group(2) == 'above') == (p < 50)
                   and (m.group(2) == 'above') == (m.group(3) == 'oppose')),
                  (r'^Neither is correct', F), (r'^It(?:.s| is) impossible to determine', F), (r'^Neither claim can be evaluated', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s); %s = proof, %s = too close' % (lo, hi, proof, close))
     if t == 'ch8_n_prop':
-        if part == 1:
-            rules = [(r'^It gives the largest sample size', True), (r'^It is the most likely value', F), (r'as small as possible', F)]
+        if any(re.search(r'^It gives the largest sample size', c) for c, _ in ch):
+            rules = [(r'^It gives the largest sample size', True), (r'^It is the most likely value', F), (r'as small as possible', F),
+                     (r'^It is halfway between 0 and 1, so it gives an average sample size', F)]
             return _judge(ch, _rules(rules), 'p(1 - p) is largest at 0.5')
         p2 = v('p2')
         cl, E = level(v('cl')), _decimal_E(v('E'))
@@ -1108,7 +1117,7 @@ def check_choice(q, row, unit, spec, lab):
         lo = p - E
         if spec.get('mc') == 'tiktok':
             mn = v('minimum')
-            if part == 1:
+            if any(re.search(r'^The interval for ', c) for c, _ in ch):   # Part 1 since the swap of 2026-12-18
                 rules = [(r'^The interval for adults ages 18 to 29, because it describes her customers', True),
                          (r'^The interval for all adults', F), (r'because a wider interval is more precise', F)]
             else:
@@ -1117,7 +1126,11 @@ def check_choice(q, row, unit, spec, lab):
                          (r'^No; only about a quarter of all adults', F),
                          (r'^Yes; the upper endpoint of the interval for her customers is above her minimum', F),
                          (r'^No; the interval includes values below one half', F if lo >= mn else None),
-                         (r'^Yes; the point estimate for her customers is above her minimum', F)]
+                         (r'^Yes; the point estimate for her customers is above her minimum', F),
+                         # 8.4 walk 2026-12-18: wrong only while the reason is false
+                         (r'^Yes; the interval for all adults is at or above her minimum',
+                          F if D(str(spec['p_other'])) - D(str(spec['E_other']).lstrip('=')) < mn else None),
+                         (r'^No; the point estimate for her customers is below her minimum', F if p >= mn else None)]
             return _judge(ch, _rules(rules), 'interval (%s, %s) vs minimum %s%%' % (lo, p + E, mn))
         if spec.get('mc') == 'teens':
             st = stem(q, row)
@@ -1128,7 +1141,16 @@ def check_choice(q, row, unit, spec, lab):
             overlap = abs(sc - ig) < 2 * E
             if part == 1:
                 rules = [(r'^No; the intervals overlap almost completely', overlap), (r'^Yes; \d+ % is greater than', F),
-                         (r'^Yes; both endpoints of the Snapchat interval are higher', F)]
+                         (r'^Yes; both endpoints of the Snapchat interval are higher', F),
+                         (r'^No; the estimate for Snapchat is lower than the estimate for Instagram', F if sc > ig else None)]
+            elif re.search(r'at least (\d+) ?% of its eighth graders', st):   # Part 3 since 2026-12-18
+                T = D(re.search(r'at least (\d+) ?% of its eighth graders', st).group(1))
+                rules = [(r'^No; the interval for YouTube includes values below (\d+) ?%', lambda m: D(m.group(1)) == T and yt - E < T),
+                         (r'^Yes; the entire interval for YouTube is at or above (\d+) ?%', lambda m: D(m.group(1)) == T and yt - E >= T),
+                         (r'^Yes; the point estimate of \d+ ?% ', F), (r'^Yes; the upper endpoint of the interval for YouTube', F),
+                         (r'^No; a margin of error of [\d.]+ points is too large for any decision', F),
+                         (r'^No; the interval for YouTube is [\d.]+ points wide, too wide to decide', F),
+                         (r'^No; the Snapchat and Instagram intervals overlap, so no platform can be chosen', F)]
             else:
                 rules = [(r'^YouTube; its entire interval is well above one half', yt - E > 50),
                          (r'^Snapchat; it(?: has the higher estimate|s estimate is higher than the estimate for Instagram)', F),
@@ -1143,7 +1165,7 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^\(1 (\d+)\)$', F), (r'^(\d+)$', lambda m: D(m.group(1)) == k * k)]
         else:
             rules = [(r'^The margin of error depends on the square root of n', True), (r'^The critical value grows', F),
-                     (r'^A larger sample always changes', F)]
+                     (r'^A larger sample always changes', F), (r'^The margin of error depends on the square of n', F)]
         return _judge(ch, _rules(rules), 'E scaled by 1/%s' % k)
     if t == 'ch8_prop_conditions':
         n, x = v('n'), v('x')
@@ -1155,9 +1177,15 @@ def check_choice(q, row, unit, spec, lab):
             rules = [(r'^The sample has too few successes', succ < 10), (r'^The sample has too few failures', fail < 10),
                      (r'^The sample has enough successes and enough failures', met),
                      (r'^The sample size is large, so the conditions are met', F),
-                     (r'^The sample is a simple random sample, so the conditions are met', F)]
+                     (r'^The sample is a simple random sample, so the conditions are met', F),
+                     # BEG4 Exercise 28's 'why check the conditions' question (8.4 walk 2026-12-18)
+                     (r'^They make the sampling distribution of p \^ approximately normal', True),
+                     (r'^They make sure the sample is a simple random sample', F),
+                     (r'^They make sure the sample proportion equals the population proportion', F),
+                     (r'^They make the margin of error as small as possible', F)]
         else:
-            rules = [(r'^Collect a larger sample', not met), (r'^Construct the confidence interval for the population proportion', met),
+            rules = [(r'^Collect a larger sample', not met), (r'^Construct the interval only after collecting a larger sample', not met),
+                     (r'^Construct the interval from the current sample', met), (r'^Construct the confidence interval for the population proportion', met),
                      (r'^Construct the interval anyway', F), (r'Student.s t-distribution', F)]
         return _judge(ch, _rules(rules), '%s successes, %s failures' % (succ, fail))
 
