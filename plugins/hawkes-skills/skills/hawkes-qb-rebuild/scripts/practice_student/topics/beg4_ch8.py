@@ -1221,12 +1221,12 @@ def check_choice(q, row, unit, spec, lab):
 
         def stated(m):
             return D(m.group(1)) == count and m.group(2).lower() == when and D(m.group(3)) == df
-        rules = [(r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance estimate uses n.1 degrees of freedom', stated),
+        rules = [(r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance estimate uses n\s*.\s*1 degrees of freedom', stated),
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance estimate uses (\d+) observations, and the degrees of freedom are one fewer',
                   lambda m: stated(m) and D(m.group(4)) == df + 1),
                  (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the variance uses (\d+) observations and has one fewer degree of freedom',
                   lambda m: stated(m) and D(m.group(4)) == df + 1),
-                 (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the estimate of the variance uses n.1 degrees of freedom', stated),
+                 (r'^There were (\d+) \w+ (after|before) the exclusion, and df = (\d+) because the estimate of the variance uses n\s*.\s*1 degrees of freedom', stated),
                  (r'the same number of degrees of freedom as the number of observations', F),
                  (r'two degrees of freedom are lost', F), (r'depend on the number of days', F),
                  (r'the degrees of freedom count the (?:\d+ )?days measured', F)]
