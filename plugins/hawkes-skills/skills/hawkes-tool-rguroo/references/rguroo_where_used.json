@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -495,8 +495,19 @@
     "2.3.4",
     "2.3.5",
     "2.3.8",
+    "3.1.1",
     "3.1.3a",
     "3.1.3b",
+    "3.1.5a",
+    "3.1.5b",
+    "3.1.6",
+    "3.1.7",
+    "3.1.8a",
+    "3.1.8b",
+    "3.2.2",
+    "3.2.3",
+    "3.3.1",
+    "3.3.2",
     "5.1.3",
     "5.1.4",
     "8.3.4",
@@ -524,6 +535,8 @@
     "Chi-Square Test for a Variance / Standard Deviation",
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance",
+    "Descriptive Statistics: One Variable",
+    "Grouped Data",
     "One-Proportion z-Test",
     "Random Samples",
     "Two-Proportion z-Test",
@@ -533,6 +546,7 @@
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)",
     "Two-Sample z-Test (means)",
+    "Weighted Mean",
     "t-Interval (mean, sigma unknown)",
     "t-Test (mean, sigma unknown)",
     "z-Test (mean, sigma known)"
@@ -557,8 +571,19 @@
     "2.3.4": "not walked",
     "2.3.5": "not walked",
     "2.3.8": "not walked",
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
+    "3.1.1": "walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked",
+    "3.2.2": "not walked",
+    "3.2.3": "not walked",
+    "3.3.1": "not walked",
+    "3.3.2": "not walked",
     "5.1.3": "walked",
     "5.1.4": "walked",
     "8.3.4": "walked",
@@ -751,7 +776,7 @@
     "Dot Plot"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/plots-for-numerical-data.html#dotplot"
@@ -845,13 +870,11 @@
    ],
    "ff": [
     "ANOVA (One-Way)",
-    "Descriptive Statistics: One Variable",
     "Two-Proportion z-Test",
     "Two-Sample F-Test (variances)",
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)",
-    "Two-Sample z-Test (means)",
-    "Weighted Mean"
+    "Two-Sample z-Test (means)"
    ],
    "ot_walk": {
     "10.6.1": "not walked",
@@ -1236,14 +1259,14 @@
     "Weighted Mean"
    ],
    "ot_walk": {
-    "3.1.1": "not walked",
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
+    "3.1.1": "walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
     "3.2.2": "not walked",
     "3.2.3": "not walked",
     "3.3.1": "not walked",
@@ -1962,24 +1985,6 @@
    ],
    "tool_docs_keys": [
     "rguroo_subset"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
-  "Summary Statistic": {
-   "kind": "data",
-   "generic": false,
-   "ot": [],
-   "qb": [],
-   "ff": [
-    "Descriptive Statistics: One Variable"
-   ],
-   "ot_walk": {},
-   "rguroo_help": [
-    "http://files.rguroo.com/guides/summaries-of-numerical-variables.html#summaryStat"
-   ],
-   "tool_docs_keys": [
-    "rguroo_summary_stat"
    ],
    "wanted_keys": [],
    "tpl": []

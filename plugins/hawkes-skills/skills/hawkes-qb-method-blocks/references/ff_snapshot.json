@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "9bded0aa596f410cfa87dfb3e6448d160f8611dfbfa1255af97c4e1a69439121",
+ "sha256": "eca08d2efe55d653ba3b68f566a96df0e42d7c08e40ec8857aa0957715f03c80",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -1353,7 +1353,7 @@
     "r": "stripchart(x, method=\"stack\", pch=16)"
    },
    "sc": {
-    "mt": "Graph > Dotplot",
+    "mt": "Graph > Graph Builder: Individual Value Plot",
     "rg": "Plots > Create Plot > Dotplot"
    },
    "link": {
@@ -1494,7 +1494,7 @@
       "cap": "Desmos list L"
      },
      {
-      "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">dotplot(L)</span><span class=\"sr-only\">dotplot open parenthesis L close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">dotplot(L)</span><span class=\"sr-only\">dotplot open parenthesis L close parenthesis</span></kbd>, and click the <b>Zoom Fit</b> magnifying glass beside it.</p>",
       "img": "img/desmos/dotplot_s2_plot.png",
       "alt": "Desmos with dotplot(L) in line 2, labelled data set, bin width = 1. The graph shows one dot at each of 42, 77, 78, 79, 82 and 84, and two dots stacked at 80.",
       "cap": "Desmos dot plot"
@@ -1510,11 +1510,11 @@
      {
       "t": "<p class=\"sact\">Put the data in a vector, such as <kbd class=\"kbd\"><span aria-hidden=\"true\">score &lt;- c(&hellip;)</span><span class=\"sr-only\">score gets c of the values</span></kbd>, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow.</p>",
       "img": "img/r/dot_plot_out.png",
-      "alt": "R console: after score is entered with c(32,21,24,19,61,18,28,35,39,17), stripchart(score, method=\"stack\", pch=16, xlab=\"Score\") is run; it draws the plot in the Plots pane and prints no value in the console.",
+      "alt": "RStudio console. The command score gets c, open parenthesis, 32, comma, 21, comma, 24, comma, 19, comma, 61, comma, 18, comma, 28, comma, 35, comma, 39, comma, 17, close parenthesis stores the data. The command stripchart, open parenthesis, score, comma, method equals quote stack quote, comma, pch equals 16, comma, xlab equals quote Score quote, close parenthesis draws the plot in the Plots pane and prints no value in the console.",
       "cap": "R console with stripchart"
      },
      {
-      "t": "<p class=\"sact\">Draw the dot plot with <kbd class=\"kbd\"><span aria-hidden=\"true\">stripchart(score, method=&quot;stack&quot;, pch=16, xlab=&quot;Score&quot;)</span><span class=\"sr-only\">stripchart open parenthesis score comma method equals quote stack quote comma pch equals 16 comma xlab equals quote Score quote close parenthesis</span></kbd>.</p><p class=\"stail\"><kbd class=\"kbd\"><span aria-hidden=\"true\">method=&quot;stack&quot;</span><span class=\"sr-only\">method equals quote stack quote&nbsp;</span></kbd> stacks repeated values on top of each other, and <kbd class=\"kbd\"><span aria-hidden=\"true\">pch=16</span><span class=\"sr-only\">pch equals 16&nbsp;</span></kbd> uses solid dots.</p>",
+      "t": "<p class=\"sact\">Draw the dot plot with <kbd class=\"kbd\"><span aria-hidden=\"true\">stripchart(score, method=&quot;stack&quot;, pch=16, xlab=&quot;Score&quot;)</span><span class=\"sr-only\">stripchart open parenthesis score comma method equals quote stack quote comma pch equals 16 comma xlab equals quote Score quote close parenthesis</span></kbd>.</p><p class=\"stail\"><kbd class=\"kbd\"><span aria-hidden=\"true\">method=&quot;stack&quot;</span><span class=\"sr-only\">method equals quote stack quote&nbsp;</span></kbd> stacks repeated values on top of each other, and <kbd class=\"kbd\"><span aria-hidden=\"true\">pch=16</span><span class=\"sr-only\">pch equals 16&nbsp;</span></kbd> uses solid dots. If repeated values overlap, add <kbd class=\"kbd\"><span aria-hidden=\"true\">offset = 1</span><span class=\"sr-only\">offset equals 1&nbsp;</span></kbd> to separate them.</p>",
       "img": "img/r/dot_plot_plot.png",
       "alt": "R plot pane: a one-row dot plot of Score, with the horizontal axis labeled Score and marked from 20 to 60. Ten solid dots sit on a single line, nine of them clustered between about 17 and 39 with the tightest grouping just below 20, and one far-right outlier at about 61.",
       "cap": "R dot plot"
@@ -1565,7 +1565,7 @@
        "cap": "Minitab Options panel, text annotations"
       },
       {
-       "t": "<p class=\"sact\">Open <b>Text Annotations</b> for the axis labels, then <b>Lines</b> and enter the values you want marked in <b>Reference lines at Y-values</b>.</p><p class=\"stail\"><em>Data Representations</em> is a sibling section, not a parent &mdash; it holds the jitter setting.</p>",
+       "t": "<p class=\"sact\">In <b>Text Annotations</b> (already open), replace the text in <b>Y-axis label</b> with your label. Then open <b>Lines</b>, enter the values you want marked in <b>Reference lines at Y-values</b> and press <kbd class=\"kbd\">Enter</kbd>.</p><p class=\"stail\"><em>Data Representations</em> is a sibling section, not a parent &mdash; it holds the jitter setting.</p>",
        "img": "img/minitab/dotplot_s8_panel.png",
        "alt": "Minitab Options panel with Orientation, Scales and Lines open; Reference lines at Y-values reads 75.25 79.5 80.",
        "cap": "Minitab Options panel, orientation and lines"
@@ -1573,7 +1573,7 @@
       {
        "t": "<p class=\"sact\">Close the panel.</p><p class=\"stail\">The finished plot.</p>",
        "img": "img/minitab/dotplot_s9_graph.png",
-       "alt": "Minitab dot plot of Age at Retirement from 40 to 90. Most points cluster between 77 and 84, with one point far to the left at about 42. Dashed reference lines mark 75.25 and 79.80.",
+       "alt": "Minitab dot plot of Age at Retirement from 40 to 90. Most points cluster between 77 and 84, with one point far to the left at about 42. Dashed reference lines mark 75.25, 79.5 and 80; the labels of the last two overlap.",
        "cap": "Minitab dot plot"
       }
      ]
@@ -1590,7 +1590,7 @@
       "cap": "Rguroo Dotplot dialog"
      },
      {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye) to see the result.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>) to see the result.</p>",
       "img": "img/www2/Statistics/img/technology/Rguroo/Graphs/DotplotExample_Output2.png",
       "alt": "Rguroo dot plot titled Age Distribution of Titanic Passengers, with ages from 0 to about 70 and most passengers between about 18 and 40.",
       "cap": "Rguroo dot plot"
@@ -1600,7 +1600,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click the <b>Details</b> tab, open <b>Superimpose Text, Line and Curve</b>, and choose the <b>Line</b> sub-tab.</p>",
+      "t": "<p class=\"sact\">Click <b>Details</b>. In the <b>Graph Settings</b> window open <b>Superimpose Text, Line and Curve</b> and choose the <b>Line</b> tab.</p>",
       "img": null
      },
      {
@@ -1616,15 +1616,15 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">To label the lines, use the <b>Text</b> sub-tab beside it: each row needs <b>Text</b>, <b>X</b> and <b>Y</b>.</p>",
+      "t": "<p class=\"sact\">To label the lines, choose the <b>Text</b> tab and click <b>Add Text</b>. Type the label in the box below the table, then fill in <b>X</b> and <b>Y</b> in the row.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Keep Y inside the plot area, and stagger it when two labels sit close together.</p>",
+      "t": "<p class=\"sact\">Keep Y inside the plot area (0.9 for a plot whose tallest stack is 2), and stagger it when two labels sit close together.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye) again to redraw.</p>",
+      "t": "<p class=\"sact\">Close the <b>Graph Settings</b> window (the <span aria-hidden=\"true\">&times;</span><span class=\"sr-only\">X</span>), then click <kbd class=\"kbd\">Preview</kbd> (the eye) to redraw.</p>",
       "img": null
      }
     ],
@@ -1663,9 +1663,9 @@
      },
      {
       "t": "<p class=\"sact\">Go to <b>Graphs <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Scatter/Dot</b>.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Dot_5.jpg",
-      "alt": "SPSS Graphs menu open at Legacy Dialogs, with Scatter/Dot highlighted in the submenu.",
-      "cap": "SPSS Graphs menu, Legacy Dialogs"
+      "img": "img/spss/graphs_menu.png",
+      "alt": "SPSS Graphs menu open, with Scatter/Dot near the bottom of the list, above Histogram.",
+      "cap": "SPSS Graphs menu"
      },
      {
       "t": "<p class=\"sact\">Choose the <b>Simple Dot</b> option, then click <b>Define</b>.</p>",
@@ -1674,7 +1674,7 @@
       "cap": "SPSS Scatter/Dot dialog"
      },
      {
-      "t": "<p class=\"sact\">Add your variable to the <b>X Axis Variable</b> box, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p class=\"sact\">Add your variable to the <b>X-Axis Variable</b> box, and click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": "img/www2/Statistics/img/technology/SPSS/Dot_7-8.jpg",
       "alt": "SPSS Define Simple Dot Plot dialog with ACT_Scores as the X-Axis Variable.",
       "cap": "SPSS Define Simple Dot Plot dialog"
@@ -1694,11 +1694,11 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">If a message asks you to set the measurement level, click <em>OK</em> &mdash; the variable is already Scale.</p>",
+      "t": "<p class=\"sact\">If a notice about measurement level opens, click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">On the <b>Gallery</b> tab choose <b>Scatter/Dot</b>, then drag <b>Simple Dot Plot</b> onto the canvas.</p>",
+      "t": "<p class=\"sact\">On the <b>Gallery</b> tab, choose <b>Scatter/Dot</b>, then double-click <b>Simple Dot Plot</b> to put it on the canvas.</p>",
       "img": null
      },
      {
@@ -1706,7 +1706,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\"><b><span aria-hidden=\"true\">&mdash;&mdash;</span> Optional: mark the mean, median or mode <span aria-hidden=\"true\">&mdash;&mdash;</span></b></p>",
+      "t": "<p class=\"sact\"><b><span aria-hidden=\"true\">&mdash;&mdash;</span> Optional: mark the mean, median or mode (Method 2 chart only) <span aria-hidden=\"true\">&mdash;&mdash;</span></b></p><p class=\"stail\">Draw the plot with Method 2. On the Method 1 chart the labels appear but the lines do not.</p>",
       "img": null
      },
      {
@@ -1718,11 +1718,15 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Type the value in the position box, tick <b>Attach label to line</b>, and click <kbd class=\"kbd\">Apply</kbd>.</p><p class=\"stail\">Repeat for each value you want marked.</p>",
+      "t": "<p class=\"sact\">Replace the value in <b>Position</b> with your value, tick <b>Attach label to line</b>, and click <kbd class=\"kbd\">Apply</kbd>. Repeat steps 19 and 20 for each value you want marked.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">This is the <em>X Axis Reference Line</em> item, not <em>Reference Line from Equation</em>, which needs two scale axes.</p>",
+      "t": "<p class=\"sact\"><b><span aria-hidden=\"true\">&mdash;&mdash;</span> Optional: one stack for each value <span aria-hidden=\"true\">&mdash;&mdash;</span></b></p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the <b>Chart Editor</b>, double-click a dot, click the <b>Binning</b> tab, choose <b>Custom</b>, set <b>Interval width</b> to the spacing of your data (1 for whole numbers), and click <kbd class=\"kbd\">Apply</kbd>.</p>",
       "img": null
      }
     ],
@@ -1740,9 +1744,13 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">From the <b>Jitter</b> dropdown choose <b>Positive Grid</b>.</p>",
+      "t": "<p class=\"sact\">Set <b>Jitter</b> to <b>Grid</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Set <b>Jitter Side</b> to <b>Positive</b>.</p>",
       "img": "img/www2/Statistics/img/technology/jmp-dot-plot-step3.png",
-      "alt": "JMP Graph Builder with Number of credits on the horizontal axis, the Points element, and the Jitter list open with Positive Grid highlighted.",
+      "alt": "JMP Graph Builder with Number of credits on the horizontal axis, Jitter set to Grid and Jitter Side set to Positive.",
       "cap": "JMP Graph Builder, Jitter"
      },
      {
@@ -3248,7 +3256,7 @@
    },
    "sc": {
     "mt": "Stat > Basic Statistics > Display Descriptive Statistics",
-    "rg": "Analytics > Analysis > Numerical Summaries > Univariate: move the variable to Selected; check Mean, Median, Mode, Q1, Q3, Std. Deviation",
+    "rg": "Analytics > Analysis > Numerical Summaries > Univariate: move the variable to Selected; tick Mean, Median, Mode, Q1, Q3, Sample Std. Dev.",
     "xl": "Method 1 (functions): =AVERAGE / =MEDIAN / =MODE.MULT / =VAR.S / =STDEV.S (sample) or =VAR.P / =STDEV.P (population) / =QUARTILE.EXC(range,1..3) · Method 2 (Data Analysis > Descriptive Statistics): whole summary table, but SAMPLE SD and variance only and NO quartiles",
     "sp": "Descriptives (mean, SD, variance) · Frequencies (median, mode) · Explore > Statistics > Percentiles > Quartiles (25,50,75) for Q1/Q2/Q3 — prints both a Weighted Average and a Tukey's Hinges row"
    },
@@ -3316,7 +3324,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Centre: <kbd class=\"kbd\"><span aria-hidden=\"true\">=AVERAGE(A2:An)</span><span class=\"sr-only\">equals AVERAGE open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=MEDIAN(A2:An)</span><span class=\"sr-only\">equals MEDIAN open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=MODE.SNGL(A2:An)</span><span class=\"sr-only\">equals MODE dot SNGL open parenthesis A2 to An close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Center: <kbd class=\"kbd\"><span aria-hidden=\"true\">=AVERAGE(A2:An)</span><span class=\"sr-only\">equals AVERAGE open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=MEDIAN(A2:An)</span><span class=\"sr-only\">equals MEDIAN open parenthesis A2 to An close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">=MODE.SNGL(A2:An)</span><span class=\"sr-only\">equals MODE dot SNGL open parenthesis A2 to An close parenthesis</span></kbd>.</p>",
       "img": null
      },
      {
@@ -3366,7 +3374,27 @@
       "cap": "Excel Data Analysis dialog"
      },
      {
-      "t": "<p class=\"sact\">Enter the <b>Input Range</b> from <b>A1</b> to the last value, so it includes the heading; tick <b>Labels in first row</b> and <b>Summary statistics</b>; choose <b>Output Range</b>, click the box beside it and type a cell, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p class=\"sact\">Set <b>Input Range</b> from <b>A1</b> to the last value, so it includes the heading.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Labels in first row</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Summary statistics</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose <b>Output Range</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click the box beside it and type an empty cell to the right of the data.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": "img/xl/descriptive_statistics_one_varia_toolpak_dialog.png",
       "alt": "Excel Descriptive Statistics dialog: Input Range $A$1:$A$8, Grouped By Columns, Labels in first row ticked, Output Range $C$1, and Summary statistics ticked.",
       "cap": "Excel Descriptive Statistics dialog"
@@ -3381,6 +3409,10 @@
     "ds": [
      {
       "t": "<p class=\"sact\">Enter data: <b>Add Item <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Table</b>, or type a list <kbd class=\"kbd\"><span aria-hidden=\"true\">L=[...]</span><span class=\"sr-only\">L equals [ ]</span></kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Press <kbd class=\"kbd\">Enter</kbd> to open a new expression line.</p>",
       "img": null
      },
      {
@@ -3412,21 +3444,21 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\"><kbd class=\"kbd\"><span aria-hidden=\"true\">summary(list)</span><span class=\"sr-only\">summary open parenthesis list close parenthesis&nbsp;</span></kbd> returns the minimum, 1st quartile, median, mean, 3rd quartile, and maximum.</p><p class=\"stail\"><b>There is no built-in mode function</b> &mdash; use <kbd class=\"kbd\"><span aria-hidden=\"true\">table(x)</span><span class=\"sr-only\">table open parenthesis x close parenthesis</span></kbd>, whose highest count(s) are the mode(s); equal counts throughout mean no mode.</p>",
+      "t": "<p class=\"sact\"><kbd class=\"kbd\"><span aria-hidden=\"true\">summary(list)</span><span class=\"sr-only\">summary open parenthesis list close parenthesis&nbsp;</span></kbd> returns the minimum, 1st quartile, median, mean, 3rd quartile, and maximum.</p><p class=\"stail\">R provides no function for the mode of a data set: type <kbd class=\"kbd\"><span aria-hidden=\"true\">table(list)</span><span class=\"sr-only\">table open parenthesis list close parenthesis</span></kbd>; the value, or values, with the highest count are the mode. When every value has the same count, there is no mode.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Compute other statistics individually: <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)</span><span class=\"sr-only\">sd open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">var(list)</span><span class=\"sr-only\">var open parenthesis list close parenthesis</span></kbd>, range as <kbd class=\"kbd\"><span aria-hidden=\"true\">max(list)-min(list)</span><span class=\"sr-only\">max open parenthesis list close parenthesis minus min open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">sum(list)</span><span class=\"sr-only\">sum open parenthesis list close parenthesis</span></kbd>, and standard error as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)/sqrt(length(list))</span><span class=\"sr-only\">sd open parenthesis list close parenthesis divided by the square root of open parenthesis length open parenthesis list close parenthesis close parenthesis</span></kbd>.</p>",
+      "t": "<p class=\"sact\">Compute other statistics individually: mean as <kbd class=\"kbd\"><span aria-hidden=\"true\">mean(list)</span><span class=\"sr-only\">mean open parenthesis list close parenthesis</span></kbd>, median as <kbd class=\"kbd\"><span aria-hidden=\"true\">median(list)</span><span class=\"sr-only\">median open parenthesis list close parenthesis</span></kbd>, standard deviation as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)</span><span class=\"sr-only\">sd open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">var(list)</span><span class=\"sr-only\">var open parenthesis list close parenthesis</span></kbd>, range as <kbd class=\"kbd\"><span aria-hidden=\"true\">max(list)-min(list)</span><span class=\"sr-only\">max open parenthesis list close parenthesis minus min open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">sum(list)</span><span class=\"sr-only\">sum open parenthesis list close parenthesis</span></kbd>, and standard error as <kbd class=\"kbd\"><span aria-hidden=\"true\">sd(list)/sqrt(length(list))</span><span class=\"sr-only\">sd open parenthesis list close parenthesis divided by the square root of open parenthesis length open parenthesis list close parenthesis close parenthesis</span></kbd>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\">Or install the <b>mosaic</b> package and use <kbd class=\"kbd\"><span aria-hidden=\"true\">favstats()</span><span class=\"sr-only\">favstats open parenthesis close parenthesis</span></kbd>: <kbd class=\"kbd\"><span aria-hidden=\"true\">install.packages(\"mosaic\")</span><span class=\"sr-only\">install dot packages open parenthesis quote mosaic quote close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">library(\"mosaic\")</span><span class=\"sr-only\">library open parenthesis quote mosaic quote close parenthesis</span></kbd>, then <kbd class=\"kbd\"><span aria-hidden=\"true\">favstats(list)</span><span class=\"sr-only\">favstats open parenthesis list close parenthesis&nbsp;</span></kbd> shows min, Q1, median, Q3, max, mean, sd, and n together.</p>",
       "img": "img/r/descriptive_statistics_one_varia_out.png",
-      "alt": "R console: summary(score) reports minimum 17.00, first quartile 19.50, median 26.00, mean 29.40, third quartile 34.25 and maximum 61.00, and sd(score) returns 13.42634.",
+      "alt": "RStudio console. The command score gets c, open parenthesis, 32, comma, 21, comma, 24, comma, 19, comma, 61, comma, 18, comma, 28, comma, 35, comma, 39, comma, 17, close parenthesis stores the data. The command summary, open parenthesis, score, close parenthesis reports minimum 17.00, first quartile 19.50, median 26.00, mean 29.40, third quartile 34.25 and maximum 61.00. The command sd, open parenthesis, score, close parenthesis returns 13.42634.",
       "cap": "R console with summary"
      },
      {
-      "t": "<p class=\"sact\">Quartiles: <kbd class=\"kbd\"><span aria-hidden=\"true\">quantile(x)</span><span class=\"sr-only\">quantile open parenthesis x close parenthesis&nbsp;</span></kbd> (R's default) or <kbd class=\"kbd\"><span aria-hidden=\"true\">fivenum(x)</span><span class=\"sr-only\">fivenum open parenthesis x close parenthesis&nbsp;</span></kbd> (keeps the median in both halves).</p><p class=\"stail\"><kbd class=\"kbd\"><span aria-hidden=\"true\">IQR(x)</span><span class=\"sr-only\">IQR open parenthesis x close parenthesis&nbsp;</span></kbd> gives the interquartile range.</p>",
+      "t": "<p class=\"sact\">Quartiles: <kbd class=\"kbd\"><span aria-hidden=\"true\">quantile(list)</span><span class=\"sr-only\">quantile open parenthesis list close parenthesis&nbsp;</span></kbd> (R's default) or <kbd class=\"kbd\"><span aria-hidden=\"true\">fivenum(list)</span><span class=\"sr-only\">fivenum open parenthesis list close parenthesis&nbsp;</span></kbd> (keeps the median in both halves).</p><p class=\"stail\"><kbd class=\"kbd\"><span aria-hidden=\"true\">IQR(list)</span><span class=\"sr-only\">IQR open parenthesis list close parenthesis&nbsp;</span></kbd> gives the interquartile range.</p>",
       "img": null
      }
     ],
@@ -3481,13 +3513,13 @@
        "cap": "Minitab Display Descriptive Statistics dialog"
       },
       {
-       "t": "<p class=\"sact\">Clear the defaults and tick the statistics you want.</p>",
+       "t": "<p class=\"sact\">Under <b>Check statistics</b>, choose <b>None</b> to clear every box. Then tick the statistics you want.</p>",
        "img": "img/minitab/descriptives_s4_stashed.png",
        "alt": "Minitab Display Descriptive Statistics: Statistics dialog with Mean, Standard deviation, Variance, First quartile, Median, Third quartile and Mode checked.",
        "cap": "Minitab Statistics dialog"
       },
       {
-       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read The results table gives every statistic you ticked.</p><p class=\"sact\">To show more decimal places, point to the output table, click the arrow that appears at its top-right, choose <b>Table Options</b> (with the keyboard, Tab to the table, not into its cells, and press <kbd class=\"kbd\"><span aria-hidden=\"true\">Shift+F10</span><span class=\"sr-only\">Shift plus F10&nbsp;</span></kbd>), and under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>, then click <kbd class=\"kbd\">OK</kbd> in the <b>Display Descriptive Statistics</b> dialog. The <b>Statistics</b> table gives every statistic you ticked. <b>Mode</b> lists up to four tied values; an asterisk means that no value repeats.</p><p class=\"sact\">To show more decimal places, point to the output table, click the arrow that appears at its top-right, choose <b>Table Options</b> (with the keyboard, Tab to the table, not into its cells, and press <kbd class=\"kbd\"><span aria-hidden=\"true\">Shift+F10</span><span class=\"sr-only\">Shift plus F10&nbsp;</span></kbd>), and under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/descriptives_s5_output.png",
        "alt": "Minitab output pane, Descriptive Statistics for C1: mean 5.98571, standard deviation 1.21577, variance 1.47810, Q1 4.8, median 5.9, Q3 6.5, mode 4.8 and 6.5, and N for Mode 2.",
        "cap": "Minitab Descriptive Statistics output"
@@ -3496,31 +3528,63 @@
     },
     "rg": [
      {
-      "t": "<p class=\"sact\">Import the data (<b>Data <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Data Import</b>), then open <b>Analytics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b> and choose the <b>Dataset</b>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data</b> toolbox open <b>Data Import <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Create New Dataset</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Move the variable from the Variable List to <b>Selected</b>.</p>",
+      "t": "<p class=\"sact\">Replace <b>No. of Rows</b> with the number of values.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">To summarize several variables at once, move them all &mdash; the report prints one row each.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Create Dataset</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Copy the data, click the first cell of the grid and paste (<kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">V</kbd>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Point to the <b>Var1</b> header, click the three-line icon <span aria-hidden=\"true\">(&#9776;)</span> that appears, and choose <b>Rename</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type a name for the column and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the name in the box beside <b>Save As...</b> with a name and click <b>Save As...</b>. A dataset must be saved before an analysis can use it.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Open the <b>Analytics</b> toolbox and choose <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Set <b>Dataset</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Move the variable into <b>Selected</b>. To summarize several variables at once, move them all; the report prints one row for each.</p>",
       "img": "img/rguroo/descriptive_statistics_one_varia_dlg.png",
       "alt": "Rguroo Numerical Summaries window: Dataset ex_3_3_5, with mpg under Selected.",
       "cap": "Rguroo Numerical Summaries window"
      },
      {
-      "t": "<p class=\"sact\">Click <b>Univariate</b>, then check the statistics you want: <b>Mean</b>, <b>Median</b>, <b>Mode</b>, <b>Q1</b>, <b>Q3</b>, <b>Minimum</b>, <b>Maximum</b>, <b>Std. Deviation</b>, <b>Variance</b>.</p>",
+      "t": "<p class=\"sact\">Click <b>Univariate</b>. The <b>Summary_</b> panel opens.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> to read the results.</p>",
+      "t": "<p class=\"sact\">Tick the statistics you want: <b>Mean</b>, <b>Median</b>, <b>Mode</b>, <b>Q1</b>, <b>Q3</b>, <b>Minimum</b>, <b>Maximum</b>, <b>Sample Std. Dev.</b>, <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation</span></b>, <b>Sample Variance</b>, <b>Population Variance</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>) to read the results.</p>",
       "img": "img/rguroo/descriptive_statistics_one_varia_out.png",
       "alt": "Rguroo numerical summary over 135 observed values: for mpg, minimum 12.1, Q1 19.85, median 23.6, Q3 25.3 and maximum 35.9.",
       "cap": "Rguroo numerical summary"
      },
      {
-      "t": "<p class=\"sact\"><b>Mode</b> is available here (the Data toolbox's Summary Statistic has none).</p><p class=\"stail\">Rguroo prints <span class=\"mono\">NaN</span> for no mode, and only ONE value when multimodal.</p>",
+      "t": "<p class=\"sact\">The <b>Mode</b> column shows one number even when several values tie. In the picture D3 has two modes, 2 and 7, and D4 has no mode, but both show 2. <b>NaN</b> means no value repeats. Count how often each value occurs.</p>",
       "img": "img/rguroo/descriptive_statistics_one_varia_mode_out.png",
       "alt": "Rguroo numerical summary reporting the mode for four variables: D1 has 10 observed, 0 missing and mode 7; D2 has 7 observed, 3 missing and mode NaN; D3 and D4 each have 8 observed, 2 missing and mode 2.",
       "cap": "Rguroo numerical summary, the mode"
@@ -3630,9 +3694,9 @@
       "cap": "JMP Summary Statistics"
      },
      {
-      "t": "<p class=\"sact\"><b>Mode:</b> tick <b>Mode</b> and <b>Show All Modes</b> together.</p><p class=\"stail\">Mode alone reports only the SMALLEST value when a column is multimodal; <b>Show All Modes</b> prints an <b>All Modes</b> table listing every mode with its count. When nothing repeats, Mode is blank and no table appears.</p>",
+      "t": "<p class=\"sact\"><b>Mode:</b> on the <b>Summary Statistics</b> red triangle, choose <b>Show All Modes</b>.</p><p class=\"stail\">The <b>All Modes</b> table lists every mode with its count. When no value repeats, JMP says the column has no mode.</p>",
       "img": "img/jmp/descriptive_d4_modes.png",
-      "alt": "JMP Summary Statistics for Streams (millions) with Mode 4.8 and the note that it is the smaller of 2 modes, and the All Modes table listing 4.8 and 6.5, each with count 2.",
+      "alt": "JMP Summary Statistics for Streams (millions) and the All Modes table listing 4.8 and 6.5, each with count 2.",
       "cap": "JMP Summary Statistics with All Modes"
      },
      {
@@ -3654,7 +3718,7 @@
     ],
     "hk": [
      {
-      "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats</b>.</p>",
+      "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Raw Data</b>.</p>",
       "img": null
      },
      {
@@ -3664,7 +3728,7 @@
       "cap": "Hawkes Statistics Calculator, One Variable Statistics"
      },
      {
-      "t": "<p class=\"sact\">The quartiles use the textbook's approximation method &mdash; the median of each half &mdash; so they match the book.</p><p class=\"stail\">It reports EVERY mode, and states <b>No mode</b> in words when no value repeats.</p>",
+      "t": "<p class=\"sact\">The quartiles use the textbook's approximation method &mdash; the median of each half &mdash; so they match the book.</p><p class=\"stail\">It reports every mode, and states <b>No mode</b> when every value occurs equally often.</p>",
       "img": null
      }
     ]
@@ -3737,7 +3801,7 @@
       {
        "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">weighted.mean(x, w)</span><span class=\"sr-only\">weighted dot mean open parenthesis x comma w close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> to return the weighted mean.</p>",
        "img": "img/r/weighted_mean_out.png",
-       "alt": "R console: weighted.mean(c(83,98,90,87), c(0.40,0.20,0.10,0.30)) returns 87.9.",
+       "alt": "RStudio console. The command weighted dot mean, open parenthesis, c, open parenthesis, 83, comma, 98, comma, 90, comma, 87, close parenthesis, comma, c, open parenthesis, 0.40, comma, 0.20, comma, 0.10, comma, 0.30, close parenthesis, close parenthesis returns 87.9.",
        "cap": "R console with weighted.mean"
       }
      ],
@@ -3774,13 +3838,17 @@
         "cap": "Minitab Calc menu"
        },
        {
-        "t": "<p class=\"sact\">Replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C3</kbd> and the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">SUM(C1*C2)/SUM(C2)</span><span class=\"sr-only\">SUM open parenthesis C1 times C2 close parenthesis divided by SUM open parenthesis C2 close parenthesis</span></kbd>.</p>",
+        "t": "<p class=\"sact\">Replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C3</kbd>.</p>",
+        "img": null
+       },
+       {
+        "t": "<p class=\"sact\">Replace the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">SUM(C1*C2)/SUM(C2)</span><span class=\"sr-only\">SUM, open parenthesis, C1 times C2, close parenthesis, divided by SUM, open parenthesis, C2, close parenthesis</span></kbd>.</p>",
         "img": "img/minitab/weighted_mean_s3_dialog.png",
         "alt": "Minitab Calculator dialog: Store result in variable C3, Expression SUM(C1*C2)/SUM(C2).",
         "cap": "Minitab Calculator dialog"
        },
        {
-        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read <b>C3</b> holds the weighted mean.</p><p class=\"sact\">To show more decimal places, right-click the header of the column with the result, choose <b>Format Column</b>, set <b>Format</b> to <b>Decimal</b>, type the number of decimal places you want in <b>Decimal Places</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read the weighted mean in <b>C3</b>.</p><p class=\"sact\">To show more decimal places, right-click the header of the column with the result, choose <b>Format Column</b>, set <b>Format</b> to <b>Decimal</b>, type the number of decimal places you want in <b>Decimal Places</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
         "img": "img/minitab/weighted_mean_s4_worksheet.png",
         "alt": "Minitab worksheet with the values in C1, the weights in C2 and the weighted mean, 87.9, in row 1 of C3.",
         "cap": "Minitab worksheet with the weighted mean"
@@ -3789,21 +3857,65 @@
      },
      "rg": [
       {
-       "t": "<p class=\"sact\">Create or import a dataset holding the data values in one column and the weights in another (<b>Data <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Data Import</b>).</p>",
+       "t": "<p class=\"sact\">In the <b>Data</b> toolbox open <b>Data Import <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Create New Dataset</b>.</p>",
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Open <b>Analytics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b> and choose the <b>Dataset</b>.</p>",
+       "t": "<p class=\"sact\">Replace <b>No. of Rows</b> with the number of values.</p>",
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Move the data values to <b>Selected</b>, and choose the weights in the <b>Frequency</b> dropdown &mdash; the frequency variable is used as the weights.</p>",
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Create Dataset</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Copy the data, click the first cell of the grid and paste (<kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">V</kbd>). The data values fill <b>Var1</b> and the weights fill <b>Var2</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Point to the <b>Var1</b> header, click the three-line icon <span aria-hidden=\"true\">(&#9776;)</span> that appears, and choose <b>Rename</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Type a name for the column and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Rename <b>Var2</b> the same way.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the name in the box beside <b>Save As...</b> with a name and click <b>Save As...</b>. A dataset must be saved before an analysis can use it.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Open the <b>Analytics</b> toolbox and choose <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Set <b>Dataset</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Move the data values into <b>Selected</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Set <b>Frequency</b> to the weights.</p>",
        "img": "img/rguroo/weighted_mean_dlg.png",
        "alt": "Rguroo Numerical Summaries window: Dataset ex_3_1_3a, grades under Selected, Frequency weights.",
        "cap": "Rguroo Numerical Summaries window"
       },
       {
-       "t": "<p class=\"sact\">Click <b>Univariate</b>, check <b>Mean</b>, then click <kbd class=\"kbd\">Preview</kbd> to read the weighted mean.</p>",
+       "t": "<p class=\"sact\">Click <b>Univariate</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Tick <b>Mean</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>) and read the <b>Mean</b> column. <b>No. Missing</b> can show a number although no value is missing.</p>",
        "img": "img/rguroo/weighted_mean_out.png",
        "alt": "Rguroo numerical summary for grades: 4 observed, 3 missing, mean 87.9.",
        "cap": "Rguroo numerical summary, weighted mean"
@@ -3819,15 +3931,23 @@
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Choose <b>Data <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Weight Cases&hellip;</b>, select <b>Weight cases by</b> and move the weight variable across, then click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "t": "<p class=\"sact\">Choose <b>Data <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Weight Cases&hellip;</b>, select <b>Weight cases by</b>, move the weight variable into <b>Frequency Variable</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/spss/weighted_mean_dlg.png",
        "alt": "SPSS Weight Cases dialog with Weight cases by selected and wt as the Frequency Variable; grade is left in the variable list.",
        "cap": "SPSS Weight Cases dialog"
       },
       {
-       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Descriptive Statistics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Frequencies…</b>, click <b>Statistics&hellip;</b>, check <b>Mean</b>, then click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Descriptive Statistics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Frequencies&hellip;</b>, and move the data variable into <b>Variable(s)</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <b>Statistics&hellip;</b>, tick <b>Mean</b>, and click <kbd class=\"kbd\">Continue</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read <b>Mean</b> in the <b>Statistics</b> table.</p>",
        "img": "img/spss/weighted_mean_out.png",
-       "alt": "SPSS Statistics table for grade: N Valid 10, Missing 0, Mean 87.9000.",
+       "alt": "SPSS Statistics table for grade: N Valid 100, Missing 0, Mean 87.9000.",
        "cap": "SPSS Statistics table with the weighted mean"
       }
      ],
@@ -3839,7 +3959,7 @@
        "cap": "JMP data table"
       },
       {
-       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b>, assign the values to <b>Y</b> and the weights to <b>Weight</b>, click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b>, assign the values to <b>Y, Columns</b> and the weights to <b>Weight</b>, click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/jmp/weightedmean_t2_dialog.png",
        "alt": "JMP Distribution launch window with Grade in Y, Columns and Weight in Weight.",
        "cap": "JMP Distribution launch window"
@@ -3849,6 +3969,22 @@
        "img": "img/jmp/weightedmean_t3_result.png",
        "alt": "JMP Distribution report for Grade. Summary Statistics show Mean 87.9, Std Dev 3.1984371, Std Err Mean 3.1984371, upper 95% mean 98.078854, lower 95% mean 77.721146 and N 4.",
        "cap": "JMP Distribution report"
+      }
+     ],
+     "hk": [
+      {
+       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Weighted Mean</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Paste the data values into <b>Values</b> and their weights into <b>Weights</b>, one per line, keeping the two lists in the same order, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Weights can be decimals or percents, and they do not have to add up to 1.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Read <b>Weighted Mean</b> in the results.</p>",
+       "img": "img/hawkes/weighted_mean_out.png",
+       "alt": "Hawkes One Variable Statistics, Weighted Mean screen. Data type is Weighted values; Values holds 83, 98, 90 and 87 and Weights holds 0.4, 0.2, 0.1 and 0.3. Results, Weighted: Weighted Mean 87.9, Sum of Weights 1, Weighted Sum 87.9, Distinct Values 4, Standard Deviation 5.5399, Variance 30.69.",
+       "cap": "Hawkes Statistics Calculator, One Variable Statistics, Weighted Mean"
       }
      ]
     },
@@ -3927,7 +4063,7 @@
       {
        "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">weighted.mean(x, w)</span><span class=\"sr-only\">weighted dot mean open parenthesis x comma w close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> &mdash; this is the grouped mean.</p><p class=\"stail\">(The procedure is the same as a weighted mean, with the frequencies acting as the weights.)</p>",
        "img": "img/r/weighted_mean_out.png",
-       "alt": "R console: weighted.mean(c(83,98,90,87), c(0.40,0.20,0.10,0.30)) returns 87.9.",
+       "alt": "RStudio console. The command weighted dot mean, open parenthesis, c, open parenthesis, 83, comma, 98, comma, 90, comma, 87, close parenthesis, comma, c, open parenthesis, 0.40, comma, 0.20, comma, 0.10, comma, 0.30, close parenthesis, close parenthesis returns 87.9.",
        "cap": "R console with weighted.mean"
       },
       {
@@ -3989,24 +4125,76 @@
      },
      "rg": [
       {
-       "t": "<p class=\"sact\">Create or import a dataset holding the class midpoints in one column and the class frequencies in another.</p>",
+       "t": "<p class=\"sact\">In the <b>Data</b> toolbox open <b>Data Import <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Create New Dataset</b>.</p>",
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Open <b>Analytics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b> and choose the <b>Dataset</b>.</p>",
+       "t": "<p class=\"sact\">Replace <b>No. of Rows</b> with the number of values.</p>",
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Move the midpoints to <b>Selected</b>, and choose the frequencies in the <b>Frequency</b> dropdown &mdash; the frequency variable is used as the weights.</p>",
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Create Dataset</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Copy the data, click the first cell of the grid and paste (<kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">V</kbd>). The midpoints fill <b>Var1</b> and the frequencies fill <b>Var2</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Point to the <b>Var1</b> header, click the three-line icon <span aria-hidden=\"true\">(&#9776;)</span> that appears, and choose <b>Rename</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Type a name for the column and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Rename <b>Var2</b> the same way.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the name in the box beside <b>Save As...</b> with a name and click <b>Save As...</b>. A dataset must be saved before an analysis can use it.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Open the <b>Analytics</b> toolbox and choose <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Set <b>Dataset</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Move the midpoints into <b>Selected</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Set <b>Frequency</b> to the class frequencies.</p>",
        "img": "img/rguroo/grouped_data_dlg.png",
        "alt": "Rguroo Numerical Summaries window: Dataset ex_3_1_3a, grades under Selected, Frequency weights.",
        "cap": "Rguroo Numerical Summaries window"
       },
       {
-       "t": "<p class=\"sact\">Click <b>Univariate</b>, check <b>Mean</b> and <b>Std. Deviation</b>, then click <kbd class=\"kbd\">Preview</kbd>.</p>",
+       "t": "<p class=\"sact\">Click <b>Univariate</b>. The <b>Summary_</b> panel opens.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Tick <b>Mean</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Tick <b>Sample Std. Dev.</b> for a sample, or <b><span aria-hidden=\"true\">Population Std. Dev.</span><span class=\"sr-only\">Population Std. Dev., the population standard deviation&nbsp;</span></b> for a population.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>) to read the results.</p>",
        "img": "img/rguroo/grouped_data_out.png",
        "alt": "Rguroo numerical summary for grades: 4 observed, 3 missing, mean 87.9.",
        "cap": "Rguroo numerical summary, grouped mean"
+      },
+      {
+       "t": "<p class=\"sact\">Enter the frequencies as counts. With relative frequencies, <b>Sample Std. Dev.</b> shows the population value.</p>",
+       "img": null
       }
      ],
      "sp": [
@@ -4463,7 +4651,7 @@
      ],
      "hk": [
       {
-       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats</b> and keep <b>Data type</b> at <b>Raw data</b>.</p>",
+       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Raw Data</b>.</p>",
        "img": null
       },
       {
@@ -4709,7 +4897,7 @@
      ],
      "hk": [
       {
-       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats</b> and keep <b>Data type</b> at <b>Raw data</b>.</p>",
+       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Raw Data</b>.</p>",
        "img": null
       },
       {
@@ -4844,6 +5032,10 @@
       "img": "img/desmos/boxplot_s1_list.png",
       "alt": "Desmos expression list with L = [0.8, 1.3, 1.9, 2.1, ...] in line 1, labelled 30 element list, and a new empty expression line below it; the graph is still empty.",
       "cap": "Desmos list L"
+     },
+     {
+      "t": "<p class=\"sact\">Press <kbd class=\"kbd\">Enter</kbd> to open a new expression line.</p>",
+      "img": null
      },
      {
       "t": "<p class=\"sact\">Open the on-screen keyboard, click <span class=\"mono\">functions</span>, and choose <span class=\"mono\">boxplot</span> from the <b>VISUALIZATIONS</b> section.</p>",
@@ -22712,9 +22904,9 @@
      },
      {
       "t": "<p class=\"sact\">Go to <span aria-hidden=\"true\"><code class=\"mpath\">Graphs &rsaquo; Scatter/Dot</code></span><span class=\"sr-only\">Graphs then Scatter/Dot</span>.</p>",
-      "img": "img/www2/Statistics/img/technology/SPSS/Scatter_4-5.jpg",
-      "alt": "SPSS Data View with ACT_Scores and SAT_Scores entered and the Graphs menu open at Legacy Dialogs, with Scatter/Dot highlighted.",
-      "cap": "SPSS Graphs menu, Legacy Dialogs"
+      "img": "img/spss/graphs_menu.png",
+      "alt": "SPSS Graphs menu open, with Scatter/Dot near the bottom of the list, above Histogram.",
+      "cap": "SPSS Graphs menu"
      },
      {
       "t": "<p class=\"sact\">Choose the <strong>Simple Scatter</strong> option, then click <strong>Define</strong>.</p>",

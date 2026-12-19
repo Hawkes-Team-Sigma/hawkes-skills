@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-18)
+# SPSS routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 28, built, not walked 25, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 96 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 31, built, not walked 22, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 105 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -52,9 +52,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Dot Plot | 2 | Graphs > Chart Builder, Graphs > Scatter/Dot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Histogram | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | Analyze > Descriptive Statistics > Explore, Edit > Paste with Variable Names | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (0) | 11 | built, not walked: no OT panel walked yet |
-| Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (0) | 9 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, File > New > Data, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, Pivot table > Cell Format decimals | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test | 3 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -77,6 +74,9 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Random Samples | 1 | Data > Select Cases > Random sample, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (1) | 0 | walked: walked in 1 of 2 OT panels |
+| Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (8) | 11 | walked: walked in 8 of 16 OT panels |
+| Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (8) | 9 | walked: walked in 8 of 11 OT panels |
 | Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
@@ -93,7 +93,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Inverse t  (t critical value) | 8 | File > New > Data, Function: IDF.T, Transform > Compute Variable | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
 | Minimum Sample Size | 8 | Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision, File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (6) | 5 | walked: walked in 6 of 6 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
-| z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 2 (2) | 5 | walked: walked in 2 of 2 OT panels |
+| z-Interval (mean, sigma known) | 8 | Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 2 (2) | 4 | walked: walked in 2 of 2 OT panels |
 | F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | File > New > Data, Function: CDF.F, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
@@ -108,7 +108,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 27, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 132, QB 47, FF 41)
+- File > New > Data (helper) (wanted -; OT 156, QB 46, FF 41)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -144,8 +144,8 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square | analyze | 2 | 0 | 1 | spss_chisquare_legacy |
 | Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples | analyze | 0 | 0 | 1 | spss_k_independent_np |
 | Analyze > Nonparametric Tests > Legacy Dialogs > Runs | analyze | 0 | 0 | 1 | spss_runs |
-| Analyze > Power Analysis > Means > One-Sample T Test > Precision | analyze | 1 | 0 | 0 | spss_power_precision |
-| Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision | analyze | 2 | 0 | 1 | spss_power_onesample_binomial, spss_power_prop_precision |
+| Analyze > Power Analysis > Means > One-Sample T Test > Precision | analyze | 1 | 1 | 0 | spss_power_precision |
+| Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision | analyze | 2 | 1 | 1 | spss_power_onesample_binomial, spss_power_prop_precision |
 | Analyze > Quality Control > Pareto Charts | analyze | 1 | 0 | 1 | spss_pareto |
 | Analyze > Regression > Linear | analyze | 0 | 2 | 9 | spss_linear_regression |
 | Data > Aggregate | data | 0 | 0 | 2 | spss_aggregate |
@@ -157,7 +157,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 27 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 132 | 47 | 41 | **no** |
+| File > New > Data | file | 156 | 46 | 41 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |
@@ -170,7 +170,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: EXP | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: IDF.CHISQ | function | 11 | 3 | 6 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.F | function | 7 | 0 | 3 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.NORMAL | function | 25 | 18 | 8 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.NORMAL | function | 25 | 17 | 8 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.SRANGE | function | 0 | 0 | 1 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.T | function | 12 | 9 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
@@ -197,7 +197,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Syntax: MATRIX DATA | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: ONEWAY | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: SELECT IF | syntax | 1 | 0 | 1 | spss_sig_chisq |
-| Transform > Compute Variable | transform | 119 | 80 | 49 | spss_compute |
+| Transform > Compute Variable | transform | 119 | 79 | 49 | spss_compute |
 | Transform > Create Dummy Variables | transform | 0 | 0 | 1 | spss_dummy_variables |
 | Transform > Create Time Series | transform | 0 | 0 | 3 | spss_create_time_series |
 | Transform > Random Number Generators | transform | 1 | 0 | 1 | spss_set_seed |

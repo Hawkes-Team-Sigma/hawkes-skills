@@ -141,6 +141,13 @@ Customize Summary Statistics( Median( 1 ), Mode( 1 ), Show All Modes( 1 ) )   //
 Customize Summary Statistics( Mode( 1 ) ), Show All Modes( 1 )                // IGNORED
 ```
 
+**The student's click is elsewhere:** Summary Statistics red triangle > Show All Modes. The Customize window has Mode
+and Median but no Show All Modes, and Mode does not have to be ticked first (19.2.2 live, OT walk 3.1, 2026-12-19).
+Where nothing repeats, JMP opens an alert ("District 2 has no mode."), so a script never asks for it in that column.
+
+A reference line's label can be missing: at the default Graph Builder size the line at 80 beside one at 79.5 shows no
+"Mode" label, before and after Done (same walk, `phaseB/jmp/J6_done.jpg`).
+
 The same class of error hid `Mode` and `Variance` earlier: `Summary Statistics(...)` at
 the `Distribution(...)` level is ignored; it must sit inside `Continuous Distribution(
 Column(:x), ... )`. Both failures produced a valid-looking report with the default

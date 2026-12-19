@@ -178,6 +178,10 @@ def routes_in(s, unknown=None, twins=False, bold=False):
             out.add(route)
     for fn in re.findall(r'\bfunc\b[^.;]{0,40}?choose (nCr|nPr|!)', text):  # the keypad's func menu
         out.add(fn)
+    # the keypad's functions menu: "choose stats from the STATISTICS section" (OT walk 3.1 T7)
+    for fn in re.findall(r'\bchoose\s+(\w+)\s+from the [A-Z]+ section', text):
+        if fn in CATALOG:
+            out.add(fn)
     for tid in TEMPLATE_RX.findall(s):
         out.add('Template ' + tid)
     return out

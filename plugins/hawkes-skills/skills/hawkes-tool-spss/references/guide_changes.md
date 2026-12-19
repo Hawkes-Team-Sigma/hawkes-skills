@@ -8,6 +8,12 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.1 F51 (Hala "Yes, all as recommended")
+- "Functions and differences by section" 2.3 Dot Plot: the difference cell adds "To mark the mean, median or mode on the
+  plot, draw it with Graphs > Chart Builder." Reference lines never show on the Graphs > Scatter/Dot chart
+  (SPSS 32.0.0.0, live 2026-12-19).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 3.1 close.
+
 ## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: the difference cell adds "Standard
   deviation: File > New > Syntax; INPUT PROGRAM / LOOP builds n = 2 to 5000 and SIG.CHISQ finds the smallest n in the

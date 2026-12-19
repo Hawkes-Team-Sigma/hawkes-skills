@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "tool": "Desmos",
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 49,
-   "D": 19,
+   "R": 63,
+   "D": 21,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -62,7 +62,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+   ]
   },
   {
    "template": "7.3_sample_proportion_left",
@@ -249,9 +251,12 @@
    "source": "ch08/Example_8.5.5_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution"
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
+    "sqrt"
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
@@ -268,9 +273,12 @@
    "source": "ch08/Example_8.5.5_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution"
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
+    "sqrt"
    ],
    "operations": [
     "Confidence Interval: Standard Deviation",
@@ -287,8 +295,10 @@
    "source": "ch08/Example_8.5.4_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "List",
     "Menu: Cumulative Probability",
     "Menu: Cumulative Probability > Bounds",
+    "Menu: Export to the expression list",
     "Menu: Probability Distribution"
    ],
    "operations": [
@@ -400,12 +410,15 @@
     "List",
     "mean",
     "median",
-    "sort"
+    "sort",
+    "stats"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot"
+   ]
   },
   {
    "template": "3.3_quartiles_ot",
@@ -414,12 +427,15 @@
    "card": true,
    "routes": [
     "List",
-    "quartile"
+    "quartile",
+    "stats"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
+   ]
   },
   {
    "template": "3.3_quartiles_iqr_ot",
@@ -428,12 +444,15 @@
    "card": true,
    "routes": [
     "List",
-    "quartile"
+    "quartile",
+    "stats"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: post_re pattern not found: and put <b>C1</b> in <b>Variables</b>"
+   ]
   },
   {
    "template": "5.1_expected_value_ot",
@@ -671,13 +690,16 @@
    "source": "ch08/Example_8.1.8_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
-    "Arithmetic",
     "List",
-    "ceil",
-    "normaldist"
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
+    "ceil"
    ],
    "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
     "Minimum Sample Size"
    ],
    "findings": [
@@ -690,13 +712,16 @@
    "source": "ch08/Example_8.4.5_other_technologies_inline.html",
    "card": true,
    "routes": [
-    ".inversecdf",
-    "Arithmetic",
     "List",
-    "ceil",
-    "normaldist"
+    "Menu: Cumulative Probability",
+    "Menu: Cumulative Probability > Bounds",
+    "Menu: Export to the expression list",
+    "Menu: Probability Distribution",
+    "ceil"
    ],
    "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
     "Minimum Sample Size"
    ],
    "findings": [
@@ -1575,12 +1600,15 @@
    "routes": [
     "List",
     "mean",
-    "median"
+    "median",
+    "stats"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.1.8a_other_technologies_inline.html): 3.1_mean_median_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \\(<b>Ctrl</"
+   ]
   },
   {
    "template": "3.1_mean_median_typed_ot",
@@ -1590,12 +1618,15 @@
    "routes": [
     "List",
     "mean",
-    "median"
+    "median",
+    "stats"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.1.8a_other_technologies_inline.html): 3.1_mean_median_typed_ot: post_re pattern not found: (qbx-p-t3mt-xl\">(?:(?!qbx-pan-).)*?pressing <b>Enter</b> aft"
+   ]
   },
   {
    "template": "3.1_weighted_mean_ot",
@@ -1607,7 +1638,9 @@
     "total"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.1.3a_other_technologies_inline.html): 3.1_weighted_mean_ot: final_replace text not found: <li>Create a new, empty dataset (<b>Data <span aria-hidden=\"true\">&rsaquo;</span"
+   ]
   },
   {
    "template": "3.1_frequency_mean_ot",
@@ -1619,7 +1652,9 @@
     "total"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.1.3a_other_technologies_inline.html): 3.1_frequency_mean_ot: final_replace text not found: <li>Create a new, empty dataset (<b>Data <span aria-hidden=\"true\">&rsaquo;</span"
+   ]
   },
   {
    "template": "3.2_sample_sd_ot",
@@ -1633,7 +1668,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_sd_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
   },
   {
    "template": "3.2_sample_sd_two_lists_ot",
@@ -1647,7 +1684,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_sd_two_lists_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
   },
   {
    "template": "3.2_sample_cv_two_lists_ot",
@@ -1662,7 +1701,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_cv_two_lists_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
   },
   {
    "template": "3.2_population_sd_ot",
@@ -1671,12 +1712,15 @@
    "card": true,
    "routes": [
     "List",
+    "stats",
     "stdevp"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.3_other_technologies_inline.html): 3.2_population_sd_ot: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+   ]
   },
   {
    "template": "3.2_population_sd_cv_ot",
@@ -1686,12 +1730,15 @@
    "routes": [
     "List",
     "mean",
+    "stats",
     "stdevp"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.3_other_technologies_inline.html): 3.2_population_sd_cv_ot: post_re pattern not found: (<div class=\"qbx-pan-t3cv qbx-p-t3cv-rg\">(?:(?!<div class=\"q"
+   ]
   },
   {
    "template": "3.2_population_variance",
@@ -1705,7 +1752,9 @@
    "operations": [
     "Descriptive Statistics: One Variable"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.3_other_technologies_inline.html): 3.2_population_variance: post_re pattern not found: Copy the values, click the first cell of the grid and paste "
+   ]
   },
   {
    "template": "3.3_percentile_value_ot",
@@ -1734,7 +1783,9 @@
     "sort"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.1_other_technologies_inline.html): 3.3_percentile_value_file_ot: post_re pattern not found: (<div class=\"qbx-pan-t3pvf qbx-p-t3pvf-rg\">(?:(?!<div class="
+   ]
   },
   {
    "template": "3.3_percentile_rank_ot",
@@ -1761,7 +1812,9 @@
     "count"
    ],
    "operations": [],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.2_other_technologies_inline.html): 3.3_percentile_rank_file_ot: post_re pattern not found: (<div class=\"qbx-pan-t3prf qbx-p-t3prf-rg\">(?:(?!<div class="
+   ]
   },
   {
    "template": "4.5_combinations_ot",

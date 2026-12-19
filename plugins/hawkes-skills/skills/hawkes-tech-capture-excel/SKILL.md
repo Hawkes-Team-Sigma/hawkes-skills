@@ -275,7 +275,7 @@ runner: "Capture Excel ToolPak Ch3 (double-click me).bat"
 - `data1..data4` — semicolon-separated, one worksheet column each. A header from `labels` goes
   in row 1 so the ToolPak names each output block; this is what makes a four-column example
   (3.1.6, four districts) readable.
-- **`highlight`** — the output rows to fill, bold and box, named exactly as the ToolPak writes
+- **`highlight`** — the output rows to fill and box, named exactly as the ToolPak writes
   them: `Mean`, `Standard Error`, `Median`, `Mode`, `Standard Deviation`, `Sample Variance`,
   `Kurtosis`, `Skewness`, `Range`, `Minimum`, `Maximum`, `Sum`, `Count`. A question about the
   mean highlights only the Mean row. Names are validated when the CSV is read, so a typo fails

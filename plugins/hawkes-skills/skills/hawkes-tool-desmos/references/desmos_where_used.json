@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-856b26f4",
   "ot_panels_no_route": [],
@@ -187,10 +187,7 @@
     "8.4.5",
     "8.4.6a"
    ],
-   "qb": [
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3"
-   ],
+   "qb": [],
    "ff": [
     "Confidence Interval: Standard Deviation",
     "Confidence Interval: Variance",
@@ -228,9 +225,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "12.3_prediction_interval_ff",
-    "8.1_min_sample_size_mean_ot",
-    "8.4_min_sample_size_proportion_ot"
+    "12.3_prediction_interval_ff"
    ]
   },
   ".pdf": {
@@ -340,7 +335,6 @@
    "qb": [
     "BEG_4e_7_3_RD1",
     "BEG_4e_7_3_RD2",
-    "BEG_4e_8_1_RD1",
     "BEG_4e_8_4_CQ3",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
@@ -406,8 +400,6 @@
     "7.3_sample_proportion_left",
     "7.3_sample_proportion_outside",
     "7.3_sample_proportion_right",
-    "8.1_min_sample_size_mean_ot",
-    "8.4_min_sample_size_proportion_ot",
     "9.2_pooled_raw_interval",
     "9.2_welch_interval_ff"
    ]
@@ -481,6 +473,8 @@
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_4_CQ3",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_RD2"
    ],
@@ -530,15 +524,15 @@
     "2.2.6": "walked",
     "2.3.1": "not walked",
     "2.3.2": "not walked",
-    "3.1.1": "not walked",
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked",
+    "3.1.1": "walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked",
     "3.2.2": "not walked",
     "3.2.3": "not walked",
     "3.3.1": "not walked",
@@ -599,6 +593,9 @@
     "8.4_min_sample_size_proportion_ot",
     "8.5_min_sample_sd",
     "8.5_min_sample_variance",
+    "8.5_sd_interval",
+    "8.5_sd_interval_typed",
+    "8.5_variance_interval",
     "9.1_margin_of_error_ot",
     "9.2_pooled_interval_ot",
     "9.2_welch_critical_t",
@@ -875,6 +872,7 @@
     "BEG_4e_7_3_TB7",
     "BEG_4e_7_3_TB8",
     "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_RD1",
     "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
@@ -882,6 +880,7 @@
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
@@ -1047,8 +1046,10 @@
     "7.3_sample_proportion_left",
     "7.3_sample_proportion_outside",
     "7.3_sample_proportion_right",
+    "8.1_min_sample_size_mean_ot",
     "8.2_critical_t",
     "8.2_t_probability_ff",
+    "8.4_min_sample_size_proportion_ot",
     "8.5_chi_square_critical",
     "8.5_sd_interval",
     "8.5_sd_interval_typed",
@@ -1099,6 +1100,7 @@
     "BEG_4e_6_4_RD4",
     "BEG_4e_6_4_RD5",
     "BEG_4e_6_4_RD6",
+    "BEG_4e_8_1_RD1",
     "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
@@ -1106,6 +1108,7 @@
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
@@ -1159,7 +1162,9 @@
     "11.2_two_sample_t_test_ff",
     "11.2_welch_test_critical_value",
     "6.4_value_for_area_ot",
+    "8.1_min_sample_size_mean_ot",
     "8.2_critical_t",
+    "8.4_min_sample_size_proportion_ot",
     "8.5_chi_square_critical",
     "8.5_sd_interval",
     "8.5_sd_interval_typed",
@@ -1300,12 +1305,16 @@
    "qb": [
     "BEG_4e_10_7_TH10",
     "BEG_4e_5_1_RD2",
+    "BEG_4e_8_1_RD1",
     "BEG_4e_8_1_RD2",
     "BEG_4e_8_1_TB17-24",
     "BEG_4e_8_3_RD1",
     "BEG_4e_8_3_TH1",
+    "BEG_4e_8_4_CQ3",
     "BEG_4e_8_4_TH4",
     "BEG_4e_8_4_TH9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_4_TH10",
@@ -1378,9 +1387,14 @@
     "12.3_slope_test_ff",
     "5.1_variance_sd_ot",
     "5.1_variance_sd_two_dists_ot",
+    "8.1_min_sample_size_mean_ot",
     "8.1_z_interval_ot",
     "8.3_t_interval_raw",
+    "8.4_min_sample_size_proportion_ot",
     "8.4_proportion_interval",
+    "8.5_sd_interval",
+    "8.5_sd_interval_typed",
+    "8.5_variance_interval",
     "9.1_two_z_interval_ot",
     "9.3_paired_interval_ot",
     "9.4_two_proportion_interval_ot"
@@ -1592,6 +1606,7 @@
     "BEG_4e_7_3_TB7",
     "BEG_4e_7_3_TB8",
     "BEG_4e_7_3_TB9",
+    "BEG_4e_8_1_RD1",
     "BEG_4e_8_1_TB5-8",
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
@@ -1599,6 +1614,7 @@
     "BEG_4e_8_3_TB21-22",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
+    "BEG_4e_8_4_CQ3",
     "BEG_4e_8_5_CQ5",
     "BEG_4e_8_5_RD1",
     "BEG_4e_9_1_RD1",
@@ -1735,8 +1751,10 @@
     "7.3_sample_proportion_left",
     "7.3_sample_proportion_outside",
     "7.3_sample_proportion_right",
+    "8.1_min_sample_size_mean_ot",
     "8.2_critical_t",
     "8.2_t_probability_ff",
+    "8.4_min_sample_size_proportion_ot",
     "8.5_chi_square_critical",
     "8.5_sd_interval",
     "8.5_sd_interval_typed",
@@ -1997,7 +2015,8 @@
    "kind": "menu",
    "generic": false,
    "ot": [
-    "2.3.8"
+    "2.3.8",
+    "3.1.6"
    ],
    "qb": [
     "BEG_4e_3_3_TB5,7,9",
@@ -2012,7 +2031,8 @@
     "z-Test (mean, sigma known)"
    ],
    "ot_walk": {
-    "2.3.8": "not walked"
+    "2.3.8": "not walked",
+    "3.1.6": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
@@ -2516,7 +2536,7 @@
     "Dot Plot"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
@@ -2661,10 +2681,10 @@
     "Two-Sample t-Test (independent)"
    ],
    "ot_walk": {
-    "3.1.1": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked",
+    "3.1.1": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked",
     "5.1.3": "walked",
     "9.3.2": "not walked",
     "9.3.3": "not walked",
@@ -2705,11 +2725,11 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked"
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
@@ -2871,10 +2891,7 @@
     "8.4.5",
     "8.4.6a"
    ],
-   "qb": [
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_4_CQ3"
-   ],
+   "qb": [],
    "ff": [
     "Inverse Normal",
     "Minimum Sample Size",
@@ -2916,10 +2933,7 @@
     "desmos_distributions"
    ],
    "wanted_keys": [],
-   "tpl": [
-    "8.1_min_sample_size_mean_ot",
-    "8.4_min_sample_size_proportion_ot"
-   ]
+   "tpl": []
   },
   "poissondist": {
    "kind": "function",
@@ -3084,10 +3098,10 @@
     "Sorting Data"
    ],
    "ot_walk": {
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked",
     "3.3.1": "not walked"
    },
    "desmos_help": [
@@ -3136,6 +3150,8 @@
     "BEG_4e_7_3_TB7",
     "BEG_4e_7_3_TB8",
     "BEG_4e_7_3_TB9",
+    "BEG_4e_8_5_CQ5",
+    "BEG_4e_8_5_RD1",
     "BEG_4e_9_2_RD1"
    ],
    "ff": [
@@ -3181,6 +3197,8 @@
     "7.3_sample_proportion_left",
     "7.3_sample_proportion_outside",
     "7.3_sample_proportion_right",
+    "8.5_sd_interval",
+    "8.5_sd_interval_typed",
     "9.1_margin_of_error_ot",
     "9.2_pooled_interval_ot",
     "9.2_welch_interval_ff",
@@ -3190,12 +3208,34 @@
   "stats": {
    "kind": "function",
    "generic": false,
-   "ot": [],
-   "qb": [],
+   "ot": [
+    "3.1.7",
+    "3.1.8a",
+    "3.2.3",
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5"
+   ],
+   "qb": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
+    "BEG_4e_3_2_TH6",
+    "BEG_4e_3_3_TH6"
+   ],
    "ff": [
     "Descriptive Statistics: One Variable"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.2.3": "not walked",
+    "3.3.3": "not walked",
+    "3.3.4a": "not walked",
+    "3.3.4b": "not walked",
+    "3.3.5": "not walked"
+   },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio"
    ],
@@ -3203,7 +3243,15 @@
     "desmos_stats"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "3.1_mean_median_mode_ot",
+    "3.1_mean_median_ot",
+    "3.1_mean_median_typed_ot",
+    "3.2_population_sd_cv_ot",
+    "3.2_population_sd_ot",
+    "3.3_quartiles_iqr_ot",
+    "3.3_quartiles_ot"
+   ]
   },
   "stdev": {
    "kind": "function",
@@ -3335,8 +3383,8 @@
    ],
    "ot_walk": {
     "2.2.2": "walked",
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked"
+    "3.1.3a": "walked",
+    "3.1.3b": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"

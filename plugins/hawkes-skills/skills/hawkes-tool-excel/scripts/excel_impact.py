@@ -24,6 +24,13 @@ def load():
     return w, r
 
 
+def resolve(name, routes):
+    """A full route name, or every route whose name after 'ToolPak: ', 'Chart: ' ... is `name`."""
+    if name in routes:
+        return [name]
+    return [k for k in routes if k.split(': ', 1)[-1].lower() == name.lower()] or [name]
+
+
 def routes_in_notes(text, routes):
     """Routes a release note names: a function as a whole word (NORM.S.DIST, not NORM),
     a ToolPak tool, chart or menu by its name."""
@@ -91,7 +98,7 @@ def main():
     ap.add_argument('--out')
     a = ap.parse_args()
     w, r = load()
-    names = list(a.routes)
+    names = list(dict.fromkeys(k for n in a.routes for k in resolve(n, w['routes'])))
     if a.notes:
         names += [k for k in routes_in_notes(open(a.notes, encoding='utf-8').read(), w['routes']) if k not in names]
     if not names:

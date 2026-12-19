@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -238,7 +238,10 @@
    "key_routes": [
     "stripchart"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/graphics/html/stripchart.html"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],
@@ -497,6 +500,8 @@
     "length",
     "library",
     "max",
+    "mean",
+    "median",
     "min",
     "quantile",
     "sd",
@@ -510,18 +515,29 @@
     "IQR",
     "mosaic::favstats",
     "fivenum",
+    "mean",
+    "median",
     "quantile",
     "sd",
     "table",
     "var"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/c.html",
+    "https://search.r-project.org/R/refmans/base/html/mean.html",
+    "https://search.r-project.org/R/refmans/base/html/table.html",
+    "https://search.r-project.org/R/refmans/stats/html/median.html"
+   ],
    "ot_examples": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
     "3.1.6",
     "3.1.7",
     "3.1.8a",
     "3.1.8b",
     "3.2.2",
+    "3.2.3",
     "3.3.1",
     "3.3.3",
     "3.3.4a",
@@ -530,7 +546,11 @@
     "3.3.8"
    ],
    "qb_files": [
+    "BEG_4e_3_1_RD1",
+    "BEG_4e_3_1_TH6",
+    "BEG_4e_3_2_CQ1_elite",
     "BEG_4e_3_2_RD1_v1",
+    "BEG_4e_3_2_TH6",
     "BEG_4e_3_3_TB5,7,9",
     "BEG_4e_3_3_TB6",
     "BEG_4e_3_3_TH6"
@@ -539,13 +559,18 @@
     "4.6.2",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
+    "3.1.1",
+    "3.1.5a",
+    "3.1.5b",
     "3.1.6",
     "3.1.7",
     "3.1.8a",
-    "3.1.8b",
+    "3.1.8b"
+   ],
+   "ot_not_walked": [
     "3.2.2",
+    "3.2.3",
     "3.3.1",
     "3.3.3",
     "3.3.4a",
@@ -553,8 +578,8 @@
     "3.3.5",
     "3.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 7 of 15 OT panels"
   },
   {
    "operation": "Percentile",
@@ -1354,14 +1379,17 @@
    "sources": [
     "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
     "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/base/html/mean.html",
     "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
-    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
    ],
    "ot_examples": [
     "8.1.6"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_8_1_RD2",
+    "BEG_4e_8_1_TB17-24"
+   ],
    "ot_versions": [
     "4.6.2"
    ],
@@ -1461,11 +1489,7 @@
     "8.4.6c"
    ],
    "qb_files": [
-    "BEG_4e_8_1_RD1",
-    "BEG_4e_8_1_RD2",
-    "BEG_4e_8_1_TB17-24",
     "BEG_4e_8_1_TB5-8",
-    "BEG_4e_8_4_CQ3",
     "BEG_4e_8_4_TH4",
     "BEG_4e_8_4_TH9"
    ],
@@ -1625,9 +1649,9 @@
    "sources": [
     "https://search.r-project.org/CRAN/refmans/BSDA/html/zsum.test.html",
     "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/base/html/mean.html",
     "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
-    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html"
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
    ],
    "ot_examples": [
     "9.1.2",
@@ -1752,9 +1776,9 @@
     "t.test"
    ],
    "sources": [
+    "https://search.r-project.org/R/refmans/base/html/mean.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
    ],
@@ -1930,10 +1954,10 @@
    ],
    "sources": [
     "https://search.r-project.org/CRAN/refmans/BSDA/html/tsum.test.html",
+    "https://search.r-project.org/R/refmans/base/html/mean.html",
     "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
     "https://search.r-project.org/R/refmans/stats/html/TDist.html",
     "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html",
     "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html"
    ],
@@ -2992,7 +3016,10 @@
     "8.4.6a",
     "8.5.6"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_8_1_RD1",
+    "BEG_4e_8_4_CQ3"
+   ],
    "ot_versions": [
     "4.6.2"
    ],

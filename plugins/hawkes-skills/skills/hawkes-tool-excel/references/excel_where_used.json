@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20625.20232",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -84,10 +84,10 @@
     "z-Test (mean, sigma known)"
    ],
    "ot_walk": {
-    "3.1.1": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked",
+    "3.1.1": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked",
     "8.3.4": "walked",
     "9.3.2": "not walked",
     "9.3.3": "not walked",
@@ -609,7 +609,6 @@
   },
   "COUNTIF": {
    "ot": [
-    "3.1.8b",
     "3.3.2"
    ],
    "qb": [],
@@ -621,7 +620,6 @@
     "Two-Proportion z-Test"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked",
     "3.3.2": "not walked"
    },
    "microsoft": [
@@ -790,7 +788,7 @@
     "Scatterplot"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart"
@@ -1059,7 +1057,7 @@
     "Wilcoxon Signed-Rank Test"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/if-function"
@@ -1152,11 +1150,11 @@
     "Runs Test for Randomness"
    ],
    "ot_walk": {
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
-    "3.1.8b": "not walked"
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
+    "3.1.8b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/median-function"
@@ -1240,9 +1238,9 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked"
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/mode-mult-function"
@@ -1262,19 +1260,13 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/mode-sngl-function"
    ],
    "tool_docs_key": "excel_mode_sngl",
-   "mentioned_only": {
-    "ot": [
-     "3.1.6",
-     "3.1.7",
-     "3.1.8a"
-    ]
-   },
+   "mentioned_only": {},
    "tpl": []
   },
   "MULTINOMIAL": {
@@ -1375,7 +1367,7 @@
     "2.3.3": "not walked",
     "2.3.4": "not walked",
     "2.3.5": "not walked",
-    "3.1.8b": "not walked"
+    "3.1.8b": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel"
@@ -2509,8 +2501,8 @@
     "Weighted Moving Average"
    ],
    "ot_walk": {
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
    },
@@ -2829,12 +2821,12 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
-    "3.1.1": "not walked",
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
+    "3.1.1": "walked",
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
     "3.2.2": "not walked",
     "3.2.3": "not walked",
     "8.3.4": "walked"

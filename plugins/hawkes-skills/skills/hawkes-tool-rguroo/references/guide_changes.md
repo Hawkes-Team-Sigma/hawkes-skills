@@ -8,6 +8,12 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.1 F51 (Hala "Yes, all as recommended")
+- "Changes and updates" 5.1 Discrete Random Variable: the sentence ends at "with the probabilities as Frequency."
+  The rest, "in place of Summary Statistic, which has no Frequency box", was false: Summary Statistic has a
+  Frequency dropdown (Rguroo 3.6, read live 2026-12-19, RG-11).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 3.1 close.
+
 ## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: Function adds "; Data > Transform with R
   code (pchisq) for a standard deviation".

@@ -1,6 +1,6 @@
-# Excel routes (built 2026-12-18)
+# Excel routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 31, built, not walked 27, FF only 36, gap 0. OT Excel panels walked: 96 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 94 (Function Finder). walked 32, built, not walked 26, FF only 36, gap 0. OT Excel panels walked: 105 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 
 ## Operations
 
@@ -47,7 +47,6 @@ Operations: 94 (Function Finder). walked 31, built, not walked 27, FF only 36, g
 | Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Box Plot | 3 | Chart: Box and Whisker | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 6 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -76,6 +75,7 @@ Operations: 94 (Function Finder). walked 31, built, not walked 27, FF only 36, g
 | Pie Chart | 2 | SUM, Chart: Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Stacked Bar Chart | 2 | Chart: Stacked Column | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (7) | 6 | walked: walked in 7 of 14 OT panels |
 | Combination  (nCr) | 4 | COMBIN | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
@@ -125,7 +125,7 @@ Operations: 94 (Function Finder). walked 31, built, not walked 27, FF only 36, g
 | CORREL | 0 | 1 | 1 | yes |
 | COUNT | 5 | 2 | 11 | yes |
 | COUNTA | 0 | 0 | 3 | yes |
-| COUNTIF | 2 | 0 | 5 | yes |
+| COUNTIF | 1 | 0 | 5 | yes |
 | COUNTIFS | 0 | 0 | 1 | yes |
 | Chart: Box and Whisker | 1 | 0 | 1 | yes |
 | Chart: Clustered Column | 4 | 0 | 3 | yes |

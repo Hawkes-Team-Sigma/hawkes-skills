@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-18",
+  "minitab_version_now": "web-2026-12-19",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -221,13 +221,18 @@
     "Dot Plot"
    ],
    "routes": [
-    "Graph > Graph Builder"
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Individual Value Plot"
    ],
    "desktop_routes": [],
    "key_routes": [
-    "Graph > Graph Builder"
+    "Graph > Graph Builder",
+    "Graph > Graph Builder: Individual Value Plot"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-editing-basics/graph-editing-options-in-the-minitab-web-app/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/"
+   ],
    "ot_examples": [
     "2.2.4",
     "2.2.5",
@@ -508,7 +513,11 @@
    "key_routes": [
     "Stat > Basic Statistics > Display Descriptive Statistics"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/select-the-statistics-to-display/"
+   ],
    "ot_examples": [
     "3.1.1",
     "3.1.5a",
@@ -530,16 +539,18 @@
     "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-19"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "3.1.1",
     "3.1.5a",
     "3.1.5b",
     "3.1.6",
     "3.1.7",
-    "3.1.8a",
+    "3.1.8a"
+   ],
+   "ot_not_walked": [
     "3.2.2",
     "3.3.3",
     "3.3.4a",
@@ -547,8 +558,8 @@
     "3.3.5",
     "3.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 6 of 12 OT panels"
   },
   {
    "operation": "Percentile",
@@ -597,19 +608,21 @@
    ],
    "ot_versions": [
     "unknown (before manifest)",
-    "web-2026-12-13"
+    "web-2026-12-13",
+    "web-2026-12-19"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "3.1.3a",
-    "3.1.3b",
+    "3.1.3b"
+   ],
+   "ot_not_walked": [
     "3.2.3",
     "3.3.1",
     "3.3.10",
     "3.3.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 2 of 6 OT panels"
   },
   {
    "operation": "Box Plot",
@@ -646,15 +659,17 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-19"
    ],
-   "ot_walked": [],
+   "ot_walked": [
+    "3.1.8b"
+   ],
    "ot_not_walked": [
-    "3.1.8b",
     "3.3.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "status": "walked",
+   "why": "walked in 1 of 2 OT panels"
   },
   {
    "operation": "Combination  (nCr)",
@@ -4425,7 +4440,10 @@
    "key_routes": [
     "Format Column"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/sum-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
+   ],
    "ot_examples": [],
    "qb_files": [],
    "ot_versions": [],

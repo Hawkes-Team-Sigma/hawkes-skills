@@ -32,7 +32,7 @@ def resolve(name, routes):
     """A full route name, or every route whose dialog / function name is `name`."""
     if name in routes:
         return [name]
-    hits = [k for k in routes if leaf(k).lower() == name.lower() or k.lower().endswith('> ' + name.lower())]
+    hits = [k for k in routes if leaf(k).lower() == name.lower() or k.lower().endswith(('> ' + name.lower(), ': ' + name.lower()))]
     return hits or [name]
 
 

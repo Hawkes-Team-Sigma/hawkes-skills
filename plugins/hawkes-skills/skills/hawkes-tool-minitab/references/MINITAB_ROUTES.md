@@ -1,6 +1,6 @@
-# Minitab routes (built 2026-12-18)
+# Minitab routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 32, built, not walked 19, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 96 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-18.
+Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 105 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -54,9 +54,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Line Graph | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | Graph > Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 4 | built, not walked: no OT panel walked yet |
-| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -71,11 +68,14 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Simple Linear Regression | 12 | Stat > Regression > Fit Regression Model; Stat > Regression > Fitted Line Plot | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Calc > Make Patterned Data > Simple Set of Numbers; Calc > Random Data; Calc > Sample From Columns | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Bar Charts | 2 | Graph > Bar Chart | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Dot Plot | 2 | Graph > Graph Builder | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Dot Plot | 2 | Graph > Graph Builder; Graph > Graph Builder: Individual Value Plot | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Pareto Chart | 2 | Graph > Bar Chart; Graph > Graph Builder; Graph > Graph Builder: Pareto Chart | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Pie Chart | 2 | Graph > Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (1) | 0 | walked: walked in 1 of 2 OT panels |
+| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (6) | 4 | walked: walked in 6 of 12 OT panels |
+| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (2) | 2 | walked: walked in 2 of 6 OT panels |
 | Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
@@ -134,7 +134,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc: FACTORIAL | 7 | 2 | 2 | 0 | yes |
 | Calc: MEAN | 0 | 2 | 0 | 0 | yes |
 | Calc: MIN | 1 | 0 | 1 | 0 | yes |
-| Calc: N | 1 | 2 | 1 | 0 | yes |
+| Calc: N | 2 | 2 | 1 | 0 | yes |
 | Calc: PERCENTILE | 1 | 2 | 1 | 0 | yes |
 | Calc: PERMUTATIONS | 5 | 2 | 1 | 0 | yes |
 | Calc: SQRT | 3 | 3 | 1 | 1 | yes |
@@ -144,9 +144,11 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Format Column | 15 | 1 | 5 | 0 | yes |
 | Graph > Bar Chart | 2 | 0 | 2 | 2 | yes |
 | Graph > Boxplot | 1 | 0 | 1 | 0 | yes |
+| Graph > Dotplot | 1 | 0 | 0 | 0 | yes |
 | Graph > Graph Builder | 5 | 0 | 5 | 0 | yes |
 | Graph > Graph Builder: Bar Chart | 2 | 0 | 2 | 0 | yes |
 | Graph > Graph Builder: Boxplot | 1 | 0 | 1 | 0 | yes |
+| Graph > Graph Builder: Individual Value Plot | 1 | 0 | 1 | 0 | yes |
 | Graph > Graph Builder: Pareto Chart | 1 | 0 | 1 | 0 | yes |
 | Graph > Histogram | 2 | 0 | 1 | 1 | yes |
 | Graph > Pie Chart | 1 | 0 | 1 | 1 | yes |

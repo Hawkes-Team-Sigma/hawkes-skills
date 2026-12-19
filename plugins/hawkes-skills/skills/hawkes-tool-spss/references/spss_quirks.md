@@ -34,6 +34,15 @@ only with its evidence; remove one the moment new evidence contradicts it.
 - **Percentiles dialog** opens on HAVERAGE; AEMPIRICAL matches the book's locator method (guide row 3.3;
   `spss_percentiles` sources the dialog).
 
+- **A dot plot drawn right after typing the data can use categories.** The first Graphs > Scatter/Dot run drew the
+  ages in data order, evenly spaced; the second run drew a numeric axis. The likely cause (inferred) is Measure
+  still Unknown. With Measure set to Scale first, Chart Builder drew a numeric axis on its first run
+  (OT walk 3.1 Phase B, 2026-12-19, `phaseB/RESULTS_spss.md`).
+- **Default dot-plot binning stacks near values.** 77, 78, 79, 80, 80 stood in one column of five. Chart Editor:
+  double-click a dot > Properties > Binning > Custom > Interval width 1 (same source).
+- **X Axis reference lines never show on the Graphs > Scatter/Dot chart** (output heading XGraph): only their labels
+  appear. On the Chart Builder chart (GGraph) they draw at once (`spss_reference_line`; same source).
+
 ## Data Editor and Compute Variable
 
 Evidence for all four: live SPSS 32, by hand, OT walk 4.5 Phase B (2026-12-12), recorded in

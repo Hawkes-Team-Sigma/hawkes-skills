@@ -121,7 +121,8 @@ CATALOG = {
     'Format Column': (['Format Column'], ['#no-help-page']),
 }
 # Graph Builder sub-graphs (the strip pick) as their own route: Pareto/Bar through Graph Builder
-GRAPH_BUILDER_PICKS = ['Bar Chart', 'Pareto Chart', 'Histogram', 'Boxplot', 'Scatterplot', 'Pie Chart']
+GRAPH_BUILDER_PICKS = ['Bar Chart', 'Pareto Chart', 'Histogram', 'Boxplot', 'Scatterplot', 'Pie Chart',
+                       'Individual Value Plot', 'Dotplot']   # OT walk 3.1 T7
 
 # Calculator functions (typed in the Expression box). Name -> Minitab Support slug.
 CALC_FUNCS = {'FACTORIAL': 'factorial-function', 'COMBINATIONS': 'combinations-function',

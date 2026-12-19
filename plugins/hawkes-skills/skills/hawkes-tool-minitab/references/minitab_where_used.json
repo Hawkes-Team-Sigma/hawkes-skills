@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-18",
+  "built": "2026-12-19",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-18",
+  "minitab_version_now": "web-2026-12-19",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -91,8 +91,8 @@
     "Weighted Mean"
    ],
    "ot_walk": {
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
     "3.2.3": "not walked",
     "3.3.1": "not walked",
     "3.3.2": "not walked",
@@ -173,6 +173,8 @@
     "5.1_variance_sd_ot",
     "5.1_variance_sd_two_dists_ot",
     "8.4_min_sample_size_proportion_ot",
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance",
     "9.1_margin_of_error_ot",
     "9.5_f_critical_ot"
    ]
@@ -233,7 +235,10 @@
    "tool_docs_keys": [
     "minitab_patterned_simple"
    ],
-   "tpl": []
+   "tpl": [
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
+   ]
   },
   "Calc > Probability Distributions > <distribution> (desktop form)": {
    "ot": [],
@@ -843,11 +848,15 @@
    "tool_docs_keys": [
     "minitab_calc_min"
    ],
-   "tpl": []
+   "tpl": [
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
+   ]
   },
   "Calc: N": {
    "ot": [
-    "3.2.3"
+    "3.2.3",
+    "3.3.2"
    ],
    "qb": [
     "BEG_4e_3_2_CQ1_elite",
@@ -858,7 +867,8 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.2.3": "not walked"
+    "3.2.3": "not walked",
+    "3.3.2": "not walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/"
@@ -1018,8 +1028,8 @@
     "Weighted Mean"
    ],
    "ot_walk": {
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
     "3.3.2": "not walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
@@ -1088,8 +1098,8 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.1.3a": "not walked",
-    "3.1.3b": "not walked",
+    "3.1.3a": "walked",
+    "3.1.3b": "walked",
     "3.2.3": "not walked",
     "3.3.1": "not walked",
     "3.3.10": "not walked",
@@ -1104,7 +1114,9 @@
     "9.3.1": "not walked",
     "9.4.1": "not walked"
    },
-   "minitab_support": [],
+   "minitab_support": [
+    "https://www.minitab.com/en-us/support/minitab/minitab-software-updates/"
+   ],
    "tool_docs_keys": [
     "minitab_format_column"
    ],
@@ -1163,6 +1175,24 @@
    ],
    "tpl": []
   },
+  "Graph > Dotplot": {
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.1.8b": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/dotplot/create-the-graph/select-a-dotplot/"
+   ],
+   "tool_docs_keys": [
+    "minitab_dotplot"
+   ],
+   "tpl": []
+  },
   "Graph > Graph Builder": {
    "ot": [
     "2.2.4",
@@ -1184,16 +1214,18 @@
     "2.2.4": "walked",
     "2.2.5": "walked",
     "2.2.6": "walked",
-    "3.1.8b": "not walked",
+    "3.1.8b": "walked",
     "3.3.6": "not walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
     "minitab_gb_bar",
+    "minitab_gb_individual_value_plot",
     "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
@@ -1216,11 +1248,13 @@
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
     "minitab_gb_bar",
+    "minitab_gb_individual_value_plot",
     "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
@@ -1240,11 +1274,39 @@
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
     "minitab_gb_bar",
+    "minitab_gb_individual_value_plot",
+    "minitab_gb_pareto",
+    "minitab_graph_builder"
+   ],
+   "tpl": []
+  },
+  "Graph > Graph Builder: Individual Value Plot": {
+   "ot": [
+    "3.1.8b"
+   ],
+   "qb": [],
+   "ff": [
+    "Dot Plot"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.1.8b": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
+   ],
+   "tool_docs_keys": [
+    "minitab_gb_bar",
+    "minitab_gb_individual_value_plot",
     "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
@@ -1264,11 +1326,13 @@
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/overview/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/pareto-chart/"
    ],
    "tool_docs_keys": [
     "minitab_gb_bar",
+    "minitab_gb_individual_value_plot",
     "minitab_gb_pareto",
     "minitab_graph_builder"
    ],
@@ -1869,12 +1933,12 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.1.1": "not walked",
-    "3.1.5a": "not walked",
-    "3.1.5b": "not walked",
-    "3.1.6": "not walked",
-    "3.1.7": "not walked",
-    "3.1.8a": "not walked",
+    "3.1.1": "walked",
+    "3.1.5a": "walked",
+    "3.1.5b": "walked",
+    "3.1.6": "walked",
+    "3.1.7": "walked",
+    "3.1.8a": "walked",
     "3.2.2": "not walked",
     "3.3.3": "not walked",
     "3.3.4a": "not walked",
@@ -1885,10 +1949,12 @@
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/methods-and-formulas/methods-and-formulas/",
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/enter-your-data/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/select-the-statistics-to-display/"
    ],
    "tool_docs_keys": [
     "minitab_descriptives_formulas",
+    "minitab_descriptives_statistics",
     "minitab_display_descriptives"
    ],
    "tpl": [
@@ -2071,7 +2137,9 @@
     "minitab_ss_methods_sd"
    ],
    "tpl": [
-    "8.1_min_sample_size_mean_ot"
+    "8.1_min_sample_size_mean_ot",
+    "8.5_min_sample_sd",
+    "8.5_min_sample_variance"
    ]
   },
   "Stat > Regression > Fit Regression Model": {
