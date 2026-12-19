@@ -123,6 +123,14 @@ function fillSetMathML(p) {
     for (const m of String(e.Value || '').matchAll(/\\text\{\s*\\variable\[(\w+)\]\[(\w+)\]\s*\}/g)) inText.add(m[1] + '|' + m[2]);
     for (const m of String(e.MathML || '').matchAll(/<mtext[^>]*>\s*@Variable\.(\w+)\[(\w+)\]\s*<\/mtext>/g)) inMtext.add(m[1] + '|' + m[2]);
   }
+  // NOT always drawn: BEG 4e 8.5.RD2 (\text{\variable} in an \eqalign, SetMathML empty) showed its city names
+  // BLANK in Learn on 2026-12-19. Say so, so the question is looked at in Learn or the word moved to prose.
+  for (const k of inText) if (inMtext.has(k)) {
+    const [vn, col] = k.split('|'), v = (p.Variables || []).find(x => x.Name === vn);
+    const ci = [...col].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+    const word = v && Array.isArray(v.Set) && v.Set.map(r => String(r[ci] ?? '')).find(x => /[A-Za-z]{2}/.test(x));
+    if (word) console.error(`WARNING  ${p.Name}: ${vn}[${col}] puts words (${JSON.stringify(word.slice(0, 40))}) inside an expression; Learn may show them BLANK (8.5.RD2, 2026-12-19). Keep the words in plain text.`);
+  }
   for (const k of inText) inMtext.delete(k);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const cellMML = x => {
