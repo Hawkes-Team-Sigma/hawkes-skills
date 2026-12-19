@@ -5,8 +5,8 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 46,
-   "D": 17,
+   "R": 49,
+   "D": 19,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -258,7 +258,9 @@
     "Confidence Interval: Variance",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ]
   },
   {
    "template": "8.5_sd_interval_typed",
@@ -275,7 +277,9 @@
     "Confidence Interval: Variance",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval_typed: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ]
   },
   {
    "template": "8.5_variance_interval",
@@ -292,7 +296,9 @@
     "Confidence Interval: Variance",
     "Minimum Sample Size"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ]
   },
   {
    "template": "8.5_min_sample_sd",
@@ -899,7 +905,9 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Critical Value); run make_tech_block_templates.py --only 10.5_chi_square_critical_ff"
+   ]
   },
   {
    "template": "8.5_chi_square_critical",
@@ -914,7 +922,9 @@
    "operations": [
     "Chi-Square Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.5_chi_square_right_tail_ff",

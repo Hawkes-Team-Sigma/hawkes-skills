@@ -8,6 +8,13 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: the difference cell adds "Standard
+  deviation: File > New > Syntax; INPUT PROGRAM / LOOP builds n = 2 to 5000 and SIG.CHISQ finds the smallest n in the
+  textbook's table (Example 8.5.6: 1337); for a small d, change 5000 to 100000." (findings_spss.md SP-13; F8 for the
+  100000). Sources add IBM 32 "Tail probability functions".
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-18: Minimum Sample Size row, the proportion route (OT walk 8.4 T11, Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: the difference cell adds "Proportion:
   Analyze > Power Analysis > Proportions > One-Sample Binomial Test with Precision, Wald; gives the textbook formula's

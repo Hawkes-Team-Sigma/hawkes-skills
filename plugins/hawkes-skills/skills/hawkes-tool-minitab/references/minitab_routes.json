@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-18",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-17",
+  "minitab_version_now": "web-2026-12-18",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -1608,7 +1608,12 @@
    "key_routes": [
     "Stat > Basic Statistics > 1 Variance"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/interpret-the-results/key-results",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/select-the-analysis-options/"
+   ],
    "ot_examples": [
     "8.5.2",
     "8.5.3",
@@ -1620,17 +1625,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-18"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1658,7 +1663,12 @@
    "key_routes": [
     "Stat > Basic Statistics > 1 Variance"
    ],
-   "sources": [],
+   "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/interpret-the-results/key-results",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/methods-and-formulas/methods-and-formulas/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/enter-your-data/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/select-the-analysis-options/"
+   ],
    "ot_examples": [
     "8.5.2",
     "8.5.3",
@@ -1670,17 +1680,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "web-2026-12-18"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -3190,8 +3200,10 @@
    ],
    "routes": [
     "Calc > Calculator",
+    "Calc > Make Patterned Data > Simple Set of Numbers",
     "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Calc: CEIL",
+    "Calc: MIN",
     "Stat > Power and Sample Size > Sample Size for Estimation"
    ],
    "desktop_routes": [
@@ -3200,10 +3212,14 @@
    "key_routes": [
     "Calc > Probability Distributions > Inverse Cumulative Distribution Function",
     "Calc: CEIL",
+    "Calc: MIN",
     "Stat > Power and Sample Size > Sample Size for Estimation"
    ],
    "sources": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/ceiling-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/gamma-incomplete-gamma-and-natural-log-of-gamma-functions/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/logical-calculator-functions/if-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/maximum-and-minimum-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-inverse-cumulative-distribution-function-icdf/",
     "https://support.minitab.com/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/methods-and-formulas/methods-and-formulas",
@@ -3221,19 +3237,18 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "unknown (before manifest)",
-    "web-2026-12-17"
+    "web-2026-12-17",
+    "web-2026-12-18"
    ],
    "ot_walked": [
     "8.1.8",
     "8.4.5",
-    "8.4.6a"
-   ],
-   "ot_not_walked": [
+    "8.4.6a",
     "8.5.6"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

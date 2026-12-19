@@ -522,6 +522,8 @@
     "Chi-Square Test for Association",
     "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for a Variance / Standard Deviation",
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance",
     "One-Proportion z-Test",
     "Random Samples",
     "Two-Proportion z-Test",
@@ -1759,7 +1761,7 @@
     "Weighted Moving Average"
    ],
    "ot_walk": {
-    "8.5.6": "not walked"
+    "8.5.6": "walked"
    },
    "rguroo_help": [
     "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
@@ -2073,7 +2075,7 @@
    ],
    "ot_walk": {
     "3.3.10": "not walked",
-    "8.5.6": "not walked",
+    "8.5.6": "walked",
     "9.3.1": "not walked"
    },
    "rguroo_help": [
@@ -2113,10 +2115,10 @@
     "10.5.1": "not walked",
     "10.5.2": "not walked",
     "10.5.3": "not walked",
-    "8.5.2": "not walked",
-    "8.5.3": "not walked",
-    "8.5.4": "not walked",
-    "8.5.5": "not walked"
+    "8.5.2": "walked",
+    "8.5.3": "walked",
+    "8.5.4": "walked",
+    "8.5.5": "walked"
    },
    "rguroo_help": [
     "record: rguroo_one_var"
@@ -2155,7 +2157,7 @@
     "9.5.3": "not walked"
    },
    "rguroo_help": [
-    "http://files.rguroo.com/guides/mean-inference.html"
+    "record: rguroo_two_var"
    ],
    "tool_docs_keys": [
     "rguroo_two_var"

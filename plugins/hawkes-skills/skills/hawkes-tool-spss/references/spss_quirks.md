@@ -46,7 +46,9 @@ Evidence for all four: live SPSS 32, by hand, OT walk 4.5 Phase B (2026-12-12), 
 - **A small value shows `.00` at F8.2** (1/362880; the cell bar holds `.00000275573192`). A card that
   needs the digits has a step: in Variable View set **Width** first (10), then **Decimals** (8).
 - **Width before Decimals.** Decimals 8 while Width is 8 is refused: "The number of decimal places is
-  too large for the field width." Width 10, then Decimals 8, is accepted and shows `.00000276`.
+  too large for the field width." Width 10, then Decimals 8, is accepted and shows `.00000276`. Seen again in OT walk 8.5 (live 2026-12-18): the 8.5.4 / 8.5.5
+  endpoint refused Decimals 8 at Width 8; Decimals 6 is accepted and shows `.017511` / `.030169`, so the
+  cards set 6 (SP-1).
 - **The Variable View Decimals cell is a spin box; select its value before typing.** Clicking the cell
   and typing 5 gave "52" (the 2 stayed); select its value, type 5, then press Enter (OT walk 5.2 SP-10,
   live: `QB-source/Claude outputs/OT_walk_5.2_2026-12-14/phaseB/spss/spss_live.md`). A card that sets

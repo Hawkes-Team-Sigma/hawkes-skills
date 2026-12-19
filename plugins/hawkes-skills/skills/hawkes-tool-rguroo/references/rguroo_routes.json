@@ -1811,12 +1811,15 @@
     "Confidence Interval: Standard Deviation"
    ],
    "routes": [
+    "Create New Dataset",
     "Variance Inference > One Population"
    ],
    "key_routes": [
     "Variance Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "Rguroo 3.6 on the capture machine &mdash; Analytics &rsaquo; Analysis &rsaquo; Variance Inference &rsaquo; One Population, the One Population Standard Deviation dialog with Chi-Square (2026-12-18); the User's Guide has no chapter for this dialog"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.5.2",
@@ -1829,17 +1832,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1859,12 +1862,15 @@
     "Confidence Interval: Variance"
    ],
    "routes": [
+    "Create New Dataset",
     "Variance Inference > One Population"
    ],
    "key_routes": [
     "Variance Inference > One Population"
    ],
-   "sources": [],
+   "sources": [
+    "Rguroo 3.6 on the capture machine &mdash; Analytics &rsaquo; Analysis &rsaquo; Variance Inference &rsaquo; One Population, the One Population Standard Deviation dialog with Chi-Square (2026-12-18); the User's Guide has no chapter for this dialog"
+   ],
    "typed_inference": [],
    "ot_examples": [
     "8.5.2",
@@ -1877,17 +1883,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -2352,7 +2358,7 @@
     "Probability Calculator > Continuous"
    ],
    "sources": [
-    "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
+    "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -3188,19 +3194,17 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "3.6",
-    "unknown (before manifest)"
+    "3.6"
    ],
    "ot_walked": [
     "8.1.8",
     "8.4.5",
-    "8.4.6a"
-   ],
-   "ot_not_walked": [
+    "8.4.6a",
     "8.5.6"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

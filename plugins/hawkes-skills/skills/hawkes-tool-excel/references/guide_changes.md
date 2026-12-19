@@ -8,6 +8,14 @@ release that made us change steps, results or grading (model: Minitab 22.5 -> 22
 
 
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: Function "NORM.S.INV, ROUNDUP, LET" becomes
+  "NORM.S.INV, ROUNDUP; LET, SEQUENCE, FILTER, CHISQ.DIST.RT and MIN for a standard deviation".
+- 8.5 Confidence Interval: Variance; Standard Deviation: Difference "Table values are rounded; the last digit can
+  differ." becomes "Table values are rounded, and the table has no row for some df (Example 8.5.4 uses df = 70 for
+  df = 74), so the interval can differ from the book's." (F9).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-06: every Requirements row Microsoft 365 only
 - Most functions (was Excel 2016 or later), TAKE (Excel 2024), TEXTJOIN (Excel 2019 or later) ->
   "Microsoft 365 or Excel for the web"; 1.3 row drops "Method 2 needs Excel 2024 or later, or

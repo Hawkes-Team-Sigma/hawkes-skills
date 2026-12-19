@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-18)
 
-Operations: 94 (Function Finder). walked 30, built, not walked 21, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 91 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-17.
+Operations: 94 (Function Finder). walked 32, built, not walked 19, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 96 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-18.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -57,8 +57,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (0) | 2 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -89,8 +87,10 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
+| Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
-| Minimum Sample Size | 8 | Calc > Calculator; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Stat > Power and Sample Size > Sample Size for Estimation | 4 (3) | 3 | walked: walked in 3 of 4 OT panels |
+| Minimum Sample Size | 8 | Calc > Calculator; Calc > Make Patterned Data > Simple Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Calc: MIN; Stat > Power and Sample Size > Sample Size for Estimation | 4 (4) | 3 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Stat > Basic Statistics > 1-Sample t | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Stat > Basic Statistics > 1-Sample Z | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
@@ -118,9 +118,9 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 
 | Route | OT | QB | FF (web) | FF desktop | Source |
 |---|---|---|---|---|---|
-| Calc > Calculator | 34 | 18 | 12 | 6 | yes |
+| Calc > Calculator | 35 | 18 | 12 | 6 | yes |
 | Calc > Make Patterned Data > Arbitrary Set of Numbers | 5 | 2 | 2 | 0 | yes |
-| Calc > Make Patterned Data > Simple Set of Numbers | 1 | 0 | 1 | 0 | yes |
+| Calc > Make Patterned Data > Simple Set of Numbers | 2 | 0 | 2 | 0 | yes |
 | Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 0 | 5 | yes |
 | Calc > Probability Distributions > Cumulative Distribution Function | 31 | 34 | 13 | 0 | yes |
 | Calc > Probability Distributions > Hypergeometric | 4 | 1 | 3 | 0 | yes |
@@ -133,6 +133,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc: COMBINATIONS | 8 | 5 | 1 | 0 | yes |
 | Calc: FACTORIAL | 7 | 2 | 2 | 0 | yes |
 | Calc: MEAN | 0 | 2 | 0 | 0 | yes |
+| Calc: MIN | 1 | 0 | 1 | 0 | yes |
 | Calc: N | 1 | 2 | 1 | 0 | yes |
 | Calc: PERCENTILE | 1 | 2 | 1 | 0 | yes |
 | Calc: PERMUTATIONS | 5 | 2 | 1 | 0 | yes |

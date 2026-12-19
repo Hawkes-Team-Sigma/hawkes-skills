@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-18)
 
-Operations: 94 (Function Finder). walked 29, built, not walked 29, FF only 36, gap 0. OT Excel panels walked: 91 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 94 (Function Finder). walked 31, built, not walked 27, FF only 36, gap 0. OT Excel panels walked: 96 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 
 ## Operations
 
@@ -49,8 +49,6 @@ Operations: 94 (Function Finder). walked 29, built, not walked 29, FF only 36, g
 | Box Plot | 3 | Chart: Box and Whisker | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, QUARTILE.INC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (0) | 6 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -88,8 +86,10 @@ Operations: 94 (Function Finder). walked 29, built, not walked 29, FF only 36, g
 | Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (26) | 0 | walked: walked in 26 of 34 OT panels |
 | Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
+| Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
+| Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Inverse t  (t critical value) | 8 | T.INV, T.INV.2T | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
-| Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (3) | 3 | walked: walked in 3 of 4 OT panels |
+| Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (4) | 3 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | F Critical Value | 9,11 | F.INV.RT | 5 (2) | 0 | walked: walked in 2 of 5 OT panels |

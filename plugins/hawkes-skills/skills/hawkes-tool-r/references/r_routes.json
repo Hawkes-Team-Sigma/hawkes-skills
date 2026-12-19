@@ -1509,7 +1509,12 @@
     "qchisq",
     "var"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/stats/html/00Index.html",
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
+   ],
    "ot_examples": [
     "8.5.2",
     "8.5.3",
@@ -1521,17 +1526,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1561,7 +1566,12 @@
     "qchisq",
     "var"
    ],
-   "sources": [],
+   "sources": [
+    "https://search.r-project.org/R/refmans/base/html/length.html",
+    "https://search.r-project.org/R/refmans/stats/html/00Index.html",
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html"
+   ],
    "ot_examples": [
     "8.5.2",
     "8.5.3",
@@ -1573,17 +1583,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -2972,9 +2982,9 @@
    "sources": [
     "https://search.r-project.org/CRAN/refmans/BSDA/html/nsize.html",
     "https://search.r-project.org/R/refmans/base/html/ns-dblcolon.html",
-    "https://search.r-project.org/R/refmans/utils/html/install.packages.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/00Index.html",
-    "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html"
+    "https://search.r-project.org/R/refmans/stats/html/00Index.html",
+    "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
+    "https://search.r-project.org/R/refmans/utils/html/install.packages.html"
    ],
    "ot_examples": [
     "8.1.8",
@@ -2984,19 +2994,17 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "4.6.2",
-    "unknown (before manifest)"
+    "4.6.2"
    ],
    "ot_walked": [
     "8.1.8",
     "8.4.5",
-    "8.4.6a"
-   ],
-   "ot_not_walked": [
+    "8.4.6a",
     "8.5.6"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

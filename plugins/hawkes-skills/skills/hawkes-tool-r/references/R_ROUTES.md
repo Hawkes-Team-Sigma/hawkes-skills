@@ -1,6 +1,6 @@
 # R routes (built 2026-12-18)
 
-Operations: 94 (Function Finder). walked 28, built, not walked 28, FF only 38, gap 0, not in R 0. OT R panels walked: 91 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 30, built, not walked 26, FF only 38, gap 0, not in R 0. OT R panels walked: 96 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -53,8 +53,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, min, quantile, sd, sqrt, sum, summary, table, var | 11 (0) | 4 | built, not walked: no OT panel walked yet |
 | Percentile | 3 | c, ecdf, quantile | 6 (0) | 3 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
-| Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Arithmetic, c, qnorm, sqrt | 3 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, c, diff, length, mean, qt, sd, sqrt, t.test | 6 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | c, mean, sd, t.test | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -90,8 +88,10 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
 | Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
 | Confidence Interval: Proportion | 8 | Arithmetic, c, qnorm, sqrt | 2 (2) | 7 | walked: walked in 2 of 2 OT panels |
+| Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
+| Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Inverse t  (t critical value) | 8 | Arithmetic, qt | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
-| Minimum Sample Size | 8 | install.packages, min, BSDA::nsize, pchisq | 4 (3) | 0 | walked: walked in 3 of 4 OT panels |
+| Minimum Sample Size | 8 | install.packages, min, BSDA::nsize, pchisq | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | c, install.packages, t.test, BSDA::tsum.test | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | z-Interval (mean, sigma known) | 8 | install.packages, length, mean, BSDA::zsum.test | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F Critical Value | 9,11 | qf | 7 (4) | 0 | walked: walked in 4 of 7 OT panels |
@@ -140,7 +140,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
 | boxplot | graphics/boxplot | 1 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
-| c | base/c | 51 | 22 | 56 | yes |
+| c | base/c | 55 | 22 | 56 | yes |
 | ceiling | base/Round | 0 | 2 | 0 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
 | choose | base/Special | 8 | 5 | 1 | yes |

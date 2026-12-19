@@ -8,6 +8,12 @@ section is R's history only: the version the steps and screenshots were first ma
 that made us change steps, results or grading. Earlier R entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- 8.5 Confidence Interval: Variance; Standard Deviation: Difference "Table values are rounded; the last digit can
+  differ." becomes "Table values are rounded, and the table has no row for some df (Example 8.5.4 uses df = 70 for
+  df = 74), so the interval can differ from the book's." (F9).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-15: Sources link pinned to the release refman (OT walk 6.2 F23; Hala "Yes, all as recommended")
 - Sources: the Normal distribution link moves from the R-devel page (stat.ethz.ch/R-manual/R-devel) to the
   release refman (search.r-project.org/R/refmans/stats/html/Normal.html), the `r_norm_defaults` key. Same

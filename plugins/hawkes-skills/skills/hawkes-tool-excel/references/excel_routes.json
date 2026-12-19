@@ -1509,6 +1509,7 @@
     "VAR.S"
    ],
    "sources": [
+    "https://support.microsoft.com/en-US/Excel/sqrt-function",
     "https://support.microsoft.com/en-us/office/chisq-inv-rt-function-435b5ed8-98d5-4da6-823f-293e2cbc94fe",
     "https://support.microsoft.com/en-us/office/statistical-functions-reference-624dac86-a375-4435-bc25-76d659719ffd"
    ],
@@ -1523,18 +1524,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "16.0.20625.20142",
-    "unknown (before manifest)"
+    "16.0.20625.20232"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Confidence Interval: Variance",
@@ -1579,18 +1579,17 @@
     "BEG_4e_8_5_RD1"
    ],
    "ot_versions": [
-    "16.0.20625.20142",
-    "unknown (before manifest)"
+    "16.0.20625.20232"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "8.5.2",
     "8.5.3",
     "8.5.4",
     "8.5.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Two-Sample z-Interval (means)",
@@ -3063,6 +3062,7 @@
     "SEQUENCE"
    ],
    "sources": [
+    "https://support.microsoft.com/en-us/excel/functions/min-function",
     "https://support.microsoft.com/en-us/excel/functions/norm-s-inv-function",
     "https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2",
     "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759",
@@ -3082,19 +3082,17 @@
     "BEG_4e_8_4_CQ3"
    ],
    "ot_versions": [
-    "16.0.20625.20232",
-    "unknown (before manifest)"
+    "16.0.20625.20232"
    ],
    "ot_walked": [
     "8.1.8",
     "8.4.5",
-    "8.4.6a"
-   ],
-   "ot_not_walked": [
+    "8.4.6a",
     "8.5.6"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Filtering Data",

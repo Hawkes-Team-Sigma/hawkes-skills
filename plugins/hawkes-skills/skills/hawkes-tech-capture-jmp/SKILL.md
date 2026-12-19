@@ -562,6 +562,15 @@ the run writes fine. Keep table names short and punctuation-free.
   JMP's are generated straight into `stat-tools/img/jmp` by `jmp_ff_steps.py`, so for JMP
   the generator IS the link.
 
+## Calculator and explorer display (OT walk 8.5, live 2026-12-18)
+
+- **DF redraws only when focus leaves the box.** The Distribution Calculator's Chi Square opens with DF 4;
+  typing 74 in DF changes nothing on screen until Tab (or a click elsewhere). A step that types DF ends with Tab
+  (`phaseB/jmp/P2_chisq_defaults.jpg`, `P2_8_5_4.jpg`; OT walk 8.5 JMP-6 / F49).
+- **The Sample Size Explorer rounds what it shows.** After typing 0.092971 in Relative Size the box shows 0.093,
+  while the profiler keeps 0.092971 and gives Sample Size 1336.2673 (Lower Bound, 0.995). A step says so; an alt
+  reads the box as shown (`phaseB/jmp/P4_explorer_0.092971.jpg`; OT walk 8.5 JMP-1).
+
 ## Environment
 
 Windows with JMP installed (developed against **JMP Student Edition 19**, which runs JSL

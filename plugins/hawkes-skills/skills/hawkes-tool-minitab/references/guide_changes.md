@@ -7,6 +7,13 @@ section is Minitab's history only: the version the steps and screenshots were fi
 (Minitab 22.5, July 2026), then one row per release that made us change steps, results or grading.
 Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_changes.md`.
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.5 Minimum Sample Size (D2 = yes): Function "Calc > Calculator with
+  IGAMMA (Method 1); Stat > Power and Sample Size > Sample Size for Estimation (Method 2)"; Difference "Method 1 gives
+  the textbook table's n (Example 8.5.6: 1337); Sample Size for Estimation uses a different method and gives a larger
+  n (1455)." (MT-J1 / MT-4; live IGAMMA ig_worksheet.png).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-06: rows for the seven new Finder cards
 - Hala: "Yes, all" (Minitab finish-up package). New rows in "Functions and differences by section":
   2.1 Qualitative Frequency Distribution (Stat > Tables > Tally Individual Variables; Percent is the

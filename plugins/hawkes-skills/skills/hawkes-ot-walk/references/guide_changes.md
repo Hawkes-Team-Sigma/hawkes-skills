@@ -11,6 +11,13 @@ release that made us change steps, results or grading (TOOL_WATCH layer 2 step 6
 
 
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- BEG4_JMP_Instructor_Guide "Functions and differences by section": "8.1, 8.4 Minimum Sample Size" becomes "8.1, 8.4,
+  8.5"; the difference cell, empty before, says "Standard deviation: DOE > Sample Size Explorers > Confidence Interval
+  for One Sample Variance, Lower Bound, 1 - (1 - c)/2, Relative Size 1 - 1/(1 + d)^2, rounded up (Example 8.5.6:
+  1337)." (D1 = yes; JMP-1, live P4_explorer_0.092971.jpg).
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-15: JMP guide drops the dead Sample Index link (OT walk 6.2 F21; Hala "Yes, all as recommended")
 - JMP guide Sources: the JMP 19.0 "Sample Index" link (sample-data-index.shtml) returned HTTP 404 and is
   removed; the calculator and probability-function pages already listed stay. PDF reprinted (Edge headless).

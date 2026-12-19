@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-18",
- "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\stat-tools/BEG_Function_Finder.html",
- "sha256": "88eee267bbd2815f5cb8f47ab81f19007039025fb30639524daa35a2e014e701",
+ "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "9bded0aa596f410cfa87dfb3e6448d160f8611dfbfa1255af97c4e1a69439121",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -10488,7 +10488,7 @@
      {
       "t": "<p class=\"sact\">Type the <b><var>x</var> value</b>, or the <b>Lower <var>x</var> value</b> and <b>Upper <var>x</var> value</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read the <b>Probability</b>.</p>",
       "img": "img/hawkes/nprob_right.png",
-      "alt": "The Hawkes Normal page with Right tail, Mean 194.7, Standard deviation 32 divided by the square root of 10 and x value 200, showing a probability of 0.300225 and the normal curve with the area to the right of 200 shaded.",
+      "alt": "The Hawkes Normal page. Inputs: Region Right tail; mean 194.7; standard deviation 32 divided by the square root of 10, which the page shows as 10.119289; x value 200. The Probability table shows Right tail, mean 194.7, standard deviation 10.119289, x 200 and the probability 0.300225. The normal curve has the area 0.300225 shaded to the right of 200.",
       "cap": "Hawkes Statistics Calculator, Normal with the result"
      }
     ]
@@ -11752,7 +11752,7 @@
      {
       "t": "<p class=\"sact\">Type the <b>Mean (<span aria-hidden=\"true\"><var class=\"sym\">&mu;</var></span><span class=\"sr-only\">mu</span>)</b>, the <b>Standard deviation (<span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b> and the area, click <kbd class=\"kbd\">Calculate</kbd>, and read the <b><var>x</var> value</b>. Either of the first two boxes takes a formula.</p><p class=\"stail\"><b>Two tails</b> and <b>Central</b> give a lower and an upper <var>x</var> value.</p>",
       "img": "img/hawkes/ninv_left.png",
-      "alt": "The Hawkes Normal (inverse) page with Left tail, Mean 189.1, Standard deviation 37.8 and area 0.60, showing an x value of 198.676520 and the normal curve with the area to the left of 198.676520 shaded.",
+      "alt": "The Hawkes Normal (inverse) page. Inputs: Region Left tail; mean 189.1; standard deviation 37.8; area in the left tail 0.60. The x Value table shows Left tail, area 0.60, mean 189.1, standard deviation 37.8 and the x value 198.676520. The normal curve has the area 0.60 shaded to the left of 198.676520.",
       "cap": "Hawkes Statistics Calculator, Normal (inverse) with the result"
      }
     ]
@@ -12123,7 +12123,11 @@
       "cap": "JMP Distribution Calculator"
      },
      {
-      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>t</b> and <b>DF</b> to your degrees of freedom.</p>",
+      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>t</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type your degrees of freedom in <b>DF</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
       "img": "img/jmp/ci8ff_invt_dist_df.png",
       "alt": "JMP Distribution Calculator. Distribution is t and DF is 19, set to Input values and calculate probability. X less than or equal to q with Value 1; Probability = 0.8351.",
       "cap": "JMP Distribution Calculator, t"
@@ -12135,7 +12139,11 @@
       "cap": "JMP Distribution Calculator, input probability"
      },
      {
-      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose the option for the area you were given: <b>Left tail probability</b>, <b>Right tail probability</b>, <b>2-tail probability</b> (the total of both tails) or <b>Central probability</b> (the area between &minus;t and t, such as a confidence level). Type the area in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
+      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose the option for the area you were given: <b>Left tail probability</b>, <b>Right tail probability</b>, <b>2-tail probability</b> (the total of both tails) or <b>Central probability</b> (the area between &minus;t and t, such as a confidence level).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the area in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
       "img": "img/jmp/ci8_invt_calc_lefttail.png",
       "alt": "JMP Distribution Calculator. t distribution with DF 11, set to Input probability and calculate values. Left tail probability, with Probability 0.05. The left tail of the curve is shaded, and Value equals negative 1.7959.",
       "cap": "JMP Distribution Calculator, left tail probability"
@@ -12163,7 +12171,7 @@
      {
       "t": "<p class=\"sact\">Type the area in that box and the <b>Degrees of freedom (df)</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">A left or right tail gives one critical value. Two tails and Central give &minus;<var>t</var> and <var>t</var>: read <b>Right critical value (<var>t</var>)</b>.</p>",
       "img": "img/hawkes/tinv_central.png",
-      "alt": "The Hawkes Student t (inverse) page with Central, area 0.95 and 19 degrees of freedom, showing left and right critical values of negative 2.093024 and 2.093024, and the t curve with the central area shaded.",
+      "alt": "The Hawkes Student t (inverse) page. Inputs: Region Central; central area 0.95; degrees of freedom 19. The Critical Value table shows Central, area 0.95, df 19, a left critical value of negative 2.093024 and a right critical value of 2.093024. The t curve with df 19 has the central area 0.95 shaded between negative 2.093024 and 2.093024.",
       "cap": "Hawkes Statistics Calculator, Student t (inverse) with the result"
      }
     ]
@@ -12632,7 +12640,7 @@
      {
       "t": "<p class=\"sact\">For summary statistics, type <b>Confidence level (<var>c</var>)</b>, <b>Population standard deviation (<span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b>, <b>Sample size (<var>n</var>)</b> and <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci_meanz_sum.png",
-      "alt": "The Hawkes One Population Mean (z) page with confidence level 0.95, population standard deviation 3, sample size 20 and sample mean 29.385, showing a standard error of 0.670820, a margin of error of 1.314784, a lower limit of 28.070216 and an upper limit of 30.699784 on a number line.",
+      "alt": "The Hawkes One Population Mean (z) page. Inputs: Summary statistics; confidence level 0.95; population standard deviation 3; sample size 20; sample mean 29.385. The Confidence Interval table shows the estimate 29.385, a standard error of 0.670820, a margin of error of 1.314784, a lower limit of 28.070216, an upper limit of 30.699784 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (z), summary statistics"
      },
      {
@@ -12979,7 +12987,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ci_t_summary_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -13326,7 +13334,7 @@
      {
       "t": "<p class=\"sact\">For summary statistics, type <b>Confidence level (<var>c</var>)</b>, <b>Sample size (<var>n</var>)</b>, <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b> and <b>Sample standard deviation (<var>s</var>)</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci_meant_sum.png",
-      "alt": "The Hawkes One Population Mean (t) page with confidence level 0.95, sample size 20, sample mean 29.385 and sample standard deviation 3.002854, showing a standard error of 0.671459, a margin of error of 1.405379, a lower limit of 27.979621 and an upper limit of 30.790379 on a number line.",
+      "alt": "The Hawkes One Population Mean (t) page. Inputs: Summary statistics; confidence level 0.95; sample size 20; sample mean 29.385; sample standard deviation 3.002854. The Confidence Interval table shows the estimate 29.385, a standard error of 0.671459, a margin of error of 1.405379, a lower limit of 27.979621, an upper limit of 30.790379 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (t), summary statistics"
      },
      {
@@ -13782,7 +13790,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Type <b>Confidence level (<var>c</var>)</b> and <b>Sample size (<var>n</var>)</b>. Choose <b>Number of successes (<var>x</var>)</b> from <b>Sample statistic</b> and type <var>x</var> in <b>Number of successes (<var>x</var>)</b>, or choose <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b> from <b>Sample statistic</b> and type <span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat&nbsp;</span> in <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
+      "t": "<p class=\"sact\">Fill the inputs: Type <b>Confidence level (<var>c</var>)</b> and <b>Sample size (<var>n</var>)</b>. Keep <b>Number of successes (<var>x</var>)</b> in <b>Sample statistic</b> and type <var>x</var> in <b>Number of successes (<var>x</var>)</b>, or choose <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b> from <b>Sample statistic</b> and type <span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat&nbsp;</span> in <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci_prop.png",
       "alt": "The Hawkes One Population Proportion page. Inputs: confidence level 0.95; sample size 20; sample statistic Number of successes; number of successes 13. The Confidence Interval table shows the estimate 0.65, a standard error of 0.106654, a margin of error of 0.209037, a lower limit of 0.440963, an upper limit of 0.859037 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 0.65.",
       "cap": "Hawkes Statistics Calculator, One Population Proportion"
@@ -13825,25 +13833,25 @@
      {
       "t": "<p class=\"sact\"><b>Lower endpoint:</b> Click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT((B1-1)*B2/CHISQ.INV.RT((1-B3)/2,B1-1))</span><span class=\"sr-only\">equals the square root of open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 divided by CHISQ dot INV dot RT open parenthesis open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_3a.png",
-      "alt": "Excel with n 15, s^2 3.4 and c 0.95 in B1 to B3; B4 holds =the square root of((B1-1)*B2/CHISQ.INV.RT((1-B3)/2,B1-1)) and shows 1.349975.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 15. Cell A2 holds sample variance, s squared and cell B2 holds 3.4. Cell A3 holds confidence level, c and cell B3 holds 0.95. Cell A4 holds lower endpoint, standard deviation. Cell B4 holds the formula equals the square root of, open parenthesis, open parenthesis, B1 minus 1, close parenthesis, times B2 divided by CHISQ dot INV dot RT, open parenthesis, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, close parenthesis, and shows 1.349975.",
       "cap": "Excel worksheet, the lower endpoint"
      },
      {
       "t": "<p class=\"sact\"><b>Upper endpoint:</b> In <b>A4</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">upper endpoint (std dev)</span><span class=\"sr-only\">upper endpoint, open parenthesis, std dev, close parenthesis</span></kbd>, click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT((B1-1)*B2/CHISQ.INV.RT(1-(1-B3)/2,B1-1))</span><span class=\"sr-only\">equals the square root of open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 divided by CHISQ dot INV dot RT open parenthesis 1 minus open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_3b.png",
-      "alt": "The same sheet with row 4 relabelled upper endpoint; B4 holds =the square root of((B1-1)*B2/CHISQ.INV.RT(1-(1-B3)/2,B1-1)) and shows 2.908027.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 15. Cell A2 holds sample variance, s squared and cell B2 holds 3.4. Cell A3 holds confidence level, c and cell B3 holds 0.95. Cell A4 holds upper endpoint, standard deviation. Cell B4 holds the formula equals the square root of, open parenthesis, open parenthesis, B1 minus 1, close parenthesis, times B2 divided by CHISQ dot INV dot RT, open parenthesis, 1 minus, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, close parenthesis, and shows 2.908027.",
       "cap": "Excel worksheet, the upper endpoint"
      },
      {
       "t": "<p class=\"sact\">If you have the sample standard deviation <var>s</var> instead, type <kbd class=\"kbd\">sample std dev (s)</kbd> in <b>A2</b> and <var>s</var> in <b>B2</b>, and square it with <kbd class=\"kbd\"><span aria-hidden=\"true\">B2^2</span><span class=\"sr-only\">B2 to the power of 2</span></kbd>. <b>Lower endpoint:</b> Click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT((B1-1)*B2^2/CHISQ.INV.RT((1-B3)/2,B1-1))</span><span class=\"sr-only\">equals the square root of open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 to the power of 2 divided by CHISQ dot INV dot RT open parenthesis open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_5a.png",
-      "alt": "Excel with n 86, s 0.1400 and c 0.99 in B1 to B3; B4 holds =the square root of((B1-1)*B2^2/CHISQ.INV.RT((1-B3)/2,B1-1)) and shows 0.116703.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 86. Cell A2 holds sample standard deviation, s and cell B2 holds 0.14. Cell A3 holds confidence level, c and cell B3 holds 0.99. Cell A4 holds lower endpoint, standard deviation. Cell B4 holds the formula equals the square root of, open parenthesis, open parenthesis, B1 minus 1, close parenthesis, times B2 to the power of 2 divided by CHISQ dot INV dot RT, open parenthesis, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, close parenthesis, and shows 0.116703.",
       "cap": "Excel worksheet, the lower endpoint from s"
      },
      {
       "t": "<p class=\"sact\"><b>Upper endpoint:</b> In <b>A4</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">upper endpoint (std dev)</span><span class=\"sr-only\">upper endpoint, open parenthesis, std dev, close parenthesis</span></kbd>, click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT((B1-1)*B2^2/CHISQ.INV.RT(1-(1-B3)/2,B1-1))</span><span class=\"sr-only\">equals the square root of open parenthesis open parenthesis B1 minus 1 close parenthesis times B2 to the power of 2 divided by CHISQ dot INV dot RT open parenthesis 1 minus open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_5b.png",
-      "alt": "The same sheet with row 4 relabelled upper endpoint; B4 holds =the square root of((B1-1)*B2^2/CHISQ.INV.RT(1-(1-B3)/2,B1-1)) and shows 0.173775.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 86. Cell A2 holds sample standard deviation, s and cell B2 holds 0.14. Cell A3 holds confidence level, c and cell B3 holds 0.99. Cell A4 holds upper endpoint, standard deviation. Cell B4 holds the formula equals the square root of, open parenthesis, open parenthesis, B1 minus 1, close parenthesis, times B2 to the power of 2 divided by CHISQ dot INV dot RT, open parenthesis, 1 minus, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, close parenthesis, and shows 0.173775.",
       "cap": "Excel worksheet, the upper endpoint from s"
      },
      {
@@ -13851,7 +13859,19 @@
       "img": null
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Enter the data in column <b>A</b> with its heading in <b>A1</b>, or copy it from the <b>Textbook data</b> panel and paste it at <b>A1</b>. In separate cells find the sample size with <kbd class=\"kbd\"><span aria-hidden=\"true\">=COUNT(data)</span><span class=\"sr-only\">equals COUNT open parenthesis data close parenthesis&nbsp;</span></kbd> and the sample variance with <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S(data)</span><span class=\"sr-only\">equals VAR dot S open parenthesis data close parenthesis</span></kbd>, and type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> = 1 &minus; <var>c</var>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Enter the data in column <b>A</b> with its heading in <b>A1</b>, or copy it from the <b>Textbook data</b> panel and paste it at <b>A1</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In an empty cell, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=COUNT(data)</span><span class=\"sr-only\">equals COUNT open parenthesis data close parenthesis&nbsp;</span></kbd> with your data range in place of <var>data</var>, and press <kbd class=\"kbd\">Enter</kbd>. This is <var>n</var>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the next cell, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S(data)</span><span class=\"sr-only\">equals VAR dot S open parenthesis data close parenthesis&nbsp;</span></kbd> the same way. This is <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the next cell, type 1 &minus; <var>c</var>, the confidence level subtracted from 1, such as 0.05. This is <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha</span>.</p>",
       "img": null
      },
      {
@@ -13863,29 +13883,49 @@
     ],
     "ds": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: The Probability Distribution menu</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list. Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b>, enter <var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1 in <b>degrees of freedom</b>, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: The Probability Distribution menu</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b> from the drop-down, fill in <b>degrees of freedom</b> with <var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
       "img": "img/desmos/cichi_s1_builder.png",
       "alt": "Desmos with the Probability Distribution panel open beside an empty expression list: chi-square distribution is chosen and degrees of freedom holds 19, above the Create Distribution button.",
       "cap": "Desmos Probability Distribution: chi-square, 19 degrees of freedom"
      },
      {
-      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the confidence level as the area.</p>",
+      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, and switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type your confidence level as the area. The two bounds are the left and right critical values.</p>",
       "img": "img/desmos/cichi_s2_inner.png",
       "alt": "Desmos line 1 holds chisqdist(19) with Cumulative Probability expanded, Inner and Bounds selected and the area 0.95: the bounds 8.907 and 32.85, with the area between them shaded.",
       "cap": "Desmos chi-square critical values: 8.907 and 32.85"
      },
      {
-      "t": "<p class=\"sact\">The two bounds are the critical values. Click the caret beside each to read it to full precision.</p>",
+      "t": "<p class=\"sact\">Click the caret beside the first bound, then click the <b>Export to the expression list</b> icon.</p>",
       "img": "img/desmos/cichi_s3_full.png",
-      "alt": "The caret beside the lower bound is open, showing it to full precision: 8.906516.",
+      "alt": "The caret beside the lower bound is open, showing it to full precision: 8.90651648199.",
       "cap": "Desmos full precision: 8.906516"
      },
      {
-      "t": "<p class=\"sact\">Compute (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>.</p>",
+      "t": "<p class=\"sact\">Click in front of that value and type <kbd class=\"kbd\"><span aria-hidden=\"true\">L=</span><span class=\"sr-only\">L equals&nbsp;</span></kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Divide (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> by each critical value and take the square root: <b>lower endpoint</b> = <span aria-hidden=\"true\">&radic;</span><span class=\"sr-only\">the square root of&nbsp;</span>((<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by&nbsp;</span> the right critical value), <b>upper endpoint</b> = <span aria-hidden=\"true\">&radic;</span><span class=\"sr-only\">the square root of&nbsp;</span>((<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by&nbsp;</span> the left critical value).</p>",
+      "t": "<p class=\"sact\">Click the caret beside the second bound, then click the <b>Export to the expression list</b> icon.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click in front of that value and type <kbd class=\"kbd\"><span aria-hidden=\"true\">U=</span><span class=\"sr-only\">U equals&nbsp;</span></kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt((n-1)*s*s/U)</span><span class=\"sr-only\">the square root of, open parenthesis, open parenthesis, n minus 1, close parenthesis, times s times s divided by U, close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>n</var> and <var>s</var>. This is the lower endpoint, the square root of (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> divided by the right critical value.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt((n-1)*s*s/L)</span><span class=\"sr-only\">the square root of, open parenthesis, open parenthesis, n minus 1, close parenthesis, times s times s divided by L, close parenthesis&nbsp;</span></kbd>. This is the upper endpoint.</p>",
       "img": null
      },
      {
@@ -13903,13 +13943,13 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Summary statistics</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><b>Lower endpoint:</b> At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt((n - 1)*s^2/qchisq((1 - c)/2, n - 1, lower.tail=FALSE))</span><span class=\"sr-only\">the square root of open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>n</var>, <var>s</var> and <var>c</var>, and press <kbd class=\"kbd\">Enter</kbd>.</p><p class=\"stail\">qchisq with lower.tail=FALSE gives the critical value with that area to its right. Given the variance <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>, type it in place of s^2.</p>",
       "img": "img/r/ci8_ff_sd_m1a.png",
-      "alt": "R console: the square root of((20 - 1)*3.002854^2/qchisq((1 - 0.95)/2, 20 - 1, lower.tail=FALSE)) returns 2.283642, the lower endpoint.",
+      "alt": "RStudio console. The command the square root of, open parenthesis, open parenthesis, 20 minus 1, close parenthesis, times 3.002854 to the power of 2 divided by qchisq, open parenthesis, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, comma, lower dot tail equals FALSE, close parenthesis, close parenthesis returns 2.283642, the lower endpoint.",
       "cap": "R console with qchisq"
      },
      {
       "t": "<p class=\"sact\"><b>Upper endpoint:</b> Type <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt((n - 1)*s^2/qchisq(1 - (1 - c)/2, n - 1, lower.tail=FALSE))</span><span class=\"sr-only\">the square root of open parenthesis open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/r/ci8_ff_sd_m1b.png",
-      "alt": "R console: the square root of((20 - 1)*3.002854^2/qchisq(1 - (1 - 0.95)/2, 20 - 1, lower.tail=FALSE)) returns 4.385883, the upper endpoint.",
+      "alt": "RStudio console. The command the square root of, open parenthesis, open parenthesis, 20 minus 1, close parenthesis, times 3.002854 to the power of 2 divided by qchisq, open parenthesis, 1 minus, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, comma, lower dot tail equals FALSE, close parenthesis, close parenthesis returns 4.385883, the upper endpoint.",
       "cap": "R console with qchisq"
      },
      {
@@ -13919,7 +13959,7 @@
      {
       "t": "<p class=\"sact\">Run <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt((length(x)-1)*var(x)/qchisq(c(1-alpha/2, alpha/2), df=length(x)-1))</span><span class=\"sr-only\">the square root of open parenthesis open parenthesis length open parenthesis x close parenthesis minus 1 close parenthesis times var open parenthesis x close parenthesis divided by qchisq open parenthesis c open parenthesis 1 minus alpha divided by 2 comma alpha divided by 2 close parenthesis comma df equals length open parenthesis x close parenthesis minus 1 close parenthesis close parenthesis</span></kbd>.</p><p class=\"stail\">Taking the square root of the variance limits gives the lower and upper limits for the standard deviation.</p>",
       "img": "img/r/ci8_ff_sd_m2.png",
-      "alt": "R console: the 20 commute times entered as x and alpha set to 0.05, then the square root of((length(x)-1)*var(x)/qchisq(c(1-alpha/2, alpha/2), df=length(x)-1)) returns 2.283642 and 4.385883.",
+      "alt": "RStudio console. The command x gets the 20 commute times and the command alpha gets 0.05, then the command the square root of, open parenthesis, open parenthesis, length, open parenthesis, x, close parenthesis, minus 1, close parenthesis, times var, open parenthesis, x, close parenthesis, divided by qchisq, open parenthesis, c, open parenthesis, 1 minus alpha divided by 2, comma, alpha divided by 2, close parenthesis, comma, df equals length, open parenthesis, x, close parenthesis, minus 1, close parenthesis, close parenthesis returns 2.283642 and 4.385883.",
       "cap": "R console with qchisq"
      }
     ],
@@ -13952,7 +13992,7 @@
       {
        "t": "<p class=\"sact\">Set the form of input to <b>Sample standard deviation</b>, then replace <b>Sample size</b> and <b>Sample standard deviation</b> with yours. This field takes a number only, so type the decimal. If you were given the variance, type its square root.</p>",
        "img": "img/minitab/ci_sd_summary_dialog.png",
-       "alt": "The One-Sample Variance dialog with the form of input set to sample standard deviation, and the sample size and that statistic filled in.",
+       "alt": "picture",
        "cap": "Minitab One-Sample Variance dialog"
       },
       {
@@ -13970,7 +14010,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ci_sd_summary_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -14024,38 +14064,82 @@
      },
      {
       "t": "<p class=\"sact\">Enter <b>Sample S.d.</b> and <b>Sample Size</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Leave <b>&sigma;</b> selected in <b>Population Parameter</b> (the default).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type a name in <b>&sigma; = <span aria-hidden=\"true\">S.d. of</span><span class=\"sr-only\">S.d., the standard deviation, of</span></b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Chi-Square</b>.</p>",
       "img": "img/rguroo/ci_sd_dlg.png",
-      "alt": "The One Population Standard Deviation window set to sigma, with the sample standard deviation and size filled in.",
+      "alt": "Rguroo One Population Standard Deviation dialog. Sample S.d. is 1.8439088915 (the box shows 1.8439088), Sample Size is 15, Population Parameter sigma, the S.d. of cookie weight; Confidence Level 0.95 with Chi-Square ticked.",
       "cap": "Rguroo One Population Standard Deviation dialog"
-     },
-     {
-      "t": "<p class=\"sact\">Set <b>Population Parameter</b> to <b>&sigma;</b> and type a name in <b>&sigma; = S.d. of</b>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">In the <b>Confidence Interval</b> section, replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal and tick <b>Chi-Square</b>.</p>",
-      "img": null
      },
      {
       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye), then read <b>Lower CL</b> and <b>Upper CL</b> in the <b>Chi-Square-based Confidence Interval</b> table.</p>",
       "img": "img/rguroo/ci_sd_out.png",
-      "alt": "The chi-square based confidence interval.",
+      "alt": "Rguroo One Population Variance Inference report. Data Summary: Sample Standard Deviation 1.8439, Sample Variance 3.4, Sample Size 15. 95% Confidence Interval for Standard Deviation: Sample SD, the sample standard deviation, 1.84391, DF 14, Lower CL 1.34997, Upper CL 2.90803.",
       "cap": "Rguroo confidence interval for sigma"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: From a column of data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Open the <b>Analytics</b> toolbox, then <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Variance Inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population</b>. The <b>One Population Standard Deviation</b> window opens.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: From a column of data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In the <b>Data</b> toolbox open <b>Data Import <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Create New Dataset</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Set <b>Dataset</b> and <b>Variable</b>. The summary boxes grey out, because Rguroo reads them from the column.</p>",
+      "t": "<p class=\"sact\">Replace <b>No. of Rows</b> with the number of values.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Set <b>Population Parameter</b> to <b>&sigma;</b>.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Create Dataset</kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">In the <b>Confidence Interval</b> section, replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal and tick <b>Chi-Square</b>.</p>",
+      "t": "<p class=\"sact\">Copy the data, click the first cell of the grid and paste (<kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">V</kbd>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Point to the <b>Var1</b> header, click the three-line icon <span aria-hidden=\"true\">(&#9776;)</span> that appears, and choose <b>Rename</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type a name for the column and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the name in the box beside <b>Save As...</b> with a name and click <b>Save As...</b>. A dataset must be saved before an analysis can use it.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Open the <b>Analytics</b> toolbox, then <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Variance Inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population</b>. The <b>One Population Standard Deviation</b> window opens.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose the dataset from <b>Dataset</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose the column from <b>Variable</b>. The summary boxes grey out, because Rguroo reads them from the column.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Leave <b>&sigma;</b> selected in <b>Population Parameter</b> (the default).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Chi-Square</b>.</p>",
       "img": null
      },
      {
@@ -14065,31 +14149,59 @@
     ],
     "sp": [
      {
-      "t": "<p class=\"sact\">Compute Variable needs one row of data: in <b>Variable View</b> name a placeholder variable <span class=\"mono\">v</span>; in <b>Data View</b>, row 1, type <kbd class=\"kbd\">1</kbd>.</p>",
+      "t": "<p class=\"sact\">Choose <b>File <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> New <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Data</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Variable View</b>, name a variable <kbd class=\"kbd\">v</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Data View</b>, type <kbd class=\"kbd\">1</kbd> in row 1 (Compute Variable needs at least one case).</p>",
       "img": "img/spss/data_view_row1.png",
       "alt": "SPSS Data View with a variable named v and the value 1 in row 1.",
       "cap": "SPSS Data Editor with the seed value"
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> and enter <span class=\"mono\">endpoint</span> as the <b>Target Variable</b>.</p>",
+      "t": "<p class=\"sact\">Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b>; if the boxes are not empty, click <kbd class=\"kbd\">Reset</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Target Variable</b>, type <kbd class=\"kbd\">endpoint</kbd>.</p>",
       "img": "img/spss/compute_target_endpoint.png",
       "alt": "SPSS Compute Variable dialog with endpoint typed as the Target Variable and the Numeric Expression box still empty.",
       "cap": "SPSS Compute Variable dialog, Target Variable"
      },
      {
-      "t": "<p class=\"sact\"><b>Lower endpoint:</b> In <b>Numeric Expression</b> type <span class=\"mono\">SQRT((n-1)*s**2/IDF.CHISQ(1-((1-c)/2),n-1))</span> with your own values for n, s and c, then click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p class=\"sact\"><b>Lower endpoint:</b> In <b>Numeric Expression</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">SQRT((n-1)*s**2/IDF.CHISQ(1-(1-c)/2,n-1))</span><span class=\"sr-only\">the square root of, open parenthesis, open parenthesis, n minus 1, close parenthesis, times s to the power of 2 divided by IDF dot CHISQ, open parenthesis, 1 minus, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, n minus 1, close parenthesis, close parenthesis&nbsp;</span></kbd> with your own values for n, s and c, then click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">In <b>Variable View</b>, click the <b>Decimals</b> cell for <span class=\"mono\">endpoint</span>, select its value, type <kbd class=\"kbd\">6</kbd> and press <kbd class=\"kbd\">Enter</kbd>; then read the value in column <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
+      "t": "<p class=\"sact\">In <b>Variable View</b>, click the <b>Decimals</b> cell for <span class=\"mono\">endpoint</span>, select its value, type <kbd class=\"kbd\">6</kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
       "img": "img/spss/ci8ff_sd_lower.png",
-      "alt": "SPSS Compute Variable dialog with target endpoint and the numeric expression the square root of((20-1)*3.002854**2/IDF.CHISQ(1-((1-0.95)/2),20-1)), above Data View showing endpoint = 2.283642.",
+      "alt": "SPSS Compute Variable dialog. Target Variable is endpoint. Numeric Expression is the square root of, open parenthesis, open parenthesis, 20 minus 1, close parenthesis, times 3.002854 to the power of 2 divided by IDF dot CHISQ, open parenthesis, 1 minus, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, close parenthesis, close parenthesis. Function group is Inverse DF and Idf.Chisq is highlighted. SPSS Data Editor below it: column v holds 1.00 and column endpoint holds 2.283642.",
       "cap": "SPSS Compute Variable dialog, lower endpoint"
      },
      {
-      "t": "<p class=\"sact\"><b>Upper endpoint:</b> Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> again and replace the expression with <span class=\"mono\">SQRT((n-1)*s**2/IDF.CHISQ(1-(1-(1-c)/2),n-1))</span>. Click <kbd class=\"kbd\">OK</kbd>, click <kbd class=\"kbd\">OK</kbd> again at <em>Change existing variable?</em>, then read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
+      "t": "<p class=\"sact\"><b>Upper endpoint:</b> Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> again.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the expression with <kbd class=\"kbd\"><span aria-hidden=\"true\">SQRT((n-1)*s**2/IDF.CHISQ((1-c)/2,n-1))</span><span class=\"sr-only\">the square root of, open parenthesis, open parenthesis, n minus 1, close parenthesis, times s to the power of 2 divided by IDF dot CHISQ, open parenthesis, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, n minus 1, close parenthesis, close parenthesis&nbsp;</span></kbd>, then click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> at <i>Change existing variable?</i>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
       "img": "img/spss/ci8ff_sd_upper.png",
-      "alt": "SPSS Compute Variable dialog with target endpoint and the numeric expression the square root of((20-1)*3.002854**2/IDF.CHISQ(1-(1-(1-0.95)/2),20-1)), above Data View showing endpoint = 4.385883.",
+      "alt": "SPSS Compute Variable dialog. Target Variable is endpoint. Numeric Expression is the square root of, open parenthesis, open parenthesis, 20 minus 1, close parenthesis, times 3.002854 to the power of 2 divided by IDF dot CHISQ, open parenthesis, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, close parenthesis, close parenthesis. Function group is Inverse DF and Idf.Chisq is highlighted. SPSS Data Editor below it: column v holds 1.00 and column endpoint holds 4.385883.",
       "cap": "SPSS Compute Variable dialog, upper endpoint"
      }
     ],
@@ -14100,8 +14212,8 @@
      },
      {
       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b>, cast the column into <b>Y, Columns</b> and click <kbd class=\"kbd\">OK</kbd>.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Confidence_Interval_Standard_Deviation_Step_3_JMP.jpg",
-      "alt": "JMP Distribution launch window with Average Temperatures (F) in Y, Columns.",
+      "img": "img/jmp/ci_var_m1_s2_launch.png",
+      "alt": "JMP Distribution launch window with Commute in Y, Columns.",
       "cap": "JMP Distribution launch window"
      },
      {
@@ -14133,7 +14245,11 @@
       "cap": "JMP Distribution Calculator"
      },
      {
-      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>Chi Square</b> and <b>DF</b> to n &minus; 1. A Non-centrality box appears beside DF; leave it at 0.</p>",
+      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>Chi Square</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the degrees of freedom, <var>n</var> &minus; 1, in <b>DF</b>, then press <kbd class=\"kbd\">Tab</kbd>. A Non-centrality box appears beside DF; leave it at 0.</p>",
       "img": "img/jmp/ci8ff_chisq_dist_df.png",
       "alt": "JMP Distribution Calculator. Distribution Chi Square, DF 19, Non-centrality 0; the plot shows the chi-square curve.",
       "cap": "JMP Distribution Calculator, Chi Square"
@@ -14145,15 +14261,17 @@
       "cap": "JMP Distribution Calculator, input probability"
      },
      {
-      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose <b>Central probability</b> and type the confidence level in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
-      "img": "img/jmp/ci8ff_chisq_value.png",
-      "alt": "The calculator with Central probability chosen, the confidence level entered, the middle of the curve shaded and a low and high critical value reported beneath.",
-      "cap": "JMP Distribution Calculator with the result"
+      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose <b>Central probability</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the confidence level in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
+      "img": null
      },
      {
       "t": "<p class=\"sact\">Read <b>Values</b> beneath the options: low and high. These are the two critical values.</p>",
       "img": "img/jmp/ci8ff_chisq_value.png",
-      "alt": "The readout line giving the low and high critical values together.",
+      "alt": "JMP Distribution Calculator. Chi Square distribution with DF 19 and Non-centrality 0, set to Input probability and calculate values. Central probability is selected with Probability 0.95, the middle area is shaded, and the result reads Values: low equals 8.9065, high equals 32.8523.",
       "cap": "JMP Distribution Calculator with the result"
      },
      {
@@ -14175,9 +14293,9 @@
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation"
      },
      {
-      "t": "<p class=\"sact\">For summary statistics: Type <b>Confidence level (<var>c</var>)</b> and <b>Sample size (<var>n</var>)</b>. Choose <b>Sample standard deviation (<var>s</var>)</b> from <b>Sample statistic</b> and type <var>s</var> in <b>Sample standard deviation (<var>s</var>)</b>, or choose <b>Sample variance (<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</b> from <b>Sample statistic</b> and type <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared&nbsp;</span> in <b>Sample variance (<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
+      "t": "<p class=\"sact\">For summary statistics: Type <b>Confidence level (<var>c</var>)</b> and <b>Sample size (<var>n</var>)</b>. Keep <b>Sample standard deviation (<var>s</var>)</b> in <b>Sample statistic</b> and type <var>s</var> in <b>Sample standard deviation (<var>s</var>)</b>, or choose <b>Sample variance (<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</b> from <b>Sample statistic</b> and type <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared&nbsp;</span> in <b>Sample variance (<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci_sd_sum.png",
-      "alt": "The Hawkes One Population Standard Deviation page with confidence level 0.95, sample size 20 and sample standard deviation 3.002854, showing a lower limit of 2.283642 and an upper limit of 4.385883 on a number line.",
+      "alt": "The Hawkes One Population Standard Deviation page. Inputs: Summary statistics; confidence level 0.95; sample size 20; sample statistic Sample standard deviation; sample standard deviation 3.002854. The Confidence Interval table shows the estimate 3.002854, a lower limit of 2.283642, an upper limit of 4.385883 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 3.002854.",
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation, summary statistics"
      },
      {
@@ -14224,13 +14342,13 @@
      {
       "t": "<p class=\"sact\"><b>Lower endpoint:</b> Click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=(B1-1)*B2/CHISQ.INV.RT((1-B3)/2,B1-1)</span><span class=\"sr-only\">equals open parenthesis B1 minus 1 close parenthesis times B2 divided by CHISQ dot INV dot RT open parenthesis open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_2a.png",
-      "alt": "Excel with n 15, s^2 3.4 and c 0.95 in B1 to B3; B4 holds =(B1-1)*B2/CHISQ.INV.RT((1-B3)/2,B1-1) and shows 1.822432.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 15. Cell A2 holds sample variance, s squared and cell B2 holds 3.4. Cell A3 holds confidence level, c and cell B3 holds 0.95. Cell A4 holds lower endpoint, variance. Cell B4 holds the formula equals, open parenthesis, B1 minus 1, close parenthesis, times B2 divided by CHISQ dot INV dot RT, open parenthesis, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, and shows 1.822432.",
       "cap": "Excel worksheet, the lower endpoint"
      },
      {
       "t": "<p class=\"sact\"><b>Upper endpoint:</b> In <b>A4</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">upper endpoint (variance)</span><span class=\"sr-only\">upper endpoint, open parenthesis, variance, close parenthesis</span></kbd>, click <b>B4</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=(B1-1)*B2/CHISQ.INV.RT(1-(1-B3)/2,B1-1)</span><span class=\"sr-only\">equals open parenthesis B1 minus 1 close parenthesis times B2 divided by CHISQ dot INV dot RT open parenthesis 1 minus open parenthesis 1 minus B3 close parenthesis divided by 2 comma B1 minus 1 close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/xl/ci8_ex_8_5_2b.png",
-      "alt": "The same sheet with row 4 relabelled upper endpoint; B4 holds =(B1-1)*B2/CHISQ.INV.RT(1-(1-B3)/2,B1-1) and shows 8.456620.",
+      "alt": "Excel worksheet. Cell A1 holds n, sample size and cell B1 holds 15. Cell A2 holds sample variance, s squared and cell B2 holds 3.4. Cell A3 holds confidence level, c and cell B3 holds 0.95. Cell A4 holds upper endpoint, variance. Cell B4 holds the formula equals, open parenthesis, B1 minus 1, close parenthesis, times B2 divided by CHISQ dot INV dot RT, open parenthesis, 1 minus, open parenthesis, 1 minus B3, close parenthesis, divided by 2, comma, B1 minus 1, close parenthesis, and shows 8.45662.",
       "cap": "Excel worksheet, the upper endpoint"
      },
      {
@@ -14238,41 +14356,73 @@
       "img": null
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Enter the data in column <b>A</b> with its heading in <b>A1</b>, or copy it from the <b>Textbook data</b> panel and paste it at <b>A1</b>. In separate cells find the sample size with <kbd class=\"kbd\"><span aria-hidden=\"true\">=COUNT(data)</span><span class=\"sr-only\">equals COUNT open parenthesis data close parenthesis&nbsp;</span></kbd> and the sample variance with <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S(data)</span><span class=\"sr-only\">equals VAR dot S open parenthesis data close parenthesis</span></kbd>, and type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> = 1 &minus; <var>c</var>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Enter the data in column <b>A</b> with its heading in <b>A1</b>, or copy it from the <b>Textbook data</b> panel and paste it at <b>A1</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In an empty cell, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=COUNT(data)</span><span class=\"sr-only\">equals COUNT open parenthesis data close parenthesis&nbsp;</span></kbd> with your data range in place of <var>data</var>, and press <kbd class=\"kbd\">Enter</kbd>. This is <var>n</var>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the next cell, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=VAR.S(data)</span><span class=\"sr-only\">equals VAR dot S open parenthesis data close parenthesis&nbsp;</span></kbd> the same way. This is <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the next cell, type 1 &minus; <var>c</var>, the confidence level subtracted from 1, such as 0.05. This is <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha</span>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Lower endpoint:</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">=(n-1)*s^2/CHISQ.INV.RT(alpha/2,n-1)</span><span class=\"sr-only\">equals open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by CHISQ dot INV dot RT open parenthesis alpha divided by 2 comma n minus 1 close parenthesis</span></kbd>. <b>Upper endpoint:</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">=(n-1)*s^2/CHISQ.INV.RT(1-alpha/2,n-1)</span><span class=\"sr-only\">equals open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by CHISQ dot INV dot RT open parenthesis 1 minus alpha divided by 2 comma n minus 1 close parenthesis</span></kbd>. Use your cells in place of n, s^2 and alpha.</p>",
       "img": "img/xl/confidence_interval_variance_out.png",
-      "alt": "Excel worksheet showing a chi-square confidence interval for a variance, with n equal to 10, s squared equal to 180.2667, and alpha equal to 0.05.",
+      "alt": "Excel worksheet showing a chi-square confidence interval for a variance, with n equal to 10, s squared equal to 180.2667, and alpha equal to 0.05. Cell D5, Lower (variance), shows 85.2873 and cell D6, Upper (variance), shows 600.8022.",
       "cap": "Excel worksheet, confidence interval for a variance"
      }
     ],
     "ds": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: The Probability Distribution menu</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list. Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b>, enter <var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1 in <b>degrees of freedom</b>, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: The Probability Distribution menu</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b><span aria-hidden=\"true\">+ &rsaquo; inference &rsaquo; Probability Distribution</span><span class=\"sr-only\">Add Item then inference then Probability Distribution&nbsp;</span></b> above the expression list.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose <b><span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>&#967;</mi><mn>2</mn></msup></math></span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b> from the drop-down, fill in <b>degrees of freedom</b> with <var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
       "img": "img/desmos/cichi_s1_builder.png",
       "alt": "Desmos with the Probability Distribution panel open beside an empty expression list: chi-square distribution is chosen and degrees of freedom holds 19, above the Create Distribution button.",
       "cap": "Desmos Probability Distribution: chi-square, 19 degrees of freedom"
      },
      {
-      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and enter the confidence level as the area.</p>",
+      "t": "<p class=\"sact\">Expand <b>Cumulative Probability</b>, click the <b>Inner</b> region, and switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type your confidence level as the area. The two bounds are the left and right critical values.</p>",
       "img": "img/desmos/cichi_s2_inner.png",
       "alt": "Desmos line 1 holds chisqdist(19) with Cumulative Probability expanded, Inner and Bounds selected and the area 0.95: the bounds 8.907 and 32.85, with the area between them shaded.",
       "cap": "Desmos chi-square critical values: 8.907 and 32.85"
      },
      {
-      "t": "<p class=\"sact\">The two bounds are the critical values. Click the caret beside each to read it to full precision.</p>",
+      "t": "<p class=\"sact\">Click the caret beside the first bound, then click the <b>Export to the expression list</b> icon.</p>",
       "img": "img/desmos/cichi_s3_full.png",
-      "alt": "The caret beside the lower bound is open, showing it to full precision: 8.906516.",
+      "alt": "The caret beside the lower bound is open, showing it to full precision: 8.90651648199.",
       "cap": "Desmos full precision: 8.906516"
      },
      {
-      "t": "<p class=\"sact\">Compute (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>.</p>",
+      "t": "<p class=\"sact\">Click in front of that value and type <kbd class=\"kbd\"><span aria-hidden=\"true\">L=</span><span class=\"sr-only\">L equals&nbsp;</span></kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Divide (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> by each critical value: <b>lower endpoint</b> = (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by&nbsp;</span> the right critical value, <b>upper endpoint</b> = (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> <span aria-hidden=\"true\">&divide;</span><span class=\"sr-only\">divided by&nbsp;</span> the left critical value.</p>",
+      "t": "<p class=\"sact\">Click the caret beside the second bound, then click the <b>Export to the expression list</b> icon.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click in front of that value and type <kbd class=\"kbd\"><span aria-hidden=\"true\">U=</span><span class=\"sr-only\">U equals&nbsp;</span></kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">(n-1)*s*s/U</span><span class=\"sr-only\">open parenthesis, n minus 1, close parenthesis, times s times s divided by U&nbsp;</span></kbd> with your own numbers in place of <var>n</var> and <var>s</var>. This is the lower endpoint, (<var>n</var> <span aria-hidden=\"true\">&minus;</span><span class=\"sr-only\">minus&nbsp;</span> 1)<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared&nbsp;</span> divided by the right critical value.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">(n-1)*s*s/L</span><span class=\"sr-only\">open parenthesis, n minus 1, close parenthesis, times s times s divided by L&nbsp;</span></kbd>. This is the upper endpoint.</p>",
       "img": null
      },
      {
@@ -14290,13 +14440,13 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Summary statistics</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\"><b>Lower endpoint:</b> At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">(n - 1)*s^2/qchisq((1 - c)/2, n - 1, lower.tail=FALSE)</span><span class=\"sr-only\">open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>n</var>, <var>s</var> and <var>c</var>, and press <kbd class=\"kbd\">Enter</kbd>.</p><p class=\"stail\">qchisq with lower.tail=FALSE gives the critical value with that area to its right. Given the variance <var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\">&nbsp;squared</span>, type it in place of s^2.</p>",
       "img": "img/r/ci8_ff_var_m1a.png",
-      "alt": "R console: (20 - 1)*9.017132/qchisq((1 - 0.95)/2, 20 - 1, lower.tail=FALSE) returns 5.215019, the lower endpoint.",
+      "alt": "RStudio console. The command open parenthesis, 20 minus 1, close parenthesis, times 9.017132 divided by qchisq, open parenthesis, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, comma, lower dot tail equals FALSE, close parenthesis returns 5.215019, the lower endpoint.",
       "cap": "R console with qchisq"
      },
      {
       "t": "<p class=\"sact\"><b>Upper endpoint:</b> Type <kbd class=\"kbd\"><span aria-hidden=\"true\">(n - 1)*s^2/qchisq(1 - (1 - c)/2, n - 1, lower.tail=FALSE)</span><span class=\"sr-only\">open parenthesis n minus 1 close parenthesis times s to the power of 2 divided by qchisq open parenthesis 1 minus open parenthesis 1 minus c close parenthesis divided by 2 comma n minus 1 comma lower dot tail equals FALSE close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
       "img": "img/r/ci8_ff_var_m1b.png",
-      "alt": "R console: (20 - 1)*9.017132/qchisq(1 - (1 - 0.95)/2, 20 - 1, lower.tail=FALSE) returns 19.23597, the upper endpoint.",
+      "alt": "RStudio console. The command open parenthesis, 20 minus 1, close parenthesis, times 9.017132 divided by qchisq, open parenthesis, 1 minus, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, comma, lower dot tail equals FALSE, close parenthesis returns 19.23597, the upper endpoint.",
       "cap": "R console with qchisq"
      },
      {
@@ -14306,7 +14456,7 @@
      {
       "t": "<p class=\"sact\">Run <kbd class=\"kbd\"><span aria-hidden=\"true\">(length(x)-1)*var(x)/qchisq(c(1-alpha/2, alpha/2), df=length(x)-1)</span><span class=\"sr-only\">open parenthesis length open parenthesis x close parenthesis minus 1 close parenthesis times var open parenthesis x close parenthesis divided by qchisq open parenthesis c open parenthesis 1 minus alpha divided by 2 comma alpha divided by 2 close parenthesis comma df equals length open parenthesis x close parenthesis minus 1 close parenthesis</span></kbd>.</p><p class=\"stail\">It returns the lower and upper limits of the confidence interval for the variance.</p>",
       "img": "img/r/ci8_ff_var_m2.png",
-      "alt": "R console: the 20 commute times entered as x and alpha set to 0.05, then (length(x)-1)*var(x)/qchisq(c(1-alpha/2, alpha/2), df=length(x)-1) returns 5.215019 and 19.235972.",
+      "alt": "RStudio console. The command x gets the 20 commute times and the command alpha gets 0.05, then the command open parenthesis, length, open parenthesis, x, close parenthesis, minus 1, close parenthesis, times var, open parenthesis, x, close parenthesis, divided by qchisq, open parenthesis, c, open parenthesis, 1 minus alpha divided by 2, comma, alpha divided by 2, close parenthesis, comma, df equals length, open parenthesis, x, close parenthesis, minus 1, close parenthesis returns 5.215019 and 19.235972.",
       "cap": "R console with qchisq"
      }
     ],
@@ -14345,7 +14495,7 @@
       {
        "t": "<p class=\"sact\">Set the form of input to <b>Sample variance</b>, then replace <b>Sample size</b> and <b>Sample variance</b> with yours. This field takes a number only, so type the decimal. If you were given the standard deviation, type its square.</p>",
        "img": "img/minitab/ci_var_summary_dialog.png",
-       "alt": "The One-Sample Variance dialog with the form of input set to sample variance, and the sample size and that statistic filled in.",
+       "alt": "picture",
        "cap": "Minitab One-Sample Variance dialog"
       },
       {
@@ -14363,7 +14513,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ci_var_summary_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -14417,38 +14567,82 @@
      },
      {
       "t": "<p class=\"sact\">Enter <b>Sample S.d.</b> and <b>Sample Size</b>. If you were given the variance, type its square root.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <b>&sigma;&sup2;</b> in <b>Population Parameter</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type a name in <b>&sigma;&sup2; = Variance of</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Chi-Square</b>.</p>",
       "img": "img/rguroo/ci_var_dlg.png",
-      "alt": "The same window set to sigma squared, with the sample standard deviation and size filled in.",
+      "alt": "Rguroo One Population Standard Deviation dialog. Sample S.d. is 1.8439088915 (the box shows 1.8439088), Sample Size is 15, Population Parameter sigma squared, the Variance of cookie weight; Confidence Level 0.95 with Chi-Square ticked.",
       "cap": "Rguroo One Population Standard Deviation dialog, variance"
-     },
-     {
-      "t": "<p class=\"sact\">Set <b>Population Parameter</b> to <b>&sigma;&sup2;</b> and type a name in <b>&sigma;&sup2; = Variance of</b>.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\">In the <b>Confidence Interval</b> section, replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal and tick <b>Chi-Square</b>.</p>",
-      "img": null
      },
      {
       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye), then read <b>Lower CL</b> and <b>Upper CL</b> in the <b>Chi-Square-based Confidence Interval</b> table.</p>",
       "img": "img/rguroo/ci_var_out.png",
-      "alt": "The chi-square based confidence interval.",
+      "alt": "Rguroo One Population Variance Inference report. Data Summary for cookie weight: Sample Standard Deviation 1.8439, Sample Variance 3.4, Sample Size 15. Chi-Square-based Confidence Interval, 95% Confidence Interval for Variance: Sample Var. 3.4, DF 14, Lower CL 1.82243, Upper CL 8.45662.",
       "cap": "Rguroo confidence interval for the variance"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: From a column of data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Open the <b>Analytics</b> toolbox, then <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Variance Inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population</b>. The <b>One Population Standard Deviation</b> window opens.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: From a column of data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In the <b>Data</b> toolbox open <b>Data Import <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Create New Dataset</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Set <b>Dataset</b> and <b>Variable</b>. The summary boxes grey out, because Rguroo reads them from the column.</p>",
+      "t": "<p class=\"sact\">Replace <b>No. of Rows</b> with the number of values.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Set <b>Population Parameter</b> to <b>&sigma;&sup2;</b>.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Create Dataset</kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">In the <b>Confidence Interval</b> section, replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal and tick <b>Chi-Square</b>.</p>",
+      "t": "<p class=\"sact\">Copy the data, click the first cell of the grid and paste (<kbd class=\"kbd\">Ctrl</kbd>+<kbd class=\"kbd\">V</kbd>).</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Point to the <b>Var1</b> header, click the three-line icon <span aria-hidden=\"true\">(&#9776;)</span> that appears, and choose <b>Rename</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type a name for the column and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the name in the box beside <b>Save As...</b> with a name and click <b>Save As...</b>. A dataset must be saved before an analysis can use it.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Open the <b>Analytics</b> toolbox, then <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Variance Inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population</b>. The <b>One Population Standard Deviation</b> window opens.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose the dataset from <b>Dataset</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose the column from <b>Variable</b>. The summary boxes grey out, because Rguroo reads them from the column.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <b>&sigma;&sup2;</b> in <b>Population Parameter</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the 0.95 in <b>Confidence Level</b> with the confidence level as a decimal.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Chi-Square</b>.</p>",
       "img": null
      },
      {
@@ -14458,31 +14652,59 @@
     ],
     "sp": [
      {
-      "t": "<p class=\"sact\">Compute Variable needs one row of data: in <b>Variable View</b> name a placeholder variable <span class=\"mono\">v</span>; in <b>Data View</b>, row 1, type <kbd class=\"kbd\">1</kbd>.</p>",
+      "t": "<p class=\"sact\">Choose <b>File <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> New <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Data</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Variable View</b>, name a variable <kbd class=\"kbd\">v</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Data View</b>, type <kbd class=\"kbd\">1</kbd> in row 1 (Compute Variable needs at least one case).</p>",
       "img": "img/spss/data_view_row1.png",
       "alt": "SPSS Data View with a variable named v and the value 1 in row 1.",
       "cap": "SPSS Data Editor with the seed value"
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> and enter <span class=\"mono\">endpoint</span> as the <b>Target Variable</b>.</p>",
+      "t": "<p class=\"sact\">Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b>; if the boxes are not empty, click <kbd class=\"kbd\">Reset</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In <b>Target Variable</b>, type <kbd class=\"kbd\">endpoint</kbd>.</p>",
       "img": "img/spss/compute_target_endpoint.png",
       "alt": "SPSS Compute Variable dialog with endpoint typed as the Target Variable and the Numeric Expression box still empty.",
       "cap": "SPSS Compute Variable dialog, Target Variable"
      },
      {
-      "t": "<p class=\"sact\"><b>Lower endpoint:</b> In <b>Numeric Expression</b> type <span class=\"mono\">(n-1)*s**2/IDF.CHISQ(1-((1-c)/2),n-1)</span> with your own values for n, s and c (given the variance, type it in place of s**2), then click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p class=\"sact\"><b>Lower endpoint:</b> In <b>Numeric Expression</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">(n-1)*s**2/IDF.CHISQ(1-(1-c)/2,n-1)</span><span class=\"sr-only\">open parenthesis, n minus 1, close parenthesis, times s to the power of 2 divided by IDF dot CHISQ, open parenthesis, 1 minus, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, n minus 1, close parenthesis&nbsp;</span></kbd> with your own values for n, s and c (given the variance, type it in place of s**2), then click <kbd class=\"kbd\">OK</kbd>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">In <b>Variable View</b>, click the <b>Decimals</b> cell for <span class=\"mono\">endpoint</span>, select its value, type <kbd class=\"kbd\">6</kbd> and press <kbd class=\"kbd\">Enter</kbd>; then read the value in column <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
+      "t": "<p class=\"sact\">In <b>Variable View</b>, click the <b>Decimals</b> cell for <span class=\"mono\">endpoint</span>, select its value, type <kbd class=\"kbd\">6</kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
       "img": "img/spss/ci8ff_var_lower.png",
-      "alt": "SPSS Compute Variable dialog with target endpoint and the numeric expression (20-1)*9.017132/IDF.CHISQ(1-((1-0.95)/2),20-1), above Data View showing endpoint = 5.215019.",
+      "alt": "SPSS Compute Variable dialog. Target Variable is endpoint. Numeric Expression is open parenthesis, 20 minus 1, close parenthesis, times 9.017132 divided by IDF dot CHISQ, open parenthesis, 1 minus, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, close parenthesis. Function group is Inverse DF and Idf.Chisq is highlighted. SPSS Data Editor below it: column v holds 1.00 and column endpoint holds 5.215019.",
       "cap": "SPSS Compute Variable dialog, lower endpoint"
      },
      {
-      "t": "<p class=\"sact\"><b>Upper endpoint:</b> Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> again and replace the expression with <span class=\"mono\">(n-1)*s**2/IDF.CHISQ(1-(1-(1-c)/2),n-1)</span>. Click <kbd class=\"kbd\">OK</kbd>, click <kbd class=\"kbd\">OK</kbd> again at <em>Change existing variable?</em>, then read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
+      "t": "<p class=\"sact\"><b>Upper endpoint:</b> Choose <b>Transform <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Compute Variable&hellip;</b> again.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Replace the expression with <kbd class=\"kbd\"><span aria-hidden=\"true\">(n-1)*s**2/IDF.CHISQ((1-c)/2,n-1)</span><span class=\"sr-only\">open parenthesis, n minus 1, close parenthesis, times s to the power of 2 divided by IDF dot CHISQ, open parenthesis, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, n minus 1, close parenthesis&nbsp;</span></kbd>, then click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> at <i>Change existing variable?</i>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Read <span class=\"mono\">endpoint</span> in <b>Data View</b>.</p>",
       "img": "img/spss/ci8ff_var_upper.png",
-      "alt": "SPSS Compute Variable dialog with target endpoint and the numeric expression (20-1)*9.017132/IDF.CHISQ(1-(1-(1-0.95)/2),20-1), above Data View showing endpoint = 19.235973.",
+      "alt": "SPSS Compute Variable dialog. Target Variable is endpoint. Numeric Expression is open parenthesis, 20 minus 1, close parenthesis, times 9.017132 divided by IDF dot CHISQ, open parenthesis, open parenthesis, 1 minus 0.95, close parenthesis, divided by 2, comma, 20 minus 1, close parenthesis. Function group is Inverse DF and Idf.Chisq is highlighted. SPSS Data Editor below it: column v holds 1.00 and column endpoint holds 19.235973.",
       "cap": "SPSS Compute Variable dialog, upper endpoint"
      }
     ],
@@ -14493,8 +14715,8 @@
      },
      {
       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b>, cast the column into <b>Y, Columns</b> and click <kbd class=\"kbd\">OK</kbd>.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Confidence_Interval_Variance_Step_3_JMP.jpg",
-      "alt": "JMP Distribution launch window with Average Temperatures (F) in Y, Columns.",
+      "img": "img/jmp/ci_var_m1_s2_launch.png",
+      "alt": "JMP Distribution launch window with Commute in Y, Columns.",
       "cap": "JMP Distribution launch window"
      },
      {
@@ -14505,9 +14727,9 @@
      },
      {
       "t": "<p class=\"sact\">Read the <b>Std Dev</b> row of the <b>Confidence Intervals</b> table and <b>square both endpoints</b>: JMP reports the interval for the standard deviation.</p>",
-      "img": "img/www2/Statistics/img/technology/JMP/Confidence_Interval_Variance_Step_9_JMP.jpg",
-      "alt": "JMP data table of the confidence intervals with Lower CI Squared and Upper CI Squared columns: the Std Dev row gives 41.555782854 and 192.83107998.",
-      "cap": "JMP table with the squared endpoints"
+      "img": "img/www2/Statistics/img/technology/jmp-confidence-standard-dev-step3.png",
+      "alt": "JMP Confidence Intervals table: Std Dev 8.805004 from 6.446377 to 13.88636 at 1-Alpha 0.950; squared, the variance interval is 41.5558 to 192.8311.",
+      "cap": "JMP Confidence Intervals table"
      },
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: The Distribution Calculator &mdash; n and s&sup2; only</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Help <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Index</b>.</p>",
@@ -14526,7 +14748,11 @@
       "cap": "JMP Distribution Calculator"
      },
      {
-      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>Chi Square</b> and <b>DF</b> to n &minus; 1. A Non-centrality box appears beside DF; leave it at 0.</p>",
+      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>Chi Square</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the degrees of freedom, <var>n</var> &minus; 1, in <b>DF</b>, then press <kbd class=\"kbd\">Tab</kbd>. A Non-centrality box appears beside DF; leave it at 0.</p>",
       "img": "img/jmp/ci8ff_chisq_dist_df.png",
       "alt": "JMP Distribution Calculator. Distribution Chi Square, DF 19, Non-centrality 0; the plot shows the chi-square curve.",
       "cap": "JMP Distribution Calculator, Chi Square"
@@ -14538,15 +14764,17 @@
       "cap": "JMP Distribution Calculator, input probability"
      },
      {
-      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose <b>Central probability</b> and type the confidence level in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
-      "img": "img/jmp/ci8ff_chisq_value.png",
-      "alt": "The calculator with Central probability chosen, the confidence level entered, the middle of the curve shaded and a low and high critical value reported beneath.",
-      "cap": "JMP Distribution Calculator with the result"
+      "t": "<p class=\"sact\">Under <b>Percentile Options</b> choose <b>Central probability</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the confidence level in <b>Probability</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
+      "img": null
      },
      {
       "t": "<p class=\"sact\">Read <b>Values</b> beneath the options: low and high. These are the two critical values.</p>",
       "img": "img/jmp/ci8ff_chisq_value.png",
-      "alt": "The readout line giving the low and high critical values together.",
+      "alt": "JMP Distribution Calculator. Chi Square distribution with DF 19 and Non-centrality 0, set to Input probability and calculate values. Central probability is selected with Probability 0.95, the middle area is shaded, and the result reads Values: low equals 8.9065, high equals 32.8523.",
       "cap": "JMP Distribution Calculator with the result"
      },
      {
@@ -14570,7 +14798,7 @@
      {
       "t": "<p class=\"sact\">For summary statistics, type <b>Confidence level (<var>c</var>)</b>, <b>Sample size (<var>n</var>)</b> and <b>Sample variance (<var>s</var><span aria-hidden=\"true\">&sup2;</span><span class=\"sr-only\"> squared</span>)</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci_var_sum.png",
-      "alt": "The Hawkes One Population Variance page with confidence level 0.95, sample size 20 and sample variance 9.017132, showing a lower limit of 5.215019 and an upper limit of 19.235973 on a number line.",
+      "alt": "The Hawkes One Population Variance page. Inputs: Summary statistics; confidence level 0.95; sample size 20; sample variance 9.017132. The Confidence Interval table shows the estimate 9.017132, a lower limit of 5.215019, an upper limit of 19.235973 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 9.017132.",
       "cap": "Hawkes Statistics Calculator, One Population Variance, summary statistics"
      },
      {
@@ -15145,7 +15373,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ci9_two_t_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -15546,7 +15774,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ci9_paired_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -15628,7 +15856,7 @@
      {
       "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b> or <b>Data</b>, and type <b>Confidence level (<var>c</var>)</b>. For summary statistics, type <b>Number of pairs (<var>n</var>)</b>, <b>Mean of the differences (<span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar</span>)</b> and <b>Standard deviation of the differences (<span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>)</b>. For data, the page computes <var>d</var> = <var>x</var><sub>1</sub> &minus; <var>x</var><sub>2</sub>. Type the measurement the lesson subtracts from in <b>Sample 1 data (<var>x</var><sub>1</sub>)</b> and the other measurement in <b>Sample 2 data (<var>x</var><sub>2</sub>)</b>, in the same order. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>. With data, the page also shows <span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar&nbsp;</span> and <span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>.</p>",
       "img": "img/hawkes/ci9_paired.png",
-      "alt": "Hawkes Stat Tool, Two Population Means (paired) page. Inputs: Data chosen and confidence level 0.95 and the 10 pairs typed in the Sample 1 data and Sample 2 data boxes. The Differences table lists the 10 differences, d equal to x sub 1 minus x sub 2: 20, 16, 15, 20, 12, 21, 22, 15, 13, 14. The Summary table shows mean of the differences 16.800000; standard deviation of the differences 3.614784. The Confidence Interval table shows an estimate of 16.8, a standard error of 1.143095, a margin of error of 2.585861, a lower limit of 14.214139, an upper limit of 19.385861 and a confidence level of 0.95, and the interval plot shows a bar between the limits with a diamond at the estimate.",
+      "alt": "The Hawkes Two Population Means (paired) page. Inputs: Data; confidence level 0.95; the 10 pairs in the Sample 1 data and Sample 2 data boxes. The Differences table lists the 10 pairs and their differences, d equal to x sub 1 minus x sub 2: 20, 16, 15, 20, 12, 21, 22, 15, 13 and 14. The Summary table shows 10 pairs, a mean of the differences of 16.800000 and a standard deviation of the differences of 3.614784. The Confidence Interval table shows the estimate 16.8, a standard error of 1.143095, a margin of error of 2.585861, a lower limit of 14.214139, an upper limit of 19.385861 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 16.8.",
       "cap": "Hawkes Statistics Calculator, Two Population Means (paired)"
      }
     ]
@@ -16228,7 +16456,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_z_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -16790,7 +17018,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_t_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -17318,7 +17546,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_p_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -17763,7 +17991,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_v_mt_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -18062,13 +18290,21 @@
     ],
     "ds": [
      {
-      "t": "<p class=\"sact\">Click <b><span aria-hidden=\"true\">+</span><span class=\"sr-only\">plus&nbsp;</span> <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability Distribution</b>. Choose <b><span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b>, type the <b>degrees of freedom</b>, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
+      "t": "<p class=\"sact\">Click <b><span aria-hidden=\"true\">+</span><span class=\"sr-only\">plus&nbsp;</span> <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> inference <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability Distribution</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose <b><span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> distribution</b>, type the <b>degrees of freedom</b>, and click <kbd class=\"kbd\">Create Distribution</kbd>.</p>",
       "img": "img/desmos/ht10_c_ds_builder.png",
       "alt": "Desmos with the Probability Distribution panel open beside an empty expression list: chi-squared distribution is chosen, degrees of freedom holds 10, above the Create Distribution button.",
       "cap": "Desmos Probability Distribution, chi-squared, df 10"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Expand <b>Cumulative Probability</b>, click <b>Right</b>, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and type the area. The critical value appears as the bound.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Expand <b>Cumulative Probability</b>, click <b>Right</b>, and switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the area. The critical value appears as the bound.</p>",
       "img": "img/desmos/ht10_c_ds_right.png",
       "alt": "Desmos line 1 holds chisqdist(10) with Cumulative Probability expanded, Right and Bounds selected: P(x greater than or equal to 20.48) = 0.025, with the right tail beyond 20.48 shaded.",
       "cap": "Desmos, the critical value, area to the right"
@@ -18080,7 +18316,11 @@
       "cap": "Desmos, the critical value to full precision"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE LEFT (LEFT-TAILED TEST, OR THE LOWER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Expand <b>Cumulative Probability</b>, click <b>Left</b>, switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>, and type the area. The critical value appears as the bound.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE LEFT (LEFT-TAILED TEST, OR THE LOWER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Expand <b>Cumulative Probability</b>, click <b>Left</b>, and switch <b>COMPUTE</b> from <b>Area</b> to <b>Bounds</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the area. The critical value appears as the bound.</p>",
       "img": "img/desmos/ht10_c_ds_left.png",
       "alt": "Desmos line 1 holds chisqdist(10) with Cumulative Probability expanded, Left and Bounds selected: P(x less than or equal to 3.247) = 0.025, with the left tail below 3.247 shaded.",
       "cap": "Desmos, the critical value, area to the left"
@@ -18096,13 +18336,13 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">qchisq(area, df = df, lower.tail = FALSE)</span><span class=\"sr-only\">qchisq, open parenthesis, area, comma, df equals df, comma, lower dot tail equals FALSE, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>: the area to the right and the degrees of freedom. The critical value appears in row <kbd class=\"kbd\"><span aria-hidden=\"true\">[1]</span><span class=\"sr-only\">[ 1 ]</span></kbd>.</p>",
       "img": "img/r/ht10_c_r_right.png",
-      "alt": "R console: qchisq(0.025, df = 10, lower.tail = FALSE) returns [1] 20.48318.",
+      "alt": "RStudio console. The command qchisq, open parenthesis, 0.025, comma, df equals 10, comma, lower dot tail equals FALSE, close parenthesis returns 20.48318.",
       "cap": "R console, the critical value, area to the right"
      },
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE LEFT (LEFT-TAILED TEST, OR THE LOWER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">qchisq(area, df = df)</span><span class=\"sr-only\">qchisq, open parenthesis, area, comma, df equals df, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>: the area to the left and the degrees of freedom. The critical value appears in row <kbd class=\"kbd\"><span aria-hidden=\"true\">[1]</span><span class=\"sr-only\">[ 1 ]</span></kbd>.</p>",
       "img": "img/r/ht10_c_r_left.png",
-      "alt": "R console: qchisq(0.025, df = 10) returns [1] 3.246973.",
+      "alt": "RStudio console. The command qchisq, open parenthesis, 0.025, comma, df equals 10, close parenthesis returns 3.246973.",
       "cap": "R console, the critical value, area to the left"
      }
     ],
@@ -18136,7 +18376,31 @@
     },
     "rg": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Open <b>Probability-Simulation <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability Calculator <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Continuous</b>. Choose <b>Probability &rArr; Values</b>, set <b>Distribution</b> to <b>Chi-Square</b>, type <b>DF</b> and keep <b>NCP</b> at 0. Choose <b>Upper Tail</b> and type the area to the right, then click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>). The critical value appears above <b>Distribution</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Open <b>Probability-Simulation <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Probability Calculator <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Continuous</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <b>Probability &rArr; Values</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Choose <b>Chi-Square</b> from the <b>Distribution</b> dropdown.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type the degrees of freedom in <b>DF</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Keep <b>NCP</b> at 0.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <b>Upper Tail</b> and type the area to the right.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>). The critical value appears above <b>Distribution</b>.</p>",
       "img": "img/rguroo/ht10_c_rg_right_dialog.png",
       "alt": "Rguroo Continuous Distributions Probability Calculator: Probability to Values chosen, result 20.483; Distribution Chi-Square, DF 10, NCP 0; Upper Tail 0.025; Graph ticked.",
       "cap": "Rguroo Continuous Distributions Probability Calculator, Upper Tail"
@@ -18148,7 +18412,11 @@
       "cap": "Rguroo graph, the critical value"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE LEFT (LEFT-TAILED TEST, OR THE LOWER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In the same calculator choose <b>Lower Tail</b> and type the area to the left, then click <kbd class=\"kbd\">Preview</kbd>. The critical value appears above <b>Distribution</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE LEFT (LEFT-TAILED TEST, OR THE LOWER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click <b>Lower Tail</b> and type the area to the left.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>). The critical value appears above <b>Distribution</b>.</p>",
       "img": "img/rguroo/ht10_c_rg_left_dialog.png",
       "alt": "Rguroo Continuous Distributions Probability Calculator: Probability to Values chosen, result 3.247; Distribution Chi-Square, DF 10, NCP 0; Lower Tail 0.025; Graph ticked.",
       "cap": "Rguroo Continuous Distributions Probability Calculator, Lower Tail"
@@ -18214,7 +18482,7 @@
     ],
     "hk": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>Continuous Distributions <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square (inverse)</b>. Set <b>Region</b> to <b>Right tail</b>, type the <b>Area in the right tail</b> and the <b>Degrees of freedom (df)</b>, and click <kbd class=\"kbd\">Calculate</kbd>. Read the <b>Critical value</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>AREA TO THE RIGHT (RIGHT-TAILED TEST, OR THE UPPER VALUE OF A TWO-TAILED TEST)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>Continuous Distributions <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square (inverse)</b>. Keep <b>Right tail</b> in <b>Region</b>, type the <b>Area in the right tail</b> and the <b>Degrees of freedom (df)</b>, and click <kbd class=\"kbd\">Calculate</kbd>. Read the <b>Critical value</b>.</p>",
       "img": "img/hawkes/ht10_c_hk_right.png",
       "alt": "Hawkes Statistics Calculator, Inverse Chi-Square. Inputs: Region Right tail, Area in the right tail 0.025, Degrees of freedom 10. Critical Value table: Right tail, area 0.025, df 10, critical value 20.483177. The chi-square curve with df 10 has the area 0.025 shaded to the right of 20.483177.",
       "cap": "Hawkes Inverse Chi-Square, right tail"
@@ -18853,7 +19121,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_g_mt_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -19395,7 +19663,7 @@
       {
        "t": "<p class=\"sact\">Under <b>Column Options</b> choose <b>Custom</b> and replace any number in its box with the number of decimal places you want and press <kbd class=\"kbd\">Enter</kbd>.</p>",
        "img": "img/minitab/ht10_a_mt_decimals.png",
-       "alt": "Minitab Options panel, Column Options: Decimal places is set to Custom, 4.",
+       "alt": "Minitab Table Options, Column Options: Decimal places is set to Custom, 4.",
        "cap": "Minitab Table Options, decimal places"
       },
       {
@@ -24344,9 +24612,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <b>B3</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=LET(n,SEQUENCE(5000,1,2),MIN(FILTER(n,CHISQ.DIST.RT((n-1)*(1+B2)^2,n-1)&lt;=(1-B1)/2)))</span><span class=\"sr-only\">equals LET, open parenthesis, n, comma, SEQUENCE, open parenthesis, 5000, comma, 1, comma, 2, close parenthesis, comma, MIN, open parenthesis, FILTER, open parenthesis, n, comma, CHISQ dot DIST dot RT, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus B2, close parenthesis, to the power of 2, comma, n minus 1, close parenthesis, less than or equal to, open parenthesis, 1 minus B1, close parenthesis, divided by 2, close parenthesis, close parenthesis, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>.</p>",
+      "t": "<p class=\"sact\">Click <b>B3</b>, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=LET(n,SEQUENCE(5000,1,2),MIN(FILTER(n,CHISQ.DIST.RT((n-1)*(1+B2)^2,n-1)&lt;=(1-B1)/2)))</span><span class=\"sr-only\">equals LET, open parenthesis, n, comma, SEQUENCE, open parenthesis, 5000, comma, 1, comma, 2, close parenthesis, comma, MIN, open parenthesis, FILTER, open parenthesis, n, comma, CHISQ dot DIST dot RT, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus B2, close parenthesis, to the power of 2, comma, n minus 1, close parenthesis, less than or equal to, open parenthesis, 1 minus B1, close parenthesis, divided by 2, close parenthesis, close parenthesis, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. If <b>B3</b> shows #CALC!, no <var>n</var> up to 5001 passes (this happens when <var>d</var> is small, such as 0.01): change 5000 to 100000 in the formula.</p>",
       "img": "img/xl/minn_ex_8_5_6.png",
-      "alt": "Excel worksheet. B1 holds 0.99 and B2 holds 0.05; cell B3 holds the LET, SEQUENCE, FILTER and CHISQ.DIST.RT formula and shows 1337.",
+      "alt": "Excel worksheet. Cell A1 holds confidence level, c and cell B1 holds 0.99. Cell A2 holds percentage of sigma as a decimal, d and cell B2 holds 0.05. Cell A3 holds minimum sample size, n. Cell B3 holds the formula equals LET, open parenthesis, n, comma, SEQUENCE, open parenthesis, 5000, comma, 1, comma, 2, close parenthesis, comma, MIN, open parenthesis, FILTER, open parenthesis, n, comma, CHISQ dot DIST dot RT, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus B2, close parenthesis, to the power of 2, comma, n minus 1, close parenthesis, less than or equal to, open parenthesis, 1 minus B1, close parenthesis, divided by 2, close parenthesis, close parenthesis, close parenthesis, and shows 1337.",
       "cap": "Excel worksheet with the minimum sample size"
      }
     ],
@@ -24400,11 +24668,19 @@
       "cap": "Desmos minimum sample size, proportion"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click an empty expression line and type <kbd class=\"kbd\"><span aria-hidden=\"true\">n=[2...5000]</span><span class=\"sr-only\">n equals open bracket, 2, dot dot dot, 5000, close bracket</span></kbd>. This lists the sample sizes to check.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Click an empty expression line and type <kbd class=\"kbd\"><span aria-hidden=\"true\">n=[2...5000]</span><span class=\"sr-only\">n equals open bracket, 2, dot dot dot, 5000, close bracket</span></kbd>. This lists the sample sizes to check. If min(L) shows undefined, no <var>n</var> up to 5000 passes (this happens when <var>d</var> is small, such as 0.01): replace the list with <kbd class=\"kbd\"><span aria-hidden=\"true\">[5001...15000]</span><span class=\"sr-only\">open bracket, 5001, dot dot dot, 15000, close bracket</span></kbd> and look again; a list holds at most 10,000 numbers, so move on 10,000 at a time.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">a=(1-c)/2</span><span class=\"sr-only\">a equals, open parenthesis, 1 minus c, close parenthesis, divided by 2&nbsp;</span></kbd> with your confidence level in place of <var>c</var>. This is the largest right-tail probability allowed. On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">k=(1+d)*(1+d)</span><span class=\"sr-only\">k equals, open parenthesis, 1 plus d, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis&nbsp;</span></kbd> with your own number in place of <var>d</var>. Then type <kbd class=\"kbd\"><span aria-hidden=\"true\">L=n[1-chisqdist(n-1).cdf((n-1)*k)&lt;=a]</span><span class=\"sr-only\">L equals n open bracket, 1 minus chisqdist, open parenthesis, n minus 1, close parenthesis, dot cdf, open parenthesis, open parenthesis, n minus 1, close parenthesis, times k, close parenthesis, less than or equal to a, close bracket</span></kbd>. L keeps the sample sizes whose right-tail probability is at most <var>a</var>.</p>",
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">a=(1-c)/2</span><span class=\"sr-only\">a equals, open parenthesis, 1 minus c, close parenthesis, divided by 2&nbsp;</span></kbd> with your confidence level in place of <var>c</var>. This is the largest right-tail probability allowed.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">k=(1+d)*(1+d)</span><span class=\"sr-only\">k equals, open parenthesis, 1 plus d, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis&nbsp;</span></kbd> with your own number in place of <var>d</var>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">On the next line type <kbd class=\"kbd\"><span aria-hidden=\"true\">L=n[1-chisqdist(n-1).cdf((n-1)*k)&lt;=a]</span><span class=\"sr-only\">L equals n open bracket, 1 minus chisqdist, open parenthesis, n minus 1, close parenthesis, dot cdf, open parenthesis, open parenthesis, n minus 1, close parenthesis, times k, close parenthesis, less than or equal to a, close bracket</span></kbd>. L keeps the sample sizes whose right-tail probability is at most <var>a</var>.</p>",
       "img": null
      },
      {
@@ -24428,13 +24704,13 @@
       "cap": "R console with nsize"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- 2:5000</span><span class=\"sr-only\">n gets 2 colon 5000&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. This lists the sample sizes to check.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">At the console, type <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- 2:5000</span><span class=\"sr-only\">n gets 2 colon 5000&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. This lists the sample sizes to check. If the result is Inf, no <var>n</var> up to 5000 passes (this happens when <var>d</var> is small, such as 0.01): change 5000 to 100000 and run it again.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">min(n[pchisq((n - 1)*(1 + d)^2, n - 1, lower.tail = FALSE) &lt;= (1 - c)/2])</span><span class=\"sr-only\">min, open parenthesis, n open bracket, pchisq, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, n minus 1, comma, lower dot tail equals FALSE, close parenthesis, less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2, close bracket, close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>d</var> and <var>c</var>, and press <kbd class=\"kbd\">Enter</kbd>.</p><p class=\"stail\">pchisq with lower.tail = FALSE gives each right-tail probability, and min picks the smallest <var>n</var> that passes.</p>",
       "img": "img/r/minn_ex_8_5_6.png",
-      "alt": "RStudio console. n is set to 2 through 5000, and the min command with pchisq returns 1337.",
+      "alt": "RStudio console. The command n gets 2 colon 5000, then the command min, open parenthesis, n open bracket, pchisq, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus 0.05, close parenthesis, to the power of 2, comma, n minus 1, comma, lower dot tail equals FALSE, close parenthesis, less than or equal to, open parenthesis, 1 minus 0.99, close parenthesis, divided by 2, close bracket, close parenthesis returns 1337.",
       "cap": "R console with min and pchisq"
      }
     ],
@@ -24649,6 +24925,70 @@
        "img": "img/minitab/minn_sd_output.png",
        "alt": "Minitab output for Sample Size for Estimation, showing a sample size of 1455.",
        "cap": "Minitab Sample Size for Estimation output"
+      },
+      {
+       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 5: A standard deviation, the table's rule</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Start a new project (click <b>+</b> beside the project tab).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <b>Calc <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Make Patterned Data <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Simple Set of Numbers</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the text in <b>Store patterned data in</b> with <kbd class=\"kbd\">C1</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace <b>From first value</b> with <kbd class=\"kbd\">2</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace <b>To last value</b> with <kbd class=\"kbd\">5001</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Leave <b>In steps of</b> 1 (the default).</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <b>Calc <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Calculator</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C2</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">1 - IGAMMA((C1-1)*(1+d)^2/2, (C1-1)/2)</span><span class=\"sr-only\">1 minus IGAMMA, open parenthesis, open parenthesis, C1 minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2 divided by 2, comma, open parenthesis, C1 minus 1, close parenthesis, divided by 2, close parenthesis&nbsp;</span></kbd>, with your own number in place of <var>d</var>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Choose <b>Calc <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Calculator</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C3</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Replace the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">MIN(IF(C2 &lt;= (1-c)/2, C1, 99999))</span><span class=\"sr-only\">MIN, open parenthesis, IF, open parenthesis, C2 less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, C1, comma, 99999, close parenthesis, close parenthesis&nbsp;</span></kbd>, with your own number in place of <var>c</var>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Read the answer in <b>C3</b>.</p>",
+       "img": null
       }
      ]
     },
@@ -24710,17 +25050,29 @@
       "cap": "Art of Stat sample size output"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Rguroo has no minimum sample size function for a standard deviation. Its <b>Transform</b> function runs R code, so this method uses <b>pchisq</b> to find the smallest <var>n</var>. Open the <b>Data</b> toolbox, choose <b>Functions <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Transform</b>, and select any dataset from <b>Dataset</b>. Its values are not used.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 3: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Rguroo has no minimum sample size function for a standard deviation. Its <b>Transform</b> function runs R code, so this method uses <b>pchisq</b> to find the smallest <var>n</var>. Open the <b>Data</b> toolbox, then <b>Functions <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Transform</b>. The <b>Data Transform</b> window opens.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click the plus sign in the <b>Variable</b> column. Rguroo names the new variable <b>Transform_1</b>. In the <b>Transformation</b> box, type <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- 2:5000</span><span class=\"sr-only\">n gets 2 colon 5000</span></kbd>, press <kbd class=\"kbd\">Enter</kbd>, then type <kbd class=\"kbd\"><span aria-hidden=\"true\">min(n[pchisq((n - 1)*(1 + d)^2, n - 1, lower.tail = FALSE) &lt;= (1 - c)/2])</span><span class=\"sr-only\">min, open parenthesis, n open bracket, pchisq, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, n minus 1, comma, lower dot tail equals FALSE, close parenthesis, less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2, close bracket, close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>d</var> and <var>c</var>.</p>",
+      "t": "<p class=\"sact\">Choose any dataset from <b>Dataset</b>. Its values are not used.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Click the plus sign in the <b>Variable</b> column. Rguroo names the new variable <b>Transform_1</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the <b>Transformation</b> box, type <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- 2:5000</span><span class=\"sr-only\">n gets 2 colon 5000</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. If the result is Inf, no <var>n</var> up to 5000 passes (this happens when <var>d</var> is small, such as 0.01): change 5000 to 100000 and run it again.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">min(n[pchisq((n - 1)*(1 + d)^2, n - 1, lower.tail = FALSE) &lt;= (1 - c)/2])</span><span class=\"sr-only\">min, open parenthesis, n open bracket, pchisq, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, n minus 1, comma, lower dot tail equals FALSE, close parenthesis, less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2, close bracket, close parenthesis&nbsp;</span></kbd> with your own numbers in place of <var>d</var> and <var>c</var>.</p>",
       "img": "img/rguroo/minn_sd_transform.png",
       "alt": "Rguroo Data Transform window, with variable Transform_1 and the two lines of R code in the Transformation box.",
       "cap": "Rguroo Data Transform window"
      },
      {
-      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd>. Every row of <b>Transform_1</b> shows the minimum sample size.</p>",
+      "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye). Every row of <b>Transform_1</b> shows the minimum sample size.</p>",
       "img": "img/rguroo/minn_sd_transform_out.png",
       "alt": "Rguroo preview. Column Transform_1 shows 1337.",
       "cap": "Rguroo preview with the result"
@@ -24800,13 +25152,17 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Type these lines in the Syntax Editor, with your own numbers in place of <var>d</var> and <var>c</var>:<br><kbd class=\"kbd\"><span aria-hidden=\"true\">INPUT PROGRAM.</span><span class=\"sr-only\">INPUT PROGRAM dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">LOOP n = 2 TO 5000.</span><span class=\"sr-only\">LOOP n equals 2 TO 5000 dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END CASE.</span><span class=\"sr-only\">END CASE dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END LOOP.</span><span class=\"sr-only\">END LOOP dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END FILE.</span><span class=\"sr-only\">END FILE dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END INPUT PROGRAM.</span><span class=\"sr-only\">END INPUT PROGRAM dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">COMPUTE tail = SIG.CHISQ((n - 1)*(1 + d)**2, n - 1).</span><span class=\"sr-only\">COMPUTE tail equals SIG dot CHISQ, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, n minus 1, close parenthesis, dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">SELECT IF tail &lt;= (1 - c)/2.</span><span class=\"sr-only\">SELECT IF tail less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2 dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">DESCRIPTIVES VARIABLES=n /STATISTICS=MIN.</span><span class=\"sr-only\">DESCRIPTIVES VARIABLES equals n divided by STATISTICS equals MIN dot&nbsp;</span></kbd></p><p class=\"stail\">The first six lines build the list of sample sizes, COMPUTE finds each one's right-tail probability, SELECT IF keeps those at or below (1 &minus; <var>c</var>)/2, and DESCRIPTIVES reports the smallest.</p>",
+      "t": "<p class=\"sact\">Type these lines in the Syntax Editor, with your own numbers in place of <var>d</var> and <var>c</var>:<br><kbd class=\"kbd\"><span aria-hidden=\"true\">INPUT PROGRAM.</span><span class=\"sr-only\">INPUT PROGRAM dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">LOOP n = 2 TO 5000.</span><span class=\"sr-only\">LOOP n equals 2 TO 5000 dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END CASE.</span><span class=\"sr-only\">END CASE dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END LOOP.</span><span class=\"sr-only\">END LOOP dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END FILE.</span><span class=\"sr-only\">END FILE dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">END INPUT PROGRAM.</span><span class=\"sr-only\">END INPUT PROGRAM dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">COMPUTE tail = SIG.CHISQ((n - 1)*(1 + d)**2, n - 1).</span><span class=\"sr-only\">COMPUTE tail equals SIG dot CHISQ, open parenthesis, open parenthesis, n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, n minus 1, close parenthesis, dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">SELECT IF tail &lt;= (1 - c)/2.</span><span class=\"sr-only\">SELECT IF tail less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2 dot&nbsp;</span></kbd><br><kbd class=\"kbd\"><span aria-hidden=\"true\">DESCRIPTIVES VARIABLES=n /STATISTICS=MIN.</span><span class=\"sr-only\">DESCRIPTIVES VARIABLES equals n divided by STATISTICS equals MIN dot&nbsp;</span></kbd></p><p class=\"stail\">The first six lines build the list of sample sizes, COMPUTE finds each one's right-tail probability, SELECT IF keeps those at or below (1 &minus; <var>c</var>)/2, and DESCRIPTIVES reports the smallest. If the output reports no valid cases, no <var>n</var> up to 5000 passes (this happens when <var>d</var> is small, such as 0.01): change 5000 to 100000 in the LOOP line and run it again.</p>",
       "img": "img/spss/minn_sd_syntax.png",
       "alt": "SPSS Syntax Editor with the nine lines: INPUT PROGRAM, LOOP n = 2 TO 5000, END CASE, END LOOP, END FILE, END INPUT PROGRAM, COMPUTE tail with SIG.CHISQ, SELECT IF, and DESCRIPTIVES, with d = 0.05 and c = 0.99.",
       "cap": "SPSS Syntax Editor"
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Run <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> All</b> and read <b>Minimum</b> in the Descriptive Statistics table.</p>",
+      "t": "<p class=\"sact\">Choose <b>Run <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> All</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">In the <b>Descriptive Statistics</b> table, read <b>Minimum</b>.</p>",
       "img": "img/spss/minn_sd_out.png",
       "alt": "SPSS Output Viewer, Descriptive Statistics. Variable n, N 3664, Minimum 1337.00.",
       "cap": "SPSS Descriptive Statistics output"
@@ -24835,9 +25191,9 @@
      },
      {
       "t": "<p class=\"sact\">Read <b>Sample Size</b> and round it up to the next whole number.</p>",
-      "img": "img/jmp/minn_mean_explorer.png",
-      "alt": "JMP Sample Size Explorer for one sample mean with confidence level 0.90, the standard deviation known and 8.4, and a margin of error of 2.",
-      "cap": "JMP Sample Size Explorer, one mean"
+      "img": "img/jmp/minn_sd_explorer.png",
+      "alt": "JMP Sample Size Explorer, Confidence Interval for One Sample Variance. Explorer Settings: Interval Type Lower Bound, Confidence Level 0.995. Profiler: Target Variable Sample Size, Relative Size 0.092971. The profiler shows Sample Size 1336.2673.",
+      "cap": "JMP Sample Size Explorer"
      },
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: A proportion, the lesson's formula</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>File <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> New <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Data Table</b>, and type <kbd class=\"kbd\">1</kbd> in row 1 of <b>Column 1</b>.</p>",
@@ -24886,28 +25242,24 @@
       "cap": "JMP Sample Size Explorer, one proportion"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 4: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">In a new data table, choose <b>Rows <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Add Rows</b>, type <kbd class=\"kbd\">4999</kbd>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 4: A standard deviation</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>DOE <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Sample Size Explorers <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Confidence Intervals <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Confidence Interval for One Sample Variance</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Cols <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> New Columns&hellip;</b>, name the column <b>n</b>, then open <b>Column Properties <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Formula <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Edit Formula</b>.</p>",
+      "t": "<p class=\"sact\">Under <b>Explorer Settings</b>, choose <b>Lower Bound</b> in <b>Interval Type</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">Row() + 1</span><span class=\"sr-only\">Row, open parenthesis, close parenthesis, plus 1&nbsp;</span></kbd>, click an empty part of the formula editor, then click <kbd class=\"kbd\">OK</kbd> twice. This lists the sample sizes 2 to 5000.</p>",
+      "t": "<p class=\"sact\">Type <span aria-hidden=\"true\">1 &minus; (1 &minus; <var>c</var>)/2</span><span class=\"sr-only\">1 minus, open parenthesis, 1 minus c, close parenthesis, divided by 2</span> in <b>Confidence Level</b>, with your confidence level as <var>c</var>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Add another column named <b>nmin</b> with the formula <kbd class=\"kbd\"><span aria-hidden=\"true\">Col Minimum(If(1 - ChiSquare Distribution((:n - 1) * (1 + d) ^ 2, :n - 1) &lt;= (1 - c) / 2, :n, .))</span><span class=\"sr-only\">Col Minimum, open parenthesis, If, open parenthesis, 1 minus ChiSquare Distribution, open parenthesis, open parenthesis, to n minus 1, close parenthesis, times, open parenthesis, 1 plus d, close parenthesis, to the power of 2, comma, to n minus 1, close parenthesis, less than or equal to, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, to n, comma, dot, close parenthesis, close parenthesis</span></kbd>, with your own numbers in place of <var>d</var> and <var>c</var>, click an empty part of the formula editor, then click <kbd class=\"kbd\">OK</kbd> twice.</p>",
-      "img": "img/jmp/minn_sd_formula.png",
-      "alt": "JMP Column Info for nmin, showing the Col Minimum, If and ChiSquare Distribution formula with 0.05 and 0.99.",
-      "cap": "JMP Column Info with the formula"
+      "t": "<p class=\"sact\">Keep <b>Target Variable</b> on <b>Sample Size</b>, type <span aria-hidden=\"true\">1 &minus; 1/(1 + <var>d</var>)&sup2;</span><span class=\"sr-only\">1 minus 1 divided by, open parenthesis, 1 plus d, close parenthesis, squared</span> in <b>Relative Size</b>, with your percentage as a decimal as <var>d</var>, and click <kbd class=\"kbd\">Go</kbd>.</p>",
+      "img": null
      },
      {
-      "t": "<p class=\"sact\">Read <b>nmin</b>. Every row shows the minimum sample size.</p>",
-      "img": "img/jmp/minn_sd_table.png",
-      "alt": "JMP data table. Column n runs 2, 3, 4 and on; column nmin shows 1337 in every row.",
-      "cap": "JMP data table with the result"
+      "t": "<p class=\"sact\">Read <b>Sample Size</b> and round it up to the next whole number.</p>",
+      "img": null
      }
     ],
     "hk": [
@@ -25819,7 +26171,7 @@
      {
       "t": "<p class=\"sact\">Fill the inputs: Type the area, <b>Numerator degrees of freedom (df<sub>1</sub>)</b> and <b>Denominator degrees of freedom (df<sub>2</sub>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read the critical value.</p><p class=\"stail\"><b>Two tails</b> and <b>Central</b> give a lower and an upper <var>F</var>.</p>",
       "img": "img/hawkes/finv_right.png",
-      "alt": "The Hawkes F (inverse) page with Right tail, area 0.025, numerator degrees of freedom 17 and denominator degrees of freedom 24, showing a critical value of 2.386480, and the F curve with the area 0.025 shaded in the right tail.",
+      "alt": "The Hawkes F (inverse) page. Inputs: Region Right tail; area in the right tail 0.025; numerator degrees of freedom 17; denominator degrees of freedom 24. The Critical Value table shows Right tail, area 0.025, df sub 1 17, df sub 2 24 and the critical value 2.386480. The F curve has the area 0.025 shaded to the right of 2.386480.",
       "cap": "Hawkes Statistics Calculator, F (inverse) with the result"
      }
     ]
@@ -29999,8 +30351,8 @@
       {
        "t": "<p class=\"sact\">Replace <b>X value</b> with <var>t</var>.</p>",
        "img": "img/minitab/ci_tprob_options.png",
-       "alt": "The Options panel with A specified x value selected, Left Tail chosen and 2.093024 in the X value box.",
-       "cap": "Minitab Options panel"
+       "alt": "The Options dialog with A specified x value selected, Left Tail chosen and 2.093024 in the X value box.",
+       "cap": "Minitab Options dialog"
       },
       {
        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd>.</p>",
@@ -30098,7 +30450,11 @@
       "cap": "JMP Distribution Calculator"
      },
      {
-      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>t</b> and <b>DF</b> to your degrees of freedom.</p>",
+      "t": "<p class=\"sact\">Set <b>Distribution</b> to <b>t</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Type your degrees of freedom in <b>DF</b>, then press <kbd class=\"kbd\">Tab</kbd>.</p>",
       "img": "img/jmp/ci8ff_invt_dist_df.png",
       "alt": "JMP Distribution Calculator. Distribution is t and DF is 19, set to Input values and calculate probability. X less than or equal to q with Value 1; Probability = 0.8351.",
       "cap": "JMP Distribution Calculator, t"
@@ -30136,7 +30492,7 @@
      {
       "t": "<p class=\"sact\">Type the <b><var>t</var> value</b> and <b>Degrees of freedom (df)</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read the <b>Probability</b>.</p>",
       "img": "img/hawkes/tprob_left.png",
-      "alt": "The Hawkes Student t page with Left tail, t value 2.093024 and 19 degrees of freedom, showing a probability of 0.975000 and the t curve with the area to the left of 2.093024 shaded.",
+      "alt": "The Hawkes Student t page. Inputs: Region Left tail; t value 2.093024; degrees of freedom 19. The Probability table shows Left tail, df 19, t 2.093024 and the probability 0.975000. The t curve with df 19 has the area 0.975 shaded to the left of 2.093024.",
       "cap": "Hawkes Statistics Calculator, Student t with the result"
      }
     ]

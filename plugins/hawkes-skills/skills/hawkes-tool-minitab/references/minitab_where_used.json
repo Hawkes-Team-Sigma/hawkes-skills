@@ -2,7 +2,7 @@
  "meta": {
   "built": "2026-12-18",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-17",
+  "minitab_version_now": "web-2026-12-18",
   "ot_panels_no_route": [],
   "qb_files_no_route": [
    "BEG_4e_3_3_TB8"
@@ -41,6 +41,7 @@
     "5.1.4",
     "8.4.5",
     "8.4.6a",
+    "8.5.6",
     "9.1.1",
     "9.3.1",
     "9.3.2",
@@ -119,6 +120,7 @@
     "5.1.4": "walked",
     "8.4.5": "walked",
     "8.4.6a": "walked",
+    "8.5.6": "walked",
     "9.1.1": "not walked",
     "9.3.1": "not walked",
     "9.3.2": "not walked",
@@ -129,8 +131,11 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/ceiling-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/combinations-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/factorial-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/gamma-incomplete-gamma-and-natural-log-of-gamma-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/permutations-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/square-root-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/logical-calculator-functions/if-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/maximum-and-minimum-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/mean-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/",
@@ -138,7 +143,9 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
    ],
    "tool_docs_keys": [
+    "minitab_calc_if",
     "minitab_calc_mean",
+    "minitab_calc_min",
     "minitab_calc_n",
     "minitab_calc_percentile",
     "minitab_calc_sqrt",
@@ -147,6 +154,7 @@
     "minitab_ceiling",
     "minitab_combinations",
     "minitab_factorial",
+    "minitab_igamma",
     "minitab_permutations",
     "minitab_weighted_mean"
    ],
@@ -206,15 +214,18 @@
   },
   "Calc > Make Patterned Data > Simple Set of Numbers": {
    "ot": [
-    "1.3.3"
+    "1.3.3",
+    "8.5.6"
    ],
    "qb": [],
    "ff": [
+    "Minimum Sample Size",
     "Random Samples"
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "1.3.3": "walked"
+    "1.3.3": "walked",
+    "8.5.6": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/make-patterned-data/create-a-simple-set-of-numbers/"
@@ -813,6 +824,26 @@
    "tpl": [
     "3.2_population_sd_cv_ot"
    ]
+  },
+  "Calc: MIN": {
+   "ot": [
+    "8.5.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Minimum Sample Size"
+   ],
+   "ff_desktop": [],
+   "ot_walk": {
+    "8.5.6": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/maximum-and-minimum-functions/"
+   ],
+   "tool_docs_keys": [
+    "minitab_calc_min"
+   ],
+   "tpl": []
   },
   "Calc: N": {
    "ot": [
@@ -1564,12 +1595,13 @@
     "10.5.1": "not walked",
     "10.5.2": "not walked",
     "10.5.3": "not walked",
-    "8.5.2": "not walked",
-    "8.5.3": "not walked",
-    "8.5.4": "not walked",
-    "8.5.5": "not walked"
+    "8.5.2": "walked",
+    "8.5.3": "walked",
+    "8.5.4": "walked",
+    "8.5.5": "walked"
    },
    "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/interpret-the-results/key-results",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/methods-and-formulas/methods-and-formulas/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/enter-your-data/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/1-variance/perform-the-analysis/select-the-analysis-options/"
@@ -1577,6 +1609,7 @@
    "tool_docs_keys": [
     "minitab_1var",
     "minitab_1var_formulas",
+    "minitab_1var_key_results",
     "minitab_1var_options"
    ],
    "tpl": [
@@ -2025,15 +2058,17 @@
     "8.1.8": "walked",
     "8.4.5": "walked",
     "8.4.6a": "walked",
-    "8.5.6": "not walked"
+    "8.5.6": "walked"
    },
    "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/methods-and-formulas/methods-and-formulas/",
     "https://support.minitab.com/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/methods-and-formulas/methods-and-formulas",
     "https://support.minitab.com/minitab/help-and-how-to/statistics/power-and-sample-size/how-to/sample-size/sample-size-for-estimation/perform-the-analysis/enter-your-data/"
    ],
    "tool_docs_keys": [
     "minitab_ss_estimation",
-    "minitab_ss_methods"
+    "minitab_ss_methods",
+    "minitab_ss_methods_sd"
    ],
    "tpl": [
     "8.1_min_sample_size_mean_ot"

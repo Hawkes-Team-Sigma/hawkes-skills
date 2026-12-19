@@ -8,6 +8,11 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: Function adds "; Data > Transform with R
+  code (pchisq) for a standard deviation".
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-15: Probability Calculator link split by section (OT walk 6.2 F24; Hala "Yes, all as recommended")
 - Sources: "Rguroo User's Guide — Probability Calculator" becomes two links with anchors, "(continuous)"
   to #probability-distributions-continuous-normal-student-t-chi-square-f-and-more and "(discrete)" to

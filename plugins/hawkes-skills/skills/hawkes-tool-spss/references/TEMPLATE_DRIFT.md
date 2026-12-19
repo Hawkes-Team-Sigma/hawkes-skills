@@ -1,6 +1,6 @@
 # SPSS tech-block template drift (2026-12-18)
 
-106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: D 19, E 2, R 46.
+106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: D 16, E 2, R 49.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,11 +16,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (19)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (16)
 
-- 8.5_sd_interval: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
-- 8.5_sd_interval_typed: differs from a rebuild from its source (ch08/Example_8.5.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
-- 8.5_variance_interval: differs from a rebuild from its source (ch08/Example_8.5.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_equal_ot: differs from a rebuild from its source (BEG 4e 5.3.TB7-10); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_cumulative_ot: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_fewer_than_ot: differs from a rebuild from its source (BEG 4e 5.3.TB13-14); chapter locked (audited): review, then rebuild with --unlock
@@ -38,7 +35,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.2_population_sd_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_ot
 - 3.2_population_sd_cv_ot: differs from a rebuild from its source (ch03/Example_3.2.3_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_population_sd_cv_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (46)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (49)
 
 - 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP
 - 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP
@@ -51,6 +48,9 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 8.2_critical_t: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 8.2_critical_t: post_re pattern not found: Read\ <b>Value</b>\ beneath\ the\ options
 - 8.3_t_interval_raw: its recipe no longer rebuilds from the source (ch08/Example_8.3.4_other_technologies_inline.html): 8.3_t_interval_raw: pattern not found: 'At the console, type<br><span aria-hidden="true"><code>(<span style="background:#fff3bf[^>]*>\\[column name\\]</span>) &
 - 8.4_proportion_interval: its recipe no longer rebuilds from the source (ch08/Example_8.4.4_other_technologies_inline.html): 8.4_proportion_interval: post_re pattern not found: replace <b>Confidence level</b> with (<span style="backgroun
+- 8.5_sd_interval: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval: post_re pattern not found: replace the (?:<span class="qbx-math"[^>]*>)?0\.95(?:</span>
+- 8.5_sd_interval_typed: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval_typed: post_re pattern not found: replace the (?:<span class="qbx-math"[^>]*>)?0\.95(?:</span>
+- 8.5_variance_interval: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: post_re pattern not found: replace the (?:<span class="qbx-math"[^>]*>)?0\.95(?:</span>
 - 8.5_min_sample_sd: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_sd: post_re pattern not found: Type these lines in the Syntax Editor:<pre style="margin:\.4
 - 8.5_min_sample_variance: its recipe no longer rebuilds from the source (ch08/Example_8.5.6_other_technologies_inline.html): 8.5_min_sample_variance: post_re pattern not found: (<div class="qbx-pan-tmss qbx-p-tmss-mt"><span class="qbx-ph
 - 9.2_pooled_raw_interval: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\"background:#fff3bf[^>]*>\\[confidence level, decimal\\])'

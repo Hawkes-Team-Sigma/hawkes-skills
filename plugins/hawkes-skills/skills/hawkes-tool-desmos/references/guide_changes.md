@@ -8,6 +8,15 @@ the version the steps and screenshots in this guide were first made with.", then
 change that made us change steps, results or grading. Earlier Desmos entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
+- "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: Function adds "; chisqdist(n-1).cdf, a list
+  filter and min for a standard deviation".
+- 8.5 Confidence Interval: Variance; Standard Deviation: Difference "Table values are rounded; the last digit can
+  differ." becomes "Table values are rounded, and the table has no row for some df (Example 8.5.4 uses df = 70 for
+  df = 74), so the interval can differ from the book's." (F9). The menu name already reads "chi-squared
+  distribution" as DS-3 asks; unchanged.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`); audit after: see the 8.5 close.
+
 ## 2026-12-06: function rows (Hala "Yes, all")
 - "Functions and differences by section": new 2.1 row Qualitative Frequency Distribution (count(L[L=c])
   for c=[1...k], categories coded 1 to k); 4.5, 4.6 adds Distinguishable Permutations and

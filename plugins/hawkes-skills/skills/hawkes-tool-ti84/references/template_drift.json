@@ -5,7 +5,7 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 46,
+   "R": 49,
    "E": 2,
    "D": 1,
    "C": 1,
@@ -214,7 +214,9 @@
    "card": true,
    "routes": [],
    "operations": [],
-   "findings": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ],
    "by_hand": true
   },
   {
@@ -224,7 +226,9 @@
    "card": true,
    "routes": [],
    "operations": [],
-   "findings": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval_typed: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ],
    "by_hand": true
   },
   {
@@ -234,7 +238,9 @@
    "card": true,
    "routes": [],
    "operations": [],
-   "findings": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ],
    "by_hand": true
   },
   {
