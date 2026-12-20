@@ -577,7 +577,7 @@ practice mode): the student's answer and the key are both rounded to the step's
 decimal accuracy, half up and away from zero (-21.405 counts as -21.41, -21.415
 does not), then compared within the tolerance. A decimal accuracy of 0 rounds to a
 whole number (-31.4 is accepted for -31). QB's own preview cannot grade; to check a
-new kind of answer, assign the question in Learn and answer it there.
+new kind of answer, open the question in Learn (Go To Problem, "The live student walk") and answer it there.
 
 **Then a separate read-through.** A computer cannot judge wording, the book's
 voice or whether a scenario makes sense. Before a lesson is called done, a
@@ -713,7 +713,28 @@ copies beside the live ones: do not warn about duplicates, do not suggest saving
 the rebuilt live questions with the HQ Writer, and do not ask to save a question in
 QB after it is built. Upload each file once.
 
-### 3. The live student walk (after Hala assigns the uploaded folder in Learn)
+### 3. The live student walk (after the upload; Go To Problem opens the questions)
+
+**Open each question with Go To Problem (Hala 2026-12-20; checked live that day).** The uploaded folder does not
+have to be assigned to a lesson, and Skip is not needed to reach a question:
+1. In Hala's Learn tab (she signs in), open the Statistics course, All, any lesson, then Practice, Start or Continue.
+2. Click **Go To Problem** (bottom bar, beside Skip) and select **Any QB Question**.
+3. Type `HAWKESMASTERCONTENTSTAT` in Select Installation and **click the name in the list that drops down**; typing
+   alone leaves the other boxes off. Then choose the instructor (Team Sigma), the folder ("BEG 4e New Chapter 8")
+   and the question ("BEG 4e 8.3.TB21-22"), each after its list fills, and click OK.
+4. The question opens at Step 1 with its QB name in the header: check the name before walking it.
+
+What to know:
+- Wrong answer, Explain Error, Try Again, Try Similar, Next step, Hint and Solution work as in an assigned lesson.
+  Try Similar gives a new version of the same step. The window keeps its choices, so the next question in the folder
+  needs only Select Question and OK; opening the same question again started it at Step 1 in another version.
+- Go To Problem is off (grey) right after an answer is submitted: click Try Again or Next first.
+- Skip leaves the question and returns to the lesson's own questions. The steps count in that practice's score, and
+  skipped steps count as incorrect, so never judge grading from the counter: read the message after each answer.
+- After a re-upload, still start a fresh practice before opening the changed question (not tested without it).
+- Problem Case Dialog (case, part, seed) and Part ID Dialog are the other two choices; they were seen, not tested.
+- No Go To Problem button: the "Enable Go To Problem" flag is off for the installation. Tell Hala (Cade turns it
+  on), and walk the questions from an assigned lesson until it is back.
 
 **One review, one fix batch, one check (Hala 2026-12-03, BINDING).** The comprehensive review (the multi-reviewer walk, with its student read) happens ONCE. All its findings are fixed in ONE batch. The live Learn walk after that batch is the ONE check: it confirms the fixes landed, every key is credited, Explain Error shows, both routes get full credit and nothing is blank on screen. **Every walk ALWAYS looks for display issues, most of all where the question changed (Hala 2026-12-05).** For each changed question, take a screenshot of every changed part (stem, tables, figures, choices, Hint, Explain Error, Solution) as Learn draws it and look at it before passing it. **Display means the LOOK, not only blanks:** every table, plot and figure on screen is compared with the form the book draws (a stem-and-leaf plot: leaves spaced and aligned left beside the stem line; a table: header row, alignment, caption) and with any written house form; a fix that changed a display is checked for how it now looks, not only for the defect it fixed. 9.1.TB5: the walk confirmed the leaves were spaced and passed centered leaves, which no stem-and-leaf plot has. It does NOT redo the student read. **After the check, propose (Hala 2026-12-05, BINDING; replaces "never a new fix round").** The whole flow: all agents walk; the merger checks and proposes; Hala approves; every approved fix is applied at once; the Learn walk checks the fixes; THEN any issue still open is checked and, if it needs a fix, proposed to Hala with the fix. The walk never ends with a bare log. Its report has two lists, each line with its fix and an offer to do it: (1) **failed checks**: a fix not on screen, a key not credited, an Explain Error missing, something blank, or a part or question the walk could not reach (with how to reach it); (2) **new issues that break a written rule** (after the rule check below). Only a new item a rule or past decision settles is logged, as SETTLED with that rule; the walk does not redo the student read or invent issues (TH9). 9.1 walk 2026-12-05: TB5's leaves still ran together, RD2's Part 2 Solution was not opened and CQ1_elite was not walked; all three were logged with no fix, which is wrong. **Before anything is logged, check it against the rules (Hala 2026-12-05, BINDING):** quote the written rule it breaks (hawkes-beg-authoring-rules, hawkes-qb-method-blocks, settled_rules.py), check DECIDED.md and the file's git history, the same check the merger runs. An item with no rule, or that a rule or past decision settles, is logged as SETTLED with that rule named, so no agent raises it again; only an item that breaks a written rule is a finding, and none is ever offered as a fix before this check. 8.1 walk 2: 11 items logged unchecked, 10 turned out settled (<var> letters, `\percent`, the approved `$` prefix, the R `qnorm` split, the new-tab link rule). Hala on TH9: "its supposed to be one comprehensive walk, a fix and one walk to make sure those issues are fixed not make up new issues". Brief the walk agent with this scope.
 

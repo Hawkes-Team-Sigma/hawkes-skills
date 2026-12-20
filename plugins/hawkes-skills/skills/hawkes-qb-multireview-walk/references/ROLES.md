@@ -153,6 +153,7 @@ A wrong choice with the right conclusion: keep it when its stated reason is fals
 Memories: no-giveaway-steps, step-prompts-ask-only, hint-level-rule, walk-includes-student-review. TCR D1-D3.
 
 ## display (Learn walk, Step 5)
+Open each question by name with Go To Problem (hawkes-qb-rebuild "The live student walk").
 Display only. Opens and reads every screen of every question in Learn with the mouse: stem, parts, each choice's
 Explain Error, the general error explanation, Hint and its link, every Step-By-Step step, the whole Solution, every
 tool tab of every technology block clicked one by one, every route switch, Copy Data, the Correct Answer box. After

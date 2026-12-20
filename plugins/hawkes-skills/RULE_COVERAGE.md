@@ -10,7 +10,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | ADVISORY only — a NOTE, deliberately not enforced | 6 |
 | not in any authoring doc | 41 |
 | not on the reviewer checklist | 126 |
-| validator checks total | 129 ERROR / 208 WARN |
+| validator checks total | 135 ERROR / 208 WARN |
 | reviewer checklist items | 127 |
 
 ## NOT ENFORCED — nothing fails when these break
@@ -337,7 +337,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `answer-decimals-stored` | ERROR | 1/0 | — | 2 |
 | `answer-not-technology` | ERROR | 1/0 | 16c | 1 |
 | `answer-order-lock` | ERROR | 2/1 | 13 | 4 |
-| `aria-label-retired` | ERROR | 6/9 | 0, 7, 8, 13, 19q | 8 |
+| `aria-label-retired` | ERROR | 7/9 | 0, 7, 8, 13, 19q | 8 |
 | `block-to-block-gap` | NOTE | 0/0 | — | 1 |
 | `bulk-upload-required-settings` | ERROR | 1/0 | — | 0 |
 | `c10-length` | ERROR | 1/0 | — | 0 |
@@ -355,7 +355,7 @@ A rule is only real if something fails when it is broken. This table is the answ
 | `ee-gee-wording` | ERROR | 3/1 | — | 5 |
 | `ee-static-footer-not-in-variable` | NOTE | 0/0 | — | 1 |
 | `empirical-rule-conditions` | ERROR | 1/1 | 1 | 1 |
-| `expr-refs-variable-only` | ERROR | 13/17 | 12d, 14a, 14b, 14c, 14d | 9 |
+| `expr-refs-variable-only` | ERROR | 17/17 | 12d, 14a, 14b, 14c, 14d | 9 |
 | `expr-variable-chip` | ERROR | 1/0 | — | 1 |
 | `expression-builder` | ERROR | 12/19 | 18a, 18, 12c, 14, 14a | 7 |
 | `expression-four-digit-no-comma` | ERROR | 1/0 | — | 0 |

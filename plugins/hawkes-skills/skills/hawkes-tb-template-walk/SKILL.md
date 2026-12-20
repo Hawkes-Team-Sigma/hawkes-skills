@@ -88,7 +88,8 @@ waits. Record each template's walk state on the library page with the fix pages 
    once (rule 51); T2 no math in a lookup table or its highlight sentence; S2-S16 speech proxy (MathJax speech +
    text + sr-only) against fixed word rules; V1 axe; V2 200%; V3 320 px reflow; V4 text spacing; V5 forced
    colours; V6 24 px targets. A FAIL line is a finding; never pass one by judgement. Then confirm the keyboard
-   results in Learn on one block (real keys in Hala's Learn tab; answer the step before opening the Solution).
+   results in Learn on one block (real keys in Hala's Learn tab; open the question with Go To Problem, hawkes-qb-rebuild
+   "The live student walk"; answer the step before opening the Solution).
 3b. **Check 5: look at every panel (Hala 2026-12-14, binding).** "The walk need to open all panels and check": reading
    panel text by script is not a check. The Ch7 walk did only that and missed 7.3.TB12's Excel formula, 755 px in
    Learn's 604 px panel, cut off with no scrollbar (the panel body is `overflow:hidden`); Hala found it in Learn.
