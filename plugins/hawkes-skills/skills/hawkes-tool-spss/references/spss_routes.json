@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "spss_version_now": "32.0.0.0.0",
   "ot_panels_no_route": [],
@@ -18,7 +18,7 @@
     "IN": 1
    },
    "qb": {
-    "Variable": 6,
+    "Variable": 13,
     "vvCDF.NORMAL": 1,
     "Row": 1,
     "Column": 1
@@ -546,6 +546,7 @@
    ],
    "ot_versions": [
     "32.0.0.0 (134)",
+    "32.0.0.0.0",
     "unknown (before manifest)"
    ],
    "ot_walked": [

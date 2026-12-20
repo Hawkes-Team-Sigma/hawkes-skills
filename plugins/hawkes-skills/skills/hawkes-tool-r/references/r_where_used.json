@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -307,8 +307,6 @@
     "r_sqrt"
    ],
    "tpl": [
-    "10.2_z_test_ff",
-    "10.3_t_test_ff",
     "8.2_t_probability_ff"
    ]
   },
@@ -1242,9 +1240,7 @@
    "help_topic": "fivenum",
    "generic": false,
    "ot": [],
-   "qb": [
-    "BEG_4e_3_3_TH6"
-   ],
+   "qb": [],
    "ff": [
     "Descriptive Statistics: One Variable"
    ],
@@ -1257,10 +1253,7 @@
     "r_fivenum_release",
     "r_fivenum_tukey"
    ],
-   "tpl": [
-    "3.3_quartiles_iqr_ot",
-    "3.3_quartiles_ot"
-   ]
+   "tpl": []
   },
   "hist": {
    "package": "graphics",
@@ -1358,6 +1351,8 @@
     "r_install_packages"
    ],
    "tpl": [
+    "10.2_z_test_ff",
+    "10.3_t_test_ff",
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.2_welch_t_statistic",
@@ -1443,7 +1438,6 @@
     "r_length"
    ],
    "tpl": [
-    "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.4_one_proportion_z_test_ff",
     "11.4_two_proportion_z_test_ff",
@@ -1660,7 +1654,6 @@
     "r_mean"
    ],
    "tpl": [
-    "10.2_z_test_ff",
     "10.3_t_test_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
@@ -2150,7 +2143,6 @@
     "r_qnorm"
    ],
    "tpl": [
-    "10.2_z_test_ff",
     "6.2_area_between_z_ot",
     "6.3_area_between_x_ot",
     "6.3_area_left_of_x_ot",
@@ -2303,7 +2295,6 @@
     "r_qt"
    ],
    "tpl": [
-    "10.3_t_test_ff",
     "8.2_t_probability_ff"
    ]
   },
@@ -2662,7 +2653,8 @@
    ],
    "qb": [
     "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TH6"
    ],
    "ff": [
     "Descriptive Statistics: One Variable",
@@ -2686,7 +2678,9 @@
    ],
    "tpl": [
     "3.3_percentile_value_file_ot",
-    "3.3_percentile_value_ot"
+    "3.3_percentile_value_ot",
+    "3.3_quartiles_iqr_ot",
+    "3.3_quartiles_ot"
    ]
   },
   "rbind": {
@@ -3120,7 +3114,6 @@
     "r_sqrt"
    ],
    "tpl": [
-    "10.2_z_test_ff",
     "10.3_t_test_ff",
     "10.4_one_proportion_z_test_ff",
     "11.4_two_proportion_z_statistic",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -626,9 +626,11 @@
    "qb_files": [
     "BEG_4e_3_3_TB5,7,9",
     "BEG_4e_3_3_TB6",
-    "BEG_4e_3_3_TB8"
+    "BEG_4e_3_3_TB8",
+    "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
+    "4.6.2",
     "unknown (before manifest)"
    ],
    "ot_walked": [

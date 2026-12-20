@@ -1,4 +1,4 @@
-# Rguroo routes (built 2026-12-19)
+# Rguroo routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 34, built, not walked 16, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
@@ -129,7 +129,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
 | Continuous: Student t | distribution | 5 | 9 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 40 | 9 | 21 | rguroo_new_dataset, rguroo_create_dataset |
+| Create New Dataset | data | 40 | 17 | 21 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |

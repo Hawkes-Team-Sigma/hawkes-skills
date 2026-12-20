@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "tool": "SPSS",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 64,
    "E": 2,
-   "D": 21,
+   "D": 18,
    "C": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -48,7 +48,8 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -368,7 +369,8 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -384,7 +386,8 @@
    "source": "ch03/Example_3.3.4a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Explore"
+    "Analyze > Descriptive Statistics > Explore",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable"
@@ -456,7 +459,7 @@
     "Discrete Random Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>"
    ]
   },
   {
@@ -727,9 +730,7 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -746,9 +747,7 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
-   ]
+   "findings": []
   },
   {
    "template": "10.2_z_test_ff",
@@ -824,9 +823,7 @@
    "operations": [
     "One-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.4_two_proportion_z_statistic",
@@ -1515,7 +1512,8 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1532,7 +1530,8 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1549,7 +1548,8 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1565,7 +1565,8 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1581,7 +1582,8 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1597,7 +1599,8 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1614,6 +1617,7 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "operations": [
@@ -1630,6 +1634,7 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "operations": [
@@ -1646,6 +1651,7 @@
    "card": true,
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "operations": [
@@ -1661,7 +1667,8 @@
    "source": "ch03/Example_3.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Percentiles"
+    "Analyze > Descriptive Statistics > Percentiles",
+    "File > New > Data"
    ],
    "operations": [
     "Percentile"
@@ -1676,7 +1683,8 @@
    "source": "ch03/Example_3.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Percentiles"
+    "Analyze > Descriptive Statistics > Percentiles",
+    "File > New > Data"
    ],
    "operations": [
     "Percentile"
@@ -1691,7 +1699,8 @@
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",
@@ -1707,7 +1716,8 @@
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Analyze > Descriptive Statistics > Frequencies"
+    "Analyze > Descriptive Statistics > Frequencies",
+    "File > New > Data"
    ],
    "operations": [
     "Descriptive Statistics: One Variable",

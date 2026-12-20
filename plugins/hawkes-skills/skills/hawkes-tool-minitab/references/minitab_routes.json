@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "minitab_version_now": "web-2026-12-19",
   "ot_panels_no_route": [],
@@ -605,8 +605,6 @@
     "BEG_4e_3_3_TB6"
    ],
    "ot_versions": [
-    "unknown (before manifest)",
-    "web-2026-12-13",
     "web-2026-12-19"
    ],
    "ot_walked": [

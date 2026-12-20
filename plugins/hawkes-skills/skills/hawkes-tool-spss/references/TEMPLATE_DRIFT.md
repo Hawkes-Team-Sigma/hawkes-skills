@@ -1,6 +1,6 @@
-# SPSS tech-block template drift (2026-12-19)
+# SPSS tech-block template drift (2026-12-20)
 
-106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: C 1, D 21, E 2, R 64.
+106 templates in tech_block_templates.json; 106 have a SPSS card. Findings: C 1, D 18, E 2, R 64.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,16 +16,13 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - 8.1_min_sample_size_mean_ot: teaches Analyze > Power Analysis > Means > One-Sample T Test > Precision, which no Finder card teaches
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (21)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (18)
 
 - 3.1_mean_median_mode_ot: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot
 - 5.3_poisson_equal_ot: differs from a rebuild from its source (BEG 4e 5.3.TB7-10); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_cumulative_ot: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_fewer_than_ot: differs from a rebuild from its source (BEG 4e 5.3.TB13-14); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_at_least_ot: differs from a rebuild from its source (BEG 4e 5.3.TB15-16); chapter locked (audited): review, then rebuild with --unlock
-- 9.2_welch_interval_ff: differs from a rebuild from its source (Two-Sample t-Interval (independent)); chapter locked (audited): review, then rebuild with --unlock
-- 9.4_two_proportion_interval_ff: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock
-- 10.4_one_proportion_z_test_ff: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff
 - 8.5_chi_square_critical: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock
 - 11.2_welch_t_statistic: differs from a rebuild from its source (ch11/Example_11.2.1_other_technologies_inline.html); run make_tech_block_templates.py --only 11.2_welch_t_statistic
 - 9.1_margin_of_error_ot: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
@@ -66,7 +63,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_quartiles_iqr_ot: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: pattern not found: ' &middot; Method 2 \\(Numerical Summaries\\):.*?(?=</span><span class="sr-only">)'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
 - 5.1_variance_sd_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
-- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
+- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
 - 5.2_binomial_cumulative_ot: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S

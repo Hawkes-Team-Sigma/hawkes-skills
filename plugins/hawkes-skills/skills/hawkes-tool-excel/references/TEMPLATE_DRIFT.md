@@ -1,4 +1,4 @@
-# Excel tech-block template drift (2026-12-19)
+# Excel tech-block template drift (2026-12-20)
 
 106 templates in tech_block_templates.json; 106 have a Excel card. Findings: B 1, D 10, E 2, R 64.
 
@@ -55,7 +55,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_quartiles_iqr_ot: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: pattern not found: ' &middot; Method 2 \\(Numerical Summaries\\):.*?(?=</span><span class="sr-only">)'
 - 5.1_expected_value_ot: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD
 - 5.1_variance_sd_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
-- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\ style="background:\#fff3bf;border:1px\ dashed\ \#c9
+- 5.1_variance_sd_two_dists_ot: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>
 - 5.2_binomial_equal_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI
 - 5.2_binomial_cumulative_ot: its recipe no longer rebuilds from the source (ch05/Example_5.2.5_other_technologies_inline.html): 5.2_binomial_cumulative_ot: post_re pattern not found: Open the <b>Probability</b> menu and choose <b>Probability C
 - 5.2_binomial_more_than_ot: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S

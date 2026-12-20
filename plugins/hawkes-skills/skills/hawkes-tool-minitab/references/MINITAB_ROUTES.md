@@ -1,4 +1,4 @@
-# Minitab routes (built 2026-12-19)
+# Minitab routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 116 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
 

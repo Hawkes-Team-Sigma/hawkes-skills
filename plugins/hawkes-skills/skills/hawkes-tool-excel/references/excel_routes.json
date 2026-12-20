@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20625.20232",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -591,8 +591,7 @@
     "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
-    "16.0.20625.20232",
-    "unknown (before manifest)"
+    "16.0.20625.20232"
    ],
    "ot_walked": [
     "3.1.1",
@@ -651,7 +650,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "16.0.20625.20232"
    ],
    "ot_walked": [
     "3.3.1"

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-ceccc175",
   "ot_panels_no_route": [],
@@ -667,6 +667,7 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
    "ot_walked": [

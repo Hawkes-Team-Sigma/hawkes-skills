@@ -1,14 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "tool": "R",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 64,
    "E": 2,
-   "D": 6,
-   "C": 2,
+   "D": 4,
    "B": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -386,10 +385,11 @@
    "card": true,
    "routes": [
     "c",
-    "fivenum"
+    "quantile"
    ],
    "operations": [
-    "Descriptive Statistics: One Variable"
+    "Descriptive Statistics: One Variable",
+    "Percentile"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_ot: pattern not found: ' &middot; Method 2 \\\\(Numerical Summaries\\\\):.*?(?=</span><span class=\"sr-only\">)'"
@@ -402,10 +402,11 @@
    "card": true,
    "routes": [
     "c",
-    "fivenum"
+    "quantile"
    ],
    "operations": [
-    "Descriptive Statistics: One Variable"
+    "Descriptive Statistics: One Variable",
+    "Percentile"
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: pattern not found: ' &middot; Method 2 \\\\(Numerical Summaries\\\\):.*?(?=</span><span class=\"sr-only\">)'"
@@ -452,7 +453,7 @@
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>"
    ]
   },
   {
@@ -713,20 +714,15 @@
    "source": "z-Test (mean, sigma known)",
    "card": true,
    "routes": [
-    "abs",
-    "length",
-    "mean",
-    "pnorm",
+    "install.packages",
     "qnorm",
-    "sqrt"
+    "z.test",
+    "zsum.test"
    ],
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": [
-    "C: teaches mean, pnorm; the Finder card (z-Test (mean, sigma known)) teaches BSDA::z.test, BSDA::zsum.test, qnorm",
-    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -750,22 +746,19 @@
    "source": "t-Test (mean, sigma unknown)",
    "card": true,
    "routes": [
-    "abs",
+    "install.packages",
     "length",
     "mean",
-    "pt",
     "qt",
     "sd",
     "sqrt",
-    "t.test"
+    "t.test",
+    "tsum.test"
    ],
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": [
-    "C: teaches pt; the Finder card (t-Test (mean, sigma unknown)) teaches BSDA::tsum.test, mean, qt, sd, t.test",
-    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.4_one_proportion_z_test_ff",

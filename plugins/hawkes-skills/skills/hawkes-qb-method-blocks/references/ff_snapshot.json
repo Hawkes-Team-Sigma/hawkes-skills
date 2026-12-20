@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19",
- "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\stat-tools/BEG_Function_Finder.html",
- "sha256": "bb07384d2e744f5326d552a6477db2248062cf4893e77e34d3cc22baf4c4808b",
+ "generated": "2026-12-20",
+ "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
+ "sha256": "d71bd1adcab69989712c8dd9792ac75c17df16c78d91e6c5671e79b5d20ad948",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -626,7 +626,7 @@
       "cap": "Hawkes Statistics Calculator, Frequency Distribution menu"
      },
      {
-      "t": "<p class=\"sact\">Type or paste the data into <b>Data</b>, one value per line, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The table lists each category with its <b>Frequency (<i>f</i>)</b>, <b>Relative frequency</b> and <b>Cumulative frequency</b> (for example, 4, 3 and 3, with relative frequencies 0.4, 0.3 and 0.3).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell, one value per row, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The table lists each category with its <b>Frequency (<i>f</i>)</b>, <b>Relative frequency</b> and <b>Cumulative frequency</b> (for example, 4, 3 and 3, with relative frequencies 0.4, 0.3 and 0.3).</p>",
       "img": "img/hawkes/fd_qual.png",
       "alt": "Hawkes Frequency Distribution, Qualitative Data page with the ten values 1, 1, 1, 1, 2, 2, 2, 3, 3, 3 entered. The table lists category 1 with frequency 4, relative frequency 0.4 and cumulative frequency 4; category 2 with 3, 0.3 and 7; category 3 with 3, 0.3 and 10; and a total of 10 and 1.",
       "cap": "Hawkes Statistics Calculator, Frequency Distribution: Qualitative Data"
@@ -904,7 +904,7 @@
       "cap": "Hawkes Statistics Calculator, Frequency Distribution menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Type or paste the data into <b>Data</b>, one value per line or separated by commas or spaces. Type the <b>Number of classes</b>, the <b>Lower limit of the first class</b> and the <b>Class width</b> (for example, 5, 15 and 10), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The table lists each class with its <b>Frequency (<i>f</i>)</b>, <b>Class boundaries</b>, <b>Class midpoint</b>, <b>Relative frequency</b> and <b>Cumulative frequency</b> (for example, 15&ndash;24: 5, 25&ndash;34: 2, 35&ndash;44: 2, 45&ndash;54: 0, 55&ndash;64: 1). If a value falls outside the classes, the page says so; change the first lower limit, the width or the number of classes.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Type the <b>Number of classes</b>, the <b>Lower limit of the first class</b> and the <b>Class width</b> (for example, 5, 15 and 10), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The table lists each class with its <b>Frequency (<i>f</i>)</b>, <b>Class boundaries</b>, <b>Class midpoint</b>, <b>Relative frequency</b> and <b>Cumulative frequency</b>; scroll the table to the right if a column is out of view (for example, 15&ndash;24: 5, 25&ndash;34: 2, 35&ndash;44: 2, 45&ndash;54: 0, 55&ndash;64: 1). If a value falls outside the classes, the page says so; change the first lower limit, the width or the number of classes.</p>",
       "img": "img/hawkes/fd_quant.png",
       "alt": "Hawkes Frequency Distribution, Quantitative Data page with the scores 32, 21, 24, 19, 61, 18, 28, 35, 39 and 17, 5 classes, lower limit of the first class 15 and class width 10. The table lists the classes 15 to 24 with frequency 5, boundaries 14.5 to 24.5, midpoint 19.5, relative frequency 0.5 and cumulative frequency 5; 25 to 34 with 2, 24.5 to 34.5, 29.5, 0.2 and 7; 35 to 44 with 2, 34.5 to 44.5, 39.5, 0.2 and 9; 45 to 54 with 0, 44.5 to 54.5, 49.5, 0 and 9; 55 to 64 with 1, 54.5 to 64.5, 59.5, 0.1 and 10; and a total of 10 and 1.",
       "cap": "Hawkes Statistics Calculator, Frequency Distribution: Quantitative Data"
@@ -1146,9 +1146,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the table into <b>Paste your data set</b>, one row per category with its count, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the table into its first cell, one row per category with its count. Choose the <b>Category column</b> and the <b>Count column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/bar_chart.png",
-      "alt": "Hawkes Statistics Calculator, Bar Graph tool. The pasted data set reads Apartment 20, Dorm 10, House 5 and Sorority/Fraternity House 5, and the graph shows four teal bars labeled with those counts on a Count axis from 0 to 20 and a Category axis naming the four housing types.",
+      "alt": "Hawkes Statistics Calculator, Bar Graph tool. The Data Sheet reads Apartment 20, Dorm 10, House 5 and Sorority/Fraternity House 5, and the graph shows four teal bars labeled with those counts on a Count axis from 0 to 20 and a Category axis naming the four housing types.",
       "cap": "Hawkes Statistics Calculator, Bar Graph"
      }
     ]
@@ -1770,9 +1770,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data values into <b>Paste your data set</b>, one value per line, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Equal values stack.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Equal values stack.</p>",
       "img": "img/hawkes/dotplot.png",
-      "alt": "Hawkes Statistics Calculator, Dot Plot tool. The data box holds 84, 80, 82, 77, 78, 80, 79 and 42, and nothing is checked under Reference lines. The dot plot, Value from 40 to 85, shows one dot at 42 and seven between 77 and 84, with the two 80s stacked.",
+      "alt": "Hawkes Statistics Calculator, Dot Plot tool. The Data Sheet holds 84, 80, 82, 77, 78, 80, 79 and 42, and nothing is checked under Reference lines. The dot plot, Value from 40 to 85, shows one dot at 42 and seven between 77 and 84, with the two 80s stacked.",
       "cap": "Hawkes Statistics Calculator, Dot Plot"
      },
      {
@@ -1782,7 +1782,7 @@
      {
       "t": "<p class=\"sact\">Under <b>Reference lines</b>, check <b>Mean</b>, <b>Median</b> or <b>Mode</b>, or type any other values in <b>Other values</b>, separated by commas, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/dotplot_lines.png",
-      "alt": "Hawkes Dot Plot screen. The data box holds 84, 80, 82, 77, 78, 80, 79 and 42, and Mean, Median and Mode are checked under Reference lines. The dot plot, Value from 40 to 85, shows one dot at 42 and seven between 77 and 84, with the two 80s stacked. Labeled vertical lines mark Mean = 75.25, Median = 79.5 and Mode = 80.",
+      "alt": "Hawkes Dot Plot screen. The Data Sheet holds 84, 80, 82, 77, 78, 80, 79 and 42, and Mean, Median and Mode are checked under Reference lines. The dot plot, Value from 40 to 85, shows one dot at 42 and seven between 77 and 84, with the two 80s stacked. Labeled vertical lines mark Mean = 75.25, Median = 79.5 and Mode = 80.",
       "cap": "Hawkes Statistics Calculator, Dot Plot with reference lines"
      }
     ]
@@ -2230,9 +2230,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the classes into <b>Paste your data set</b>, one row per class: lower class limit, upper class limit and frequency. Tick <b>Treat data as a frequency distribution</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the classes into its first cell, one row per class: lower class limit, upper class limit and frequency. Tick <b>Treat data as a frequency distribution</b>, choose the three columns, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/histogram.png",
-      "alt": "Hawkes Statistics Calculator, Histogram tool with \"Treat data as a frequency distribution\" checked. The pasted classes and frequencies are 1.0-2.9 with 3, 3.0-4.9 with 3, 5.0-6.9 with 4, 7.0-8.9 with 2, 9.0-10.9 with 4 and 11.0-12.9 with 2, and the histogram draws those six teal bars on a Frequency axis from 0 to 4 and a Value axis from 1 to 12.9.",
+      "alt": "Hawkes Statistics Calculator, Histogram tool with \"Treat data as a frequency distribution\" checked. The classes and frequencies in the Data Sheet are 1.0-2.9 with 3, 3.0-4.9 with 3, 5.0-6.9 with 4, 7.0-8.9 with 2, 9.0-10.9 with 4 and 11.0-12.9 with 2, and the histogram draws those six teal bars on a Frequency axis from 0 to 4 and a Value axis from 1 to 12.9.",
       "cap": "Hawkes Statistics Calculator, Histogram"
      },
      {
@@ -2240,7 +2240,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the classes into <b>Paste your data set</b>, one row per class: lower class limit, upper class limit and relative frequency as a proportion, such as 0.1667. Tick <b>Treat data as a frequency distribution</b>, and click <kbd class=\"kbd\">Calculate</kbd>. The vertical axis is titled Frequency and runs from 0 to 0.25, the scale of the relative frequencies.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the classes into its first cell, one row per class: lower class limit, upper class limit and relative frequency as a proportion, such as 0.1667. Tick <b>Treat data as a frequency distribution</b>, choose the three columns, and click <kbd class=\"kbd\">Calculate</kbd>. The vertical axis is titled Frequency, but its scale shows the relative frequencies.</p>",
       "img": null
      }
     ]
@@ -2494,9 +2494,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the time periods and values into <b>Paste your data set</b> as (x, y) pairs, one pair per row with a heading row first, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the time periods and values into its first cell, two columns with a heading row first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/time_series.png",
-      "alt": "Hawkes Statistics Calculator, Line Graph tool. The pasted Year, CPI data begins 1970 37.8, 1975 52.1, 1980 77.8, 1985 105.5, 1990 127.4, 1995 150.3, and the graph plots CPI against Year on axes running 1970 to 2030 and 0 to 350, a connected line rising steadily from about 38 in 1970 to about 320 in 2025.",
+      "alt": "Hawkes Statistics Calculator, Line Graph tool. The Year and CPI columns in the Data Sheet begin 1970 37.8, 1975 52.1, 1980 77.8, 1985 105.5, 1990 127.4, 1995 150.3, and the graph plots CPI against Year on axes running 1970 to 2030 and 0 to 350, a connected line rising steadily from about 38 in 1970 to about 320 in 2025.",
       "cap": "Hawkes Statistics Calculator, Line Graph"
      }
     ]
@@ -2765,9 +2765,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the table into <b>Paste your data set</b>, one row per category with its count, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the table into its first cell, one row per category with its count. Choose the <b>Category column</b> and the <b>Count column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/pareto_chart.png",
-      "alt": "Hawkes Statistics Calculator, Pareto Chart tool. The pasted data set lists five classes and the fundraiser items each sold, and the chart orders the bars from largest to smallest: Ms. Boyd's class 200, Mr. Carter's class 181, Mr. Smith's class 176, Ms. Willard's class 157 and Ms. Meredith's class 143, with a cumulative percentage line rising from about 25% to 100% against a right-hand axis.",
+      "alt": "Hawkes Statistics Calculator, Pareto Chart tool. The Data Sheet lists five classes and the fundraiser items each sold, and the chart orders the bars from largest to smallest: Ms. Boyd's class 200, Mr. Carter's class 181, Mr. Smith's class 176, Ms. Willard's class 157 and Ms. Meredith's class 143, with a cumulative percentage line rising from about 25% to 100% against a right-hand axis.",
       "cap": "Hawkes Statistics Calculator, Pareto Chart"
      }
     ]
@@ -3057,9 +3057,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the table into <b>Paste your data set</b>, one row per category with its count, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the table into its first cell, one row per category with its count. Choose the <b>Category column</b> and the <b>Count column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/pie_chart.png",
-      "alt": "Hawkes Statistics Calculator, Pie Chart tool. The pasted data set reads Apartment 20, Dorm 10, House 5 and Sorority/Fraternity House 5, and the chart beside it shows four slices labeled 50.0%, 25.0%, 12.5% and 12.5% with the legend Apartment (20, 50.0%), Dorm (10, 25.0%), House (5, 12.5%) and Sorority/Fraternity House (5, 12.5%).",
+      "alt": "Hawkes Statistics Calculator, Pie Chart tool. The Data Sheet reads Apartment 20, Dorm 10, House 5 and Sorority/Fraternity House 5, and the chart beside it shows four slices labeled 50.0%, 25.0%, 12.5% and 12.5% with the legend Apartment (20, 50.0%), Dorm (10, 25.0%), House (5, 12.5%) and Sorority/Fraternity House (5, 12.5%).",
       "cap": "Hawkes Statistics Calculator, Pie Chart"
      }
     ]
@@ -3226,9 +3226,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the values into <b>Paste your data set</b>, one per line, and click <kbd class=\"kbd\">Calculate</kbd>. The key below the plot gives the place value of the leaves.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>. The key below the plot gives the place value of the leaves.</p>",
       "img": "img/hawkes/stem_leaf.png",
-      "alt": "Hawkes Statistics Calculator, Stem-and-Leaf Plot tool. The pasted column of values begins 18, 23, 24, 31, 19, 27, 26, and the plot returns 1 | 7 8 8 8 9, 2 | 0 1 2 3 4 4 5 6 6 7 7 9 and 3 | 1 2 5, with the key 1 | 7 = 17.",
+      "alt": "Hawkes Statistics Calculator, Stem-and-Leaf Plot tool. The column in the Data Sheet begins 18, 23, 24, 31, 19, 27, 26, and the plot returns 1 | 7 8 8 8 9, 2 | 0 1 2 3 4 4 5 6 6 7 7 9 and 3 | 1 2 5, with the key 1 | 7 = 17.",
       "cap": "Hawkes Statistics Calculator, Stem-and-Leaf Plot"
      }
     ]
@@ -3734,9 +3734,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">It takes one value per line or any common delimiter, and a header row is detected automatically.</p><p class=\"stail\">One panel returns <b><var>n</var></b>, <b>Mean</b>, <b>Standard Deviation</b>, <b>Variance</b>, <b>Population Standard Deviation</b>, <b>Population Variance</b>, <b>Standard Error</b>, <b>Minimum</b>, <b>Q1</b>, <b>Median</b>, <b>Q3</b>, <b>Maximum</b> and <b>Mode</b> together. <b>Standard Deviation</b> and <b>Variance</b> are the sample values.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Choose the data's column from <b>Values column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">One panel returns <b><var>n</var></b>, <b>Mean</b>, <b>Standard Deviation</b>, <b>Variance</b>, <b>Population Standard Deviation</b>, <b>Population Variance</b>, <b>Standard Error</b>, <b>Minimum</b>, <b>Q1</b>, <b>Median</b>, <b>Q3</b>, <b>Maximum</b> and <b>Mode</b> together. <b>Standard Deviation</b> and <b>Variance</b> are the sample values.</p>",
       "img": "img/hawkes/descriptives_onevar_out.png",
-      "alt": "Hawkes Statistics Calculator, One Variable Statistics, for the 14 pasted values 60 through 81. The results panel reads n 14, mean 70.5, standard deviation 7.1333, variance 50.8846, population standard deviation 6.8739, population variance 47.25, standard error 1.9065, minimum 60, Q1 65, median 70.5, Q3 78, maximum 81, and mode 65 and 71.",
+      "alt": "Hawkes Statistics Calculator, One Variable Statistics, for the 14 values in the Data Sheet, 60 through 81. The results panel reads n 14, mean 70.5, standard deviation 7.1333, variance 50.8846, population standard deviation 6.8739, population variance 47.25, standard error 1.9065, minimum 60, Q1 65, median 70.5, Q3 78, maximum 81, and mode 65 and 71.",
       "cap": "Hawkes Statistics Calculator, One Variable Statistics"
      },
      {
@@ -3989,13 +3989,13 @@
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Paste the data values into <b>Values</b> and their weights into <b>Weights</b>, one per line, keeping the two lists in the same order, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Weights can be decimals or percents, and they do not have to add up to 1.</p>",
+       "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data values and their weights into its first cell as two columns. Choose the <b>Values column</b> and the <b>Weights column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Weights can be decimals or percents, and they do not have to add up to 1.</p>",
        "img": null
       },
       {
        "t": "<p class=\"sact\">Read <b>Weighted Mean</b> in the results.</p>",
        "img": "img/hawkes/weighted_mean_out.png",
-       "alt": "Hawkes One Variable Statistics, Weighted Mean screen. Data type is Weighted values; Values holds 83, 98, 90 and 87 and Weights holds 0.4, 0.2, 0.1 and 0.3. Results, Weighted: Weighted Mean 87.9, Sum of Weights 1, Weighted Sum 87.9, Distinct Values 4, Standard Deviation 5.5399, Variance 30.69.",
+       "alt": "Hawkes One Variable Statistics, Weighted Mean screen. Data type is Weighted values; the Data Sheet column Values holds 83, 98, 90 and 87 and the column Weights holds 0.4, 0.2, 0.1 and 0.3. Results, Weighted: Weighted Mean 87.9, Sum of Weights 1, Weighted Sum 87.9, Distinct Values 4, Standard Deviation 5.5399, Variance 30.69.",
        "cap": "Hawkes Statistics Calculator, One Variable Statistics, Weighted Mean"
       }
      ]
@@ -4683,7 +4683,7 @@
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Paste the data into <b>Data</b>.</p><p class=\"stail\">It takes one value per line or values separated by commas, tabs or spaces, and a header row is fine.</p>",
+       "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Choose the data's column from <b>Values column</b>.</p>",
        "img": null
       },
       {
@@ -4693,7 +4693,7 @@
       {
        "t": "<p class=\"sact\">Read the percentiles below the summary statistics, one row for each percentage.</p><p class=\"stail\">Percentiles always use the textbook's locator method.</p>",
        "img": "img/hawkes/percentile_value_out.png",
-       "alt": "Hawkes Statistics Calculator, One Variable Statistics: Data type Raw data, the 135 values in Data, Quartile method Exclude the median (Textbook method), Find the value of percentile P 10, 20. Results: n 135, mean 22.8326, standard deviation 4.1498, minimum 12.1, Q1 19.8, median 23.6, Q3 25.3, maximum 35.9, P10 17.3, P20 19.25.",
+       "alt": "Hawkes Statistics Calculator, One Variable Statistics: Data type Raw data, the 135 values in Column 1 of the Data Sheet, Quartile method Exclude the median (Textbook method), Find the value of percentile P 10, 20. Results: n 135, mean 22.8326, standard deviation 4.1498, minimum 12.1, Q1 19.8, median 23.6, Q3 25.3, maximum 35.9, P10 17.3, P20 19.25.",
        "cap": "Hawkes Statistics Calculator, One Variable Statistics with percentiles"
       }
      ]
@@ -4929,7 +4929,7 @@
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Paste the data into <b>Data</b>.</p><p class=\"stail\">It takes one value per line or values separated by commas, tabs or spaces, and a header row is fine.</p>",
+       "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Choose the data's column from <b>Values column</b>.</p>",
        "img": null
       },
       {
@@ -4937,9 +4937,9 @@
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Read <b>Percentile rank of</b> below the summary statistics.</p><p class=\"stail\">It shows the percent, how many of the <var>n</var> values are at or below yours, and the percentile as a whole number. The rank counts the values at or below the value, the textbook's method.</p>",
+       "t": "<p class=\"sact\">Below the summary statistics, read the row that starts with <b>Percentile rank of</b> and ends with your value.</p><p class=\"stail\">It shows the percent, how many of the <var>n</var> values are at or below yours, and the percentile as a whole number. This is the textbook's method.</p>",
        "img": "img/hawkes/percentile_rank_out.png",
-       "alt": "Hawkes Statistics Calculator, One Variable Statistics: Data type Raw data, the 135 values in Data, Quartile method Exclude the median (Textbook method), Find the percentile rank of a value 21.1. Results: n 135, mean 22.8326, standard deviation 4.1498, minimum 12.1, Q1 19.8, median 23.6, Q3 25.3, maximum 35.9, Percentile rank of 21.1: 36.2963% (49 of 135 at or below, the 36th percentile).",
+       "alt": "Hawkes Statistics Calculator, One Variable Statistics: Data type Raw data, the 135 values in Column 1 of the Data Sheet, Quartile method Exclude the median (Textbook method), Find the percentile rank of a value 21.1. Results: n 135, mean 22.8326, standard deviation 4.1498, minimum 12.1, Q1 19.8, median 23.6, Q3 25.3, maximum 35.9, Percentile rank of 21.1: 36.2963% (49 of 135 at or below, the 36th percentile).",
        "cap": "Hawkes Statistics Calculator, One Variable Statistics with a percentile rank"
       }
      ]
@@ -5288,13 +5288,13 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into <b>Data</b>. Under <b>Quartile method</b>, keep <b>Exclude the median (Textbook method)</b> selected.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Under <b>Quartile method</b>, keep <b>Exclude the median (Textbook method)</b> selected.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\">Tick <b>Show box plot</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Box Plot</b> section opens below the results.</p><p class=\"stail\">The whiskers stop at the last values within <span aria-hidden=\"true\">1.5&middot;IQR</span><span class=\"sr-only\">1.5 times IQR&nbsp;</span> of the box, and any value beyond them is a separate point.</p>",
       "img": "img/hawkes/box_plot_out.png",
-      "alt": "Hawkes One Variable Statistics screen. Data type is Raw data, the Data box holds the 30 commute distances, scrolled to the last of them, and Show box plot is ticked. The quartile method is Exclude the median (Textbook method). Results, Simple: n 30, Mean 14.96, Standard Deviation 12.2031, Variance 148.9156, Population Standard Deviation 11.998, Population Variance 143.9517, Standard Error 2.228, Minimum 0.8, Q1 3.9, Median 12.8, Q3 22.1, Maximum 49.6, Mode 2.4. The Box Plot below, Value from 0 to 50, has whiskers at 0.8 and about 40, a box from 3.9 to 22.1, a median line at 12.8, and a separate red point at 49.6.",
+      "alt": "Hawkes One Variable Statistics screen. Data type is Raw data, the Data Sheet holds the 30 commute distances in Column 1, the first ones in view, and Show box plot is ticked. The quartile method is Exclude the median (Textbook method). Results, Simple: n 30, Mean 14.96, Standard Deviation 12.2031, Variance 148.9156, Population Standard Deviation 11.998, Population Variance 143.9517, Standard Error 2.228, Minimum 0.8, Q1 3.9, Median 12.8, Q3 22.1, Maximum 49.6, Mode 2.4. The Box Plot below, Value from 0 to 50, has whiskers at 0.8 and about 40, a box from 3.9 to 22.1, a median line at 12.8, and a separate red point at 49.6.",
       "cap": "Hawkes One Variable Statistics, box plot"
      }
     ]
@@ -12876,9 +12876,9 @@
       "cap": "Hawkes Statistics Calculator, One Population Mean (z), summary statistics"
      },
      {
-      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b>, <b>Population standard deviation (<span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b> and the values in <b>Data</b>, one per line or separated by commas or spaces, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <i>x&#772;</i> it found above the limits.</p>",
+      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b> and <b>Population standard deviation (<span aria-hidden=\"true\"><var class=\"sym\">&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <i>x&#772;</i> it found above the limits.</p>",
       "img": "img/hawkes/ci_meanz_data.png",
-      "alt": "The Hawkes One Population Mean (z) page. Inputs: Data; confidence level 0.95; population standard deviation 3; the Data box holds the 20 commute times, with the first nine, 27.4, 31.2, 24.8, 29.6, 33.1, 26.0, 30.5, 28.3 and 35.2, in view. The Summary table shows a sample size of 20 and a sample mean of 29.385000. The Confidence Interval table shows the estimate 29.385, a standard error of 0.670820, a margin of error of 1.314784, a lower limit of 28.070216, an upper limit of 30.699784 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
+      "alt": "The Hawkes One Population Mean (z) page. Inputs: Data; confidence level 0.95; population standard deviation 3; the Data Sheet holds the 20 commute times in Column 1. The Summary table shows a sample size of 20 and a sample mean of 29.385000. The Confidence Interval table shows the estimate 29.385, a standard error of 0.670820, a margin of error of 1.314784, a lower limit of 28.070216, an upper limit of 30.699784 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (z), data"
      }
     ]
@@ -13570,9 +13570,9 @@
       "cap": "Hawkes Statistics Calculator, One Population Mean (t), summary statistics"
      },
      {
-      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b> and the values in <b>Data</b>, one per line or separated by commas or spaces, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n, <i>x&#772;</i> and <var>s</var> it found above the limits.</p>",
+      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n, <i>x&#772;</i> and <var>s</var> it found above the limits.</p>",
       "img": "img/hawkes/ci_meant_data.png",
-      "alt": "The Hawkes One Population Mean (t) page. Inputs: Data; confidence level 0.95; the Data box holds the 20 commute times, with the first nine, 27.4, 31.2, 24.8, 29.6, 33.1, 26.0, 30.5, 28.3 and 35.2, in view. The Summary table shows a sample size of 20, a sample mean of 29.385000 and a sample standard deviation of 3.002854. The Confidence Interval table shows the estimate 29.385, a standard error of 0.671459, a margin of error of 1.405379, a lower limit of 27.979621, an upper limit of 30.790379 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
+      "alt": "The Hawkes One Population Mean (t) page. Inputs: Data; confidence level 0.95; the Data Sheet holds the 20 commute times in Column 1. The Summary table shows a sample size of 20, a sample mean of 29.385000 and a sample standard deviation of 3.002854. The Confidence Interval table shows the estimate 29.385, a standard error of 0.671459, a margin of error of 1.405379, a lower limit of 27.979621, an upper limit of 30.790379 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 29.385.",
       "cap": "Hawkes Statistics Calculator, One Population Mean (t), data"
      }
     ]
@@ -14531,9 +14531,9 @@
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation, summary statistics"
      },
      {
-      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b> and the values in <b>Data</b>, one per line or separated by commas or spaces, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <var>s</var> it found above the limits.</p>",
+      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <var>s</var> it found above the limits.</p>",
       "img": "img/hawkes/ci_sd_data.png",
-      "alt": "The Hawkes One Population Standard Deviation page. Inputs: Data; confidence level 0.95; the Data box holds the 20 commute times, with the first nine, 27.4, 31.2, 24.8, 29.6, 33.1, 26.0, 30.5, 28.3 and 35.2, in view. The Summary table shows a sample size of 20 and a sample standard deviation of 3.002854. The Confidence Interval table shows the estimate 3.002854, a lower limit of 2.283642, an upper limit of 4.385883 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 3.002854.",
+      "alt": "The Hawkes One Population Standard Deviation page. Inputs: Data; confidence level 0.95; the Data Sheet holds the 20 commute times in Column 1. The Summary table shows a sample size of 20 and a sample standard deviation of 3.002854. The Confidence Interval table shows the estimate 3.002854, a lower limit of 2.283642, an upper limit of 4.385883 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 3.002854.",
       "cap": "Hawkes Statistics Calculator, One Population Standard Deviation, data"
      }
     ]
@@ -15034,9 +15034,9 @@
       "cap": "Hawkes Statistics Calculator, One Population Variance, summary statistics"
      },
      {
-      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b> and the values in <b>Data</b>, one per line or separated by commas or spaces, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <var>s</var>&sup2; it found above the limits.</p>",
+      "t": "<p class=\"sact\">For data, type <b>Confidence level (<var>c</var>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the values into its first cell, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The page shows the n and <var>s</var>&sup2; it found above the limits.</p>",
       "img": "img/hawkes/ci_var_data.png",
-      "alt": "The Hawkes One Population Variance page. Inputs: Data; confidence level 0.95; the Data box holds the 20 commute times, with the first nine, 27.4, 31.2, 24.8, 29.6, 33.1, 26.0, 30.5, 28.3 and 35.2, in view. The Summary table shows a sample size of 20 and a sample variance of 9.017132. The Confidence Interval table shows the estimate 9.017132, a lower limit of 5.215019, an upper limit of 19.235972 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 9.017132.",
+      "alt": "The Hawkes One Population Variance page. Inputs: Data; confidence level 0.95; the Data Sheet holds the 20 commute times in Column 1. The Summary table shows a sample size of 20 and a sample variance of 9.017132. The Confidence Interval table shows the estimate 9.017132, a lower limit of 5.215019, an upper limit of 19.235972 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 9.017132.",
       "cap": "Hawkes Statistics Calculator, One Population Variance, data"
      }
     ]
@@ -15297,7 +15297,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b>, or <b>Data</b> to type the two samples' values. Type the confidence level in <b>Confidence level (<var>c</var>)</b>, and type <b>Population <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation&nbsp;</span> (<span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span>)</b> for Sample 1 and Sample 2. For summary statistics, type <b>Sample size (<var>n</var>)</b> and <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b> for each sample. For data, type each sample's values in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one per line or separated by commas or spaces. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
+      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b>, or <b>Data</b> to use the two samples' values. Type the confidence level in <b>Confidence level (<var>c</var>)</b>, and type <b>Population <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation&nbsp;</span> (<span aria-hidden=\"true\">&sigma;</span><span class=\"sr-only\">sigma</span>)</b> for Sample 1 and Sample 2. For summary statistics, type <b>Sample size (<var>n</var>)</b> and <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b> for each sample. For data, in the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci9_two_z.png",
       "alt": "Hawkes Stat Tool, Two Population Means (z) page. Inputs: Summary statistics and confidence level 0.95. Sample 1 column: population SD 4.7, sample size 42 and sample mean 15.0. Sample 2 column: population SD 5.2, sample size 39 and sample mean 23.0. The Confidence Interval table shows an estimate of negative 8, a standard error of 1.104213, a margin of error of 2.164217, a lower limit of negative 10.164217, an upper limit of negative 5.835783 and a confidence level of 0.95, and the interval plot shows a bar between the limits with a diamond at the estimate.",
       "cap": "Hawkes Statistics Calculator, Two Population Means (z)"
@@ -15775,7 +15775,7 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b>, or <b>Data</b> to type the two samples' values. Type <b>Confidence level (<var>c</var>)</b>, and choose from <b>Variances</b>: <b>Equal variances (pooled)</b> or <b>Unequal variances (not pooled, Welch's)</b>. For summary statistics, type <b>Sample size (<var>n</var>)</b>, <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b> and <b>Sample <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation&nbsp;</span> (<var>s</var>)</b> for each sample. For data, type each sample's values in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one per line or separated by commas or spaces. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
+      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b>, or <b>Data</b> to use the two samples' values. Type <b>Confidence level (<var>c</var>)</b>, and choose from <b>Variances</b>: <b>Equal variances (pooled)</b> or <b>Unequal variances (not pooled, Welch's)</b>. For summary statistics, type <b>Sample size (<var>n</var>)</b>, <b>Sample mean (<span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>)</b> and <b>Sample <span aria-hidden=\"true\">SD</span><span class=\"sr-only\">SD, the standard deviation&nbsp;</span> (<var>s</var>)</b> for each sample. For data, in the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>.</p>",
       "img": "img/hawkes/ci9_two_t.png",
       "alt": "Hawkes Stat Tool, Two Population Means (t) page. Inputs: Summary statistics, confidence level 0.90 and Variances Unequal variances (not pooled, Welch's). Sample 1 column: sample size 11, sample mean 75.0 and sample SD 8.0. Sample 2 column: sample size 9, sample mean 82.0 and sample SD 5.0. The Confidence Interval table shows an estimate of negative 7, a standard error of 2.931887, a margin of error of 5.100541, a lower limit of negative 12.100541, an upper limit of negative 1.899459, a confidence level of 0.90 and degrees of freedom of 16.9878, and the interval plot shows a bar between the limits with a diamond at the estimate.",
       "cap": "Hawkes Statistics Calculator, Two Population Means (t)"
@@ -16086,9 +16086,9 @@
       "cap": "Hawkes Statistics Calculator, Parameter Estimation menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b> or <b>Data</b>, and type <b>Confidence level (<var>c</var>)</b>. For summary statistics, type <b>Number of pairs (<var>n</var>)</b>, <b>Mean of the differences (<span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar</span>)</b> and <b>Standard deviation of the differences (<span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>)</b>. For data, the page computes <var>d</var> = <var>x</var><sub>1</sub> &minus; <var>x</var><sub>2</sub>. Type the measurement the lesson subtracts from in <b>Sample 1 data (<var>x</var><sub>1</sub>)</b> and the other measurement in <b>Sample 2 data (<var>x</var><sub>2</sub>)</b>, in the same order. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>. With data, the page also shows <span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar&nbsp;</span> and <span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>.</p>",
+      "t": "<p class=\"sact\">Fill the inputs: Choose from <b>Input</b>: <b>Summary statistics</b> or <b>Data</b>, and type <b>Confidence level (<var>c</var>)</b>. For summary statistics, type <b>Number of pairs (<var>n</var>)</b>, <b>Mean of the differences (<span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar</span>)</b> and <b>Standard deviation of the differences (<span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>)</b>. For data, the page computes <var>d</var> = <var>x</var><sub>1</sub> &minus; <var>x</var><sub>2</sub>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two measurements into its first cell as two columns, one pair per row. Choose the measurement the lesson subtracts from as <b>First values column (<var>x</var><sub>1</sub>)</b> and the other as <b>Second values column (<var>x</var><sub>2</sub>)</b>. Click <kbd class=\"kbd\">Calculate</kbd>, and read <b>Lower limit</b> and <b>Upper limit</b>. With data, the page also shows <span aria-hidden=\"true\"><i>d&#772;</i></span><span class=\"sr-only\">d bar&nbsp;</span> and <span aria-hidden=\"true\"><var>s</var><sub><var>d</var></sub></span><span class=\"sr-only\">s sub d</span>.</p>",
       "img": "img/hawkes/ci9_paired.png",
-      "alt": "The Hawkes Two Population Means (paired) page. Inputs: Data; confidence level 0.95; the 10 pairs in the Sample 1 data and Sample 2 data boxes. The Differences table lists the 10 pairs and their differences, d equal to x sub 1 minus x sub 2: 20, 16, 15, 20, 12, 21, 22, 15, 13 and 14. The Summary table shows 10 pairs, a mean of the differences of 16.800000 and a standard deviation of the differences of 3.614784. The Confidence Interval table shows the estimate 16.8, a standard error of 1.143095, a margin of error of 2.585861, a lower limit of 14.214139, an upper limit of 19.385861 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 16.8.",
+      "alt": "The Hawkes Two Population Means (paired) page. Inputs: Data; confidence level 0.95; the 10 pairs in two columns of the Data Sheet. The Differences table lists the 10 pairs and their differences, d equal to x sub 1 minus x sub 2: 20, 16, 15, 20, 12, 21, 22, 15, 13 and 14. The Summary table shows 10 pairs, a mean of the differences of 16.800000 and a standard deviation of the differences of 3.614784. The Confidence Interval table shows the estimate 16.8, a standard error of 1.143095, a margin of error of 2.585861, a lower limit of 14.214139, an upper limit of 19.385861 and the confidence level 0.95. The interval plot marks the interval on a number line with a diamond at 16.8.",
       "cap": "Hawkes Statistics Calculator, Two Population Means (paired)"
      }
     ]
@@ -16941,13 +16941,13 @@
       "cap": "Hawkes One Population Mean (Z), P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Mean (Z)</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized mean (<span aria-hidden=\"true\"><var>&mu;</var>&#8320;</span><span class=\"sr-only\">mu sub 0</span>)</b> and <b>Population standard deviation (<span aria-hidden=\"true\"><var>&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b>. Type the data in <b>Data</b>, one value per line or separated by commas or spaces. Hawkes finds <span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar&nbsp;</span> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Mean (Z)</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized mean (<span aria-hidden=\"true\"><var>&mu;</var>&#8320;</span><span class=\"sr-only\">mu sub 0</span>)</b> and <b>Population standard deviation (<span aria-hidden=\"true\"><var>&sigma;</var></span><span class=\"sr-only\">sigma</span>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Hawkes finds <span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar&nbsp;</span> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>z</var> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <var>z</var> falls in the rejection region.</p>",
       "img": "img/hawkes/ht10_z_raw_rr.png",
-      "alt": "Hawkes One Population Mean (Z) with Input Data: hypothesized mean 12, population standard deviation 0.5, the 12 battery lives in Data, significance level 0.05, mu greater than mu sub 0, Critical value approach. Test table: x bar 12.266667, n 12, z 1.8475, critical value +1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 1.8475 on the axis.",
+      "alt": "Hawkes One Population Mean (Z) with Input Data: hypothesized mean 12, population standard deviation 0.5, the 12 battery lives in Column 1 of the Data Sheet, significance level 0.05, mu greater than mu sub 0, Critical value approach. Test table: x bar 12.266667, n 12, z 1.8475, critical value +1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 1.8475 on the axis.",
       "cap": "Hawkes One Population Mean (Z), data, critical value"
      },
      {
@@ -17493,13 +17493,13 @@
       "cap": "Hawkes One Population Mean (t), P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Mean (t)</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized mean (<span aria-hidden=\"true\"><var>&mu;</var>&#8320;</span><span class=\"sr-only\">mu sub 0</span>)</b>. Type the data in <b>Data</b>, one value per line or separated by commas or spaces. Hawkes finds <span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>, <var>s</var> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Mean (t)</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized mean (<span aria-hidden=\"true\"><var>&mu;</var>&#8320;</span><span class=\"sr-only\">mu sub 0</span>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Hawkes finds <span aria-hidden=\"true\"><i>x&#772;</i></span><span class=\"sr-only\">x bar</span>, <var>s</var> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>t</var> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <var>t</var> falls in the rejection region.</p>",
       "img": "img/hawkes/ht10_t_raw_rr.png",
-      "alt": "Hawkes One Population Mean (t) with Input Data: hypothesized mean 50, the 12 commute times in Data, significance level 0.05, mu less than mu sub 0, Critical value approach. Test table: x bar 48.35, s 1.706405, n 12, df 11, t -3.3496, critical value -1.7959. The distribution plot shades the rejection region beyond the critical value negative 1.7959, labelled 0.0500, and a triangle marks the test statistic t = negative 3.3496 on the axis.",
+      "alt": "Hawkes One Population Mean (t) with Input Data: hypothesized mean 50, the 12 commute times in Column 1 of the Data Sheet, significance level 0.05, mu less than mu sub 0, Critical value approach. Test table: x bar 48.35, s 1.706405, n 12, df 11, t -3.3496, critical value -1.7959. The distribution plot shades the rejection region beyond the critical value negative 1.7959, labelled 0.0500, and a triangle marks the test statistic t = negative 3.3496 on the axis.",
       "cap": "Hawkes One Population Mean (t), data, critical value"
      },
      {
@@ -17985,13 +17985,13 @@
       "cap": "Hawkes One Population Proportion, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Proportion</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized proportion (<span aria-hidden=\"true\"><var>p</var>&#8320;</span><span class=\"sr-only\">p sub 0</span>)</b>. Type the data in <b>Data</b>, one answer per observation, one per line or separated by commas. From <b>Success</b> choose the answer that counts as a success. Hawkes fills in <b>Successes (<var>x</var>)</b>, <b>Sample size (<var>n</var>)</b> and <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> One Population Proportion</b> and choose <b>Data</b> from <b>Input</b>. Type <b>Hypothesized proportion (<span aria-hidden=\"true\"><var>p</var>&#8320;</span><span class=\"sr-only\">p sub 0</span>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the answers into its first cell, one per row. From <b>Success</b> choose the answer that counts as a success. Hawkes fills in <b>Successes (<var>x</var>)</b>, <b>Sample size (<var>n</var>)</b> and <b>Sample proportion (<span aria-hidden=\"true\"><i>p&#770;</i></span><span class=\"sr-only\">p hat</span>)</b> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>z</var> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <var>z</var> falls in the rejection region.</p>",
       "img": "img/hawkes/ht10_p_hk_raw_rr.png",
-      "alt": "Hawkes One Population Proportion with Input Data: hypothesized proportion 0.5, the 40 answers Yes or No one per line in Data, Success Yes; Hawkes fills in successes 26, sample size 40 and sample proportion 0.6500. Significance level 0.05, p greater than p sub 0, Critical value approach. Test table: p hat 0.65, n 40, z 1.8974, critical value +1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 1.8974 on the axis.",
+      "alt": "Hawkes One Population Proportion with Input Data: hypothesized proportion 0.5, the 40 answers Yes or No in the Data Sheet, Success Yes; Hawkes fills in successes 26, sample size 40 and sample proportion 0.6500. Significance level 0.05, p greater than p sub 0, Critical value approach. Test table: p hat 0.65, n 40, z 1.8974, critical value +1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 1.8974 on the axis.",
       "cap": "Hawkes One Population Proportion, data, critical value"
      },
      {
@@ -18450,13 +18450,13 @@
       "cap": "Hawkes One Population Variance, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose the page for your hypothesis and choose <b>Data</b> from <b>Input</b>. Type the hypothesized value. Type the data in <b>Data</b>, one value per line or separated by commas or spaces. Hawkes finds <var>s</var> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose the page for your hypothesis and choose <b>Data</b> from <b>Input</b>. Type the hypothesized value. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell. Hawkes finds <var>s</var> and <var>n</var> itself. Type the <b>Significance level (&alpha;)</b> and choose the <b>Alternative hypothesis (H<sub>a</sub>)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> falls in the rejection region.</p>",
       "img": "img/hawkes/ht10_v_hk_raw_rr.png",
-      "alt": "Hawkes Hypothesis Test: One Population Standard Deviation with Input Data: hypothesized standard deviation 0.6, the 12 bolt lengths in Data, significance level 0.05, sigma greater than sigma sub 0, Critical value approach. Test table: s 0.809601, n 12, df 11, chi-square 20.0278, critical value 19.6751. The distribution plot shades the rejection region beyond the critical value 19.6751, labelled 0.0500, and a triangle marks the test statistic chi-square = 20.0278 on the axis.",
+      "alt": "Hawkes Hypothesis Test: One Population Standard Deviation with Input Data: hypothesized standard deviation 0.6, the 12 bolt lengths in Column 1 of the Data Sheet, significance level 0.05, sigma greater than sigma sub 0, Critical value approach. Test table: s 0.809601, n 12, df 11, chi-square 20.0278, critical value 19.6751. The distribution plot shades the rejection region beyond the critical value 19.6751, labelled 0.0500, and a triangle marks the test statistic chi-square = 20.0278 on the axis.",
       "cap": "Hawkes One Population Standard Deviation, data, critical value"
      },
      {
@@ -19596,13 +19596,13 @@
       "cap": "Hawkes Chi-Square Goodness-of-Fit, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square Goodness-of-Fit</b> and choose <b>Data</b> from <b>Input</b>. Keep <b>All equal</b> in <b>Expected proportions</b>, or choose <b>Specify</b> and type each category's hypothesized proportion. Type the data in <b>Data</b>, one category per observation, one per line or separated by commas. Hawkes counts each category and lists them under <b>Categories</b>. Type the <b>Significance level (&alpha;)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square Goodness-of-Fit</b> and choose <b>Data</b> from <b>Input</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the categories into its first cell, one observation per row. Hawkes counts each category and lists them under <b>Categories</b>. Keep <b>All equal</b> in <b>Expected proportions</b>, or choose <b>Specify</b> and type each category's hypothesized proportion. Type the <b>Significance level (&alpha;)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> is greater than or equal to the critical value.</p>",
       "img": "img/hawkes/ht10_g_hk_raw_rr.png",
-      "alt": "Hawkes Chi-Square Goodness-of-Fit with Input Data and Expected proportions All equal: the 60 flavor choices one per line in Data; Hawkes lists the categories C 17, A 19, D 12, B 12. Significance level 0.05, Critical value approach. Test table: n 60, k 4, df 3, chi-square 2.5333, critical value 7.8147. The distribution plot shades the rejection region beyond the critical value 7.8147, labelled 0.0500, and a triangle marks the test statistic chi-square = 2.5333 on the axis.",
+      "alt": "Hawkes Chi-Square Goodness-of-Fit with Input Data and Expected proportions All equal: the 60 flavor choices in the Data Sheet; Hawkes lists the categories C 17, A 19, D 12, B 12. Significance level 0.05, Critical value approach. Test table: n 60, k 4, df 3, chi-square 2.5333, critical value 7.8147. The distribution plot shades the rejection region beyond the critical value 7.8147, labelled 0.0500, and a triangle marks the test statistic chi-square = 2.5333 on the axis.",
       "cap": "Hawkes Chi-Square Goodness-of-Fit, data, critical value"
      },
      {
@@ -20138,13 +20138,13 @@
       "cap": "Hawkes Chi-Square Test for Association, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square Test for Association</b> and choose <b>Data</b> from <b>Input</b>. Type one variable in <b>Row variable</b> and the other in <b>Column variable</b>, one observation per line; line 1 of each list is the same observation. Hawkes counts them into the <b>Observed counts</b> table. Type the <b>Significance level (&alpha;)</b>.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Chi-Square Test for Association</b> and choose <b>Data</b> from <b>Input</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two variables into its first cell as two columns, one observation per row. Choose the <b>Row variable column</b> and the <b>Column variable column</b>. Hawkes counts them into the <b>Observed counts</b> table. Type the <b>Significance level (&alpha;)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> and the critical value.</p><p class=\"stail\">Reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if <span aria-hidden=\"true\"><var>&chi;</var>&sup2;</span><span class=\"sr-only\">chi-square&nbsp;</span> is greater than or equal to the critical value.</p>",
       "img": "img/hawkes/ht10_a_hk_raw_rr.png",
-      "alt": "Hawkes Chi-Square Test for Association with Input Data: the 48 modes one per line in Row variable and the 48 results in Column variable. Hawkes counts them into the Observed counts table: Online 14 Pass, 10 Fail; In person 8 Pass, 16 Fail. Significance level 0.05, Critical value approach. Expected counts 11 and 13 in each row. Test table: n 48, r 2, c 2, df 1, chi-square 3.0210, critical value 3.8415. The distribution plot shades the rejection region beyond the critical value 3.8415, labelled 0.0500, and a triangle marks the test statistic chi-square = 3.0210 on the axis.",
+      "alt": "Hawkes Chi-Square Test for Association with Input Data: the 48 modes and the 48 results in two columns of the Data Sheet, chosen as the row variable and the column variable. Hawkes counts them into the Observed counts table: Online 14 Pass, 10 Fail; In person 8 Pass, 16 Fail. Significance level 0.05, Critical value approach. Expected counts 11 and 13 in each row. Test table: n 48, r 2, c 2, df 1, chi-square 3.0210, critical value 3.8415. The distribution plot shades the rejection region beyond the critical value 3.8415, labelled 0.0500, and a triangle marks the test statistic chi-square = 3.0210 on the axis.",
       "cap": "Hawkes Chi-Square Test for Association, data, critical value"
      },
      {
@@ -20584,19 +20584,19 @@
       "cap": "Hawkes, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Data</b> from <b>Input</b> and type or paste each sample in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one value per line or separated by commas or spaces. Type the two population standard deviations, and set the significance level and alternative as in Method 1.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Two Population Means (Z)</b> and choose <b>Data</b> from <b>Input</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. Type the two population standard deviations, and set the significance level and alternative as in Method 1.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>z</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_z_r_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (Z) page, Input Data, Method to display Critical value approach. Inputs: hypothesized difference 0; population standard deviation 1 1.2; population standard deviation 2 1; Sample 1 data 502.4, 501.1, 503.0, 500.6, 502.2, 501.7, 500.9, 502.8, 501.5, 502.0; Sample 2 data 500.8, 501.9, 499.6, 500.4, 501.3, 500.1, 499.9, 501.0, 500.6, 500.3, 499.8, 501.5; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 501.82, x bar 2 500.6, sigma 1 1.2, sigma 2 1, n 1 10, n 2 12, the test statistic 2.5588 and the critical value 1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 2.5588 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (Z) page, Input Data, Method to display Critical value approach. Inputs: hypothesized difference 0; population standard deviation 1 1.2; population standard deviation 2 1; Sample 1 column 502.4, 501.1, 503.0, 500.6, 502.2, 501.7, 500.9, 502.8, 501.5, 502.0; Sample 2 column 500.8, 501.9, 499.6, 500.4, 501.3, 500.1, 499.9, 501.0, 500.6, 500.3, 499.8, 501.5; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 501.82, x bar 2 500.6, sigma 1 1.2, sigma 2 1, n 1 10, n 2 12, the test statistic 2.5588 and the critical value 1.6449. The distribution plot shades the rejection region beyond the critical value 1.6449, labelled 0.0500, and a triangle marks the test statistic z = 2.5588 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_z_r_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (Z) page, Input Data, Method to display P-value approach. Inputs: hypothesized difference 0; population standard deviation 1 1.2; population standard deviation 2 1; Sample 1 data 502.4, 501.1, 503.0, 500.6, 502.2, 501.7, 500.9, 502.8, 501.5, 502.0; Sample 2 data 500.8, 501.9, 499.6, 500.4, 501.3, 500.1, 499.9, 501.0, 500.6, 500.3, 499.8, 501.5; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 501.82, x bar 2 500.6, sigma 1 1.2, sigma 2 1, n 1 10, n 2 12, the test statistic 2.5588 and the P-value 0.005252425888. The distribution plot shades the area for the P-value, labelled 0.0053, and a triangle marks the test statistic z = 2.5588 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (Z) page, Input Data, Method to display P-value approach. Inputs: hypothesized difference 0; population standard deviation 1 1.2; population standard deviation 2 1; Sample 1 column 502.4, 501.1, 503.0, 500.6, 502.2, 501.7, 500.9, 502.8, 501.5, 502.0; Sample 2 column 500.8, 501.9, 499.6, 500.4, 501.3, 500.1, 499.9, 501.0, 500.6, 500.3, 499.8, 501.5; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 501.82, x bar 2 500.6, sigma 1 1.2, sigma 2 1, n 1 10, n 2 12, the test statistic 2.5588 and the P-value 0.005252425888. The distribution plot shades the area for the P-value, labelled 0.0053, and a triangle marks the test statistic z = 2.5588 on the axis.",
       "cap": "Hawkes, P-value approach"
      }
     ]
@@ -21170,25 +21170,25 @@
       "cap": "Hawkes, P-value approach"
      },
      {
-      "t": "<p class=\"sact\">For the pooled test, choose the pooled option and read the output the same way.</p>",
+      "t": "<p class=\"sact\">For the pooled test, choose <b>Pooled (equal variances)</b> from <b>Variances</b>, click <kbd class=\"kbd\">Calculate</kbd>, and read the <b>Test</b> table the same way.</p>",
       "img": "img/hawkes/ht11_t_s_pv_pooled.png",
       "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (t) page, Method to display P-value approach. Inputs: hypothesized difference 0; variances pooled; sample mean 1 14.1; sample standard deviation 1 2.3; sample size 1 10; sample mean 2 15.0; sample standard deviation 2 2.4; sample size 2 10; significance level 0.01; alternative hypothesis mu sub 1 minus mu sub 2 less than 0. The Test table shows x bar 1 14.1, x bar 2 15.0, s 1 2.3, s 2 2.4, n 1 10, n 2 10, degrees of freedom 18, the test statistic t negative 0.8562 and the P-value 0.2015782063. The distribution plot shades the area for the P-value, labelled 0.2016, and a triangle marks the test statistic t = negative 0.8562 on the axis.",
       "cap": "Hawkes, pooled, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Data</b> from <b>Input</b> and type or paste each sample in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one value per line or separated by commas or spaces. Choose the <b>Variances</b> option and set the significance level and alternative as in Method 1.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Two Population Means (t)</b> and choose <b>Data</b> from <b>Input</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. Choose the <b>Variances</b> option and set the significance level and alternative as in Method 1.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>t</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_t_r_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (t) page, Input Data, Method to display Critical value approach. Inputs: variances not pooled; Sample 1 data 78, 85, 82, 90, 74, 88, 81, 86, 79; Sample 2 data 72, 80, 75, 83, 70, 78, 76, 74, 81, 69, 77; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 82.555556, x bar 2 75.909091, s 1 5.150512, s 2 4.482288, n 1 9, n 2 11, degrees of freedom 16.0546, the test statistic 3.0419 and the critical value 1.7455. The distribution plot shades the rejection region beyond the critical value 1.7455, labelled 0.0500, and a triangle marks the test statistic t = 3.0419 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (t) page, Input Data, Method to display Critical value approach. Inputs: variances not pooled; Sample 1 column 78, 85, 82, 90, 74, 88, 81, 86, 79; Sample 2 column 72, 80, 75, 83, 70, 78, 76, 74, 81, 69, 77; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 82.555556, x bar 2 75.909091, s 1 5.150512, s 2 4.482288, n 1 9, n 2 11, degrees of freedom 16.0546, the test statistic 3.0419 and the critical value 1.7455. The distribution plot shades the rejection region beyond the critical value 1.7455, labelled 0.0500, and a triangle marks the test statistic t = 3.0419 on the axis.",
       "cap": "Hawkes, Not pooled, Critical value approach"
      },
      {
-      "t": "<p class=\"sact\">For the pooled test, read the test statistic, the critical value and the p-value in the same way.</p>",
+      "t": "<p class=\"sact\">For the pooled test, choose <b>Pooled (equal variances)</b> from <b>Variances</b> and <b>P-value approach</b> from <b>Method to display</b>, and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_t_r_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (t) page, Input Data, Method to display P-value approach. Inputs: variances pooled; Sample 1 data 78, 85, 82, 90, 74, 88, 81, 86, 79; Sample 2 data 72, 80, 75, 83, 70, 78, 76, 74, 81, 69, 77; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 82.555556, x bar 2 75.909091, s 1 5.150512, s 2 4.482288, n 1 9, n 2 11, degrees of freedom 18, the test statistic 3.0866 and the P-value 0.003181273184. The distribution plot shades the area for the P-value, labelled 0.0032, and a triangle marks the test statistic t = 3.0866 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (t) page, Input Data, Method to display P-value approach. Inputs: variances pooled; Sample 1 column 78, 85, 82, 90, 74, 88, 81, 86, 79; Sample 2 column 72, 80, 75, 83, 70, 78, 76, 74, 81, 69, 77; significance level 0.05; alternative hypothesis mu sub 1 minus mu sub 2 greater than 0. The Test table shows x bar 1 82.555556, x bar 2 75.909091, s 1 5.150512, s 2 4.482288, n 1 9, n 2 11, degrees of freedom 18, the test statistic 3.0866 and the P-value 0.003181273184. The distribution plot shades the area for the P-value, labelled 0.0032, and a triangle marks the test statistic t = 3.0866 on the axis.",
       "cap": "Hawkes, Pooled, P-value approach"
      }
     ]
@@ -21569,35 +21569,35 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Choose <b>Data</b> from <b>Input</b> and type the hypothesized difference in <b>Hypothesized mean difference (<var>&mu;</var><sub><var>d</var></sub>)</b>. Type or paste the column for the book's first term in <b>First value of each pair</b> and the other in <b>Second value of each pair</b>, one value per line. The page finds each difference as the first value minus the second.</p><p class=\"sact\">Type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b> and choose from <b>Alternative hypothesis (<i>H<sub>a</sub></i>)</b>: Right-tailed: <b>&mu;<sub>d</sub> &gt; 0</b>. Left-tailed: <b>&mu;<sub>d</sub> &lt; 0</b>. Two-tailed: <b>&mu;<sub>d</sub> &ne; 0</b>.</p><p class=\"sact\">The menu shows the hypothesized value you typed.</p>",
+      "t": "<p class=\"sact\">Choose <b>Data</b> from <b>Input</b> and type the hypothesized difference in <b>Hypothesized mean difference (<var>&mu;</var><sub><var>d</var></sub>)</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two columns into its first cell, one pair per row. Choose the column for the book's first term as <b>First values column</b> and the other as <b>Second values column</b>. The page finds each difference as the first value minus the second.</p><p class=\"sact\">Type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b> and choose from <b>Alternative hypothesis (<i>H<sub>a</sub></i>)</b>: Right-tailed: <b>&mu;<sub>d</sub> &gt; 0</b>. Left-tailed: <b>&mu;<sub>d</sub> &lt; 0</b>. Two-tailed: <b>&mu;<sub>d</sub> &ne; 0</b>.</p><p class=\"sact\">The menu shows the hypothesized value you typed.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>t</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_pd_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Method to display Critical value approach. Inputs: input Data; hypothesized mean difference negative 5; first value of each pair, the After values: 72.13, 73.87, 66.09, 68.43, 71.45, 73.67, 70.19, 65.34, 75.31, 70.92; second value of each pair, the Before values: 75.83, 80.12, 65.41, 70.03, 73.91, 76.02, 75.10, 67.89, 81.12, 77.67; significance level 0.05; alternative hypothesis mu sub d greater than negative 5. The Test table shows d bar negative 3.57, s sub d 2.352993, n 10, degrees of freedom 9, the test statistic t 1.9218 and the critical value 1.8331. The distribution plot shades the rejection region beyond the critical value 1.8331, labelled 0.0500, and a triangle marks the test statistic t = 1.9218 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Method to display Critical value approach. Inputs: input Data; hypothesized mean difference negative 5; First values column, the After values: 72.13, 73.87, 66.09, 68.43, 71.45, 73.67, 70.19, 65.34, 75.31, 70.92; Second values column, the Before values: 75.83, 80.12, 65.41, 70.03, 73.91, 76.02, 75.10, 67.89, 81.12, 77.67; significance level 0.05; alternative hypothesis mu sub d greater than negative 5. The Test table shows d bar negative 3.57, s sub d 2.352993, n 10, degrees of freedom 9, the test statistic t 1.9218 and the critical value 1.8331. The distribution plot shades the rejection region beyond the critical value 1.8331, labelled 0.0500, and a triangle marks the test statistic t = 1.9218 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_pd_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Method to display P-value approach. Inputs: input Data; hypothesized mean difference negative 5; first value of each pair, the After values: 72.13, 73.87, 66.09, 68.43, 71.45, 73.67, 70.19, 65.34, 75.31, 70.92; second value of each pair, the Before values: 75.83, 80.12, 65.41, 70.03, 73.91, 76.02, 75.10, 67.89, 81.12, 77.67; significance level 0.05; alternative hypothesis mu sub d greater than negative 5. The Test table shows d bar negative 3.57, s sub d 2.352993, n 10, degrees of freedom 9, the test statistic t 1.9218 and the P-value 0.04340071381. The distribution plot shades the area for the P-value, labelled 0.0434, and a triangle marks the test statistic t = 1.9218 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Method to display P-value approach. Inputs: input Data; hypothesized mean difference negative 5; First values column, the After values: 72.13, 73.87, 66.09, 68.43, 71.45, 73.67, 70.19, 65.34, 75.31, 70.92; Second values column, the Before values: 75.83, 80.12, 65.41, 70.03, 73.91, 76.02, 75.10, 67.89, 81.12, 77.67; significance level 0.05; alternative hypothesis mu sub d greater than negative 5. The Test table shows d bar negative 3.57, s sub d 2.352993, n 10, degrees of freedom 9, the test statistic t 1.9218 and the P-value 0.04340071381. The distribution plot shades the area for the P-value, labelled 0.0434, and a triangle marks the test statistic t = 1.9218 on the axis.",
       "cap": "Hawkes, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Data, a hypothesized difference of 0</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Keep 0 in <b>Hypothesized mean difference (<var>&mu;</var><sub><var>d</var></sub>)</b> and enter the pairs the same way.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Data, a hypothesized difference of 0</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Two Population Means (paired)</b> and choose <b>Data</b> from <b>Input</b>. Keep 0 in <b>Hypothesized mean difference (<var>&mu;</var><sub><var>d</var></sub>)</b> and enter the pairs, the significance level and the alternative as in Method 1.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>t</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_pd_r_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Input Data, Method to display Critical value approach. Inputs: hypothesized mean difference 0; first value of each pair, the After values: 69, 66, 74, 75, 65, 68, 73, 68; second value of each pair, the Before values: 72, 68, 75, 80, 66, 71, 77, 69; significance level 0.05; alternative hypothesis mu sub d less than 0. The Test table shows d bar negative 2.5, s sub d 1.511858, n 8, degrees of freedom 7, the test statistic negative 4.6771 and the critical value negative 1.8946. The distribution plot shades the rejection region beyond the critical value negative 1.8946, labelled 0.0500, and a triangle marks the test statistic t = negative 4.6771 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Input Data, Method to display Critical value approach. Inputs: hypothesized mean difference 0; First values column, the After values: 69, 66, 74, 75, 65, 68, 73, 68; Second values column, the Before values: 72, 68, 75, 80, 66, 71, 77, 69; significance level 0.05; alternative hypothesis mu sub d less than 0. The Test table shows d bar negative 2.5, s sub d 1.511858, n 8, degrees of freedom 7, the test statistic negative 4.6771 and the critical value negative 1.8946. The distribution plot shades the rejection region beyond the critical value negative 1.8946, labelled 0.0500, and a triangle marks the test statistic t = negative 4.6771 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_pd_r_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Input Data, Method to display P-value approach. Inputs: hypothesized mean difference 0; first value of each pair, the After values: 69, 66, 74, 75, 65, 68, 73, 68; second value of each pair, the Before values: 72, 68, 75, 80, 66, 71, 77, 69; significance level 0.05; alternative hypothesis mu sub d less than 0. The Test table shows d bar negative 2.5, s sub d 1.511858, n 8, degrees of freedom 7, the test statistic negative 4.6771 and the P-value 0.001134300081. The distribution plot shades the area for the P-value, labelled 0.0011, and a triangle marks the test statistic t = negative 4.6771 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Means (paired) page, Input Data, Method to display P-value approach. Inputs: hypothesized mean difference 0; First values column, the After values: 69, 66, 74, 75, 65, 68, 73, 68; Second values column, the Before values: 72, 68, 75, 80, 66, 71, 77, 69; significance level 0.05; alternative hypothesis mu sub d less than 0. The Test table shows d bar negative 2.5, s sub d 1.511858, n 8, degrees of freedom 7, the test statistic negative 4.6771 and the P-value 0.001134300081. The distribution plot shades the area for the P-value, labelled 0.0011, and a triangle marks the test statistic t = negative 4.6771 on the axis.",
       "cap": "Hawkes, P-value approach"
      }
     ]
@@ -22040,19 +22040,19 @@
       "cap": "Hawkes, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Data</b> from <b>Input</b>. Type the answer that counts as a success in <b>Value counted as a success</b>. Type or paste each sample's answers in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one answer per line or separated by commas. The page counts each sample's answers and its successes. Set the significance level and alternative as in Method 1.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Two Population Proportions</b> and choose <b>Data</b> from <b>Input</b>. Type the answer that counts as a success in <b>Value counted as a success</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples' answers into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. The page counts each sample's answers and its successes. Set the significance level and alternative as in Method 1.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>z</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_p2_r_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Proportions page, Input Data, Method to display Critical value approach. Inputs: value counted as a success Yes; Sample 1 data: 21 Yes then 19 No, separated by commas; Sample 2 data: 13 Yes then 25 No; significance level 0.05; alternative hypothesis p sub 1 not equal to p sub 2. The Test table shows p hat 1 0.525, p hat 2 0.342105, n 1 40, n 2 38, p bar, the pooled proportion, 0.435897, the test statistic 1.6282 and the critical values negative 1.9600 and 1.9600. The distribution plot shades the rejection regions beyond the critical values negative 1.9600 and 1.9600, each tail labelled 0.0250, and a triangle marks the test statistic z = 1.6282 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Proportions page, Input Data, Method to display Critical value approach. Inputs: value counted as a success Yes; Sample 1 column: 21 Yes then 19 No; Sample 2 column: 13 Yes then 25 No; significance level 0.05; alternative hypothesis p sub 1 not equal to p sub 2. The Test table shows p hat 1 0.525, p hat 2 0.342105, n 1 40, n 2 38, p bar, the pooled proportion, 0.435897, the test statistic 1.6282 and the critical values negative 1.9600 and 1.9600. The distribution plot shades the rejection regions beyond the critical values negative 1.9600 and 1.9600, each tail labelled 0.0250, and a triangle marks the test statistic z = 1.6282 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_p2_r_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Proportions page, Input Data, Method to display P-value approach. Inputs: value counted as a success Yes; Sample 1 data: 21 Yes then 19 No, separated by commas; Sample 2 data: 13 Yes then 25 No; significance level 0.05; alternative hypothesis p sub 1 not equal to p sub 2. The Test table shows p hat 1 0.525, p hat 2 0.342105, n 1 40, n 2 38, p bar, the pooled proportion, 0.435897, the test statistic 1.6282 and the P-value 0.1034850627. The distribution plot shades the area for the P-value in both tails, each labelled 0.0517, and a triangle marks the test statistic z = 1.6282 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Proportions page, Input Data, Method to display P-value approach. Inputs: value counted as a success Yes; Sample 1 column: 21 Yes then 19 No; Sample 2 column: 13 Yes then 25 No; significance level 0.05; alternative hypothesis p sub 1 not equal to p sub 2. The Test table shows p hat 1 0.525, p hat 2 0.342105, n 1 40, n 2 38, p bar, the pooled proportion, 0.435897, the test statistic 1.6282 and the P-value 0.1034850627. The distribution plot shades the area for the P-value in both tails, each labelled 0.0517, and a triangle marks the test statistic z = 1.6282 on the axis.",
       "cap": "Hawkes, P-value approach"
      }
     ]
@@ -22452,19 +22452,19 @@
       "cap": "Hawkes, P-value approach"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Data</b> from <b>Input</b> and type or paste each sample in <b>Sample 1 data</b> and <b>Sample 2 data</b>, one value per line or separated by commas or spaces, and set the significance level and alternative as in Method 1.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Two Population Variances</b> and choose <b>Data</b> from <b>Input</b>. In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two samples into its first cell as two columns, and choose <b>Sample 1 column</b> and <b>Sample 2 column</b>. Set the significance level and alternative as in Method 1.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>F</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_f_r_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Variances page, Input Data, Method to display Critical value approach. Inputs: Sample 1 data 10.2, 9.1, 11.4, 8.7, 10.9, 12.0, 9.5, 10.6, 11.8, 8.9; Sample 2 data 10.4, 9.6, 10.9, 9.8, 10.7, 9.3, 10.2, 10.8, 9.5; significance level 0.05; alternative hypothesis sigma sub 1 squared greater than sigma sub 2 squared. The Test table shows s 1 squared 1.489889, s 2 squared 0.365, n 1 10, n 2 9, numerator degrees of freedom 9, denominator degrees of freedom 8, the test statistic 4.0819 and the critical value 3.3881. The distribution plot shades the rejection region beyond the critical value 3.3881, labelled 0.0500, and a triangle marks the test statistic F = 4.0819 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Variances page, Input Data, Method to display Critical value approach. Inputs: Sample 1 column 10.2, 9.1, 11.4, 8.7, 10.9, 12.0, 9.5, 10.6, 11.8, 8.9; Sample 2 column 10.4, 9.6, 10.9, 9.8, 10.7, 9.3, 10.2, 10.8, 9.5; significance level 0.05; alternative hypothesis sigma sub 1 squared greater than sigma sub 2 squared. The Test table shows s 1 squared 1.489889, s 2 squared 0.365, n 1 10, n 2 9, numerator degrees of freedom 9, denominator degrees of freedom 8, the test statistic 4.0819 and the critical value 3.3881. The distribution plot shades the rejection region beyond the critical value 3.3881, labelled 0.0500, and a triangle marks the test statistic F = 4.0819 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
-      "t": "<p class=\"sact\">Read the test statistic, the critical value and the p-value in the output.</p>",
+      "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p>",
       "img": "img/hawkes/ht11_f_r_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Variances page, Input Data, Method to display P-value approach. Inputs: Sample 1 data 10.2, 9.1, 11.4, 8.7, 10.9, 12.0, 9.5, 10.6, 11.8, 8.9; Sample 2 data 10.4, 9.6, 10.9, 9.8, 10.7, 9.3, 10.2, 10.8, 9.5; significance level 0.05; alternative hypothesis sigma sub 1 squared greater than sigma sub 2 squared. The Test table shows s 1 squared 1.489889, s 2 squared 0.365, n 1 10, n 2 9, numerator degrees of freedom 9, denominator degrees of freedom 8, the test statistic 4.0819 and the P-value 0.03010243339. The distribution plot shades the area for the P-value, labelled 0.0301, and a triangle marks the test statistic F = 4.0819 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, Two Population Variances page, Input Data, Method to display P-value approach. Inputs: Sample 1 column 10.2, 9.1, 11.4, 8.7, 10.9, 12.0, 9.5, 10.6, 11.8, 8.9; Sample 2 column 10.4, 9.6, 10.9, 9.8, 10.7, 9.3, 10.2, 10.8, 9.5; significance level 0.05; alternative hypothesis sigma sub 1 squared greater than sigma sub 2 squared. The Test table shows s 1 squared 1.489889, s 2 squared 0.365, n 1 10, n 2 9, numerator degrees of freedom 9, denominator degrees of freedom 8, the test statistic 4.0819 and the P-value 0.03010243339. The distribution plot shades the area for the P-value, labelled 0.0301, and a triangle marks the test statistic F = 4.0819 on the axis.",
       "cap": "Hawkes, P-value approach"
      }
     ]
@@ -22706,23 +22706,23 @@
     ],
     "hk": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> ANOVA</b>.</p>",
+      "t": "<p class=\"sact\">Choose <b>Hypothesis Testing <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> ANOVA</b>.</p>",
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Type or paste the data in <b>Paste your data set (CSV, tab-separated, or one group per column)</b> with a header row. Type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell, one column for each group with the group names first. Keep <b>One column for each group</b> in <b>Data layout</b> and tick the <b>Groups to compare</b>. Type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>F</var> and the critical value; reject <span aria-hidden=\"true\"><var>H</var>&#8320;</span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/ht11_an_rr.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, ANOVA page, Method to display Critical value approach. Inputs: the data, one group per column: Drug 1: 18, 19, 20, 21, 22, 23, 18, 19, 20, 21; Drug 2: 18, 20, 16, 20, 21, 20, 18, 19, 17, 13; Drug 3: 21, 22, 17, 18, 22, 19, 21, 20, 18, 23; significance level 0.10. The Group Summary table shows n and mean for each group: Drug 1: n 10, mean 20.1000; Drug 2: n 10, mean 18.2000; Drug 3: n 10, mean 20.1000; all, k = 3, n 30, mean 19.4667. The ANOVA Table shows between groups: df 2, sum of squares 24.0667, mean square 12.0333; within groups: df 27, sum of squares 113.4000, mean square 4.2000; total: df 29, sum of squares 137.4667. The Test table shows the test statistic F 2.8651 and the critical value 2.5106. The F distribution plot, df (2, 27), shades the rejection region beyond the critical value 2.5106, labelled 0.1000, and a triangle marks the test statistic F = 2.8651 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, ANOVA page, Method to display Critical value approach. Inputs: the data in the Data Sheet, one column for each group: Drug 1: 18, 19, 20, 21, 22, 23, 18, 19, 20, 21; Drug 2: 18, 20, 16, 20, 21, 20, 18, 19, 17, 13; Drug 3: 21, 22, 17, 18, 22, 19, 21, 20, 18, 23; significance level 0.10. The Group Summary table shows n and mean for each group: Drug 1: n 10, mean 20.1000; Drug 2: n 10, mean 18.2000; Drug 3: n 10, mean 20.1000; all, k = 3, n 30, mean 19.4667. The ANOVA Table shows between groups: df 2, sum of squares 24.0667, mean square 12.0333; within groups: df 27, sum of squares 113.4000, mean square 4.2000; total: df 29, sum of squares 137.4667. The Test table shows the test statistic F 2.8651 and the critical value 2.5106. The F distribution plot, df (2, 27), shades the rejection region beyond the critical value 2.5106, labelled 0.1000, and a triangle marks the test statistic F = 2.8651 on the axis.",
       "cap": "Hawkes, Critical value approach"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value.</p><p class=\"sact\">The <b>Group Summary</b> table shows each group's <var>n</var> and mean, and the <b>ANOVA Table</b> the degrees of freedom, sums of squares and mean squares.</p>",
       "img": "img/hawkes/ht11_an_pv.png",
-      "alt": "Hawkes Stat Tool, Hypothesis Testing, ANOVA page, Method to display P-value approach. Inputs: the data, one group per column: Drug 1: 18, 19, 20, 21, 22, 23, 18, 19, 20, 21; Drug 2: 18, 20, 16, 20, 21, 20, 18, 19, 17, 13; Drug 3: 21, 22, 17, 18, 22, 19, 21, 20, 18, 23; significance level 0.10. The Group Summary table shows n and mean for each group: Drug 1: n 10, mean 20.1000; Drug 2: n 10, mean 18.2000; Drug 3: n 10, mean 20.1000; all, k = 3, n 30, mean 19.4667. The ANOVA Table shows between groups: df 2, sum of squares 24.0667, mean square 12.0333; within groups: df 27, sum of squares 113.4000, mean square 4.2000; total: df 29, sum of squares 137.4667. The Test table shows the test statistic F 2.8651 and the P-value 0.07440657448. The F distribution plot, df (2, 27), shades the area for the P-value, labelled 0.0744, and a triangle marks the test statistic F = 2.8651 on the axis.",
+      "alt": "Hawkes Stat Tool, Hypothesis Testing, ANOVA page, Method to display P-value approach. Inputs: the data in the Data Sheet, one column for each group: Drug 1: 18, 19, 20, 21, 22, 23, 18, 19, 20, 21; Drug 2: 18, 20, 16, 20, 21, 20, 18, 19, 17, 13; Drug 3: 21, 22, 17, 18, 22, 19, 21, 20, 18, 23; significance level 0.10. The Group Summary table shows n and mean for each group: Drug 1: n 10, mean 20.1000; Drug 2: n 10, mean 18.2000; Drug 3: n 10, mean 20.1000; all, k = 3, n 30, mean 19.4667. The ANOVA Table shows between groups: df 2, sum of squares 24.0667, mean square 12.0333; within groups: df 27, sum of squares 113.4000, mean square 4.2000; total: df 29, sum of squares 137.4667. The Test table shows the test statistic F 2.8651 and the P-value 0.07440657448. The F distribution plot, df (2, 27), shades the area for the P-value, labelled 0.0744, and a triangle marks the test statistic F = 2.8651 on the axis.",
       "cap": "Hawkes, P-value approach"
      }
     ]
@@ -23003,9 +23003,9 @@
       "cap": "Hawkes Statistics Calculator, Two Variable Stats menu"
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Scatterplot</b> section shows the graph.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Scatterplot</b> section shows the graph.</p>",
       "img": "img/hawkes/reg_scatter.png",
-      "alt": "Hawkes Two Variable Stats, Scatterplot page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
+      "alt": "Hawkes Two Variable Stats, Scatterplot page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
       "cap": "Hawkes Statistics Calculator, Scatterplots and Correlation"
      }
     ]
@@ -23230,9 +23230,9 @@
       "cap": "Hawkes Statistics Calculator, Linear Regression menu"
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, and click <kbd class=\"kbd\">Calculate</kbd>. Read <b><i>r</i></b> in the <b>Correlation</b> table (for example, 0.980825).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>. Read <b><i>r</i></b> in the <b>Correlation</b> table (for example, 0.980825).</p>",
       "img": "img/hawkes/reg_scatter.png",
-      "alt": "Hawkes Two Variable Stats, Scatterplot page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
+      "alt": "Hawkes Scatterplots and Correlation results with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
       "cap": "Hawkes Statistics Calculator, Scatterplots and Correlation"
      }
     ]
@@ -23439,9 +23439,9 @@
       "cap": "Hawkes Statistics Calculator, Linear Regression menu"
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, and click <kbd class=\"kbd\">Calculate</kbd>. Read <b><span aria-hidden=\"true\"><i>r</i><sup>2</sup></span><span class=\"sr-only\">r squared&nbsp;</span></b> in the <b>Correlation</b> table (for example, 0.962017).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>. Read <b><span aria-hidden=\"true\"><i>r</i><sup>2</sup></span><span class=\"sr-only\">r squared&nbsp;</span></b> in the <b>Correlation</b> table (for example, 0.962017).</p>",
       "img": "img/hawkes/reg_scatter.png",
-      "alt": "Hawkes Two Variable Stats, Scatterplot page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
+      "alt": "Hawkes Scatterplots and Correlation results with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet. The Correlation table shows n 10, r 0.980825 and r squared 0.962017, and the scatterplot of score2 against score shows the points rising in a straight-line pattern.",
       "cap": "Hawkes Statistics Calculator, Scatterplots and Correlation"
      }
     ]
@@ -23737,9 +23737,9 @@
       "cap": "Hawkes Statistics Calculator, Linear Regression menu"
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Regression Equation</b> section shows <span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span> = <span aria-hidden=\"true\"><i>b</i><sub>0</sub></span><span class=\"sr-only\">b sub 0&nbsp;</span> + <span aria-hidden=\"true\"><i>b</i><sub>1</sub></span><span class=\"sr-only\">b sub 1&nbsp;</span><i>x</i> (for example, <span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span> = 5.738536 + 0.818417 &middot; score) and a table with <b>Intercept (<span aria-hidden=\"true\"><i>b</i><sub>0</sub></span><span class=\"sr-only\">b sub 0&nbsp;</span>)</b>, <b>Slope (<span aria-hidden=\"true\"><i>b</i><sub>1</sub></span><span class=\"sr-only\">b sub 1&nbsp;</span>)</b>, <b><span aria-hidden=\"true\"><i>r</i><sup>2</sup></span><span class=\"sr-only\">r squared&nbsp;</span></b> and <b>Standard error of estimate (<span aria-hidden=\"true\"><i>S</i><sub><i>e</i></sub></span><span class=\"sr-only\">S sub e&nbsp;</span>)</b>; the plot shows the line through the points.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Regression Equation</b> section shows <span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span> = <span aria-hidden=\"true\"><i>b</i><sub>0</sub></span><span class=\"sr-only\">b sub 0&nbsp;</span> + <span aria-hidden=\"true\"><i>b</i><sub>1</sub></span><span class=\"sr-only\">b sub 1&nbsp;</span><i>x</i> (for example, <span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span> = 5.738536 + 0.818417 &middot; score) and a table with <b>Intercept (<span aria-hidden=\"true\"><i>b</i><sub>0</sub></span><span class=\"sr-only\">b sub 0&nbsp;</span>)</b>, <b>Slope (<span aria-hidden=\"true\"><i>b</i><sub>1</sub></span><span class=\"sr-only\">b sub 1&nbsp;</span>)</b>, <b><span aria-hidden=\"true\"><i>r</i><sup>2</sup></span><span class=\"sr-only\">r squared&nbsp;</span></b> and <b>Standard error of estimate (<span aria-hidden=\"true\"><i>S</i><sub><i>e</i></sub></span><span class=\"sr-only\">S sub e&nbsp;</span>)</b>; the plot shows the line through the points.</p>",
       "img": "img/hawkes/reg_line.png",
-      "alt": "Hawkes Linear Regression, Simple Linear Regression page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted. The Regression Equation section shows y hat = 5.738536 + 0.818417 times score, and the table shows n 10, intercept b sub 0 5.738536, slope b sub 1 0.818417, r squared 0.962017 and standard error of estimate S sub e 2.315861; the plot shows the fitted line through the points.",
+      "alt": "Hawkes Linear Regression, Simple Linear Regression page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet. The Regression Equation section shows y hat = 5.738536 + 0.818417 times score, and the table shows n 10, intercept b sub 0 5.738536, slope b sub 1 0.818417, r squared 0.962017 and standard error of estimate S sub e 2.315861; the plot shows the fitted line through the points.",
       "cap": "Hawkes Statistics Calculator, Linear Regression"
      }
     ]
@@ -23923,9 +23923,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, type <b>Confidence level (<i>c</i>)</b> as a decimal (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Confidence Intervals</b> table gives the <b>Lower limit</b> and <b>Upper limit</b> for the slope (<span aria-hidden=\"true\">&beta;<sub>1</sub></span><span class=\"sr-only\">beta sub 1&nbsp;</span>) and for the <i>y</i>-intercept (<span aria-hidden=\"true\">&beta;<sub>0</sub></span><span class=\"sr-only\">beta sub 0&nbsp;</span>), with each estimate, standard error and margin of error (<i>E</i>) (for example, 0.685832 to 0.951002 for the slope and 1.49044 to 9.986631 for the <i>y</i>-intercept).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, type <b>Confidence level (<i>c</i>)</b> as a decimal (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Confidence Intervals</b> table gives the <b>Lower limit</b> and <b>Upper limit</b> for the slope (<span aria-hidden=\"true\">&beta;<sub>1</sub></span><span class=\"sr-only\">beta sub 1&nbsp;</span>) and for the <i>y</i>-intercept (<span aria-hidden=\"true\">&beta;<sub>0</sub></span><span class=\"sr-only\">beta sub 0&nbsp;</span>), with each estimate, standard error and margin of error (<i>E</i>) (for example, 0.685832 to 0.951002 for the slope and 1.49044 to 9.986631 for the <i>y</i>-intercept).</p>",
       "img": "img/hawkes/reg_slopeci.png",
-      "alt": "Hawkes Confidence Intervals for the Slope and y-Intercept page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted and confidence level 0.95. The Regression table shows n 10, degrees of freedom 8, S sub e 2.315861 and t sub alpha over 2 2.306004. The Confidence Intervals table shows the slope beta sub 1 with estimate 0.818417, standard error 0.057495, margin of error 0.132585, lower limit 0.685832 and upper limit 0.951002, and the y-intercept beta sub 0 with estimate 5.738536, standard error 1.842189, margin of error 4.248095, lower limit 1.49044 and upper limit 9.986631.",
+      "alt": "Hawkes Confidence Intervals for the Slope and y-Intercept page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet and confidence level 0.95. The Regression table shows n 10, degrees of freedom 8, S sub e 2.315861 and t sub alpha over 2 2.306004. The Confidence Intervals table shows the slope beta sub 1 with estimate 0.818417, standard error 0.057495, margin of error 0.132585, lower limit 0.685832 and upper limit 0.951002, and the y-intercept beta sub 0 with estimate 5.738536, standard error 1.842189, margin of error 4.248095, lower limit 1.49044 and upper limit 9.986631.",
       "cap": "Hawkes Statistics Calculator, Confidence Intervals for the Slope and y-Intercept"
      }
     ]
@@ -24123,9 +24123,9 @@
       "cap": "Hawkes Statistics Calculator, Linear Regression menu"
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Paste the data with the variable names in the first row, one column per variable, and choose the <b>Response variable (<i>y</i>)</b>. Every other column is an explanatory variable. Type <b>Confidence level (<i>c</i>)</b> for the coefficient intervals (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\"><b>Regression Statistics</b> gives <b><i>R</i><sup>2</sup></b>, <b>Adjusted <i>R</i><sup>2</sup></b> and <b><span aria-hidden=\"true\"><i>S</i><sub><i>e</i></sub></span><span class=\"sr-only\">S sub e&nbsp;</span></b>; <b>ANOVA</b> gives <b><i>F</i></b> and its <b>P-value</b>; <b>Coefficients</b> gives each coefficient with its standard error, <i>t</i>, P-value and limits (for example, 7.006516, 0.785627 and &minus;0.547652).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell, one column per variable with the names in the first row. Tick the <b>Variables in the model</b>, and choose the <b>Response variable (<i>y</i>)</b>. Every other ticked column is an explanatory variable. Type <b>Confidence level (<i>c</i>)</b> for the coefficient intervals (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\"><b>Regression Statistics</b> gives <b><i>R</i><sup>2</sup></b>, <b>Adjusted <i>R</i><sup>2</sup></b> and <b><span aria-hidden=\"true\"><i>S</i><sub><i>e</i></sub></span><span class=\"sr-only\">S sub e&nbsp;</span></b>; <b>ANOVA</b> gives <b><i>F</i></b> and its <b>P-value</b>; <b>Coefficients</b> gives each coefficient with its standard error, <i>t</i>, P-value and limits (for example, 7.006516, 0.785627 and &minus;0.547652).</p>",
       "img": "img/hawkes/reg_multiple.png",
-      "alt": "Hawkes Linear Regression, Multiple Regression page with the columns score2, score and z pasted, response variable score2 and confidence level 0.95. Regression Statistics shows R squared 0.964804, adjusted R squared 0.954748, S sub e 2.383193 and n 10. The ANOVA table shows regression df 2, SS 1089.842732, MS 544.921366, F 95.943454 and P-value 8.179400173 times 10 to the negative 6; residual df 7, SS 39.757268, MS 5.67961; total df 9, SS 1129.6. The Coefficients table shows the intercept 7.006516, score 0.785627 and z negative 0.547652, each with its standard error, t, P-value and 95% limits.",
+      "alt": "Hawkes Linear Regression, Multiple Regression page with the columns score2, score and z in the Data Sheet, response variable score2 and confidence level 0.95. Regression Statistics shows R squared 0.964804, adjusted R squared 0.954748, S sub e 2.383193 and n 10. The ANOVA table shows regression df 2, SS 1089.842732, MS 544.921366, F 95.943454 and P-value 8.179400173 times 10 to the negative 6; residual df 7, SS 39.757268, MS 5.67961; total df 9, SS 1129.6. The Coefficients table shows the intercept 7.006516, score 0.785627 and z negative 0.547652, each with its standard error, t, P-value and 95% limits.",
       "cap": "Hawkes Statistics Calculator, Multiple Regression"
      },
      {
@@ -26180,7 +26180,7 @@
       "cap": "Hawkes Statistics Calculator, Discrete Distributions menu"
      },
      {
-      "t": "<p class=\"sact\">Paste the outcomes into <b><var>x</var> values</b> and their probabilities into <b>P(x)</b>, keeping the two lists in the same order, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Each probability is between 0 and 1, and together they add up to 1.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the outcomes and their probabilities into its first cell as two columns. Choose the <b><var>x</var> values column</b> and the <b>P(x) column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">Each probability is between 0 and 1, and together they add up to 1.</p>",
       "img": "img/hawkes/drv_out.png",
       "alt": "Hawkes Discrete Random Variable screen showing Mean 322, Variance 745036 and Standard Deviation 863.1547.",
       "cap": "Hawkes Statistics Calculator, Discrete Random Variable"
@@ -27322,9 +27322,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the two-way table into <b>Paste your data set</b>, with the category heading and the two group names as the first row, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two-way table into its first cell, with the category heading and the two group names as the first row. Choose the <b>Category column</b>, keep both groups ticked under <b>Groups to show</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/bar_chart_cluster.png",
-      "alt": "Hawkes Statistics Calculator, Side-by-Side Bar Graph tool. The pasted contingency table reads Apartment 13 and 20, Dorm 24 and 15, House 6 and 9, Sorority/Fraternity House 7 and 5 under the group headings Freshmen and Sophomores, and the graph draws a teal Freshmen bar beside a red Sophomores bar at each of those heights on a Count axis from 0 to 25.",
+      "alt": "Hawkes Statistics Calculator, Side-by-Side Bar Graph tool. The table in the Data Sheet reads Apartment 13 and 20, Dorm 24 and 15, House 6 and 9, Sorority/Fraternity House 7 and 5 under the group headings Freshmen and Sophomores, and the graph draws a teal Freshmen bar beside a red Sophomores bar at each of those heights on a Count axis from 0 to 25.",
       "cap": "Hawkes Statistics Calculator, Side-by-Side Bar Graph"
      }
     ]
@@ -27511,9 +27511,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the two-way table into <b>Paste your data set</b>, with the category heading and the two group names as the first row, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the two-way table into its first cell, with the category heading and the two group names as the first row. Choose the <b>Category column</b>, keep both groups ticked under <b>Groups to show</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/bar_chart_stack.png",
-      "alt": "Hawkes Statistics Calculator, Stacked Bar Graph screen. The same contingency table is pasted in (Apartment 13 and 20, Dorm 24 and 15, House 6 and 9, Sorority/Fraternity House 7 and 5 for Freshmen and Sophomores), and the graph stacks a red Sophomores segment on a teal Freshmen segment so the four bars total about 33, 39, 15 and 12 on a Count axis from 0 to 40.",
+      "alt": "Hawkes Statistics Calculator, Stacked Bar Graph screen. The same table is in the Data Sheet (Apartment 13 and 20, Dorm 24 and 15, House 6 and 9, Sorority/Fraternity House 7 and 5 for Freshmen and Sophomores), and the graph stacks a red Sophomores segment on a teal Freshmen segment so the four bars total about 33, 39, 15 and 12 on a Count axis from 0 to 40.",
       "cap": "Hawkes Statistics Calculator, Stacked Bar Chart"
      }
     ]
@@ -27745,9 +27745,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the time periods and values into <b>Paste your data set</b> as (x, y) pairs, one pair per row with a heading row first, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the time periods and values into its first cell, two columns with a heading row first. Choose the <b>X column</b> and the <b>Y column</b>, and click <kbd class=\"kbd\">Calculate</kbd>.</p>",
       "img": "img/hawkes/time_series.png",
-      "alt": "Hawkes Statistics Calculator, Line Graph tool. The pasted Year, CPI data begins 1970 37.8, 1975 52.1, 1980 77.8, 1985 105.5, 1990 127.4, 1995 150.3, and the graph plots CPI against Year on axes running 1970 to 2030 and 0 to 350, a connected line rising steadily from about 38 in 1970 to about 320 in 2025.",
+      "alt": "Hawkes Statistics Calculator, Line Graph tool. The Year and CPI columns in the Data Sheet begin 1970 37.8, 1975 52.1, 1980 77.8, 1985 105.5, 1990 127.4, 1995 150.3, and the graph plots CPI against Year on axes running 1970 to 2030 and 0 to 350, a connected line rising steadily from about 38 in 1970 to about 320 in 2025.",
       "cap": "Hawkes Statistics Calculator, Line Graph"
      }
     ]
@@ -29588,9 +29588,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, type <b>Confidence level (<i>c</i>)</b> as a decimal (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Confidence Intervals</b> table gives the <b>Lower limit</b> and <b>Upper limit</b> for the slope (<span aria-hidden=\"true\">&beta;<sub>1</sub></span><span class=\"sr-only\">beta sub 1&nbsp;</span>) and for the <i>y</i>-intercept (<span aria-hidden=\"true\">&beta;<sub>0</sub></span><span class=\"sr-only\">beta sub 0&nbsp;</span>), with each estimate, standard error and margin of error (<i>E</i>) (for example, 0.685832 to 0.951002 for the slope and 1.49044 to 9.986631 for the <i>y</i>-intercept).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, type <b>Confidence level (<i>c</i>)</b> as a decimal (for example, 0.95), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Confidence Intervals</b> table gives the <b>Lower limit</b> and <b>Upper limit</b> for the slope (<span aria-hidden=\"true\">&beta;<sub>1</sub></span><span class=\"sr-only\">beta sub 1&nbsp;</span>) and for the <i>y</i>-intercept (<span aria-hidden=\"true\">&beta;<sub>0</sub></span><span class=\"sr-only\">beta sub 0&nbsp;</span>), with each estimate, standard error and margin of error (<i>E</i>) (for example, 0.685832 to 0.951002 for the slope and 1.49044 to 9.986631 for the <i>y</i>-intercept).</p>",
       "img": "img/hawkes/reg_slopeci.png",
-      "alt": "Hawkes Confidence Intervals for the Slope and y-Intercept page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted and confidence level 0.95. The Regression table shows n 10, degrees of freedom 8, S sub e 2.315861 and t sub alpha over 2 2.306004. The Confidence Intervals table shows the slope beta sub 1 with estimate 0.818417, standard error 0.057495, margin of error 0.132585, lower limit 0.685832 and upper limit 0.951002, and the y-intercept beta sub 0 with estimate 5.738536, standard error 1.842189, margin of error 4.248095, lower limit 1.49044 and upper limit 9.986631.",
+      "alt": "Hawkes Confidence Intervals for the Slope and y-Intercept page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet and confidence level 0.95. The Regression table shows n 10, degrees of freedom 8, S sub e 2.315861 and t sub alpha over 2 2.306004. The Confidence Intervals table shows the slope beta sub 1 with estimate 0.818417, standard error 0.057495, margin of error 0.132585, lower limit 0.685832 and upper limit 0.951002, and the y-intercept beta sub 0 with estimate 5.738536, standard error 1.842189, margin of error 4.248095, lower limit 1.49044 and upper limit 9.986631.",
       "cap": "Hawkes Statistics Calculator, Confidence Intervals for the Slope and y-Intercept"
      }
     ]
@@ -29806,19 +29806,19 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Fill the inputs: Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables. Leave <b>Null hypothesis (<span aria-hidden=\"true\"><i>H</i><sub>0</sub></span><span class=\"sr-only\">H sub 0&nbsp;</span>)</b> at <b>&beta;<sub>1</sub> = 0</b>, type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b> and choose from <b>Alternative hypothesis (<span aria-hidden=\"true\"><i>H<sub>a</sub></i></span><span class=\"sr-only\">H sub a&nbsp;</span>)</b>: Right-tailed: <b>&beta;<sub>1</sub> &gt; 0</b>. Left-tailed: <b>&beta;<sub>1</sub> &lt; 0</b>. Two-tailed: <b>&beta;<sub>1</sub> &ne; 0</b>.</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>. Leave <b>Null hypothesis (<span aria-hidden=\"true\"><i>H</i><sub>0</sub></span><span class=\"sr-only\">H sub 0&nbsp;</span>)</b> at <b>&beta;<sub>1</sub> = 0</b>, type <span aria-hidden=\"true\">&alpha;</span><span class=\"sr-only\">alpha&nbsp;</span> in <b>Significance level (&alpha;)</b> and choose from <b>Alternative hypothesis (<span aria-hidden=\"true\"><i>H<sub>a</sub></i></span><span class=\"sr-only\">H sub a&nbsp;</span>)</b>: Right-tailed: <b>&beta;<sub>1</sub> &gt; 0</b>. Left-tailed: <b>&beta;<sub>1</sub> &lt; 0</b>. Two-tailed: <b>&beta;<sub>1</sub> &ne; 0</b>.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> choose <b>Critical value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the test statistic <var>t</var> and the critical value (for example, 14.234467 and &plusmn;2.306004); reject <span aria-hidden=\"true\"><i>H</i><sub>0</sub></span><span class=\"sr-only\">H sub 0&nbsp;</span> if the test statistic falls in the rejection region.</p>",
       "img": "img/hawkes/reg_slopetest_rr.png",
-      "alt": "Hawkes Hypothesis Testing, Slope (test) page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted, null hypothesis beta sub 1 = 0, significance level 0.05, alternative hypothesis beta sub 1 not equal to 0 and Method to display Critical value approach. The Test table shows n 10, degrees of freedom 8, b sub 1 0.818417, standard error 0.057495, the test statistic t 14.234467 and the critical value plus or minus 2.306004. The t distribution plot with 8 degrees of freedom shades the rejection regions beyond negative 2.3060 and 2.3060, each labelled 0.0250, with t = 14.234 marked by a triangle far in the right tail.",
+      "alt": "Hawkes Hypothesis Testing, Slope (test) page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet, null hypothesis beta sub 1 = 0, significance level 0.05, alternative hypothesis beta sub 1 not equal to 0 and Method to display Critical value approach. The Test table shows n 10, degrees of freedom 8, b sub 1 0.818417, standard error 0.057495, the test statistic t 14.234467 and the critical value plus or minus 2.306004. The t distribution plot with 8 degrees of freedom shades the rejection regions beyond negative 2.3060 and 2.3060, each labelled 0.0250, with t = 14.2345 marked by a triangle far in the right tail.",
       "cap": "Hawkes Statistics Calculator, Hypothesis Test for the Slope"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> choose <b>P-value approach</b> from <b>Method to display</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Test</b> table shows the P-value (for example, 5.779980986 &times; 10<sup>&minus;7</sup>).</p>",
       "img": "img/hawkes/reg_slopetest_pv.png",
-      "alt": "Hawkes Hypothesis Testing, Slope (test) page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted, null hypothesis beta sub 1 = 0, significance level 0.05, alternative hypothesis beta sub 1 not equal to 0 and Method to display P-value approach. The Test table shows n 10, degrees of freedom 8, b sub 1 0.818417, standard error 0.057495, the test statistic t 14.234467 and the P-value 5.779980986 times 10 to the negative 7. The t distribution plot with 8 degrees of freedom shades both tails beyond the test statistic, each labelled less than 0.0001, with t = 14.234 marked by a triangle far in the right tail.",
+      "alt": "Hawkes Hypothesis Testing, Slope (test) page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet, null hypothesis beta sub 1 = 0, significance level 0.05, alternative hypothesis beta sub 1 not equal to 0 and Method to display P-value approach. The Test table shows n 10, degrees of freedom 8, b sub 1 0.818417, standard error 0.057495, the test statistic t 14.234467 and the P-value 5.779980986 times 10 to the negative 7. The t distribution plot with 8 degrees of freedom shades both tails beyond the test statistic, each labelled less than 0.0001, with t = 14.2345 marked by a triangle far in the right tail.",
       "cap": "Hawkes Statistics Calculator, Hypothesis Test for the Slope"
      }
     ]
@@ -30438,9 +30438,9 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Paste the data into the box as two columns, <i>x</i> first, with an optional header row that names the variables, type <b>Confidence level (<i>c</i>)</b> as a decimal and the <b>Given value of <i>x</i> (<span aria-hidden=\"true\"><i>x</i><sub>0</sub></span><span class=\"sr-only\">x sub 0&nbsp;</span>)</b> (for example, 0.95 and 30), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Prediction Interval</b> table gives <b><span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span></b>, <b><i>t</i><sub>&alpha;/2</sub></b>, the <b>Margin of error (<i>E</i>)</b>, the <b>Lower limit</b> and the <b>Upper limit</b> (for example, 30.29105, 2.306004, 5.601608, 24.689442 and 35.892658).</p>",
+      "t": "<p class=\"sact\">In the <b>Data Sheet</b>, click <b>Clear sheet</b> if it holds other data, then paste the data into its first cell as two columns, <i>x</i> first. Choose the <b>X column</b> and the <b>Y column</b>, type <b>Confidence level (<i>c</i>)</b> as a decimal and the <b>Given value of <i>x</i> (<span aria-hidden=\"true\"><i>x</i><sub>0</sub></span><span class=\"sr-only\">x sub 0&nbsp;</span>)</b> (for example, 0.95 and 30), and click <kbd class=\"kbd\">Calculate</kbd>.</p><p class=\"stail\">The <b>Prediction Interval</b> table gives <b><span aria-hidden=\"true\"><i>y&#770;</i></span><span class=\"sr-only\">y hat&nbsp;</span></b>, <b><i>t</i><sub>&alpha;/2</sub></b>, the <b>Margin of error (<i>E</i>)</b>, the <b>Lower limit</b> and the <b>Upper limit</b> (for example, 30.29105, 2.306004, 5.601608, 24.689442 and 35.892658).</p>",
       "img": "img/hawkes/reg_predict.png",
-      "alt": "Hawkes Parameter Estimation, Regression Prediction Interval page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) pasted, confidence level 0.95 and given value of x 30. The Regression table shows n 10, b sub 0 5.738536, b sub 1 0.818417, S sub e 2.315861 and degrees of freedom 8. The Prediction Interval table shows y hat 30.29105, t sub alpha over 2 2.306004, margin of error 5.601608, lower limit 24.689442 and upper limit 35.892658.",
+      "alt": "Hawkes Parameter Estimation, Regression Prediction Interval page with the ten pairs of score and score2 (32 and 30, 21 and 25, 24 and 22, 19 and 20, 61 and 55, 18 and 22, 28 and 31, 35 and 33, 39 and 41, 17 and 19) in the Data Sheet, confidence level 0.95 and given value of x 30. The Regression table shows n 10, b sub 0 5.738536, b sub 1 0.818417, S sub e 2.315861 and degrees of freedom 8. The Prediction Interval table shows y hat 30.29105, t sub alpha over 2 2.306004, margin of error 5.601608, lower limit 24.689442 and upper limit 35.892658.",
       "cap": "Hawkes Statistics Calculator, Prediction Interval"
      }
     ]

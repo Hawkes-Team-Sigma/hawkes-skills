@@ -1,4 +1,4 @@
-# Excel routes (built 2026-12-19)
+# Excel routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, gap 0. OT Excel panels walked: 116 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 

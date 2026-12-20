@@ -1,4 +1,4 @@
-# R routes (built 2026-12-19)
+# R routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 33, built, not walked 23, FF only 38, gap 0, not in R 0. OT R panels walked: 116 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
@@ -77,7 +77,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Stacked Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
 | Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, mean, median, min, quantile, sd, sqrt, sum, summary, table, var | 15 (15) | 8 | walked: walked in 15 of 15 OT panels |
-| Percentile | 3 | c, ecdf, quantile | 7 (7) | 3 | walked: walked in 7 of 7 OT panels |
+| Percentile | 3 | c, ecdf, quantile | 7 (7) | 4 | walked: walked in 7 of 7 OT panels |
 | Combination  (nCr) | 4 | choose | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | Factorial  (n!) | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
@@ -160,7 +160,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | mosaic::favstats | mosaic/fav_stats | 0 | 0 | 1 | yes |
 | filter | stats/filter | 0 | 0 | 3 | yes |
 | fitted | stats/fitted.values | 0 | 0 | 7 | yes |
-| fivenum | stats/fivenum | 0 | 1 | 1 | yes |
+| fivenum | stats/fivenum | 0 | 0 | 1 | yes |
 | hist | graphics/hist | 2 | 0 | 1 | yes |
 | install.packages | utils/install.packages | 18 | 7 | 10 | yes |
 | kruskal.test | stats/kruskal.test | 0 | 0 | 1 | yes |
@@ -201,7 +201,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
 | qt | stats/TDist | 15 | 9 | 5 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
-| quantile | stats/quantile | 6 | 2 | 2 | yes |
+| quantile | stats/quantile | 6 | 3 | 2 | yes |
 | rbind | base/cbind | 2 | 0 | 0 | yes |
 | read.csv | utils/read.table | 0 | 0 | 2 | **no** |
 | rep | base/rep | 4 | 0 | 3 | yes |

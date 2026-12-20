@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "tool": "Rguroo",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 64,
-   "D": 22,
+   "D": 13,
    "E": 4,
    "C": 2
   },
@@ -53,6 +53,7 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -370,6 +371,7 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -456,7 +458,7 @@
     "Discrete Random Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>"
    ]
   },
   {
@@ -684,9 +686,7 @@
    "operations": [
     "Quantitative Frequency Distribution"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Quantitative Frequency Distribution); run make_tech_block_templates.py --only 2.1_frequency_distribution_ff"
-   ]
+   "findings": []
   },
   {
    "template": "9.2_welch_interval_ff",
@@ -849,9 +849,7 @@
     "Chi-Square Critical Value",
     "Chi-Square Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.6_goodness_of_fit_ff",
@@ -1185,9 +1183,7 @@
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.1_correlation_ff",
@@ -1200,9 +1196,7 @@
    "operations": [
     "Correlation Coefficient  r"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.1_r_squared_ff",
@@ -1215,9 +1209,7 @@
    "operations": [
     "Coefficient of Determination  r²"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.2_regression_line_ff",
@@ -1230,9 +1222,7 @@
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1245,9 +1235,7 @@
    "operations": [
     "Confidence Interval for Slope"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.3_slope_test_ff",
@@ -1260,9 +1248,7 @@
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.3_prediction_interval_ff",
@@ -1290,9 +1276,7 @@
    "operations": [
     "Multiple Regression"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
-   ]
+   "findings": []
   },
   {
    "template": "6.2_area_one_z_ot",
@@ -1435,6 +1419,7 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1451,6 +1436,7 @@
    "source": "ch03/Example_3.1.8a_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1501,6 +1487,7 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1517,6 +1504,7 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1533,6 +1521,7 @@
    "source": "ch03/Example_3.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1549,6 +1538,7 @@
    "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1565,6 +1555,7 @@
    "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1581,6 +1572,7 @@
    "source": "ch03/Example_3.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1597,6 +1589,7 @@
    "source": "ch03/Example_3.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1613,6 +1606,7 @@
    "source": "ch03/Example_3.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Numerical Summaries"
    ],
    "operations": [
@@ -1629,6 +1623,7 @@
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Tabulation > Numerical (Binning)"
    ],
    "operations": [
@@ -1644,6 +1639,7 @@
    "source": "ch03/Example_3.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
+    "Create New Dataset",
     "Tabulation > Numerical (Binning)"
    ],
    "operations": [

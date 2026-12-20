@@ -1,4 +1,4 @@
-# SPSS routes (built 2026-12-19)
+# SPSS routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 31, built, not walked 22, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
@@ -108,14 +108,14 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 27, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 157, QB 46, FF 41)
+- File > New > Data (helper) (wanted -; OT 157, QB 56, FF 41)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
 
 - FF: Independent (7), Variable (2), CILEVEL (1), IN (1)
 - OT: CILEVEL (1), IN (1)
-- QB: Variable (6), vvCDF.NORMAL (1), Row (1), Column (1)
+- QB: Variable (13), vvCDF.NORMAL (1), Row (1), Column (1)
 
 ## Where used
 
@@ -157,7 +157,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 27 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 157 | 46 | 41 | **no** |
+| File > New > Data | file | 157 | 56 | 41 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |

@@ -1,4 +1,4 @@
-# Desmos routes (built 2026-12-19)
+# Desmos routes (built 2026-12-20)
 
 Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 

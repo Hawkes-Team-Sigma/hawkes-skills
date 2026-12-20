@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-19",
+  "built": "2026-12-20",
   "tool": "Desmos",
   "templates": 106,
   "with_card": 106,
   "findings": {
    "R": 64,
-   "D": 24,
+   "D": 14,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -504,7 +504,7 @@
     "Discrete Random Variable"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: math pattern not found: &sigma;&sup2; &asymp; <span\\ style=\"background:\\#fff3bf;border:1px\\ dashed\\ \\#c9"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.4_other_technologies_inline.html): 5.1_variance_sd_two_dists_ot: post_re pattern not found: <li>Paste the outcomes into <b>x values</b>"
    ]
   },
   {
@@ -815,9 +815,7 @@
    "operations": [
     "z-Test (mean, sigma known)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (z-Test (mean, sigma known)); run make_tech_block_templates.py --only 10.2_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.1_two_sample_z_test_ff",
@@ -834,9 +832,7 @@
    "operations": [
     "Two-Sample z-Test (means)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample z-Test (means)); run make_tech_block_templates.py --only 11.1_two_sample_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.3_t_test_ff",
@@ -854,9 +850,7 @@
    "operations": [
     "t-Test (mean, sigma unknown)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (t-Test (mean, sigma unknown)); run make_tech_block_templates.py --only 10.3_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.4_one_proportion_z_test_ff",
@@ -875,9 +869,7 @@
    "operations": [
     "One-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (One-Proportion z-Test); run make_tech_block_templates.py --only 10.4_one_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.4_two_proportion_z_statistic",
@@ -913,9 +905,7 @@
    "operations": [
     "Two-Proportion z-Test"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Proportion z-Test); run make_tech_block_templates.py --only 11.4_two_proportion_z_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.5_chi_square_critical_ff",
@@ -965,9 +955,7 @@
    "operations": [
     "Chi-Square Probability"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Right-Tailed Probability (cdf)); run make_tech_block_templates.py --only 10.5_chi_square_right_tail_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.6_goodness_of_fit_ff",
@@ -987,9 +975,7 @@
    "operations": [
     "Chi-Square Test for Goodness of Fit"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Goodness of Fit); run make_tech_block_templates.py --only 10.6_goodness_of_fit_ff"
-   ]
+   "findings": []
   },
   {
    "template": "10.7_association",
@@ -1053,9 +1039,7 @@
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Chi-Square Test for Association); run make_tech_block_templates.py --only 10.7_association_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.2_welch_t_statistic",
@@ -1115,9 +1099,7 @@
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Two-Sample t-Test (independent)); run make_tech_block_templates.py --only 11.2_two_sample_t_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "11.5_f_test_ff",
@@ -1425,9 +1407,7 @@
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
-   ]
+   "findings": []
   },
   {
    "template": "12.3_prediction_interval_ff",
