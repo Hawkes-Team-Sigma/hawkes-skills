@@ -253,12 +253,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Histogram",
@@ -288,8 +288,11 @@
     "Graphs > Histogram"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/chart_creation_histograms.html",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/chart_creation_histograms.html",
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/whatsnew_25.html",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=charts-histograms",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=elements-editing-graphic-element-properties",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -300,13 +303,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.1",
     "2.3.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Line Graph",
@@ -328,7 +331,7 @@
    "routes": [],
    "key_routes": [],
    "sources": [
-    "https://www.ibm.com/docs/en/SSLVMB_24.0.0/spss/base/syn_graph.html"
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_graph.html"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -450,7 +453,9 @@
     "Analyze > Descriptive Statistics > Explore"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/SSLVMB_25.0.0/pdf/en/IBM_SPSS_Statistics_Base.pdf",
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/whatsnew_25.html",
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_examine_plot.html",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=explore-plots",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-examine"
    ],
    "typed_inference": [],
@@ -463,14 +468,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.3",
     "2.3.4",
     "2.3.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Descriptive Statistics: One Variable",
@@ -778,17 +783,16 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 19 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -873,17 +877,16 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 19 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Permutation  (nPr)",
@@ -968,17 +971,16 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 19 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Distinguishable Permutations",
@@ -1056,17 +1058,16 @@
     "4.5.8",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.2a",
     "4.6.2b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 19 of 20 OT panels"
+   "why": "walked in 20 of 20 OT panels"
   },
   {
    "operation": "Binomial Distribution",
@@ -3645,7 +3646,8 @@
    ],
    "key_routes": [],
    "sources": [
-    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/whatsnew_25.html",
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_graph.html"
    ],
    "typed_inference": [],
    "ot_examples": [],

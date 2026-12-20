@@ -169,14 +169,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.5"
-   ],
-   "ot_not_walked": [
+    "2.2.5",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -257,14 +256,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.3",
     "2.3.4",
     "2.3.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Histogram",
@@ -291,16 +290,19 @@
    ],
    "charts": [
     "Chart: Clustered Column",
-    "Chart: Histogram"
+    "Chart: Histogram",
+    "Chart: Line"
    ],
    "key_routes": [
     "ToolPak: Histogram",
     "Chart: Clustered Column",
-    "Chart: Histogram"
+    "Chart: Histogram",
+    "Chart: Line"
    ],
    "sources": [
     "https://support.microsoft.com/en-us/excel/create-a-histogram",
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-column-chart",
+    "https://support.microsoft.com/en-us/office/excelexp/add-or-remove-titles-in-a-chart",
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],
    "ot_examples": [
@@ -308,7 +310,8 @@
     "2.2.4",
     "2.2.5",
     "2.3.1",
-    "2.3.2"
+    "2.3.2",
+    "2.3.8"
    ],
    "qb_files": [],
    "ot_versions": [
@@ -317,14 +320,14 @@
    "ot_walked": [
     "2.2.3",
     "2.2.4",
-    "2.2.5"
-   ],
-   "ot_not_walked": [
+    "2.2.5",
     "2.3.1",
-    "2.3.2"
+    "2.3.2",
+    "2.3.8"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 5 OT panels"
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "Line Graph",
@@ -353,22 +356,27 @@
    ],
    "sources": [
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart",
+    "https://support.microsoft.com/en-us/office/excelexp/add-or-remove-titles-in-a-chart",
     "https://support.microsoft.com/en-us/topic/change-axis-labels-in-a-chart-1c32436b-fb12-450b-aefa-cc7e4584456a",
     "https://support.microsoft.com/en-us/topic/change-the-data-series-in-a-chart-30b55a30-1c2e-42d5-8ed1-3cc3ffb68036"
    ],
    "ot_examples": [
+    "2.3.1",
+    "2.3.2",
     "2.3.8"
    ],
    "qb_files": [],
    "ot_versions": [
     "16.0.20625.20174"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
+    "2.3.1",
+    "2.3.2",
     "2.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Pareto Chart",
@@ -487,7 +495,8 @@
    ],
    "sources": [
     "https://support.microsoft.com/en-us/excel/available-chart-types-in-office",
-    "https://support.microsoft.com/en-us/excel/functions/textjoin-function"
+    "https://support.microsoft.com/en-us/excel/functions/textjoin-function",
+    "https://support.microsoft.com/en-us/excel/sort-data-in-a-range-or-table-in-excel"
    ],
    "ot_examples": [
     "2.3.3",
@@ -498,14 +507,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.3",
     "2.3.4",
     "2.3.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Descriptive Statistics: One Variable",
@@ -752,15 +761,14 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 7 of 8 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -3446,14 +3454,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.5"
-   ],
-   "ot_not_walked": [
+    "2.2.5",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3524,22 +3531,27 @@
    ],
    "sources": [
     "https://support.microsoft.com/en-us/excel/present-your-data-in-a-scatter-chart-or-a-line-chart",
+    "https://support.microsoft.com/en-us/office/excelexp/add-or-remove-titles-in-a-chart",
     "https://support.microsoft.com/en-us/topic/change-axis-labels-in-a-chart-1c32436b-fb12-450b-aefa-cc7e4584456a",
     "https://support.microsoft.com/en-us/topic/change-the-data-series-in-a-chart-30b55a30-1c2e-42d5-8ed1-3cc3ffb68036"
    ],
    "ot_examples": [
+    "2.3.1",
+    "2.3.2",
     "2.3.8"
    ],
    "qb_files": [],
    "ot_versions": [
     "16.0.20625.20174"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
+    "2.3.1",
+    "2.3.2",
     "2.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Kruskal-Wallis Test",

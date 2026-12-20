@@ -2,10 +2,10 @@
  "meta": {
   "built": "2026-12-20",
   "tool": "TI-84",
-  "templates": 106,
-  "with_card": 106,
+  "templates": 108,
+  "with_card": 108,
   "findings": {
-   "R": 64,
+   "R": 66,
    "E": 2,
    "C": 1,
    "B": 1
@@ -233,6 +233,18 @@
    "by_hand": true
   },
   {
+   "template": "8.5_sd_interval_raw",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.5_other_technologies_inline.html",
+   "card": true,
+   "routes": [],
+   "operations": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval_raw: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ],
+   "by_hand": true
+  },
+  {
    "template": "8.5_variance_interval",
    "kind": "ot",
    "source": "ch08/Example_8.5.4_other_technologies_inline.html",
@@ -241,6 +253,18 @@
    "operations": [],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ],
+   "by_hand": true
+  },
+  {
+   "template": "8.5_variance_interval_raw",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.4_other_technologies_inline.html",
+   "card": true,
+   "routes": [],
+   "operations": [],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval_raw: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
    ],
    "by_hand": true
   },

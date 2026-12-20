@@ -126,7 +126,7 @@
     "11.5.1": "walked",
     "11.5.2": "walked",
     "11.5.3": "walked",
-    "2.3.2": "not walked",
+    "2.3.2": "walked",
     "3.3.10": "walked",
     "3.3.8": "walked",
     "4.5.4d": "walked",
@@ -183,8 +183,10 @@
     "8.2_critical_t",
     "8.4_proportion_interval",
     "8.5_sd_interval",
+    "8.5_sd_interval_raw",
     "8.5_sd_interval_typed",
     "8.5_variance_interval",
+    "8.5_variance_interval_raw",
     "9.1_margin_of_error_ot",
     "9.2_pooled_interval_ot",
     "9.2_pooled_summary_interval",
@@ -357,7 +359,7 @@
     "2.2.4": "walked",
     "2.2.5": "walked",
     "2.2.6": "walked",
-    "2.3.2": "not walked"
+    "2.3.2": "walked"
    },
    "r_help": [
     "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/barplot.html"
@@ -586,12 +588,12 @@
     "2.2.4": "walked",
     "2.2.5": "walked",
     "2.2.6": "walked",
-    "2.3.1": "not walked",
-    "2.3.2": "not walked",
-    "2.3.3": "not walked",
-    "2.3.4": "not walked",
-    "2.3.5": "not walked",
-    "2.3.8": "not walked",
+    "2.3.1": "walked",
+    "2.3.2": "walked",
+    "2.3.3": "walked",
+    "2.3.4": "walked",
+    "2.3.5": "walked",
+    "2.3.8": "walked",
     "3.1.1": "walked",
     "3.1.3a": "walked",
     "3.1.3b": "walked",
@@ -742,7 +744,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "changed since walk",
+    "4.6.1b": "walked",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked"
@@ -1260,16 +1262,14 @@
    "help_topic": "hist",
    "generic": false,
    "ot": [
-    "2.3.1",
-    "2.3.2"
+    "2.3.1"
    ],
    "qb": [],
    "ff": [
     "Histogram"
    ],
    "ot_walk": {
-    "2.3.1": "not walked",
-    "2.3.2": "not walked"
+    "2.3.1": "walked"
    },
    "r_help": [
     "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/hist.html"
@@ -2035,7 +2035,7 @@
     "Time Series Plot"
    ],
    "ot_walk": {
-    "2.3.8": "not walked"
+    "2.3.8": "walked"
    },
    "r_help": [
     "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/plot.default.html"
@@ -2356,8 +2356,10 @@
     "10.7_association_ff",
     "8.5_chi_square_critical",
     "8.5_sd_interval",
+    "8.5_sd_interval_raw",
     "8.5_sd_interval_typed",
-    "8.5_variance_interval"
+    "8.5_variance_interval",
+    "8.5_variance_interval_raw"
    ]
   },
   "qf": {
@@ -2727,8 +2729,7 @@
    "ot": [
     "10.6.2",
     "11.6.2",
-    "2.3.1",
-    "2.3.2"
+    "2.3.1"
    ],
    "qb": [],
    "ff": [
@@ -2739,13 +2740,15 @@
    "ot_walk": {
     "10.6.2": "not walked",
     "11.6.2": "walked",
-    "2.3.1": "not walked",
-    "2.3.2": "not walked"
+    "2.3.1": "walked"
    },
    "r_help": [
-    "https://search.r-project.org/R/refmans/base/html/rep.html"
+    "https://search.r-project.org/R/refmans/base/html/rep.html",
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/rep.html"
    ],
-   "tool_docs_keys": [],
+   "tool_docs_keys": [
+    "r_rep"
+   ],
    "tpl": [
     "11.6_anova_ff"
    ]
@@ -2936,8 +2939,7 @@
    "help_topic": "seq",
    "generic": true,
    "ot": [
-    "2.3.1",
-    "2.3.2"
+    "2.3.1"
    ],
    "qb": [],
    "ff": [
@@ -2946,11 +2948,14 @@
     "Quantitative Frequency Distribution"
    ],
    "ot_walk": {
-    "2.3.1": "not walked",
-    "2.3.2": "not walked"
+    "2.3.1": "walked"
    },
-   "r_help": [],
-   "tool_docs_keys": [],
+   "r_help": [
+    "https://stat.ethz.ch/R-manual/R-devel/library/base/html/seq.html"
+   ],
+   "tool_docs_keys": [
+    "r_seq"
+   ],
    "tpl": [
     "2.1_frequency_distribution_ff"
    ]
@@ -3132,6 +3137,7 @@
     "7.3_sample_proportion_right",
     "8.4_proportion_interval",
     "8.5_sd_interval",
+    "8.5_sd_interval_raw",
     "8.5_sd_interval_typed",
     "9.1_margin_of_error_ot",
     "9.2_pooled_interval_ot",
@@ -3157,9 +3163,9 @@
     "Stem-and-Leaf Plot"
    ],
    "ot_walk": {
-    "2.3.3": "not walked",
-    "2.3.4": "not walked",
-    "2.3.5": "not walked"
+    "2.3.3": "walked",
+    "2.3.4": "walked",
+    "2.3.5": "walked"
    },
    "r_help": [
     "https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/stem.html"
@@ -3245,7 +3251,7 @@
     "10.7.1": "not walked",
     "10.7.2": "not walked",
     "2.2.2": "walked",
-    "2.3.2": "not walked",
+    "2.3.2": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
    },

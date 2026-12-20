@@ -180,14 +180,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.4"
-   ],
-   "ot_not_walked": [
+    "2.2.4",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Bar Charts",
@@ -230,14 +229,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.4"
-   ],
-   "ot_not_walked": [
+    "2.2.4",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -327,7 +325,8 @@
     "histogram"
    ],
    "sources": [
-    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
+    "https://help.desmos.com/hc/en-us/articles/360022405991-Data-Visualizations"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -342,14 +341,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.4"
-   ],
-   "ot_not_walked": [
+    "2.2.4",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Line Graph",
@@ -371,7 +369,7 @@
    "routes": [],
    "key_routes": [],
    "sources": [
-    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -423,14 +421,13 @@
    ],
    "ot_walked": [
     "2.2.3",
-    "2.2.4"
-   ],
-   "ot_not_walked": [
+    "2.2.4",
     "2.3.1",
     "2.3.2"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 4 OT panels"
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Pie Chart",
@@ -730,15 +727,14 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 7 of 8 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -3977,7 +3973,7 @@
    "routes": [],
    "key_routes": [],
    "sources": [
-    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
+    "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
    ],
    "typed_inference": [],
    "ot_examples": [],

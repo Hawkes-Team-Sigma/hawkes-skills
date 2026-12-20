@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, gap 0. OT Excel panels walked: 116 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 94 (Function Finder). walked 38, built, not walked 20, FF only 36, gap 0. OT Excel panels walked: 123 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 
 ## Operations
 
@@ -42,10 +42,6 @@ Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, g
 | Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 (0) | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
-| Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Line Graph | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Time Series Plot | 2 | Chart: Line | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -67,16 +63,20 @@ Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, g
 | Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Bar Charts | 2 | Chart: Clustered Column | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Histogram | 2 | SUM, ToolPak: Histogram, Chart: Clustered Column, Chart: Histogram | 5 (3) | 0 | walked: walked in 3 of 5 OT panels |
+| Bar Charts | 2 | Chart: Clustered Column | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Histogram | 2 | SUM, ToolPak: Histogram, Chart: Clustered Column, Chart: Histogram, Chart: Line | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
+| Line Graph | 2 | Chart: Line | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Pareto Chart | 2 | Chart: Pareto | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | SUM, Chart: Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
+| Side-by-Side Bar Chart | 2 | Chart: Clustered Column | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Stacked Bar Chart | 2 | Chart: Stacked Column | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Stem-and-Leaf Plot | 2 | MOD, TEXTJOIN, Menu: Sort | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Time Series Plot | 2 | Chart: Line | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Box Plot | 3 | Chart: Box and Whisker | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (14) | 6 | walked: walked in 14 of 14 OT panels |
 | Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Combination  (nCr) | 4 | COMBIN | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
+| Combination  (nCr) | 4 | COMBIN | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | PERMUT | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
@@ -130,7 +130,7 @@ Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, g
 | Chart: Box and Whisker | 1 | 0 | 1 | yes |
 | Chart: Clustered Column | 4 | 0 | 3 | yes |
 | Chart: Histogram | 1 | 0 | 1 | yes |
-| Chart: Line | 1 | 0 | 3 | yes |
+| Chart: Line | 3 | 0 | 4 | yes |
 | Chart: Pareto | 1 | 0 | 1 | yes |
 | Chart: Pie | 1 | 0 | 1 | yes |
 | Chart: Scatter | 1 | 0 | 6 | yes |
@@ -145,12 +145,12 @@ Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, g
 | Formula: typed arithmetic | 3 | 0 | 2 | yes |
 | HYPGEOM.DIST | 4 | 0 | 3 | yes |
 | IF | 1 | 0 | 4 | yes |
-| INT | 3 | 0 | 0 | yes |
+| INT | 1 | 0 | 0 | yes |
 | LET | 1 | 0 | 1 | yes |
 | MAX | 1 | 0 | 1 | yes |
 | MEDIAN | 7 | 2 | 2 | yes |
 | MIN | 2 | 0 | 5 | yes |
-| MOD | 3 | 0 | 1 | yes |
+| MOD | 1 | 0 | 1 | yes |
 | MODE.MULT | 3 | 0 | 1 | yes |
 | MODE.SNGL | 1 | 0 | 1 | yes |
 | MULTINOMIAL | 2 | 0 | 1 | yes |
@@ -173,7 +173,6 @@ Operations: 94 (Function Finder). walked 34, built, not walked 24, FF only 36, g
 | RANDBETWEEN | 1 | 0 | 1 | yes |
 | RANK.AVG | 0 | 0 | 2 | yes |
 | RANK.EQ | 0 | 0 | 1 | yes |
-| ROUND | 1 | 0 | 0 | yes |
 | ROUNDUP | 4 | 2 | 1 | yes |
 | ROWS | 2 | 1 | 1 | yes |
 | RSQ | 0 | 1 | 1 | yes |

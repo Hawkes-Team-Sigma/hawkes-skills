@@ -2,10 +2,10 @@
  "meta": {
   "built": "2026-12-20",
   "tool": "Excel",
-  "templates": 106,
-  "with_card": 106,
+  "templates": 108,
+  "with_card": 108,
   "findings": {
-   "R": 64,
+   "R": 66,
    "E": 2,
    "D": 10,
    "B": 1
@@ -254,6 +254,23 @@
    ]
   },
   {
+   "template": "8.5_sd_interval_raw",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.5_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "CHISQ.INV.RT",
+    "SQRT"
+   ],
+   "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.5_other_technologies_inline.html): 8.5_sd_interval_raw: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ]
+  },
+  {
    "template": "8.5_variance_interval",
    "kind": "ot",
    "source": "ch08/Example_8.5.4_other_technologies_inline.html",
@@ -267,6 +284,22 @@
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
+   ]
+  },
+  {
+   "template": "8.5_variance_interval_raw",
+   "kind": "ot",
+   "source": "ch08/Example_8.5.4_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "CHISQ.INV.RT"
+   ],
+   "operations": [
+    "Confidence Interval: Standard Deviation",
+    "Confidence Interval: Variance"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.5.4_other_technologies_inline.html): 8.5_variance_interval_raw: post_re pattern not found: replace the (?:<span class=\"qbx-math\"[^>]*>)?0\\.95(?:</span>"
    ]
   },
   {

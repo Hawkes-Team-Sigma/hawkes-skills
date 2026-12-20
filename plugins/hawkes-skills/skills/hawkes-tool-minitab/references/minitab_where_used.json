@@ -112,7 +112,7 @@
     "4.5.8": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "changed since walk",
+    "4.6.1b": "walked",
     "4.6.2a": "walked",
     "4.6.2b": "walked",
     "4.6.3": "walked",
@@ -766,7 +766,7 @@
     "4.5.7": "walked",
     "4.5.9": "walked",
     "4.6.1a": "walked",
-    "4.6.1b": "changed since walk",
+    "4.6.1b": "walked",
     "4.6.3": "walked",
     "4.6.4a": "walked",
     "4.6.4b": "walked"
@@ -1128,7 +1128,7 @@
     "3.3.8": "walked",
     "4.5.8": "walked",
     "4.5.9": "walked",
-    "4.6.1b": "changed since walk",
+    "4.6.1b": "walked",
     "4.6.2b": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked",
@@ -1367,8 +1367,8 @@
     "Histogram"
    ],
    "ot_walk": {
-    "2.3.1": "not walked",
-    "2.3.2": "not walked"
+    "2.3.1": "walked",
+    "2.3.2": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/frequency/",
@@ -1495,15 +1495,17 @@
     "Stem-and-Leaf Plot"
    ],
    "ot_walk": {
-    "2.3.3": "not walked",
-    "2.3.4": "not walked",
-    "2.3.5": "not walked"
+    "2.3.3": "walked",
+    "2.3.4": "walked",
+    "2.3.5": "walked"
    },
    "minitab_support": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/create-a-stem-and-leaf-plot/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/create-a-stem-and-leaf-plot/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/example/"
    ],
    "tool_docs_keys": [
-    "minitab_stemleaf"
+    "minitab_stemleaf",
+    "minitab_stemleaf_example"
    ],
    "tpl": []
   },
@@ -1521,7 +1523,7 @@
     "Time Series Plot"
    ],
    "ot_walk": {
-    "2.3.8": "not walked"
+    "2.3.8": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/time-series-plot/create-the-graph/simple-time-series-plot/"
@@ -1694,8 +1696,10 @@
    ],
    "tpl": [
     "8.5_sd_interval",
+    "8.5_sd_interval_raw",
     "8.5_sd_interval_typed",
-    "8.5_variance_interval"
+    "8.5_variance_interval",
+    "8.5_variance_interval_raw"
    ]
   },
   "Stat > Basic Statistics > 1-Sample Z": {

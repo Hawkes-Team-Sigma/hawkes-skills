@@ -278,8 +278,10 @@
     "Graph > Histogram"
    ],
    "sources": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/frequency/",
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/y-scale-type/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/display-options/binning/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-editing-basics/graph-editing-options-in-the-minitab-web-app/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/y-scale-type/",
+    "https://support.minitab.com/en-us/minitab/macro-library/macro-files/general-statistics-macros/hbins/"
    ],
    "ot_examples": [
     "2.3.1",
@@ -289,13 +291,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.1",
     "2.3.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Line Graph",
@@ -324,6 +326,8 @@
     "Graph > Time Series Plot"
    ],
    "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-editing-basics/graph-editing-options-in-the-minitab-web-app/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/time-scale/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/time-series-plot/create-the-graph/simple-time-series-plot/"
    ],
    "ot_examples": [
@@ -333,12 +337,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Pareto Chart",
@@ -465,7 +469,8 @@
     "Graph > Stem-and-Leaf"
    ],
    "sources": [
-    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/create-a-stem-and-leaf-plot/"
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/create-a-stem-and-leaf-plot/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/stem-and-leaf-plot/example/"
    ],
    "ot_examples": [
     "2.3.3",
@@ -476,14 +481,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.3",
     "2.3.4",
     "2.3.5"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Descriptive Statistics: One Variable",
@@ -722,15 +727,14 @@
     "4.5.7",
     "4.5.9",
     "4.6.1a",
+    "4.6.1b",
     "4.6.3",
     "4.6.4a",
     "4.6.4b"
    ],
-   "ot_not_walked": [
-    "4.6.1b"
-   ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 7 of 8 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Factorial  (n!)",
@@ -3667,6 +3671,8 @@
     "Graph > Time Series Plot"
    ],
    "sources": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-editing-basics/graph-editing-options-in-the-minitab-web-app/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/general-graph-options/graph-framework-and-scale/time-scale/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/time-series-plot/create-the-graph/simple-time-series-plot/"
    ],
    "ot_examples": [
@@ -3676,12 +3682,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "2.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Kruskal-Wallis Test",

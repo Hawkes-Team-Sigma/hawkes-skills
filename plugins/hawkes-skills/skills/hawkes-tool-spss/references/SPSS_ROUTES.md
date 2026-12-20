@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 31, built, not walked 22, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 34, built, not walked 19, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -49,9 +49,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Wilcoxon Rank-Sum Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples, Edit > Paste with Variable Names | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | q Critical Value (Tukey) | - | File > New > Data, Function: IDF.SRANGE, Transform > Compute Variable | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Dot Plot | 2 | Graphs > Chart Builder, Graphs > Scatter/Dot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Histogram | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stem-and-Leaf Plot | 2 | Analyze > Descriptive Statistics > Explore, Edit > Paste with Variable Names | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, File > New > Data, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, Pivot table > Cell Format decimals | 5 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test | 3 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -72,15 +69,18 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Regression Prediction Intervals | 12 | Analyze > Regression > Linear | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | Analyze > Regression > Linear | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Data > Select Cases > Random sample, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Dot Plot | 2 | Graphs > Chart Builder, Graphs > Scatter/Dot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Histogram | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Stem-and-Leaf Plot | 2 | Analyze > Descriptive Statistics > Explore, Edit > Paste with Variable Names | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (16) | 11 | walked: walked in 16 of 16 OT panels |
 | Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (11) | 9 | walked: walked in 11 of 11 OT panels |
-| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Permutation  (nPr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Binomial Distribution | 5 | File > New > Data, Function: CDF.BINOM, Function: PDF.BINOM, Transform > Compute Variable | 6 (6) | 7 | walked: walked in 6 of 6 OT panels |
 | Discrete Random Variable | 5 | Analyze > Descriptive Statistics > Population Descriptives, Data > Weight Cases, Pivot table > Cell Format decimals | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | File > New > Data, Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |

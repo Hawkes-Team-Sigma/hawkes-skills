@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 116 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
+Operations: 94 (Function Finder). walked 39, built, not walked 12, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 123 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -50,10 +50,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Weighted Moving Average | - | Calc > Calculator; Calc: SUM; Format Column | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Stat > Nonparametrics > Mann-Whitney | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Histogram | 2 | Graph > Histogram | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Line Graph | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stem-and-Leaf Plot | 2 | Graph > Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Time Series Plot | 2 | Graph > Time Series Plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -69,14 +65,18 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Random Samples | 1 | Calc > Make Patterned Data > Simple Set of Numbers; Calc > Random Data; Calc > Sample From Columns | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Bar Charts | 2 | Graph > Bar Chart | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Dot Plot | 2 | Graph > Graph Builder; Graph > Graph Builder: Individual Value Plot | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Histogram | 2 | Graph > Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Line Graph | 2 | Graph > Time Series Plot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Graph > Bar Chart; Graph > Graph Builder; Graph > Graph Builder: Pareto Chart | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Pie Chart | 2 | Graph > Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Stem-and-Leaf Plot | 2 | Graph > Stem-and-Leaf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Time Series Plot | 2 | Graph > Time Series Plot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 10 (10) | 4 | walked: walked in 10 of 10 OT panels |
 | Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 8 (8) | 2 | walked: walked in 8 of 8 OT panels |
-| Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
+| Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | Calc > Calculator; Calc: PERMUTATIONS | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |

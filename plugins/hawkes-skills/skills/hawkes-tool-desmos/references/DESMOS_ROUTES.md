@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -73,13 +73,13 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Regression Prediction Intervals | 12 | .inversecdf, Regression (~), tdist | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | Regression (~) | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | .random, List, shuffle | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Bar Charts | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Histogram | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Pareto Chart | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Quantitative Frequency Distribution | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
+| Bar Charts | 2 | List, histogram, repeat | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Histogram | 2 | List, histogram | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pareto Chart | 2 | List, histogram, repeat | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Quantitative Frequency Distribution | 2 | List, histogram | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Box Plot | 3 | List, boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (13) | 6 | walked: walked in 13 of 13 OT panels |
-| Combination  (nCr) | 4 | nCr | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
+| Combination  (nCr) | 4 | nCr | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Permutation  (nPr) | 4 | nPr | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
@@ -147,7 +147,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | .pdf | method | 7 | 0 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
 | Arithmetic | language | 40 | 5 | 3 | desmos_evaluate |
-| List | language | 37 | 27 | 30 | desmos_lists |
+| List | language | 40 | 27 | 30 | desmos_lists |
 | List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
 | List filter | language | 2 | 2 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 13 | 8 | 9 | desmos_inference_ci |

@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 34, built, not walked 16, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 38, built, not walked 12, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -52,10 +52,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | R code (Transform), Transform | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Histogram | 2 | Histogram, Level Editor | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Line Graph | 2 | Level Editor, Scatterplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Stem-and-Leaf Plot | 2 | Stem-and-Leaf | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Time Series Plot | 2 | Level Editor, Scatterplot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
@@ -70,16 +66,20 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Simple Linear Regression | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Create New Dataset, Random Selection | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Bar Charts | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Histogram | 2 | Create New Dataset, Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Line Graph | 2 | Create New Dataset, Scatterplot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Pie Chart | 2 | Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Stem-and-Leaf Plot | 2 | Create New Dataset, Stem-and-Leaf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Time Series Plot | 2 | Create New Dataset, Scatterplot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Descriptive Statistics: One Variable | 3 | Create New Dataset, Numerical Summaries | 14 (14) | 10 | walked: walked in 14 of 14 OT panels |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 15 (15) | 11 | walked: walked in 15 of 15 OT panels |
-| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
-| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
+| Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Factorial  (n!) | 4 | !, Scientific Calculator (Desmos) | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
+| Permutation  (nPr) | 4 | Scientific Calculator (Desmos), nPr | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Binomial Distribution | 5 | Discrete: Binomial, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Discrete Random Variable | 5 | Numerical Summaries | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
@@ -129,7 +129,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
 | Continuous: Student t | distribution | 5 | 9 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 40 | 17 | 21 | rguroo_new_dataset, rguroo_create_dataset |
+| Create New Dataset | data | 40 | 17 | 25 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
@@ -137,7 +137,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
 | Import Dataset | data | 12 | 6 | 6 | rguroo_import |
-| Level Editor | data | 8 | 0 | 8 | rguroo_level_editor |
+| Level Editor | data | 5 | 0 | 5 | rguroo_level_editor |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |
 | Mean Inference > One & Two Population | analytics | 16 | 7 | 6 | rguroo_two_mean_ci, rguroo_two_mean_ci_data, rguroo_two_mean_test_hyp_value, rguroo_paired_needs_data |
