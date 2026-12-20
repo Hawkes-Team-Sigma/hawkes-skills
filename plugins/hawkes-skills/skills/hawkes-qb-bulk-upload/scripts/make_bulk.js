@@ -146,6 +146,15 @@ function fillSetMathML(p) {
       return m[1] ? `<mrow><mo data-latex="-">\u2212</mo>${mn}</mrow>` : mn;
     }
     if ((m = v.match(/^([A-Za-z])_\{?(\d+)\}?$/))) return `<msub data-latex="${esc(v)}"><mi>${m[1]}</mi><mn>${m[2]}</mn></msub>`;  // Q_{3}
+    // A house-minus number ("\u22128") and a data list ("8.17, 8.02, \u22121.5": a comma AND a space after each
+    // value, so a thousands comma is never read as a list) take the form QB's own editor stored for them (QB
+    // read-back 2026-12-20: BEG 3e 3.2.PCN1, 8.5.PCN10, 8.5.PCN13, BEG 2e 8.5.24).
+    const one = s => { const k = s.match(/^([-\u2212]?)(\d+(?:\.\d+)?|\.\d+)$/); if (!k) return null;
+      const mn = `<mn data-latex="${k[2]}">${k[2]}</mn>`; return k[1] ? `<mo data-latex="${k[1]}">\u2212</mo>${mn}` : mn; };
+    if ((m = v.match(/^\((\u2212\d+(?:\.\d+)?)\)$/)))                              // "(\u22128)", 3.2.PCN1
+      return `<mrow><mo data-latex="(" stretchy="false">(</mo>${one(m[1])}<mo data-latex=")" stretchy="false">)</mo></mrow>`;
+    const list = v.split(', ').map(one);
+    if (list.every(Boolean)) return `<mrow>${list.join('<mo data-latex=",">,</mo>')}</mrow>`;
     // A WORD cannot go through an expression: Learn drew "eight" as five italic math letters (e·i·g·h·t,
     // read letter by letter) even with an <mtext> SetMathML (ATU 7.4.Bonus3, 2026-11-18). Keep word cells in
     // prose (@Variable outside any expression) and give number versions inline MathML in the cell.
