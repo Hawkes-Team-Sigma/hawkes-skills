@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 31, built, not walked 22, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 107 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 31, built, not walked 22, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -74,9 +74,9 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Random Samples | 1 | Data > Select Cases > Random sample, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (1) | 0 | walked: walked in 1 of 2 OT panels |
-| Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (10) | 11 | walked: walked in 10 of 16 OT panels |
-| Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (9) | 9 | walked: walked in 9 of 11 OT panels |
+| Box Plot | 3 | Edit > Paste with Variable Names, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Pivot table > Cell Format decimals | 16 (16) | 11 | walked: walked in 16 of 16 OT panels |
+| Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles | 11 (11) | 9 | walked: walked in 11 of 11 OT panels |
 | Combination  (nCr) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Distinguishable Permutations | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
 | Factorial  (n!) | 4 | Function: EXP, Function: LNGAMMA, Function: RND, Transform > Compute Variable | 20 (19) | 8 | walked: walked in 19 of 20 OT panels |
@@ -108,7 +108,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
 - Edit > Paste with Variable Names (helper) (wanted -; OT 27, QB 4, FF 29)
-- File > New > Data (helper) (wanted -; OT 156, QB 46, FF 41)
+- File > New > Data (helper) (wanted -; OT 157, QB 46, FF 41)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -157,7 +157,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Weight Cases | data | 21 | 8 | 13 | spss_weight_cases |
 | Edit > Paste with Variable Names | file | 27 | 4 | 29 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 156 | 46 | 41 | **no** |
+| File > New > Data | file | 157 | 46 | 41 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |

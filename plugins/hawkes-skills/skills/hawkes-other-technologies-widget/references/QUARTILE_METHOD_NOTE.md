@@ -19,19 +19,22 @@ Author copy, exactly:
 >
 > * Exclude the median: splits the data into halves and drops the middle value
 >   when n is odd; each quartile is the median of its half.
->   Tools: this textbook, TI-83/84 Plus, Hawkes, Desmos.
+>   Tools: this textbook, TI-83/84 Plus, Hawkes, Desmos, Rguroo (Art of Stat
+>   applet).
 > * Include the median (Tukey hinges): splits the data into halves and keeps the
 >   middle value when n is odd.
->   Tools: Rguroo, R's fivenum() and box plot.
+>   Tools: Rguroo (Numerical Summaries), R's fivenum() and box plot.
 > * Interpolation: a position formula slides between the two nearest data points,
 >   so quartiles need not be actual data values.
->   Tools: Excel (QUARTILE.EXC and QUARTILE.INC), Minitab, SPSS, JMP, R's quantile().
+>   Tools: Excel (QUARTILE.EXC and QUARTILE.INC), Minitab, SPSS
+>   (HAVERAGE, its default), JMP, R's quantile() (type = 7, its default).
 >
 > Note: Excel's QUARTILE.EXC and QUARTILE.INC are interpolation formulas;
 > "EXC/exclusive" does not mean the exclude-the-median method in the first bullet.
 
 Rules:
 
+- The two "its default" brackets are Hala's change of 2026-12-19 (OT walk 3.3, D3): R `type = 2` and SPSS AEMPIRICAL give the textbook's percentile method.
 - Do **not** reword, re-order, re-punctuate, or "improve" these sentences. They
   are identical in every chapter so a student who reads it once recognises it.
 - Markup is presentation only: bold the bullet label, put `Tools:` on its own

@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 28, built, not walked 20, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 107 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 116 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -53,7 +53,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Sorting Data | - | Paste data (table), sort | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Test for Normality | - | .inversecdf, normaldist | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Weighted Moving Average | - | List, List comprehension, total | 0 (0) | 0 | FF only: only shared helpers or a template (List, List comprehension, total) |
-| Box Plot | 3 | List, boxplot | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 8 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, Menu: Confidence Interval, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, Menu: inference > t-test, sqrt, ttest | 10 (0) | 7 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | Menu: Confidence Interval, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Probability Distribution, Menu: inference > t-test, sqrt, ttest | 10 (0) | 7 | built, not walked: no OT panel walked yet |
@@ -78,7 +77,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Histogram | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Pareto Chart | 2 | List, histogram, repeat | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
 | Quantitative Frequency Distribution | 2 | List, histogram | 4 (2) | 0 | walked: walked in 2 of 4 OT panels |
-| Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (8) | 6 | walked: walked in 8 of 13 OT panels |
+| Box Plot | 3 | List, boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Descriptive Statistics: One Variable | 3 | List, Menu: Table, max, mean, median, min, quartile, stats, stdev, stdevp, var | 13 (13) | 6 | walked: walked in 13 of 13 OT panels |
 | Combination  (nCr) | 4 | nCr | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | ! | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
@@ -143,11 +143,11 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 |---|---|---|---|---|---|
 | ! | function | 7 | 1 | 2 | desmos_counting |
 | .cdf | method | 19 | 0 | 10 | desmos_cdf |
-| .inversecdf | method | 16 | 0 | 9 | desmos_inversecdf |
+| .inversecdf | method | 15 | 0 | 9 | desmos_inversecdf |
 | .pdf | method | 7 | 0 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
 | Arithmetic | language | 40 | 5 | 3 | desmos_evaluate |
-| List | language | 40 | 27 | 30 | desmos_lists |
+| List | language | 37 | 27 | 30 | desmos_lists |
 | List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
 | List filter | language | 2 | 2 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 13 | 8 | 9 | desmos_inference_ci |
@@ -163,7 +163,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Menu: inference > t-test | menu | 13 | 6 | 6 | desmos_inference_ttest, desmos_inference_tests |
 | Menu: inference > z-test | menu | 9 | 4 | 4 | desmos_inference_ztest, desmos_inference_tests |
 | Menu: inference > z-test for proportions | menu | 9 | 6 | 4 | desmos_inference_zprop |
-| Paste data (table) | menu | 2 | 5 | 3 | desmos_paste_table |
+| Paste data (table) | menu | 7 | 5 | 3 | desmos_paste_table |
 | Regression (~) | language | 0 | 2 | 9 | desmos_regressions, desmos_live_r2 |
 | Template 5whlbposov | template | 7 | 0 | 4 | ours |
 | Template 9sk69ria4t | template | 1 | 0 | 1 | ours |
@@ -181,7 +181,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | chisqgof | function | 0 | 0 | 1 | desmos_typed_inference |
 | chisqtest | function | 2 | 2 | 1 | desmos_typed_inference |
 | count | function | 1 | 2 | 2 | desmos_count |
-| discretedist | function | 3 | 0 | 1 | desmos_distributions |
+| discretedist | function | 2 | 0 | 1 | desmos_distributions |
 | dotplot | function | 1 | 0 | 1 | desmos_visualizations, desmos_dotplot |
 | histogram | function | 4 | 0 | 4 | desmos_visualizations, desmos_histogram_scale |
 | length | function | 4 | 2 | 9 | desmos_live_length_abs |
@@ -193,7 +193,6 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | nPr | function | 5 | 2 | 1 | desmos_counting |
 | normaldist | function | 22 | 0 | 7 | desmos_normaldist, desmos_distributions |
 | poissondist | function | 7 | 0 | 4 | desmos_distributions |
-| quantile | function | 1 | 0 | 0 | desmos_functions, desmos_quantile_method |
 | quartile | function | 5 | 1 | 1 | desmos_functions, desmos_boxplot |
 | repeat | function | 2 | 0 | 2 | desmos_repeat |
 | shuffle | function | 1 | 0 | 1 | desmos_shuffle |

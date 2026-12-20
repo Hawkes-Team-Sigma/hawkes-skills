@@ -170,7 +170,6 @@
    "kind": "method",
    "generic": false,
    "ot": [
-    "3.3.1",
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -200,7 +199,6 @@
     "Test for Normality"
    ],
    "ot_walk": {
-    "3.3.1": "not walked",
     "6.4.1": "walked",
     "6.4.2": "walked",
     "6.4.3": "walked",
@@ -349,8 +347,8 @@
     "11.5.1": "walked",
     "11.5.2": "walked",
     "11.5.3": "walked",
-    "3.3.10": "not walked",
-    "3.3.8": "not walked",
+    "3.3.10": "walked",
+    "3.3.8": "walked",
     "4.5.4d": "walked",
     "4.5.4e": "walked",
     "5.1.3": "walked",
@@ -434,11 +432,8 @@
     "3.2.3",
     "3.3.1",
     "3.3.2",
-    "3.3.3",
     "3.3.4a",
     "3.3.4b",
-    "3.3.5",
-    "3.3.6",
     "3.3.8",
     "5.1.3",
     "5.1.4",
@@ -535,14 +530,11 @@
     "3.1.8b": "walked",
     "3.2.2": "walked",
     "3.2.3": "walked",
-    "3.3.1": "not walked",
-    "3.3.2": "not walked",
-    "3.3.3": "not walked",
-    "3.3.4a": "not walked",
-    "3.3.4b": "not walked",
-    "3.3.5": "not walked",
-    "3.3.6": "not walked",
-    "3.3.8": "not walked",
+    "3.3.1": "walked",
+    "3.3.2": "walked",
+    "3.3.4a": "walked",
+    "3.3.4b": "walked",
+    "3.3.8": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked",
     "8.5.6": "walked",
@@ -645,7 +637,7 @@
     "Qualitative Frequency Distribution"
    ],
    "ot_walk": {
-    "3.3.2": "not walked",
+    "3.3.2": "walked",
     "8.5.6": "walked"
    },
    "desmos_help": [
@@ -2016,7 +2008,12 @@
    "generic": false,
    "ot": [
     "2.3.8",
-    "3.1.6"
+    "3.1.6",
+    "3.3.1",
+    "3.3.2",
+    "3.3.3",
+    "3.3.5",
+    "3.3.6"
    ],
    "qb": [
     "BEG_4e_3_3_TB5,7,9",
@@ -2032,7 +2029,12 @@
    ],
    "ot_walk": {
     "2.3.8": "not walked",
-    "3.1.6": "walked"
+    "3.1.6": "walked",
+    "3.3.1": "walked",
+    "3.3.2": "walked",
+    "3.3.3": "walked",
+    "3.3.5": "walked",
+    "3.3.6": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/4405489674381-Tables"
@@ -2335,8 +2337,8 @@
     "Box Plot"
    ],
    "ot_walk": {
-    "3.3.6": "not walked",
-    "3.3.8": "not walked"
+    "3.3.6": "walked",
+    "3.3.8": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
@@ -2369,7 +2371,7 @@
     "Percentile: Value at a Given Percentile"
    ],
    "ot_walk": {
-    "3.3.1": "not walked",
+    "3.3.1": "walked",
     "8.1.8": "walked",
     "8.4.5": "walked",
     "8.4.6a": "walked"
@@ -2485,7 +2487,7 @@
     "Qualitative Frequency Distribution"
    ],
    "ot_walk": {
-    "3.3.2": "not walked"
+    "3.3.2": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
@@ -2503,7 +2505,6 @@
    "kind": "function",
    "generic": false,
    "ot": [
-    "3.3.1",
     "5.1.3",
     "5.1.4"
    ],
@@ -2512,7 +2513,6 @@
     "Discrete Random Variable"
    ],
    "ot_walk": {
-    "3.3.1": "not walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
    },
@@ -2612,7 +2612,7 @@
     "2.3.3": "not walked",
     "2.3.4": "not walked",
     "2.3.5": "not walked",
-    "3.3.1": "not walked"
+    "3.3.1": "walked"
    },
    "desmos_help": [
     "https://www.desmos.com/calculator"
@@ -2642,7 +2642,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.3.5": "not walked"
+    "3.3.5": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
@@ -2757,7 +2757,7 @@
     "Minimum Sample Size"
    ],
    "ot_walk": {
-    "3.3.5": "not walked",
+    "3.3.5": "walked",
     "8.5.6": "walked"
    },
    "desmos_help": [
@@ -2972,27 +2972,6 @@
    "wanted_keys": [],
    "tpl": []
   },
-  "quantile": {
-   "kind": "function",
-   "generic": false,
-   "ot": [
-    "3.3.1"
-   ],
-   "qb": [],
-   "ff": [],
-   "ot_walk": {
-    "3.3.1": "not walked"
-   },
-   "desmos_help": [
-    "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
-   ],
-   "tool_docs_keys": [
-    "desmos_functions",
-    "desmos_quantile_method"
-   ],
-   "wanted_keys": [],
-   "tpl": []
-  },
   "quartile": {
    "kind": "function",
    "generic": false,
@@ -3010,11 +2989,11 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.3.3": "not walked",
-    "3.3.4a": "not walked",
-    "3.3.4b": "not walked",
-    "3.3.5": "not walked",
-    "3.3.8": "not walked"
+    "3.3.3": "walked",
+    "3.3.4a": "walked",
+    "3.3.4b": "walked",
+    "3.3.5": "walked",
+    "3.3.8": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
@@ -3102,7 +3081,7 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.1.8b": "walked",
-    "3.3.1": "not walked"
+    "3.3.1": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions"
@@ -3231,10 +3210,10 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.2.3": "walked",
-    "3.3.3": "not walked",
-    "3.3.4a": "not walked",
-    "3.3.4b": "not walked",
-    "3.3.5": "not walked"
+    "3.3.3": "walked",
+    "3.3.4a": "walked",
+    "3.3.4b": "walked",
+    "3.3.5": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/4405017454477--What-s-New-at-Desmos-Studio"

@@ -1,6 +1,6 @@
 # R routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 31, built, not walked 25, FF only 38, gap 0, not in R 0. OT R panels walked: 107 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 33, built, not walked 23, FF only 38, gap 0, not in R 0. OT R panels walked: 116 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -50,8 +50,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Line Graph | 2 | c, plot | 1 (0) | 0 | built, not walked: no OT panel walked yet |
 | Stem-and-Leaf Plot | 2 | c, stem | 3 (0) | 0 | built, not walked: no OT panel walked yet |
 | Time Series Plot | 2 | c, plot, ts | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (0) | 0 | built, not walked: no OT panel walked yet |
-| Percentile | 3 | c, ecdf, quantile | 6 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample Proportions z-Interval | 9 | Arithmetic, c, qnorm, sqrt | 3 (0) | 3 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (independent) | 9 | Arithmetic, c, diff, length, mean, qt, sd, sqrt, t.test | 6 (0) | 4 | built, not walked: no OT panel walked yet |
 | Two-Sample t-Interval (paired) | 9 | c, mean, sd, t.test | 4 (0) | 2 | built, not walked: no OT panel walked yet |
@@ -77,7 +75,9 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Pie Chart | 2 | c, factor, pie, table | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
 | Stacked Bar Chart | 2 | barplot, c, factor, table | 5 (4) | 0 | walked: walked in 4 of 5 OT panels |
-| Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, mean, median, min, quantile, sd, sqrt, sum, summary, table, var | 15 (9) | 8 | walked: walked in 9 of 15 OT panels |
+| Box Plot | 3 | boxplot, bxp, c, data.frame, list, matrix | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Descriptive Statistics: One Variable | 3 | IQR, c, mosaic::favstats, fivenum, install.packages, length, library, max, mean, median, min, quantile, sd, sqrt, sum, summary, table, var | 15 (15) | 8 | walked: walked in 15 of 15 OT panels |
+| Percentile | 3 | c, ecdf, quantile | 7 (7) | 3 | walked: walked in 7 of 7 OT panels |
 | Combination  (nCr) | 4 | choose | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
 | Factorial  (n!) | 4 | factorial | 12 (12) | 3 | walked: walked in 12 of 12 OT panels |
@@ -103,7 +103,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Two-Sample t-Test (paired) | 11 | length, qt, t.test | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Two-Sample z-Test (means) | 11 | install.packages, qnorm, BSDA::z.test, BSDA::zsum.test | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
 
-## Functions with no quoted R help page (9)
+## Functions with no quoted R help page (8)
 
 Helpers (generic) are listed too; only non-helper functions make an operation a gap.
 
@@ -115,7 +115,6 @@ Helpers (generic) are listed too; only non-helper functions make an operation a 
 - names (helper) (base help topic names; OT 1, QB 0, FF 0)
 - read.csv (helper) (utils help topic read.table; OT 0, QB 0, FF 2)
 - seq (helper) (base help topic seq; OT 2, QB 0, FF 3)
-- summary (helper) (base help topic summary; OT 1, QB 1, FF 8)
 
 ## Functions not in the catalog
 
@@ -129,7 +128,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 
 | Function | Help page | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Arithmetic | base/Arithmetic | 50 | 18 | 15 | yes |
+| Arithmetic | base/Arithmetic | 51 | 18 | 15 | yes |
 | HoltWinters | stats/HoltWinters | 0 | 0 | 7 | yes |
 | IQR | stats/IQR | 1 | 0 | 1 | yes |
 | TukeyHSD | stats/TukeyHSD | 0 | 0 | 1 | yes |
@@ -138,7 +137,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | aov | stats/aov | 1 | 0 | 3 | yes |
 | barplot | graphics/barplot | 5 | 0 | 4 | yes |
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
-| boxplot | graphics/boxplot | 1 | 0 | 1 | yes |
+| boxplot | graphics/boxplot | 0 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
 | c | base/c | 55 | 22 | 56 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
@@ -161,7 +160,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | mosaic::favstats | mosaic/fav_stats | 0 | 0 | 1 | yes |
 | filter | stats/filter | 0 | 0 | 3 | yes |
 | fitted | stats/fitted.values | 0 | 0 | 7 | yes |
-| fivenum | stats/fivenum | 4 | 1 | 1 | yes |
+| fivenum | stats/fivenum | 0 | 1 | 1 | yes |
 | hist | graphics/hist | 2 | 0 | 1 | yes |
 | install.packages | utils/install.packages | 18 | 7 | 10 | yes |
 | kruskal.test | stats/kruskal.test | 0 | 0 | 1 | yes |
@@ -202,8 +201,8 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
 | qt | stats/TDist | 15 | 9 | 5 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
-| quantile | stats/quantile | 5 | 2 | 2 | yes |
-| rbind | base/cbind | 5 | 0 | 0 | yes |
+| quantile | stats/quantile | 6 | 2 | 2 | yes |
+| rbind | base/cbind | 2 | 0 | 0 | yes |
 | read.csv | utils/read.table | 0 | 0 | 2 | **no** |
 | rep | base/rep | 4 | 0 | 3 | yes |
 | round | base/Round | 1 | 0 | 0 | yes |
@@ -221,7 +220,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
 | sum | base/sum | 8 | 4 | 8 | yes |
-| summary | base/summary | 1 | 1 | 8 | **no** |
+| summary | base/summary | 1 | 1 | 8 | yes |
 | t.test | stats/t.test | 6 | 5 | 6 | yes |
 | table | base/table | 3 | 0 | 9 | yes |
 | tapply | base/tapply | 0 | 0 | 1 | yes |

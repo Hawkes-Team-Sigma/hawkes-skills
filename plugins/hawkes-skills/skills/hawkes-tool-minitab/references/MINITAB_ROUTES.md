@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-19)
 
-Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 107 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
+Operations: 94 (Function Finder). walked 35, built, not walked 16, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 116 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -73,9 +73,9 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Pie Chart | 2 | Graph > Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Side-by-Side Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Stacked Bar Chart | 2 | Graph > Graph Builder; Graph > Graph Builder: Bar Chart | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
-| Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (1) | 0 | walked: walked in 1 of 2 OT panels |
-| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 12 (7) | 4 | walked: walked in 7 of 12 OT panels |
-| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 6 (3) | 2 | walked: walked in 3 of 6 OT panels |
+| Box Plot | 3 | Graph > Boxplot; Graph > Graph Builder; Graph > Graph Builder: Boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Descriptive Statistics: One Variable | 3 | Stat > Basic Statistics > Display Descriptive Statistics | 10 (10) | 4 | walked: walked in 10 of 10 OT panels |
+| Percentile | 3 | Calc > Calculator; Calc: N; Calc: PERCENTILE; Calc: SUM; Format Column; Stat > Tables > Tally Individual Variables | 8 (8) | 2 | walked: walked in 8 of 8 OT panels |
 | Combination  (nCr) | 4 | Calc > Calculator; Calc: COMBINATIONS | 8 (7) | 5 | walked: walked in 7 of 8 OT panels |
 | Distinguishable Permutations | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Factorial  (n!) | 4 | Calc > Calculator; Calc: FACTORIAL | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
@@ -118,7 +118,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 
 | Route | OT | QB | FF (web) | FF desktop | Source |
 |---|---|---|---|---|---|
-| Calc > Calculator | 35 | 18 | 12 | 6 | yes |
+| Calc > Calculator | 36 | 18 | 12 | 6 | yes |
 | Calc > Make Patterned Data > Arbitrary Set of Numbers | 5 | 2 | 2 | 0 | yes |
 | Calc > Make Patterned Data > Simple Set of Numbers | 2 | 0 | 2 | 0 | yes |
 | Calc > Probability Distributions > <distribution> (desktop form) | 0 | 0 | 0 | 5 | yes |
@@ -133,21 +133,22 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Calc: COMBINATIONS | 8 | 5 | 1 | 0 | yes |
 | Calc: FACTORIAL | 7 | 2 | 2 | 0 | yes |
 | Calc: MEAN | 0 | 2 | 0 | 0 | yes |
+| Calc: MEDIAN | 1 | 0 | 0 | 0 | yes |
 | Calc: MIN | 1 | 0 | 1 | 0 | yes |
-| Calc: N | 2 | 2 | 1 | 0 | yes |
-| Calc: PERCENTILE | 1 | 2 | 1 | 0 | yes |
+| Calc: N | 1 | 2 | 1 | 0 | yes |
+| Calc: PERCENTILE | 0 | 2 | 1 | 0 | yes |
 | Calc: PERMUTATIONS | 5 | 2 | 1 | 0 | yes |
 | Calc: SQRT | 3 | 3 | 1 | 1 | yes |
 | Calc: STDEV | 1 | 2 | 0 | 0 | yes |
-| Calc: SUM | 5 | 4 | 3 | 2 | yes |
+| Calc: SUM | 4 | 4 | 3 | 2 | yes |
 | Data > Recode > To Text | 0 | 0 | 1 | 0 | yes |
-| Format Column | 15 | 1 | 5 | 0 | yes |
+| Format Column | 16 | 1 | 5 | 0 | yes |
 | Graph > Bar Chart | 2 | 0 | 2 | 2 | yes |
 | Graph > Boxplot | 1 | 0 | 1 | 0 | yes |
 | Graph > Dotplot | 1 | 0 | 0 | 0 | yes |
-| Graph > Graph Builder | 5 | 0 | 5 | 0 | yes |
+| Graph > Graph Builder | 4 | 0 | 5 | 0 | yes |
 | Graph > Graph Builder: Bar Chart | 2 | 0 | 2 | 0 | yes |
-| Graph > Graph Builder: Boxplot | 1 | 0 | 1 | 0 | yes |
+| Graph > Graph Builder: Boxplot | 0 | 0 | 1 | 0 | yes |
 | Graph > Graph Builder: Individual Value Plot | 1 | 0 | 1 | 0 | yes |
 | Graph > Graph Builder: Pareto Chart | 1 | 0 | 1 | 0 | yes |
 | Graph > Histogram | 2 | 0 | 1 | 1 | yes |
@@ -168,7 +169,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Basic Statistics > 2 Variances | 5 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > 2-Sample t | 5 | 3 | 2 | 0 | yes |
 | Stat > Basic Statistics > Correlation | 0 | 0 | 2 | 0 | yes |
-| Stat > Basic Statistics > Display Descriptive Statistics | 13 | 4 | 1 | 1 | yes |
+| Stat > Basic Statistics > Display Descriptive Statistics | 11 | 4 | 1 | 1 | yes |
 | Stat > Basic Statistics > Normality Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > Paired t | 4 | 2 | 2 | 1 | yes |
 | Stat > Nonparametrics > 1-Sample Sign | 0 | 0 | 1 | 0 | yes |

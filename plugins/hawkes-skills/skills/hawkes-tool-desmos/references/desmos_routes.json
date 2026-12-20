@@ -581,17 +581,16 @@
     "3.1.8a",
     "3.1.8b",
     "3.2.2",
-    "3.2.3"
-   ],
-   "ot_not_walked": [
+    "3.2.3",
     "3.3.3",
     "3.3.4a",
     "3.3.4b",
     "3.3.5",
     "3.3.8"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 8 of 13 OT panels"
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Percentile",
@@ -670,13 +669,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "3.3.6",
     "3.3.8"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Combination  (nCr)",

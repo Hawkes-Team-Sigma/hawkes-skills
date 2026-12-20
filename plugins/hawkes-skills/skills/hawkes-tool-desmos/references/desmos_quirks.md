@@ -24,3 +24,4 @@ Desmos has no public version number: a change is dated by the What's New article
 | The Show Keypad button is not a Tab stop, so a keyboard user cannot open the functions menu. | Keep the typed line ("Instead of step 2, you can type ...") beside every keypad step. | OT walk 3.2 live run, 2026-12-19 |
 | `stats(L)` shows both standard deviations but no variance row. | Use `var` for a sample variance. | OT walk 3.2 live run, 2026-12-19 |
 | The Zoom Fit button beside a `dotplot` line can be gone once other lines are entered (0 buttons found at the end of 3.1.8b). | Click Zoom Fit straight after the plot, in the steps and in a recorder row. | OT walk 3.1: `findings_desmos.md`, "Live-walk script" (2026-12-19) |
+| A plot function (`boxplot`, `histogram`, `dotplot`) shows its Zoom Fit magnifying glass beside the expression. | A step that chooses a plot ends by closing the keypad and clicking Zoom Fit. | live run 2026-12-19, OT walk 3.3 |

@@ -16,7 +16,8 @@
     "3.1.3b",
     "3.2.3",
     "3.3.1",
-    "3.3.2",
+    "3.3.4a",
+    "3.3.8",
     "4.5.10",
     "4.5.11",
     "4.5.4a",
@@ -94,8 +95,9 @@
     "3.1.3a": "walked",
     "3.1.3b": "walked",
     "3.2.3": "walked",
-    "3.3.1": "not walked",
-    "3.3.2": "not walked",
+    "3.3.1": "walked",
+    "3.3.4a": "walked",
+    "3.3.8": "walked",
     "4.5.10": "walked",
     "4.5.11": "walked",
     "4.5.4a": "walked",
@@ -137,10 +139,12 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/logical-calculator-functions/if-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/maximum-and-minimum-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/mean-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/median-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/standard-deviation-function/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/sum-function/",
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/create-a-formula-with-the-calculator/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/example-of-calculating-the-weighted-mean-and-the-standard-deviation/"
    ],
    "tool_docs_keys": [
@@ -149,6 +153,7 @@
     "minitab_calc_min",
     "minitab_calc_n",
     "minitab_calc_percentile",
+    "minitab_calc_row_brackets",
     "minitab_calc_sqrt",
     "minitab_calc_stdev",
     "minitab_calc_sum",
@@ -157,6 +162,7 @@
     "minitab_combinations",
     "minitab_factorial",
     "minitab_igamma",
+    "minitab_median_fn",
     "minitab_permutations",
     "minitab_weighted_mean"
    ],
@@ -697,7 +703,7 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.3.10": "not walked"
+    "3.3.10": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/standardize/standardize-columns-of-data/"
@@ -832,6 +838,24 @@
     "3.2_population_sd_cv_ot"
    ]
   },
+  "Calc: MEDIAN": {
+   "ot": [
+    "3.3.4a"
+   ],
+   "qb": [],
+   "ff": [],
+   "ff_desktop": [],
+   "ot_walk": {
+    "3.3.4a": "walked"
+   },
+   "minitab_support": [
+    "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/median-function/"
+   ],
+   "tool_docs_keys": [
+    "minitab_median_fn"
+   ],
+   "tpl": []
+  },
   "Calc: MIN": {
    "ot": [
     "8.5.6"
@@ -857,8 +881,7 @@
   },
   "Calc: N": {
    "ot": [
-    "3.2.3",
-    "3.3.2"
+    "3.2.3"
    ],
    "qb": [
     "BEG_4e_3_2_CQ1_elite",
@@ -869,8 +892,7 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.2.3": "walked",
-    "3.3.2": "not walked"
+    "3.2.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/n-missing-n-nonmissing-and-n-total-functions/"
@@ -885,9 +907,7 @@
    ]
   },
   "Calc: PERCENTILE": {
-   "ot": [
-    "3.3.1"
-   ],
+   "ot": [],
    "qb": [
     "BEG_4e_3_3_TB5,7,9",
     "BEG_4e_3_3_TB6"
@@ -896,9 +916,7 @@
     "Percentile: Value at a Given Percentile"
    ],
    "ff_desktop": [],
-   "ot_walk": {
-    "3.3.1": "not walked"
-   },
+   "ot_walk": {},
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/statistics-calculator-functions/percentile-function/"
    ],
@@ -1012,7 +1030,6 @@
    "ot": [
     "3.1.3a",
     "3.1.3b",
-    "3.3.2",
     "5.1.3",
     "5.1.4"
    ],
@@ -1034,7 +1051,6 @@
    "ot_walk": {
     "3.1.3a": "walked",
     "3.1.3b": "walked",
-    "3.3.2": "not walked",
     "5.1.3": "walked",
     "5.1.4": "walked"
    },
@@ -1079,7 +1095,8 @@
     "3.2.3",
     "3.3.1",
     "3.3.10",
-    "3.3.2",
+    "3.3.4a",
+    "3.3.8",
     "4.5.8",
     "4.5.9",
     "4.6.1b",
@@ -1105,9 +1122,10 @@
     "3.1.3a": "walked",
     "3.1.3b": "walked",
     "3.2.3": "walked",
-    "3.3.1": "not walked",
-    "3.3.10": "not walked",
-    "3.3.2": "not walked",
+    "3.3.1": "walked",
+    "3.3.10": "walked",
+    "3.3.4a": "walked",
+    "3.3.8": "walked",
     "4.5.8": "walked",
     "4.5.9": "walked",
     "4.6.1b": "changed since walk",
@@ -1169,7 +1187,7 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.3.6": "not walked"
+    "3.3.6": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/boxplot/create-the-graph/select-a-boxplot/"
@@ -1202,8 +1220,7 @@
     "2.2.4",
     "2.2.5",
     "2.2.6",
-    "3.1.8b",
-    "3.3.6"
+    "3.1.8b"
    ],
    "qb": [],
    "ff": [
@@ -1218,8 +1235,7 @@
     "2.2.4": "walked",
     "2.2.5": "walked",
     "2.2.6": "walked",
-    "3.1.8b": "walked",
-    "3.3.6": "not walked"
+    "3.1.8b": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
@@ -1265,17 +1281,13 @@
    "tpl": []
   },
   "Graph > Graph Builder: Boxplot": {
-   "ot": [
-    "3.3.6"
-   ],
+   "ot": [],
    "qb": [],
    "ff": [
     "Box Plot"
    ],
    "ff_desktop": [],
-   "ot_walk": {
-    "3.3.6": "not walked"
-   },
+   "ot_walk": {},
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/bar-chart/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/graphs/graph-builder/individual-value-plot/",
@@ -1918,10 +1930,8 @@
     "3.1.8a",
     "3.2.2",
     "3.3.3",
-    "3.3.4a",
     "3.3.4b",
     "3.3.5",
-    "3.3.8",
     "9.3.2"
    ],
    "qb": [
@@ -1944,11 +1954,9 @@
     "3.1.7": "walked",
     "3.1.8a": "walked",
     "3.2.2": "walked",
-    "3.3.3": "not walked",
-    "3.3.4a": "not walked",
-    "3.3.4b": "not walked",
-    "3.3.5": "not walked",
-    "3.3.8": "not walked",
+    "3.3.3": "walked",
+    "3.3.4b": "walked",
+    "3.3.5": "walked",
     "9.3.2": "not walked"
    },
    "minitab_support": [
@@ -2301,7 +2309,7 @@
    ],
    "ff_desktop": [],
    "ot_walk": {
-    "3.3.2": "not walked"
+    "3.3.2": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/tables/how-to/tally-individual-variables/perform-the-analysis/enter-your-data/",

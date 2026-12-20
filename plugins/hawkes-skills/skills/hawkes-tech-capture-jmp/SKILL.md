@@ -681,3 +681,6 @@ Fit Y by X with no Freq counts the rows itself. Counts only: `Contingency Table(
 Col %(0), Row %(0))` and `Mosaic Plot(0)` (Contingency Table / Contingency Analysis red
 triangles; sourced in tool_docs). ChiSquare Quantile and ChiSquare Distribution take / give
 the area to the LEFT (JMP's wording in tool_docs). Scripts: `make_jmp_ch10_ff_{a,c,cp}.py`.
+
+Custom Quantiles opens with **Compute smoothed empirical likelihood quantiles** ticked; clear it to get the plain
+quantiles (3.3.1, OT walk 3.3, 2026-12-19). JMP has no setting for the textbook's quartile method.

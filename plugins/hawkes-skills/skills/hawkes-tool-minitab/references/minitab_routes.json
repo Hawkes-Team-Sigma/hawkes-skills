@@ -528,10 +528,8 @@
     "3.1.8a",
     "3.2.2",
     "3.3.3",
-    "3.3.4a",
     "3.3.4b",
-    "3.3.5",
-    "3.3.8"
+    "3.3.5"
    ],
    "qb_files": [
     "BEG_4e_3_1_RD1",
@@ -550,17 +548,14 @@
     "3.1.6",
     "3.1.7",
     "3.1.8a",
-    "3.2.2"
-   ],
-   "ot_not_walked": [
+    "3.2.2",
     "3.3.3",
-    "3.3.4a",
     "3.3.4b",
-    "3.3.5",
-    "3.3.8"
+    "3.3.5"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 7 of 12 OT panels"
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Percentile",
@@ -601,7 +596,9 @@
     "3.2.3",
     "3.3.1",
     "3.3.10",
-    "3.3.2"
+    "3.3.2",
+    "3.3.4a",
+    "3.3.8"
    ],
    "qb_files": [
     "BEG_4e_3_3_TB5,7,9",
@@ -615,15 +612,16 @@
    "ot_walked": [
     "3.1.3a",
     "3.1.3b",
-    "3.2.3"
-   ],
-   "ot_not_walked": [
+    "3.2.3",
     "3.3.1",
     "3.3.10",
-    "3.3.2"
+    "3.3.2",
+    "3.3.4a",
+    "3.3.8"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 3 of 6 OT panels"
+   "why": "walked in 8 of 8 OT panels"
   },
   {
    "operation": "Box Plot",
@@ -664,13 +662,12 @@
     "web-2026-12-19"
    ],
    "ot_walked": [
-    "3.1.8b"
-   ],
-   "ot_not_walked": [
+    "3.1.8b",
     "3.3.6"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 1 of 2 OT panels"
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Combination  (nCr)",

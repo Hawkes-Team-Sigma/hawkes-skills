@@ -8,6 +8,10 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
+- 3.3 Descriptive Statistics: One Variable: "can differ when n is odd"; the Art of Stat applet's Exclusive Method is named as the textbook's.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-19: OT walk 3.1 F51 (Hala "Yes, all as recommended")
 - "Changes and updates" 5.1 Discrete Random Variable: the sentence ends at "with the probabilities as Frequency."
   The rest, "in place of Summary Statistic, which has no Frequency box", was false: Summary Statistic has a

@@ -553,8 +553,8 @@
    "ot_walk": {
     "10.6.1": "not walked",
     "10.6.2": "not walked",
-    "3.3.1": "not walked",
-    "3.3.2": "not walked",
+    "3.3.1": "walked",
+    "3.3.2": "walked",
     "8.3.4": "walked"
    },
    "microsoft": [
@@ -620,7 +620,7 @@
     "Two-Proportion z-Test"
    ],
    "ot_walk": {
-    "3.3.2": "not walked"
+    "3.3.2": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34"
@@ -665,7 +665,7 @@
     "Box Plot"
    ],
    "ot_walk": {
-    "3.3.6": "not walked"
+    "3.3.6": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/office/create-a-box-and-whisker-chart-62f4219f-db4b-4754-aca8-4743f6190f0d"
@@ -1120,7 +1120,7 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.3.5": "not walked"
+    "3.3.5": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/max-function"
@@ -1139,7 +1139,9 @@
     "3.1.5b",
     "3.1.7",
     "3.1.8a",
-    "3.1.8b"
+    "3.1.8b",
+    "3.3.4a",
+    "3.3.8"
    ],
    "qb": [
     "BEG_4e_3_1_RD1",
@@ -1154,7 +1156,9 @@
     "3.1.5b": "walked",
     "3.1.7": "walked",
     "3.1.8a": "walked",
-    "3.1.8b": "walked"
+    "3.1.8b": "walked",
+    "3.3.4a": "walked",
+    "3.3.8": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/median-function"
@@ -1182,7 +1186,7 @@
    ],
    "ot_walk": {
     "10.5.3": "not walked",
-    "3.3.5": "not walked"
+    "3.3.5": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/min-function"
@@ -1685,39 +1689,38 @@
    ]
   },
   "PERCENTILE.EXC": {
-   "ot": [
-    "3.3.1"
-   ],
+   "ot": [],
    "qb": [],
    "ff": [
     "Percentile: Value at a Given Percentile"
    ],
-   "ot_walk": {
-    "3.3.1": "not walked"
-   },
+   "ot_walk": {},
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/percentile-exc-function"
    ],
    "tool_docs_key": "excel_percentile_exc",
-   "mentioned_only": {},
+   "mentioned_only": {
+    "ot": [
+     "3.3.1"
+    ]
+   },
    "tpl": []
   },
   "PERCENTRANK.INC": {
-   "ot": [
-    "3.3.2"
-   ],
+   "ot": [],
    "qb": [],
    "ff": [
     "Percentile: Rank of a Data Value"
    ],
-   "ot_walk": {
-    "3.3.2": "not walked"
-   },
+   "ot_walk": {},
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function"
    ],
    "tool_docs_key": "excel_percentrank_inc",
    "mentioned_only": {
+    "ot": [
+     "3.3.2"
+    ],
     "qb": [
      "BEG_4e_3_3_TB5,7,9",
      "BEG_4e_3_3_TB8"
@@ -1810,10 +1813,8 @@
   "QUARTILE.EXC": {
    "ot": [
     "3.3.3",
-    "3.3.4a",
     "3.3.4b",
-    "3.3.5",
-    "3.3.8"
+    "3.3.5"
    ],
    "qb": [
     "BEG_4e_3_3_TH6"
@@ -1822,19 +1823,20 @@
     "Descriptive Statistics: One Variable"
    ],
    "ot_walk": {
-    "3.3.3": "not walked",
-    "3.3.4a": "not walked",
-    "3.3.4b": "not walked",
-    "3.3.5": "not walked",
-    "3.3.8": "not walked"
+    "3.3.3": "walked",
+    "3.3.4b": "walked",
+    "3.3.5": "walked"
    },
    "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/quartile-exc-function",
     "https://support.microsoft.com/en-us/office/quartile-exc-function-5a355b7a-840b-4a01-b0f1-f538c2864cad"
    ],
    "tool_docs_key": "excel_quartile_exc",
    "mentioned_only": {
     "ot": [
-     "3.3.6"
+     "3.3.4a",
+     "3.3.6",
+     "3.3.8"
     ],
     "ff": [
      "xl | Box Plot"
@@ -1844,32 +1846,6 @@
     "3.3_quartiles_iqr_ot",
     "3.3_quartiles_ot"
    ]
-  },
-  "QUARTILE.INC": {
-   "ot": [],
-   "qb": [],
-   "ff": [
-    "Descriptive Statistics: One Variable"
-   ],
-   "ot_walk": {},
-   "microsoft": [
-    "https://support.microsoft.com/en-us/excel/functions/quartile-inc-function"
-   ],
-   "tool_docs_key": "excel_quartile_inc",
-   "mentioned_only": {
-    "ot": [
-     "3.3.3",
-     "3.3.4a",
-     "3.3.4b",
-     "3.3.5",
-     "3.3.6",
-     "3.3.8"
-    ],
-    "ff": [
-     "xl | Box Plot"
-    ]
-   },
-   "tpl": []
   },
   "RANDARRAY": {
    "ot": [],
@@ -1967,7 +1943,7 @@
     "Minimum Sample Size"
    ],
    "ot_walk": {
-    "3.3.1": "not walked",
+    "3.3.1": "walked",
     "8.1.8": "walked",
     "8.4.5": "walked",
     "8.4.6a": "walked"
@@ -2068,7 +2044,7 @@
     "Percentile: Value at a Given Percentile"
    ],
    "ot_walk": {
-    "3.3.1": "not walked"
+    "3.3.1": "walked"
    },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/small-function"
@@ -2312,12 +2288,13 @@
     "Standard Score (z-Score)"
    ],
    "ot_walk": {
-    "3.3.10": "not walked"
+    "3.3.10": "walked"
    },
    "microsoft": [
+    "https://support.microsoft.com/en-us/excel/functions/standardize-function",
     "https://support.microsoft.com/en-us/office/standardize-function-81d66554-2d54-40ec-ba83-6437108ee775"
    ],
-   "tool_docs_key": null,
+   "tool_docs_key": "excel_standardize",
    "mentioned_only": {},
    "tpl": []
   },
@@ -2455,7 +2432,6 @@
     "ot": [
      "3.1.3a",
      "3.1.3b",
-     "3.3.2",
      "5.1.3",
      "5.1.4"
     ],

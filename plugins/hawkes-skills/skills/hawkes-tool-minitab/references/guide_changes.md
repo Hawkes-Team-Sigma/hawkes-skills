@@ -7,6 +7,10 @@ section is Minitab's history only: the version the steps and screenshots were fi
 (Minitab 22.5, July 2026), then one row per release that made us change steps, results or grading.
 Entries before 2026-12-06 moved here from `hawkes-ot-walk/references/guide_changes.md`.
 
+## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
+- 3.3 Descriptive Statistics: One Variable and 3.3 Percentile: "C1[row] in the Calculator gives the textbook's value." added to Difference.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.5 Minimum Sample Size (D2 = yes): Function "Calc > Calculator with
   IGAMMA (Method 1); Stat > Power and Sample Size > Sample Size for Estimation (Method 2)"; Difference "Method 1 gives

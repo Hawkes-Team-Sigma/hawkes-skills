@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-19",
  "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\stat-tools/BEG_Function_Finder.html",
- "sha256": "0a39531fae56589899b31f0375fec5580f4f19b001b9c67d151d5e746f930a08",
+ "sha256": "bb07384d2e744f5326d552a6477db2248062cf4893e77e34d3cc22baf4c4808b",
  "operation_count": 94,
  "operations": {
   "Random Samples": {
@@ -3251,14 +3251,14 @@
     "ti": "1-Var Stats",
     "xl": "=AVERAGE / =MEDIAN / =MODE.MULT / =STDEV.S / =VAR.S / =QUARTILE.EXC",
     "ds": "mean(L), median(L), stdev(L)",
-    "r": "mean(x); sd(x); median(x); quantile(x)",
+    "r": "mean(x); sd(x); median(x); quantile(x, type = 2)",
     "jmp": "Sqrt(Corrected SS / N)  — population σ; JMP prints only the sample Std Dev"
    },
    "sc": {
     "mt": "Stat > Basic Statistics > Display Descriptive Statistics",
     "rg": "Analytics > Analysis > Numerical Summaries > Univariate: move the variable to Selected; tick Mean, Median, Mode, Q1, Q3, Sample Std. Dev.",
     "xl": "Method 1 (functions): =AVERAGE / =MEDIAN / =MODE.MULT / =VAR.S / =STDEV.S (sample) or =VAR.P / =STDEV.P (population) / =QUARTILE.EXC(range,1..3) · Method 2 (Data Analysis > Descriptive Statistics): whole summary table, but SAMPLE SD and variance only and NO quartiles",
-    "sp": "Descriptives (mean, SD, variance) · Frequencies (median, mode) · Explore > Statistics > Percentiles > Quartiles (25,50,75) for Q1/Q2/Q3 — prints both a Weighted Average and a Tukey's Hinges row"
+    "sp": "Descriptives (mean, SD, variance) · Frequencies (median, mode) · Explore > Statistics > Percentiles > Quartiles (25,50,75), Method AEMPIRICAL, for Q1/Q2/Q3: read the Averaged Empirical row"
    },
    "link": {
     "ti": "https://www2.hawkeslearning.com/Statistics/calculator.html#one-variable",
@@ -3342,13 +3342,13 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Repeat with <kbd class=\"kbd\"><span aria-hidden=\"true\">=QUARTILE.INC</span><span class=\"sr-only\">equals QUARTILE dot INC&nbsp;</span></kbd> to see the other convention.</p>",
+      "t": "<p class=\"sact\">For the textbook's quartiles with an even number of values, sort the data and use <kbd class=\"kbd\"><span aria-hidden=\"true\">=MEDIAN</span><span class=\"sr-only\">equals MEDIAN&nbsp;</span></kbd> on each half.</p>",
       "img": null
      },
      {
       "t": "<p class=\"sact\">Add <kbd class=\"kbd\"><span aria-hidden=\"true\">=MIN</span><span class=\"sr-only\">equals MIN&nbsp;</span></kbd> and <kbd class=\"kbd\"><span aria-hidden=\"true\">=MAX</span><span class=\"sr-only\">equals MAX&nbsp;</span></kbd> for the five-number summary.</p>",
       "img": "img/xl/descriptive_statistics_one_varia_quart_out.png",
-      "alt": "Excel worksheet with the heading Data in A1 and the fourteen sorted values 60 through 81 in A2 to A15. Cell D1 holds =QUARTILE.EXC(A2:A15,1) with the result 64.5. The rows below give Q2, the median, as 70.5, Q3 by QUARTILE.EXC as 78.25, and for comparison Q1 by QUARTILE.INC as 65 and Q3 by QUARTILE.INC as 77.25.",
+      "alt": "Excel worksheet with the heading Data in A1 and the fourteen sorted values 60 through 81 in A2 to A15. Cell D1 holds =QUARTILE.EXC(A2:A15,1) with the result 64.5, labeled Q1 (QUARTILE.EXC). Below it Q2 (median) shows 70.5 and Q3 (QUARTILE.EXC) shows 78.25.",
       "cap": "Excel worksheet with QUARTILE.EXC"
      },
      {
@@ -3458,7 +3458,7 @@
       "cap": "R console with summary"
      },
      {
-      "t": "<p class=\"sact\">Quartiles: <kbd class=\"kbd\"><span aria-hidden=\"true\">quantile(list)</span><span class=\"sr-only\">quantile open parenthesis list close parenthesis&nbsp;</span></kbd> (R's default) or <kbd class=\"kbd\"><span aria-hidden=\"true\">fivenum(list)</span><span class=\"sr-only\">fivenum open parenthesis list close parenthesis&nbsp;</span></kbd> (keeps the median in both halves).</p><p class=\"stail\"><kbd class=\"kbd\"><span aria-hidden=\"true\">IQR(list)</span><span class=\"sr-only\">IQR open parenthesis list close parenthesis&nbsp;</span></kbd> gives the interquartile range.</p>",
+      "t": "<p class=\"sact\">Quartiles: <kbd class=\"kbd\"><span aria-hidden=\"true\">quantile(list, type = 2)</span><span class=\"sr-only\">quantile open parenthesis list comma type equals 2 close parenthesis&nbsp;</span></kbd> uses the textbook's percentile method. Interquartile range: <kbd class=\"kbd\"><span aria-hidden=\"true\">IQR(list, type = 2)</span><span class=\"sr-only\">IQR open parenthesis list comma type equals 2 close parenthesis</span></kbd>.</p><p class=\"stail\">Without <kbd class=\"kbd\"><span aria-hidden=\"true\">type = 2</span><span class=\"sr-only\">type equals 2</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">quantile(list)</span><span class=\"sr-only\">quantile open parenthesis list close parenthesis</span></kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">IQR(list)</span><span class=\"sr-only\">IQR open parenthesis list close parenthesis&nbsp;</span></kbd> and <kbd class=\"kbd\"><span aria-hidden=\"true\">summary(list)</span><span class=\"sr-only\">summary open parenthesis list close parenthesis&nbsp;</span></kbd> use R's default, <kbd class=\"kbd\"><span aria-hidden=\"true\">type = 7</span><span class=\"sr-only\">type equals 7</span></kbd>, which interpolates; <kbd class=\"kbd\"><span aria-hidden=\"true\">fivenum(list)</span><span class=\"sr-only\">fivenum open parenthesis list close parenthesis&nbsp;</span></kbd> keeps the median in both halves when the number of values is odd.</p>",
       "img": null
      }
     ],
@@ -3642,15 +3642,15 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Click <b>Statistics</b>, tick <b>Percentiles</b> (leave <b>Descriptives</b> ticked), select <b>Quartiles (25,50,75)</b>, and click <kbd class=\"kbd\">Continue</kbd>.</p>",
+      "t": "<p class=\"sact\">Click <b>Statistics</b>, tick <b>Percentiles</b> (leave <b>Descriptives</b> ticked), select <b>Quartiles (25,50,75)</b>, set <b>Method</b> to <b>AEMPIRICAL</b> (the textbook's percentile method), and click <kbd class=\"kbd\">Continue</kbd>.</p>",
       "img": "img/spss/descriptive_statistics_one_varia_expl_dlg.png",
-      "alt": "SPSS Explore: Statistics box with Descriptives checked at 95%, and Percentiles checked with Quartiles (25,50,75) selected, Method HAVERAGE.",
+      "alt": "SPSS Explore: Statistics box with Descriptives checked at 95%, and Percentiles checked with Quartiles (25,50,75) selected, Method AEMPIRICAL.",
       "cap": "SPSS Explore Statistics box"
      },
      {
-      "t": "<p class=\"sact\">Under <b>Display</b>, choose <b>Statistics</b>, and click <kbd class=\"kbd\">OK</kbd>. <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>1</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 1</span>, <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>2</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 2&nbsp;</span> and <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>3</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 3&nbsp;</span> are the 25, 50 and 75 rows of the <b>Percentiles</b> table.</p>",
+      "t": "<p class=\"sact\">Under <b>Display</b>, choose <b>Statistics</b>, and click <kbd class=\"kbd\">OK</kbd>. <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>1</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 1</span>, <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>2</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 2&nbsp;</span> and <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>Q</mi><mrow><mn>3</mn></mrow></msub></math></span><span class=\"sr-only\">Q sub 3&nbsp;</span> are in the <b>Averaged Empirical</b> row of the <b>Percentiles</b> table.</p>",
       "img": "img/spss/descriptive_statistics_one_varia_expl_out.png",
-      "alt": "SPSS output viewer, Explore output for the variable x with all 14 cases valid. Descriptives give mean 70.5000 with standard error 1.90647, a 95 percent confidence interval for the mean of 66.3813 to 74.6187, median 70.5000, variance 50.885, standard deviation 7.13335, minimum 60, maximum 81, range 21, interquartile range 13.75, skewness .142 and kurtosis negative 1.401. The Percentiles table gives weighted-average 25th, 50th and 75th percentiles of 64.5000, 70.5000 and 78.2500.",
+      "alt": "SPSS output viewer, Explore output for the variable x with all 14 cases valid. Descriptives give mean 70.5000, median 70.5000, standard deviation 7.13335, minimum 60.00, maximum 81.00 and interquartile range 13.00. In the Percentiles table the Averaged Empirical row and the Tukey's Hinges row both show 65.0000, 70.5000 and 78.0000 at 25, 50 and 75.",
       "cap": "SPSS Explore output"
      },
      {
@@ -4396,6 +4396,18 @@
        "alt": "JMP data table with grades 86, 74, 91, 68 and 79 and the formula column z showing 0.7032967033, -0.615384615, 1.2527472527, -1.274725275 and -0.065934066.",
        "cap": "JMP data table with the z-scores"
       }
+     ],
+     "hk": [
+      {
+       "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>Scientific Calculator</b>.</p>",
+       "img": null
+      },
+      {
+       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">(x - mean)/sd</span><span class=\"sr-only\">open parenthesis x minus mean close parenthesis divided by sd</span></kbd> with your numbers, such as <kbd class=\"kbd\"><span aria-hidden=\"true\">(87 - 80)/5</span><span class=\"sr-only\">open parenthesis 87 minus 80 close parenthesis divided by 5</span></kbd>, press <kbd class=\"kbd\">Enter</kbd>, and read the value.</p>",
+       "img": "img/hawkes/zscore_out.png",
+       "alt": "Hawkes Scientific Calculator. Under Calculations, (87 minus 80) divided by 5 equals 1.4, and (82 minus 73) divided by 6 equals 1.5.",
+       "cap": "Hawkes Scientific Calculator"
+      }
      ]
     }
    }
@@ -4502,7 +4514,7 @@
       {
        "t": "<p class=\"sact\">For the textbook's method, compute the locator <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi><mo>=</mo><mi>n</mi><mo stretchy=\"false\">(</mo><mfrac><mi>P</mi><mn>100</mn></mfrac><mo stretchy=\"false\">)</mo></math></span><span class=\"sr-only\">l equals n times P over 100&nbsp;</span> and enter <kbd class=\"kbd\"><span aria-hidden=\"true\">=SMALL(range, ROUNDUP(l, 0))</span><span class=\"sr-only\">equals SMALL open parenthesis range comma ROUNDUP open parenthesis l comma 0 close parenthesis close parenthesis</span></kbd>.</p>",
        "img": "img/xl/percentile_value_dlg.png",
-       "alt": "Excel worksheet: the sorted data in column A beginning 12.1; D1 holds =COUNT(A1:A135)*0.1 and shows 13.5, the locator for P10. Below it, P10 rounded up to position 14 is 17.3, the locator at P = 20 is 27, and P20, the average of positions 27 and 28, is 19.25.",
+       "alt": "Excel worksheet: the sorted data in column A beginning 12.1; D1 holds =COUNT(A1:A135)*0.1 and shows 13.5, labeled Location, P = 10. Below it P10 shows 17.3; Location, P = 20 shows 27; and P20 shows 19.25.",
        "cap": "Excel worksheet, the percentile by the locator"
       },
       {
@@ -4512,7 +4524,7 @@
       {
        "t": "<p class=\"sact\">For Excel's own function, enter <kbd class=\"kbd\"><span aria-hidden=\"true\">=PERCENTILE.EXC(range, p)</span><span class=\"sr-only\">equals PERCENTILE dot EXC open parenthesis range comma p close parenthesis&nbsp;</span></kbd> with <var>p</var> as a decimal.</p>",
        "img": "img/xl/percentile_value_out.png",
-       "alt": "Excel worksheet showing =PERCENTILE.EXC(A1:A135,0.1) in cell D1 with the result 17.26. The rows below give P10 by PERCENTILE.INC as 17.34, P20 by PERCENTILE.EXC as 19.22, and P20 by PERCENTILE.INC as 19.28, over the 135 data values in column A that begin 12.1, 13.3, 14.1.",
+       "alt": "Excel worksheet: the sorted data in column A beginning 12.1; D1 holds =PERCENTILE.EXC(A1:A135,0.1) and shows 17.26, labeled P10. Below it P20 by PERCENTILE.EXC shows 19.22.",
        "cap": "Excel worksheet with PERCENTILE.EXC"
       }
      ],
@@ -4566,13 +4578,17 @@
         "cap": "Minitab Calc menu"
        },
        {
-        "t": "<p class=\"sact\">Replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C2</kbd> and the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">PERCENTILE(C1, p)</span><span class=\"sr-only\">PERCENTILE open parenthesis C1 comma p close parenthesis</span></kbd>.</p>",
+        "t": "<p class=\"sact\">For the textbook's method, sort the data, find the location <var>l</var>, and store <kbd class=\"kbd\"><span aria-hidden=\"true\">C1[l]</span><span class=\"sr-only\">C1 open bracket l close bracket</span></kbd> with the Calculator. When <var>l</var> is a whole number, average <kbd class=\"kbd\"><span aria-hidden=\"true\">C1[l]</span><span class=\"sr-only\">C1 open bracket l close bracket</span></kbd> and <kbd class=\"kbd\"><span aria-hidden=\"true\">C1[l+1]</span><span class=\"sr-only\">C1 open bracket l plus 1 close bracket</span></kbd>.</p>",
+        "img": null
+       },
+       {
+        "t": "<p class=\"sact\">For Minitab's own function, replace the text in <b>Store result in variable</b> with <kbd class=\"kbd\">C2</kbd> and the text in <b>Expression</b> with <kbd class=\"kbd\"><span aria-hidden=\"true\">PERCENTILE(C1, p)</span><span class=\"sr-only\">PERCENTILE open parenthesis C1 comma p close parenthesis</span></kbd>.</p>",
         "img": "img/minitab/percentile_value_s3_dialog.png",
         "alt": "Minitab Calculator dialog: Store result in variable C2, Expression PERCENTILE(C1, 0.1).",
         "cap": "Minitab Calculator dialog"
        },
        {
-        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read The value appears in <b>C2</b>.</p>",
+        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read the value in <b>C2</b>.</p>",
         "img": "img/minitab/percentile_value_s4_worksheet.png",
         "alt": "Minitab worksheet: the data in C1 and the 10th percentile, 17.26, in row 1 of C2.",
         "cap": "Minitab worksheet with the result"
@@ -4584,7 +4600,7 @@
         "cap": "Minitab Calculator dialog"
        },
        {
-        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read Both values sit side by side.</p><p class=\"sact\">To show more decimal places, right-click the header of the column with the result, choose <b>Format Column</b>, set <b>Format</b> to <b>Decimal</b>, type the number of decimal places you want in <b>Decimal Places</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+        "t": "<p class=\"sact\">Click <kbd class=\"kbd\">OK</kbd> and read both values side by side.</p><p class=\"sact\">To show more decimal places, right-click the header of the column with the result, choose <b>Format Column</b>, set <b>Format</b> to <b>Decimal</b>, type the number of decimal places you want in <b>Decimal Places</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
         "img": "img/minitab/percentile_value_s6_worksheet.png",
         "alt": "Minitab worksheet: the data in C1, 17.26 in C2 and the 20th percentile, 19.22, in C3.",
         "cap": "Minitab worksheet with both results"
@@ -4593,17 +4609,17 @@
      },
      "rg": [
       {
-       "t": "<p class=\"sact\">Load the data, then choose <b>Analytics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Univariate</b>.</p>",
+       "t": "<p class=\"sact\">Make the dataset as in <b>Descriptive Statistics: One Variable</b>. Open the <b>Analytics</b> toolbox and choose <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical Summaries</b>. Set <b>Dataset</b> to your dataset, move its column into <b>Selected</b>, and click <b>Univariate</b>. The <b>Summary_</b> panel opens.</p>",
        "img": null
       },
       {
-       "t": "<p class=\"sact\">Move the variable to <b>Selected</b>, tick <b>Quantiles</b>, enter the percentage, and set the method menu to <b>Discrete</b>.</p>",
+       "t": "<p class=\"sact\">Tick <b>Quantiles</b>. Replace the 2.5, 97.5 in <b>Percentage</b> with the percentile, such as 10, and set the menu beside it to <b>Discrete</b>.</p>",
        "img": "img/rguroo/percentile_value_dlg.png",
        "alt": "Rguroo Summary dialog with the variable under Selected, Quantiles checked, Percentage 10, 20 and the method set to Discrete.",
        "cap": "Rguroo Summary dialog, Quantiles"
       },
       {
-       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> to see the value.</p>",
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>) and read the percentile column.</p>",
        "img": "img/rguroo/percentile_value_out.png",
        "alt": "Rguroo numerical summary over 135 observed values: for mpg, the 10th percentile is 17.3 and the 20th percentile is 19.25.",
        "cap": "Rguroo numerical summary, percentiles"
@@ -4643,15 +4659,15 @@
        "cap": "JMP Distribution launch window"
       },
       {
-       "t": "<p class=\"sact\">Click the <b>red triangle</b> and choose <b>Display Options <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Custom Quantiles</b>.</p>",
+       "t": "<p class=\"sact\">On the red triangle beside the column name, choose <b>Display Options <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Custom Quantiles</b>.</p>",
        "img": "img/jmp/percentile_value_m1_menu.png",
        "alt": "JMP Distributions report with the Highway MPG red-triangle menu open at Display Options, with Custom Quantiles highlighted.",
        "cap": "JMP red-triangle menu, Custom Quantiles"
       },
       {
-       "t": "<p class=\"sact\">Enter each percentage as a decimal, leave the confidence level at <b>0.95</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "t": "<p class=\"sact\">Type each percentage as a decimal, one in each box, clear <b>Compute smoothed empirical likelihood quantiles</b>, leave the confidence level at <b>0.95</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/jmp/percentile_value_m2_custom_dlg.png",
-       "alt": "JMP Custom Quantiles dialog: By Values selected, 0.1 and 0.2 entered, confidence level 0.95.",
+       "alt": "JMP Custom Quantiles dialog: By Values selected, 0.1 and 0.2 entered, confidence level 0.95, Compute smoothed empirical likelihood quantiles not ticked.",
        "cap": "JMP Custom Quantiles dialog"
       },
       {
@@ -4739,13 +4755,13 @@
       {
        "t": "<p class=\"sact\">Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">=COUNTIF(range, \"&lt;=\" &amp; x)</span><span class=\"sr-only\">equals COUNTIF open parenthesis range comma quote less than or equal to quote and x close parenthesis&nbsp;</span></kbd> for the count at or below <var>x</var>, then <span aria-hidden=\"true\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mi>l</mi><mi>n</mi></mfrac><mo>&#215;</mo><mn>100</mn></math></span><span class=\"sr-only\">l over n times 100&nbsp;</span> for the rank.</p>",
        "img": "img/xl/percentile_rank_dlg.png",
-       "alt": "Excel worksheet: the data in column A; D1 holds =COUNTIF(A1:A135,\"<=21.1\") and shows 49, n is 135, and (l/n) times 100 is 36.2962963.",
+       "alt": "Excel worksheet: the sorted data in column A beginning 12.1; D1 holds =COUNTIF(A1:A135,\"<=21.1\") and shows 49, labeled Count at or below 21.1. Below it n shows 135 and Percent shows 36.2963.",
        "cap": "Excel worksheet with COUNTIF"
       },
       {
        "t": "<p class=\"sact\">For Excel's own function, enter <kbd class=\"kbd\"><span aria-hidden=\"true\">=PERCENTRANK.INC(range, x)</span><span class=\"sr-only\">equals PERCENTRANK dot INC open parenthesis range comma x close parenthesis</span></kbd>.</p>",
        "img": "img/xl/percentile_rank_out.png",
-       "alt": "Excel worksheet showing =PERCENTRANK.INC(A1:A135,21.1) in cell D1 with the result 0.35. The row below gives PERCENTRANK.EXC for the same value as 0.352, computed over the 135 data values in column A that begin 12.1, 13.3, 14.1, 15.5, 15.6.",
+       "alt": "Excel worksheet: the sorted data in column A beginning 12.1; D1 holds =PERCENTRANK.INC(A1:A135,21.1) and shows 0.35, labeled PERCENTRANK.INC.",
        "cap": "Excel worksheet with PERCENTRANK.INC"
       }
      ],
@@ -4800,7 +4816,7 @@
         "cap": "Minitab Stat menu"
        },
        {
-        "t": "<p class=\"sact\">Put <b>C1</b> in <b>Variables</b> and tick <b>Cumulative percents</b>.</p>",
+        "t": "<p class=\"sact\">Put <b>C1</b> in <b>Variables</b> and make sure <b>Cumulative counts</b> and <b>Cumulative percents</b> are ticked.</p>",
         "img": "img/minitab/percentile_rank_s3_dialog.png",
         "alt": "Minitab Tally Individual Variables dialog: Variables C1, with Counts, Cumulative counts and Cumulative percents checked.",
         "cap": "Minitab Tally Individual Variables dialog"
@@ -4845,7 +4861,7 @@
      },
      "rg": [
       {
-       "t": "<p class=\"sact\">Load the data, then choose <b>Analytics <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Tabulation <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical (Binning)</b>.</p>",
+       "t": "<p class=\"sact\">Make the dataset as in <b>Descriptive Statistics: One Variable</b>. Open the <b>Analytics</b> toolbox and choose <b>Analysis <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Tabulation <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Numerical (Binning)</b>. Set <b>Dataset</b> and <b>Variable</b>.</p>",
        "img": null
       },
       {
@@ -4861,7 +4877,7 @@
        "cap": "Rguroo Frequency Table options"
       },
       {
-       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd>.</p><p class=\"stail\">The first bin's <b>Cumulative (%)</b> is the rank.</p>",
+       "t": "<p class=\"sact\">Click <kbd class=\"kbd\">Preview</kbd> (the eye, <kbd class=\"kbd\">Alt</kbd>+<kbd class=\"kbd\">P</kbd>).</p><p class=\"stail\">The first bin's <b>Cumulative (%)</b> is the rank.</p>",
        "img": "img/rguroo/percentile_rank_out.png",
        "alt": "Rguroo frequency table over 135 values of mpg. The class (12, 21.1] has frequency 49, percent 36.3 and cumulative percent 36.3; the class (21.1, 36] has frequency 86, percent 63.7 and cumulative 100.",
        "cap": "Rguroo frequency table"
@@ -4883,13 +4899,13 @@
      ],
      "jmp": [
       {
-       "t": "<p class=\"sact\">Set the column's <b>Modeling Type</b> to <b>Ordinal</b>.</p>",
+       "t": "<p class=\"sact\">Right-click the column heading, choose <b>Column Info</b>, set <b>Modeling Type</b> to <b>Ordinal</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/jmp/percentile_rank_m1_modeling.png",
        "alt": "JMP Column Info for Highway MPG with the Modeling Type list open, showing Continuous, Ordinal and Nominal.",
        "cap": "JMP Column Info, Modeling Type"
       },
       {
-       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b> and click <kbd class=\"kbd\">OK</kbd>.</p>",
+       "t": "<p class=\"sact\">Choose <b>Analyze <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Distribution</b>, assign the column to <b>Y, Columns</b>, and click <kbd class=\"kbd\">OK</kbd>.</p>",
        "img": "img/jmp/percentile_rank_m3_before.png",
        "alt": "JMP Frequencies table for Highway MPG with Level, Count and Prob; 98 levels, the first 12.1 with count 1 and Prob 0.00741.",
        "cap": "JMP Frequencies table"
@@ -4901,7 +4917,7 @@
        "cap": "JMP Frequencies table menu, Cum Prob"
       },
       {
-       "t": "<p class=\"sact\">Read <b>Cum Prob</b> on the row for your value.</p>",
+       "t": "<p class=\"sact\">Read <b>Cum Prob</b> on the row for your value and multiply it by 100.</p>",
        "img": "img/jmp/percentile_rank_d4_out.png",
        "alt": "JMP Frequencies table for the data, showing Level, Count, Prob and Cum Prob. The row for 21.1 has a count of 2 and a cumulative probability of 0.36296, out of a total of 135 across 98 levels.",
        "cap": "JMP Frequencies table"
@@ -4940,7 +4956,7 @@
    ],
    "section": "Graphs",
    "what": "",
-   "hk": "One Variable Stats (box plot)",
+   "hk": "One Variable Stats > Raw Data (Show box plot)",
    "syn": {
     "r": "boxplot(x)"
    },
@@ -5034,7 +5050,7 @@
       "cap": "Excel box plot"
      },
      {
-      "t": "<p class=\"sact\">The chart's <b>Exclusive median</b> (default) and <b>Inclusive median</b> settings, under <b>Format Data Series&hellip;</b>, are <kbd class=\"kbd\"><span aria-hidden=\"true\">QUARTILE.EXC</span><span class=\"sr-only\">QUARTILE dot EXC&nbsp;</span></kbd> and <kbd class=\"kbd\"><span aria-hidden=\"true\">QUARTILE.INC</span><span class=\"sr-only\">QUARTILE dot INC&nbsp;</span></kbd> &mdash; <b>both interpolate</b>, so neither is the textbook's exclude-the-median method.</p>",
+      "t": "<p class=\"sact\">The chart's <b>Exclusive median</b> (default) and <b>Inclusive median</b> settings, under <b>Format Data Series&hellip;</b>, are <kbd class=\"kbd\"><span aria-hidden=\"true\">QUARTILE.EXC</span><span class=\"sr-only\">QUARTILE dot EXC&nbsp;</span></kbd> and <kbd class=\"kbd\"><span aria-hidden=\"true\">QUARTILE.INC</span><span class=\"sr-only\">QUARTILE dot INC&nbsp;</span></kbd> in that order. With an odd number of values, <b>Exclusive median</b> gives the textbook's quartiles; with an even number it can differ.</p>",
       "img": null
      }
     ],
@@ -5056,7 +5072,7 @@
       "cap": "Desmos functions menu, VISUALIZATIONS"
      },
      {
-      "t": "<p class=\"sact\">Type <kbd class=\"kbd\">L</kbd> inside the parentheses. The plot appears on the graph. Prefer to type it? Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">boxplot(L)</span><span class=\"sr-only\">boxplot open parenthesis L close parenthesis&nbsp;</span></kbd> in an expression line instead.</p>",
+      "t": "<p class=\"sact\">Type <kbd class=\"kbd\">L</kbd> inside the parentheses. Click the keyboard icon again to close the keypad, then click the <b>Zoom Fit</b> magnifying glass beside <span aria-hidden=\"true\"><span class=\"mono\">boxplot(L)</span></span><span class=\"sr-only\">boxplot open parenthesis L close parenthesis&nbsp;</span> to see the whole plot. Prefer to type it? Enter <kbd class=\"kbd\"><span aria-hidden=\"true\">boxplot(L)</span><span class=\"sr-only\">boxplot open parenthesis L close parenthesis&nbsp;</span></kbd> in an expression line instead.</p>",
       "img": "img/desmos/boxplot_s3_outliers.png",
       "alt": "Desmos with boxplot(L) in line 2, its display properties Offset 1, Height 1 and Show Outliers as Dots ticked. The box runs from 3.9 to 22.1 with the median line at 12.8; the left whisker starts at 0.8, the right whisker stops at 39.8, and 49.6 is drawn as a separate dot.",
       "cap": "Desmos box plot with the outlier as a dot"
@@ -5097,10 +5113,6 @@
      },
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">bxp(z, horizontal = TRUE)</span><span class=\"sr-only\">bxp open parenthesis z comma horizontal equals TRUE close parenthesis</span></kbd>; the plot opens in the Plots pane.</p>",
-      "img": null
-     },
-     {
-      "t": "<p class=\"sact\"><kbd class=\"kbd\"><span aria-hidden=\"true\">bxp()</span><span class=\"sr-only\">bxp open parenthesis close parenthesis&nbsp;</span></kbd> has no <span class=\"mono\">range</span> argument &mdash; the whiskers come from the first and last rows of <span class=\"mono\">stats</span>, so they reach the minimum and maximum exactly as the book draws them.</p>",
       "img": null
      }
     ],
@@ -5202,7 +5214,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Choose the <b>Dataset</b>, then move the variable from the <b>Numerical Variables</b> search list into <b>Selected</b>; add a title.</p><p class=\"stail\"><em>Factor Variables</em> is for a separate plot per category &mdash; leave it empty for one box plot.</p>",
+      "t": "<p class=\"sact\">Choose the <b>Dataset</b>, then move the variable from the <b>Numerical Variables</b> search list into <b>Selected</b>. Tick <b>Horizontal</b> for a plot that lies flat.</p><p class=\"stail\"><em>Factor Variables</em> is for a separate plot per category &mdash; leave it empty for one box plot.</p>",
       "img": "img/www2/Statistics/img/technology/Rguroo/Chapter4/BoxplotExampleGUI.png",
       "alt": "Rguroo Boxplot dialog: Dataset cardata, numerical variable MPG, factor variable CLASS, Title Miles per Gallon by Vehicle Class.",
       "cap": "Rguroo Boxplot dialog"
@@ -5228,7 +5240,7 @@
       "img": null
      },
      {
-      "t": "<p class=\"sact\">Drag the variable to the y-axis drop zone; for side-by-side boxplots, drag the grouping variable to the x-axis drop zone.</p>",
+      "t": "<p class=\"sact\">Drag the variable to the box at the left of the box plot; for side-by-side boxplots, drag the grouping variable to the x-axis drop zone.</p>",
       "img": "img/spss/box_plot_dlg.png",
       "alt": "SPSS Chart Builder with a box plot of score by group on the canvas, score on the y-axis and group on the x-axis.",
       "cap": "SPSS Chart Builder"
@@ -5260,7 +5272,7 @@
       "cap": "JMP Distribution report with the box plot"
      },
      {
-      "t": "<p class=\"sact\">Switch the red triangle beside the column name to <b>Quantile Box Plot</b> to see the other shape: its whiskers reach the minimum and maximum, so it covers the full range and never draws a point separately.</p><p class=\"stail\">Nothing is flagged as an outlier in this version.</p>",
+      "t": "<p class=\"sact\">On the red triangle beside the column name, choose <b>Quantile Box Plot</b> to show the other shape: its whiskers reach the minimum and maximum, so it covers the full range and never draws a point separately.</p><p class=\"stail\">Nothing is flagged as an outlier in this version.</p>",
       "img": "img/jmp/boxplot_b4_quantile.png",
       "alt": "JMP Distribution of Retirement Age with a quantile box plot whose whiskers run from 42 to 84, and Summary Statistics mean 75.25, Std Dev 13.614593, N 8.",
       "cap": "JMP quantile box plot"
@@ -5268,6 +5280,22 @@
      {
       "t": "<p class=\"sact\">Or build it directly with <b>Graph <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Graph Builder</b> and the <b>Box Plot</b> element.</p>",
       "img": null
+     }
+    ],
+    "hk": [
+     {
+      "t": "<p class=\"sact\">In the Hawkes Statistics Calculator, choose <b>One Variable Stats <span aria-hidden=\"true\">&rsaquo;</span><span class=\"sr-only\">then&nbsp;</span> Raw Data</b>.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Paste the data into <b>Data</b>. Under <b>Quartile method</b>, keep <b>Exclude the median (Textbook method)</b> selected.</p>",
+      "img": null
+     },
+     {
+      "t": "<p class=\"sact\">Tick <b>Show box plot</b> and click <kbd class=\"kbd\">Calculate</kbd>. The <b>Box Plot</b> section opens below the results.</p><p class=\"stail\">The whiskers stop at the last values within <span aria-hidden=\"true\">1.5&middot;IQR</span><span class=\"sr-only\">1.5 times IQR&nbsp;</span> of the box, and any value beyond them is a separate point.</p>",
+      "img": "img/hawkes/box_plot_out.png",
+      "alt": "Hawkes One Variable Statistics screen. Data type is Raw data, the Data box holds the 30 commute distances, scrolled to the last of them, and Show box plot is ticked. The quartile method is Exclude the median (Textbook method). Results, Simple: n 30, Mean 14.96, Standard Deviation 12.2031, Variance 148.9156, Population Standard Deviation 11.998, Population Variance 143.9517, Standard Error 2.228, Minimum 0.8, Q1 3.9, Median 12.8, Q3 22.1, Maximum 49.6, Mode 2.4. The Box Plot below, Value from 0 to 50, has whiskers at 0.8 and about 40, a box from 3.9 to 22.1, a median line at 12.8, and a separate red point at 49.6.",
+      "cap": "Hawkes One Variable Statistics, box plot"
      }
     ]
    }
@@ -14196,7 +14224,7 @@
       {
        "t": "<p class=\"sact\">Set the form of input to <b>Sample standard deviation</b>, then replace <b>Sample size</b> and <b>Sample standard deviation</b> with yours. This field takes a number only, so type the decimal. If you were given the variance, type its square root.</p>",
        "img": "img/minitab/ci_sd_summary_dialog.png",
-       "alt": "picture",
+       "alt": "Minitab One-Sample Variance dialog: Sample standard deviation, Sample size 15, Sample standard deviation 1.843909, Perform hypothesis test unchecked.",
        "cap": "Minitab One-Sample Variance dialog"
       },
       {
@@ -14699,7 +14727,7 @@
       {
        "t": "<p class=\"sact\">Set the form of input to <b>Sample variance</b>, then replace <b>Sample size</b> and <b>Sample variance</b> with yours. This field takes a number only, so type the decimal. If you were given the standard deviation, type its square.</p>",
        "img": "img/minitab/ci_var_summary_dialog.png",
-       "alt": "picture",
+       "alt": "Minitab One-Sample Variance dialog: Sample variance, Sample size 15, Sample variance 3.4, Perform hypothesis test unchecked.",
        "cap": "Minitab One-Sample Variance dialog"
       },
       {

@@ -8,6 +8,10 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
+- 3.3 Descriptive Statistics: One Variable: Frequencies > Quartiles becomes Explore > Statistics > Percentiles, Method AEMPIRICAL, with when it can differ.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-19: OT walk 3.1 F51 (Hala "Yes, all as recommended")
 - "Functions and differences by section" 2.3 Dot Plot: the difference cell adds "To mark the mean, median or mode on the
   plot, draw it with Graphs > Chart Builder." Reference lines never show on the Graphs > Scatter/Dot chart

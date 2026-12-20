@@ -8,6 +8,11 @@ section is R's history only: the version the steps and screenshots were first ma
 that made us change steps, results or grading. Earlier R entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
+- 3.3 Descriptive Statistics: One Variable: function cell now quantile(x, type = 2), IQR(x, type = 2), summary(), fivenum(); Difference says type = 2 is
+  the textbook's percentile method, when it can differ, and that type = 7 is the default. Three Sources links moved from R-devel to the release refman.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
 - 8.5 Confidence Interval: Variance; Standard Deviation: Difference "Table values are rounded; the last digit can
   differ." becomes "Table values are rounded, and the table has no row for some df (Example 8.5.4 uses df = 70 for

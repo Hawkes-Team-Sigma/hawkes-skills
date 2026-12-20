@@ -8,6 +8,10 @@ the version the steps and screenshots in this guide were first made with.", then
 change that made us change steps, results or grading. Earlier Desmos entries, if any, are in
 `hawkes-ot-walk/references/guide_changes.md` (the shared log for tools without an expert skill).
 
+## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
+- 3.3 Percentile: "No percentile function" was wrong (Desmos has quantile); now "quantile does not use the textbook's method".
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-18: OT walk 8.5 F48 rows (Hala "Yes, all as recommended")
 - "Functions and differences by section" 8.1, 8.4, 8.5 Minimum Sample Size: Function adds "; chisqdist(n-1).cdf, a list
   filter and min for a standard deviation".

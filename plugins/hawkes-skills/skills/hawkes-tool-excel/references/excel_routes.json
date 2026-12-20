@@ -534,7 +534,6 @@
     "MODE.MULT",
     "MODE.SNGL",
     "QUARTILE.EXC",
-    "QUARTILE.INC",
     "STDEV.P",
     "STDEV.S",
     "VAR.P",
@@ -549,7 +548,6 @@
     "MODE.MULT",
     "MODE.SNGL",
     "QUARTILE.EXC",
-    "QUARTILE.INC",
     "STDEV.P",
     "STDEV.S",
     "VAR.P",
@@ -605,17 +603,16 @@
     "3.1.8a",
     "3.1.8b",
     "3.2.2",
-    "3.2.3"
-   ],
-   "ot_not_walked": [
+    "3.2.3",
     "3.3.3",
     "3.3.4a",
     "3.3.4b",
     "3.3.5",
     "3.3.8"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 9 of 14 OT panels"
+   "why": "walked in 14 of 14 OT panels"
   },
   {
    "operation": "Percentile",
@@ -650,20 +647,18 @@
    ],
    "sources": [],
    "ot_examples": [
-    "3.3.1",
-    "3.3.2"
+    "3.3.1"
    ],
    "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
-    "3.3.1",
-    "3.3.2"
+   "ot_walked": [
+    "3.3.1"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Box Plot",
@@ -698,12 +693,12 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "3.3.6"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Combination  (nCr)",

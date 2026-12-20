@@ -5,8 +5,8 @@
   "templates": 106,
   "with_card": 106,
   "findings": {
-   "R": 63,
-   "D": 23,
+   "R": 64,
+   "D": 22,
    "E": 4,
    "C": 2
   },
@@ -391,7 +391,7 @@
    "operations": [],
    "findings": [
     "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches",
-    "D: differs from a rebuild from its source (ch03/Example_3.3.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_quartiles_ot"
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_ot: pattern not found: ' &middot; Method 2 \\\\(Numerical Summaries\\\\):.*?(?=</span><span class=\"sr-only\">)'"
    ]
   },
   {
@@ -405,7 +405,7 @@
    "operations": [],
    "findings": [
     "C: teaches Art of Stat > Explore Quantitative Data, which no Finder card teaches",
-    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: post_re pattern not found: and put <b>C1</b> in <b>Variables</b>"
+    "R: its recipe no longer rebuilds from the source (ch03/Example_3.3.4a_other_technologies_inline.html): 3.3_quartiles_iqr_ot: pattern not found: ' &middot; Method 2 \\\\(Numerical Summaries\\\\):.*?(?=</span><span class=\"sr-only\">)'"
    ]
   },
   {

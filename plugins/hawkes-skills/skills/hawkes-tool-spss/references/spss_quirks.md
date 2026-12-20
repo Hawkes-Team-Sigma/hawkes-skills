@@ -75,3 +75,5 @@ sets (or "no FORMATS") to `_build/capture_audit/spss_<date>.jsonl` (OT walk 4.5 
   IDF.* (`spss_idf_functions`), PDF.* (`spss_pdf_functions`), SIG.* (`spss_sig_chisq`), RV.*
   (`spss_rv_functions`). Factorials use RND(EXP(LNGAMMA(n+1))) (`spss_arithmetic_functions`).
 - RV.UNIFORM draws with replacement, so a value can repeat (guide row 1.3; `spss_rv_functions`).
+- **Explore > Statistics > Percentiles, Method AEMPIRICAL** gives the textbook's quartiles in the Averaged Empirical row (OT
+  walk 3.3, 2026-12-19: 65, 70.5, 78 for 3.3.4a). It can differ from the approximation method when n is 1 more than a multiple of 4.
