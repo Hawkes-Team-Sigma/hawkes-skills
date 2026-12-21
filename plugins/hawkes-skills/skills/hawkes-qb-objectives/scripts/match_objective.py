@@ -156,7 +156,8 @@ def find_qb_source(explicit=None):
 def used_ids(bank, qb_source=None):
     """Every ObjectiveID that must never be handed to a NEW objective: the bank's IDs,
     both sides of QB-source tools/objective_crosswalk.json (oldId AND newId), and the
-    ObjectiveID / Old ObjectiveID columns of the title audits (beg3/dbs2/dis4_audit.json).
+    ObjectiveID / Old ObjectiveID columns of the title audits (beg3/dbs2/dis4_audit.json),
+    and the objectiveId of every approved plan in QB-source coverage/beg4_*plan*.json.
     Why (2026-11-19): BEG 3e 2.3.PCN8 was proposed GD-50-U-02, the crosswalk's oldId of
     the time-series objective (now DS-60-U-01); the publish workflow and
     build_title_audit.py then re-filed the new objective under DS-60-U-01.
@@ -192,6 +193,19 @@ def used_ids(bank, qb_source=None):
                 read.append(str(ap))
             except Exception as ex:
                 print(f"WARNING: could not read {ap}: {ex}", file=sys.stderr)
+        # Approved plans reserve codes before any question file carries them
+        # (2026-12-21: the BEG4 guide plan of 2026-12-17 approved DS-40-U-13..15,
+        # not yet in the seed, and the matcher proposed DS-40-U-13 again for 1.4).
+        for pp in sorted((root / "coverage").glob("beg4_*plan*.json")):
+            try:
+                d = json.loads(pp.read_text(encoding="utf-8"))
+                qs = d.get("questions", []) if isinstance(d, dict) else d
+                for q in qs:
+                    if isinstance(q, dict):
+                        ids.add(str(q.get("objectiveId") or "").strip())
+                read.append(str(pp))
+            except Exception as ex:
+                print(f"WARNING: could not read {pp}: {ex}", file=sys.stderr)
     else:
         print("WARNING: QB-source not found (pass --qb-source or set HAWKES_QB_SOURCE); "
               "the proposed ID was checked against the bundled bank only and may "
