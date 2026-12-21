@@ -14,6 +14,8 @@ another. The judge reads the statement, finds the one term whose cues it carries
 Spec: {"topic": "vocab_definition",
        "terms": {"big data": ["traditional tools", "volume, variety"], ...}}
 Cues are matched case-insensitively on the rendered text.
+"feedback_names_own": false (default true) for a question whose feedback depends on the version's key
+(1.4.TB16,18: anonymous or confidential); then only the "Remember that" opening is checked.
 """
 import re
 
@@ -71,6 +73,10 @@ def check_choice(q, row, unit, spec, lab):
             if txt in hit:
                 out.append(('ERROR', 'vocab-second-right', 'a choice marked wrong is the term the statement describes.', txt))
             fb = _low(q.render(a.get('explainError') or '', row))
+            if not spec.get('feedback_names_own', True):
+                if not fb.startswith('remember that'):
+                    out.append(('ERROR', 'vocab-feedback-own', 'a wrong choice\'s feedback does not open with "Remember that".', fb[:80]))
+                continue
             if not fb.startswith('remember that ' + txt):
                 out.append(('ERROR', 'vocab-feedback-own', 'a wrong choice\'s feedback does not open with its own term.',
                             fb[:80]))
