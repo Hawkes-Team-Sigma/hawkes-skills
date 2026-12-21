@@ -239,6 +239,58 @@ def r_dot_names(doc):
     return f
 
 
+# Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('"multiplied by 100" ... Every number should be coded as math'). A number a
+# student reads in a sentence is a math expression. Not numbers: names and labels (Part 1, TI-84, Value 2, row 1,
+# Population 1), years (2026), dates and citations, ordinals (35<sup>th</sup>), table cells, code, figures, spoken twins.
+PN_DROP = re.compile(r"<(math|svg|style|code|td|th|kbd)\b.*?</\1>|<span[^>]*class=\"sr-only\"[^>]*>.*?</span>", re.S)
+PN_NUM = re.compile(r"(?<![\w.,/:@\[#&-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![.,]?\d|\w|\s*<sup|-[A-Za-z])")
+PN_LABEL = re.compile(r"(?i)(\b(part|step|value|population|sample|group|table|example|figure|section|chapter|lesson|"
+                      r"row|column|exercise|version|list|thread|level|option|data set|condition|tab|week|plot|graph|"
+                      r"model|case|method|route|line|box|card|panel|stage|phase|round|question|problem|"
+                      r"jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|"
+                      r"august|september|october|november|december)\.?|\bTI|\bL|\bC|\bv|\bno\.|\bp\.|\bpp\.)\s*-?$")
+PN_SKIP_KEYS = {"variables", "expressions", "visuals", "metadata", "objective", "objectiveId", "name", "folder",
+                "questionId", "difficulty", "field", "source", "scenario", "id"}
+
+
+PN_TEXT_KEYS = {"text", "explainError", "hint", "solution", "questionStatement", "questionHeader", "questionTemplate"}
+
+
+def r_prose_numbers(doc):
+    q = doc["q"]
+    if not isinstance(q, dict):
+        return []
+    f = []
+
+    def walk(o, key=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k not in PN_SKIP_KEYS and not k.startswith("_"):
+                    walk(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, key)
+        elif isinstance(o, str) and key in PN_TEXT_KEYS:
+            t = PN_DROP.sub(" ", o)
+            t = re.sub(r"<[^>]*>", " ", t)
+            t = re.sub(r"&#?\w+;", " ", t)
+            t = re.sub(r"https?://\S+|\S+\.(?:gov|org|com|edu)\S*|doi\S*", " ", t)
+            for m in PN_NUM.finditer(t):
+                n = m.group(1)
+                pre = t[max(0, m.start() - 24):m.start()]
+                post = t[m.end():m.end() + 12]
+                if re.fullmatch(r"(19|20)\d\d", n) or PN_LABEL.search(pre) or re.search(r"[A-Za-z]-$", pre) or \
+                        re.match(r"(?i)\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(19|20)\d\d", post):
+                    continue
+                if re.search(r"(?i)accessed|retrieved|\(\d|vol|patterns|ostrich|journal|proceedings", t[max(0, m.start() - 60):m.end() + 10]):
+                    continue
+                f.append("plain number '%s' after '%s'" % (n, re.sub(r"\s+", " ", pre).strip()[-20:]))
+    walk(q.get("steps"))
+    walk(q.get("questionStatement"), "questionStatement")
+    walk(q.get("questionHeader"), "questionHeader")
+    return f
+
+
 def r_list_endings(doc):
     """Elite 5.3.TB11-12: every list item but the last ends with ';', the last with '.'."""
     f = []
@@ -410,11 +462,22 @@ RULES = [
          right=[Q('<caption>Table. The row z = @Expression[0]</caption>', [(r"\variable[V][A]", "")], [["1.5"], ["2.1"]]),
                 Q('<span aria-hidden="true"><code>=SUM(A1:A@Variable.V[A])</code></span>', [], [["1.5"], ["2.1"]])],
          wrong=[Q('<caption>Table. The row z = @Variable.V[A]</caption>', [], [["1.5"], ["2.1"]])]),
+    dict(id="prose-numbers-math", kind="K math as plain text",
+         rule="A number a student reads in a sentence (stem, answer, feedback, hint, Solution) is a math expression; "
+              "labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain.",
+         source="Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('Some numbers written in sentences are plain text instead of math, "
+                "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21",
+         check=r_prose_numbers,
+         right=[Q('Remember, not the probability multiplied by @Expression[0].<br />In Part 1, TI-84 shows it; '
+                  'enter <b>Value 2</b> is @Expression[0]. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
+                  [("100", "<math><mn>100</mn></math>")])],
+         wrong=[Q('Remember, not the probability multiplied by 100.<br />'), Q('A sample of 40 students.<br />')]),
 ]
 REQUIRED = {"kbd-panel-tabstop", "kbd-choose-described", "kbd-radio-focus", "forced-colours", "table-named-once",
             "table-scrollbox-tabstop", "table-caption-colour", "link-underline", "bar-captions-silent",
             "hidden-command-no-math", "star-is-times", "dot-is-dot", "list-endings", "sronly-class-only",
-            "function-one-expression", "label-value", "ncr-choose", "negatives", "caption-values-math", "result-no-hidden-math"}
+            "function-one-expression", "label-value", "ncr-choose", "negatives", "caption-values-math", "result-no-hidden-math",
+            "prose-numbers-math"}
 
 # Elite's note kinds (Claude outputs/TB_walk_ch7_2026-12-14/a11y_checklist.md, 244 notes) and what covers each.
 COVERAGE = {
@@ -428,7 +491,7 @@ COVERAGE = {
     "H highlighted table order (37)": "caption-values-math, table-named-once; walk T1",
     "I figure alt text (57)": "validator alt-text checks (no figures in tech blocks)",
     "J doubled / phantom speech (30)": "bar-captions-silent, kbd-choose-described; walk nvda_judge S10",
-    "K math as plain text (80)": "function-one-expression, caption-values-math, hidden-command-no-math; commit gate (validator)",
+    "K math as plain text (80)": "function-one-expression, caption-values-math, hidden-command-no-math, prose-numbers-math; commit gate (validator)",
     "L letters in <var> (64)": "commit gate (validator <var> checks)",
     "M list endings (21)": "list-endings",
     "N links (29)": "link-underline; validator new-tab checks",
