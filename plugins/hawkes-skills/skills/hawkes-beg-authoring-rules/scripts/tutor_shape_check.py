@@ -222,6 +222,11 @@ def source_setup(data):
     if not steps:
         return None
     stmt = str(steps[0].get("questionStatement") or "")
+    # The source block never goes in a tutor (§8), on a single-step question as
+    # on a multi-step one: drop it before the ask is split off, or the "minus
+    # its last paragraph" reading drops the source and keeps the ask, and a
+    # correct header reads as truncated (BEG 4e 1.4.RD1, 2026-12-21).
+    stmt = re.sub(r"(?is)(?:<br\s*/?>\s*)*<small>.*?</small>", "", stmt)
     # The setup/ask boundary is marked EITHER by the divider or by a plain
     # paragraph break. Requiring the divider skipped 6.5.CQ3/CQ5/CQ6/CQ7
     # ENTIRELY -- they use `<br /><br />` -- so the lesson was reported clean
