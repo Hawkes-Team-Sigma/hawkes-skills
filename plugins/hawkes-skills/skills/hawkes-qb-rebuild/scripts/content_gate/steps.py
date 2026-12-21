@@ -35,7 +35,8 @@ Evidence formats (each written by the step's own script or by Claude from that s
                      "runner": {"reports": [path of each QB_run_*.html, absolute or relative to _content_gate/],
                                 "explained": {"<question>|<KIND>": "why this finding is not a fault"}}
                    PASS also needs: every question in a report of runner 0.4 or later, run on these exact files
-                   (its sha256), 0 failed checks, no error, and every finding either Learn's seed draw
+                   (its sha256; a copy under another name, such as the repo file, counts when its sha256 equals
+                   that question's gate copy, Hala 2026-12-21), 0 failed checks, no error, and every finding either Learn's seed draw
                    (VERSION_NOT_SERVED, VERSIONS_LOOK_SAME: listed, not failed) or explained. The runner grades every
                    version and answer; the walk by hand still records display, routes and the look.
 """
@@ -150,13 +151,19 @@ def runner_check(sub, ev, shas, names):
             by_q[r['q'].strip()] = r
         find += d.get('findings') or []
     sha_of = dict(shas)
+    # The question's own gate copy: gate.py builds shas and names from the same results, in the same order.
+    sha_of_q = {n: s for (f, s), n in zip(shas.items(), names)}
     expl = rn.get('explained') or {}
     miss, stale, bad, open_, info = [], [], [], [], 0
     for n in names:
         r = by_q.get(n)
         if not r:
             miss.append(n); continue
-        if r.get('file') not in sha_of or r.get('sha256') != sha_of[r.get('file')]:
+        # A run on the repo copy (BEG_4e_1_4_CQ1.json) of the gate's CQ1_writer.json counts only when the
+        # bytes are the same: its sha256 equals this question's gate copy (Hala 2026-12-21 "ok fix the gate then").
+        same_name = r.get('file') in sha_of and r.get('sha256') == sha_of[r.get('file')]
+        same_bytes = r.get('sha256') and r.get('sha256') == sha_of_q.get(n)
+        if not (same_name or same_bytes):
             stale.append(n); continue
         if r.get('fails') or r.get('error') or r.get('unsure'):
             bad.append('%s (%s failed, %s unmatched%s)' % (n, r.get('fails'), r.get('unsure'), ', ' + r['error'] if r.get('error') else ''))
