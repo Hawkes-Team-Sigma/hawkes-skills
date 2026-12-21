@@ -1262,6 +1262,7 @@
    "ot_versions": [
     "API v1.12",
     "bundle-663aba59",
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
    "ot_walked": [
@@ -1294,9 +1295,7 @@
     "6.4.7",
     "6.5.3",
     "6.5.4",
-    "6.5.5"
-   ],
-   "ot_not_walked": [
+    "6.5.5",
     "7.2.1a",
     "7.2.1b",
     "7.2.2",
@@ -1307,8 +1306,9 @@
     "7.3.3",
     "7.3.4"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 30 of 39 OT panels"
+   "why": "walked in 39 of 39 OT panels"
   },
   {
    "operation": "Inverse Normal",

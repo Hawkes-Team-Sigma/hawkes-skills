@@ -1,6 +1,6 @@
 # Desmos routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
+Operations: 94 (Function Finder). walked 29, built, not walked 19, FF only 26, gap 19, not in Desmos 1. OT Desmos panels walked: 132 of 164. QB books scanned: BEG4 (101 files with a Desmos card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -88,7 +88,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Hypergeometric Distribution | 5 | nCr | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | .cdf, .pdf, List, Menu: Cumulative Probability, Menu: Probability Distribution, poissondist | 15 (15) | 17 | walked: walked in 15 of 15 OT panels |
 | Inverse Normal | 6 | .inversecdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
-| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (30) | 33 | walked: walked in 30 of 39 OT panels |
+| Normal Probability | 6,7,11 | .cdf, Menu: Cumulative Probability, Menu: Probability Distribution, normaldist, sqrt | 39 (39) | 33 | walked: walked in 39 of 39 OT panels |
 | Confidence Interval: Proportion | 8 | Menu: Confidence Interval, Menu: inference > z-test for proportions, zproptest | 5 (5) | 4 | walked: walked in 5 of 5 OT panels |
 | Confidence Interval: Standard Deviation | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export to the expression list, Menu: Probability Distribution, chisqdist, sqrt | 13 (13) | 15 | walked: walked in 13 of 13 OT panels |
 | Confidence Interval: Variance | 8 | .inversecdf, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export to the expression list, Menu: Probability Distribution, chisqdist | 13 (13) | 15 | walked: walked in 13 of 13 OT panels |

@@ -1,6 +1,6 @@
 # Excel routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 38, built, not walked 20, FF only 36, gap 0. OT Excel panels walked: 123 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 94 (Function Finder). walked 38, built, not walked 20, FF only 36, gap 0. OT Excel panels walked: 132 of 164. QB books scanned: BEG4 (101 files with an Excel card). Excel now: 16.0.20625.20232.
 
 ## Operations
 
@@ -84,7 +84,7 @@ Operations: 94 (Function Finder). walked 38, built, not walked 20, FF only 36, g
 | Hypergeometric Distribution | 5 | HYPGEOM.DIST | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | POISSON.DIST | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | NORM.INV, NORM.S.INV | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (26) | 0 | walked: walked in 26 of 34 OT panels |
+| Normal Probability | 6,7,11 | NORM.DIST, NORM.INV, NORM.S.DIST, NORM.S.INV, SQRT, Chart: Line, Chart: Scatter, Menu: Sort, Menu: Trendline | 34 (34) | 0 | walked: walked in 34 of 34 OT panels |
 | Confidence Interval: Proportion | 8 | CONFIDENCE.NORM, SQRT | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | Confidence Interval: Standard Deviation | 8 | CHISQ.INV.RT, COUNT, SQRT, VAR.S | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | CHISQ.INV.RT, COUNT, VAR.S | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |

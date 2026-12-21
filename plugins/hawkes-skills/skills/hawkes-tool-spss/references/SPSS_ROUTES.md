@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 34, built, not walked 19, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
+Operations: 94 (Function Finder). walked 34, built, not walked 19, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 132 of 164. QB books scanned: BEG4 (101 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -86,7 +86,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Hypergeometric Distribution | 5 | File > New > Data, Function: CDF.HYPER, Function: PDF.HYPER, Transform > Compute Variable | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | File > New > Data, Function: CDF.POISSON, Function: PDF.POISSON, Transform > Compute Variable | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (17) | 21 | walked: walked in 17 of 26 OT panels |
+| Normal Probability | 6,7,11 | File > New > Data, Function: CDF.NORMAL, Function: SQRT, Transform > Compute Variable | 26 (26) | 21 | walked: walked in 26 of 26 OT panels |
 | Confidence Interval: Proportion | 8 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | File > New > Data, Function: IDF.CHISQ, Function: SQRT, Transform > Compute Variable | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |

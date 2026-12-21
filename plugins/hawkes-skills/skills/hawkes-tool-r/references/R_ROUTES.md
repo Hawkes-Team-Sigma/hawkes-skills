@@ -1,6 +1,6 @@
 # R routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 37, built, not walked 19, FF only 38, gap 0, not in R 0. OT R panels walked: 123 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
+Operations: 94 (Function Finder). walked 37, built, not walked 19, FF only 38, gap 0, not in R 0. OT R panels walked: 132 of 164. QB books scanned: BEG4 (101 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -86,7 +86,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Hypergeometric Distribution | 5 | dhyper, phyper | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Poisson Distribution | 5 | data.frame, dpois, ppois | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
 | Inverse Normal | 6 | qnorm | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
+| Normal Probability | 6,7,11 | Arithmetic, pnorm, sqrt | 23 (23) | 23 | walked: walked in 23 of 23 OT panels |
 | Confidence Interval: Proportion | 8 | Arithmetic, c, qnorm, sqrt | 2 (2) | 3 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | Arithmetic, c, length, qchisq, sqrt, var | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | Arithmetic, c, length, qchisq, var | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |

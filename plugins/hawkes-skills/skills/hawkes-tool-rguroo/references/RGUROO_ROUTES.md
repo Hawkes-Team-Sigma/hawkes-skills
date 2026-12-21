@@ -1,6 +1,6 @@
 # Rguroo routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 38, built, not walked 12, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 123 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 94 (Function Finder). walked 38, built, not walked 12, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 132 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -85,7 +85,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Hypergeometric Distribution | 5 | Discrete: Hypergeometric, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Discrete: Poisson, Probability Calculator > Discrete | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Inverse Normal | 6 | Continuous: Normal, Probability => Values (inverse), Probability Calculator > Continuous | 21 (21) | 20 | walked: walked in 21 of 21 OT panels |
-| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (22) | 33 | walked: walked in 22 of 31 OT panels |
+| Normal Probability | 6,7,11 | Continuous: Normal, Probability Calculator > Continuous | 31 (31) | 33 | walked: walked in 31 of 31 OT panels |
 | Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | Create New Dataset, Variance Inference > One Population | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | Create New Dataset, Variance Inference > One Population | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |

@@ -1219,9 +1219,7 @@
     "6.3.3c",
     "6.5.3",
     "6.5.4",
-    "6.5.5"
-   ],
-   "ot_not_walked": [
+    "6.5.5",
     "7.2.1a",
     "7.2.1b",
     "7.2.2",
@@ -1232,8 +1230,9 @@
     "7.3.3",
     "7.3.4"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 14 of 23 OT panels"
+   "why": "walked in 23 of 23 OT panels"
   },
   {
    "operation": "Inverse Normal",

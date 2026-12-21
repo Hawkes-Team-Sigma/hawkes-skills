@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-20)
 
-Operations: 94 (Function Finder). walked 39, built, not walked 12, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 123 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-19.
+Operations: 94 (Function Finder). walked 39, built, not walked 12, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 132 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-20.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -85,7 +85,7 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Hypergeometric Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Hypergeometric; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Poisson Distribution | 5 | Calc > Probability Distributions > Cumulative Distribution Function; Calc > Probability Distributions > Probability Density Function | 17 (17) | 16 | walked: walked in 17 of 17 OT panels |
 | Inverse Normal | 6 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 7 (7) | 9 | walked: walked in 7 of 7 OT panels |
-| Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (14) | 23 | walked: walked in 14 of 23 OT panels |
+| Normal Probability | 6,7,11 | Calc > Probability Distributions > Cumulative Distribution Function | 23 (23) | 23 | walked: walked in 23 of 23 OT panels |
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
