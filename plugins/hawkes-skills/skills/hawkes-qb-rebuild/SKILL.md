@@ -715,6 +715,23 @@ QB after it is built. Upload each file once.
 
 ### 3. The live student walk (after the upload; Go To Problem opens the questions)
 
+**First, the QB Chapter Runner (Hala 2026-12-21).** Before walking by hand, run the runner in Hala's Learn tab
+(Tampermonkey script `QB-source/tools/Hawkes_QB_Chapter_Runner_v0.4.user.js` or later; Hala runs it, or Claude
+injects it in her tab). It walks every seed Learn serves for each question, matches each seed to its writer version,
+grades every listed answer (100% correct, 0% wrong), reads each wrong answer's Explain Error, the Hint, Step By Step
+and Solution, scans every screen for blanks and leftovers, and checks every tech block panel's text against the
+writer file and its width at 640 px. Steps: Go To Problem > Any QB Question, pick the folder, Cancel; in the runner
+panel choose the writer folder, type the section in "Only questions containing" (e.g. `8.2.`), Run. It downloads
+`QB_run_<folder>_<date>.html`.
+- Read every finding against the writer file before calling it a fault: the runner can be wrong (Ch8, 2026-12-21:
+  all 809 findings of the first run were runner mistakes, fixed in 0.2-0.3). VERSION_NOT_SERVED on a question with
+  many versions is Learn's seed draw (50 seeds, some versions repeat); VERSIONS_LOOK_SAME means two versions show
+  the same screens and Solutions.
+- Record the report in the gate's `live_walk.json` as `"runner": {"reports": [...], "explained": {...}}`; from
+  2026-12-21 the "Learn walk after the upload" row passes only with it (formats in `scripts/content_gate/steps.py`).
+- The walk by hand then does what the runner cannot judge: the look of every changed part against the book's form,
+  clicking every tab (page jumps), speech, and the student read. It does not re-grade every version by hand.
+
 **Open each question with Go To Problem (Hala 2026-12-20; checked live that day).** The uploaded folder does not
 have to be assigned to a lesson, and Skip is not needed to reach a question:
 1. In Hala's Learn tab (she signs in), open the Statistics course, All, any lesson, then Practice, Start or Continue.

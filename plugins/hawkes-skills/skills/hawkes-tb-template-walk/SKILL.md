@@ -99,6 +99,11 @@ waits. Record each template's walk state on the library page with the fix pages 
    versions with the longest numbers) and INFO (a table that scrolls sideways). Look at every picture; a FAIL is a
    finding, and so is anything in a picture that looks wrong (Hala: every visual oddity is a problem). In Learn,
    open each tool's panel of one block and look at it too (a screenshot of each), not only its text.
+   **After a template change is applied and uploaded (Hala 2026-12-21),** run the QB Chapter Runner in Learn on every
+   question on that template (hawkes-qb-rebuild "The live student walk"): TECH_TEXT_DIFFERS / TECH_PANEL_MISSING /
+   TECH_PANEL_EXTRA mean Learn's panel is not the writer file's, PANEL_TOO_WIDE means something runs past the 640 px
+   block in Learn. With check_tech_block_match.py (template = writer) this gives template = writer = Learn for every
+   version. It checks text and width only: the pictures above and NVDA below stay.
 4. **Check 2: NVDA, every panel, keyboard only.** When the screen is idle, from the run folder:
    `python scripts/nvda_panels.py <template>.html <question index> [downs]` (for each tool: arrow to it, Tab through
    its panel in focus mode, Escape and read down in browse mode), then

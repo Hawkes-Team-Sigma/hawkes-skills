@@ -30,6 +30,14 @@ Evidence formats (each written by the step's own script or by Claude from that s
                     "routes": bool|null, "display": bool, "notes": str}}}
                    PASS: fresh, every question present with correct and mistake true, routes not false, and
                    display true (every number and sign of one version's stem and Solution read on screen, no blank).
+                   From 2026-12-21 (run_at on or after RUNNER_FROM, Hala 2026-12-21) the walk also carries the QB
+                   Chapter Runner's run in Learn (QB-source tools/Hawkes_QB_Chapter_Runner_v0.4+):
+                     "runner": {"reports": [path of each QB_run_*.html, absolute or relative to _content_gate/],
+                                "explained": {"<question>|<KIND>": "why this finding is not a fault"}}
+                   PASS also needs: every question in a report of runner 0.4 or later, run on these exact files
+                   (its sha256), 0 failed checks, no error, and every finding either Learn's seed draw
+                   (VERSION_NOT_SERVED, VERSIONS_LOOK_SAME: listed, not failed) or explained. The runner grades every
+                   version and answer; the walk by hand still records display, routes and the look.
 """
 import json, os
 
@@ -107,6 +115,69 @@ def question_changes(path, needed):
     return 'PASS', '%d row(s)' % len(needed)
 
 
+RUNNER_FROM = '2026-12-21'
+RUNNER_INFO = {'VERSION_NOT_SERVED', 'VERSIONS_LOOK_SAME'}
+
+
+def _runner_data(path):
+    import re
+    html = open(path, encoding='utf-8').read()
+    m = re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def runner_check(sub, ev, shas, names):
+    """'' when the runner reports cover these questions on these files with nothing open, else why not."""
+    rn = ev.get('runner') or {}
+    paths = rn.get('reports') or []
+    if not paths:
+        return 'no runner report in live_walk.json "runner" (run the QB Chapter Runner in Learn on these questions)'
+    by_q, find = {}, []
+    for p in paths:
+        fp = p if os.path.isabs(p) else os.path.join(sub, p)
+        if not os.path.exists(fp):
+            return 'runner report not found: %s' % p
+        d = _runner_data(fp)
+        if not d:
+            return 'not a runner report: %s' % p
+        try:
+            ver = tuple(int(x) for x in str(d.get('version', '0')).split('.'))
+        except ValueError:
+            ver = (0,)
+        if ver < (0, 4):
+            return 'runner %s in %s; 0.4 or later records the files it ran on' % (d.get('version'), os.path.basename(fp))
+        for r in d.get('results') or []:
+            by_q[r['q'].strip()] = r
+        find += d.get('findings') or []
+    sha_of = dict(shas)
+    expl = rn.get('explained') or {}
+    miss, stale, bad, open_, info = [], [], [], [], 0
+    for n in names:
+        r = by_q.get(n)
+        if not r:
+            miss.append(n); continue
+        if r.get('file') not in sha_of or r.get('sha256') != sha_of[r.get('file')]:
+            stale.append(n); continue
+        if r.get('fails') or r.get('error') or r.get('unsure'):
+            bad.append('%s (%s failed, %s unmatched%s)' % (n, r.get('fails'), r.get('unsure'), ', ' + r['error'] if r.get('error') else ''))
+    for f in find:
+        q = f.get('q', '').strip()
+        if q not in names:
+            continue
+        if f.get('kind') in RUNNER_INFO:
+            info += 1
+        elif not str(expl.get('%s|%s' % (q, f.get('kind')), '')).strip():
+            open_.append('%s %s' % (q, f.get('kind')))
+    if miss or stale or bad or open_:
+        parts = []
+        if miss: parts.append('%d not in a runner report, e.g. %s' % (len(miss), miss[0]))
+        if stale: parts.append('%d run on other files (run again), e.g. %s' % (len(stale), stale[0]))
+        if bad: parts.append('%d with failed checks, e.g. %s' % (len(bad), bad[0]))
+        if open_: parts.append('%d findings not explained, e.g. %s' % (len(open_), open_[0]))
+        return 'runner: ' + '; '.join(parts)
+    return ''
+
+
 def live_walk(sub, shas, names):
     ev = _load(os.path.join(sub, 'live_walk.json'))
     if ev is None:
@@ -122,6 +193,11 @@ def live_walk(sub, shas, names):
                                                and Q[n].get('display') is True)]
     if miss or bad:
         return 'FAIL', '%d not walked, %d with a problem, e.g. %s' % (len(miss), len(bad), (miss or bad)[0])
+    if str(ev.get('run_at', ''))[:10] >= RUNNER_FROM:
+        why = runner_check(sub, ev, shas, names)
+        if why:
+            return 'FAIL', why
+        return 'PASS', '%d questions walked; runner: every version and answer graded, 0 failed' % len(names)
     return 'PASS', '%d questions walked' % len(names)
 
 

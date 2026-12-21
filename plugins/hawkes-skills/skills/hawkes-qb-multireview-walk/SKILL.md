@@ -145,6 +145,14 @@ sign-offs come back with the fixes.
   screen not opened is visible as a gap; the walk does not close with one. Why: the 9.2 walk switched RD2's tool
   cards by script, never clicked a tab, and passed; a click scrolled the whole page to the footer (the F1
   keyboard change of 2026-12-10 left the hidden tab radios far from their tabs, in 105 templates).
+- **Run the QB Chapter Runner first (Hala 2026-12-21)** on the walked section (hawkes-qb-rebuild "The live student
+  walk"): every seed, version and answer graded, Explain Error, Hint, Solution, blanks, and every tech block panel's
+  text and width. Check each finding against the writer file before calling it a fault, put the report in the gate's
+  `live_walk.json` "runner" (the "Learn walk after the upload" row needs it from 2026-12-21), and propose a fix for
+  each real one. The walk by hand below then covers the look, the clicks and speech; it does not re-grade every
+  version.
+- **Before Elite reviews a chapter,** run the runner on the whole chapter folder (Ch8, 2026-12-21: 47 questions,
+  15,225 checks). **After any upload or deploy**, run it on the questions that changed (the filter box takes a name).
 - Open every question with **Go To Problem**, Any QB Question (steps: hawkes-qb-rebuild "The live student walk"; Hala
   2026-12-20). It opens any uploaded question by name, assigned or not, so "could not reach it" is not a reason to
   leave a question unwalked.
