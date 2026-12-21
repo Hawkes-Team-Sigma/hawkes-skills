@@ -25,7 +25,9 @@ INSTR_TOOL = {"Excel": "xl", "Desmos": "ds", "Minitab": "mt", "R": "r", "Rguroo"
 
 # E5 (OT walk 6.3 T4): only a finishing button the step clicks or presses. "the dialog's <b>Preview</b>"
 # (a JMP pane name) and "Before Preview, click Details" are not hits.
-E5_RX = re.compile(r'\b(?:[Cc]lick|[Pp]ress)\s+(?:the\s+)?<b>(OK|Calculate|Create Distribution|Preview)</b>')
+# OT walk ch09 P7 / S32 (Hala 2026-12-21 "Yes, all as recommended"): JMP's "Update Results" is a finishing
+# button too (12 ch09 panels, 3 Finder cards and 3 INSTR sections had <b>Update Results</b>).
+E5_RX = re.compile(r'\b(?:[Cc]lick|[Pp]ress)\s+(?:the\s+)?<b>(OK|Calculate|Create Distribution|Preview|Update Results)</b>')
 GREEK = re.compile(r'&(mu|sigma);|[\u03bc\u03c3]')
 
 GENERIC_ALTS = {"excel screenshot", "minitab dialog", "minitab output", "r console", "spss data editor output",

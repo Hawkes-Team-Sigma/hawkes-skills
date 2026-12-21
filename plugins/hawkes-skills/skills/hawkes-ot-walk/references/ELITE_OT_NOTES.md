@@ -19,7 +19,7 @@ SHOULD whose reach is every widget it lists, fixed in that walk's one batch.
 | E2b | Method titles are paragraphs, not headings | each Method 1 / Method 2 title is a heading one level below the panel title (h6 under the h5 badge), same look | static (`<p class="mhdr">` = hit, named by the panel it sits in: OT walk 6.3 T4) |
 | E3 | Tab does not reach the chosen view (Dialog / Result) | views are `role=tabpanel` labelled by their toggle; Tab from the chosen toggle reaches its picture | live |
 | E4 | Extra spaces inside a typed formula | no space after "(" in a key box | static |
-| E5 | OK is plain bold | finishing buttons (OK, Calculate, Create Distribution, Preview) in key boxes | static, only where the step clicks or presses the bold button ("click **Preview**"); a pane name ("the dialog's **Preview**") or "Before Preview" is not a hit (OT walk 6.3 T4); `--ff` on the Finder and INSTR |
+| E5 | OK is plain bold | finishing buttons (OK, Calculate, Create Distribution, Preview, Update Results) in key boxes (Update Results added by OT walk ch09 S32, Hala 2026-12-21) | static, only where the step clicks or presses the bold button ("click **Preview**"); a pane name ("the dialog's **Preview**") or "Before Preview" is not a hit (OT walk 6.3 T4); `--ff` on the Finder and INSTR |
 | E6 | SPSS `CDF.NORMAL(?,?,?)` and "Change the ?s" not read | typed text with ? , ( ) has a spoken twin; no "?s" wording | static (E6, E6b) |
 | E7 | Dialog / Output toggles don't say which is selected | `role=tab`, id, `aria-controls`, roving tabindex | live |
 | E8 | Copy button reads the expression twice, no "Copied" | short name ("Copy expression"), status message "Copied to clipboard." | static |

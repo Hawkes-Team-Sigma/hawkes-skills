@@ -11,7 +11,7 @@ approved capture or test (file and date). With no evidence, it does not go here.
 | The Histogram chart type bins raw data itself; it does not take a frequency column | A grouped table is charted as a column chart with the gap closed | `excel_histogram_bins` |
 | Z.TEST needs the raw data and returns a one-tailed P-value | With summary statistics, type the book's z formula instead | `excel_z_test` |
 | ToolPak t-Test: Two-Sample Assuming Unequal Variances shows df rounded (19 for 18.8852 in 9.2.1) | Keep the Be aware! note on df | `excel_toolpak` (9.2.1 capture) |
-| T.INV.2T with Welch's df truncates the df (16 for 16.9878 in 9.2.2) | Method 1 df note | `excel_t_inv_2t` |
+| T.INV.2T with Welch's df truncates the df (16 for 16.9878 in 9.2.2) → Welch panels use BETA.INV (11.2.1 D1, ch09 XL-3); 9.2.3 (pooled, integer df) and the one-sample uses (8.2.4–8.2.6, 10.3.4) keep T.INV.2T | Method 1 df note | `excel_t_inv_2t` |
 | MODE and MODE.MULT return #N/A when nothing repeats; MODE.MULT/MODE.SNGL are the current functions. MODE.MULT lists every mode, and every value when all of them tie (2, 2, 3, 3, 4, 4, 5, 5 gives 2, 3, 4, 5) | A no-mode data set in which every value ties does not give #N/A: say what the list means | `excel_mode`, `excel_mode_mult`; 3.1.6 District 4 live, OT walk 3.1 |
 | MODE.MULT spills downward | Leave room below the formula cell | hawkes-tech-capture-excel captures (`rstep=4`) |
 | TEXTJOIN takes a range as text1 and ignore_empty=TRUE skips empty cells | The stem-and-leaf route depends on both | `excel_textjoin` |

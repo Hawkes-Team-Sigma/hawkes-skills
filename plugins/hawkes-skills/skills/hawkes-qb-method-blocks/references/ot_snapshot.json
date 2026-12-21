@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-19",
- "build_dir": "C:\\Users\\hassaf\\GitHub\\beg-evaluation\\BEG/BEG4/learn-screen/Other_Technologies/_build",
+ "generated": "2026-12-21",
+ "build_dir": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/BEG/BEG4/learn-screen/Other_Technologies/_build",
  "builders": {
   "build_ch01_otech.py": {
    "chapter": "1",
@@ -7574,7 +7574,7 @@
      "lead": "The margin of error E and the limits of the interval are computed from the stored values.",
      "steps": [
       "At the console, type p <- 500/820 Copy and press Enter to store the sample proportion p̂ . 500 is 61 % of 820, rounded to a whole number, the count the book's TI steps use.",
-      "Type zc <- qnorm(1 - (1 - 0.95)/2) Copy and press Enter to store the critical value z α /2 .",
+      "Type zc <- qnorm(1 - (1 - 0.95)/2) Copy and press Enter to store the critical value z α/2 .",
       "Type E <- zc * sqrt(p*(1 - p)/820) Copy and press Enter to store the margin of error E .",
       "Type c(E, p - E, p + E) Copy and press Enter for E and the lower and upper limits."
      ],
@@ -8209,7 +8209,7 @@
      "lead": "The margin of error E and the limits of the interval are computed from the stored values.",
      "steps": [
       "At the console, type p <- 84/383 Copy and press Enter to store the sample proportion p̂ . 383 is the book's minimum sample size from part a.",
-      "Type zc <- qnorm(1 - (1 - 0.85)/2) Copy and press Enter to store the critical value z α /2 .",
+      "Type zc <- qnorm(1 - (1 - 0.85)/2) Copy and press Enter to store the critical value z α/2 .",
       "Type E <- zc * sqrt(p*(1 - p)/383) Copy and press Enter to store the margin of error E .",
       "Type c(E, p - E, p + E) Copy and press Enter for E and the lower and upper limits. The book's table value z = 1.44 gives E ≈ 0.030447."
      ],
@@ -10183,14 +10183,14 @@
       "Type the 11 Sample 1 values in C1 and the 10 Sample 2 values in C2 .",
       "Choose Stat › Basic Statistics › 2-Sample t . Set the form of input to Each sample is in its own column , and enter C1 for Sample 1 and C2 for Sample 2 .",
       "Click Options , check that Confidence level is 95.0 and Assume equal variances is unticked, and click OK in both dialogs.",
-      "In the output, click the arrow at the top-right of the Estimation for Difference table, choose Table Options , and under Column Options set Decimal places to Custom , 4 .",
+      "In the output, click the arrow at the top-right of the Estimation for Difference table, choose Table Options , and under Column Options set Decimal places to Custom , 6 .",
       "Read the Difference and the 95% CI for Difference ."
      ],
      "syntax": [
       "C1",
       "C2",
       "95.0",
-      "4"
+      "6"
      ],
      "result": "Result: margin of error ≈",
      "values": [],
@@ -10198,7 +10198,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: margin of error ≈ 2.2888 − 0.0636 = 2.2252"
+     "builder_result": "Result: margin of error ≈ 2.288779 − 0.063636 = 2.225143"
     },
     "r": {
      "label": "R",
@@ -10382,17 +10382,17 @@
       "ex_9_2_2",
       "ex_9_2_2_m2"
      ],
-     "lead": "T.INV.2T returns the two-tail critical value t α/2 for the given degrees of freedom. The degrees of freedom come from Welch's formula, and the margin of error and the limits of the interval are computed from them.",
+     "lead": "BETA.INV returns the two-tail critical value t α/2 with Welch's degrees of freedom, keeping their decimals. The margin of error and the limits of the interval are computed from it.",
      "steps": [
       "In column A type the labels and in column B the values: confidence level 0.90 in B1 , sample 1 mean 75.0 in B2 , sample 1 standard deviation 8.0 in B3 , sample 1 size 11 in B4 , sample 2 mean 82.0 in B5 , sample 2 standard deviation 5.0 in B6 , and sample 2 size 9 in B7 .",
       "In B8 type =(B3^2/B4+B6^2/B7)^2/((B3^2/B4)^2/(B4-1)+(B6^2/B7)^2/(B7-1)) for the degrees of freedom (Welch's formula).",
-      "In B9 type =T.INV.2T(1-B1,B8) for the critical value t α/2 .",
+      "In B9 type =SQRT(B8*(1/BETA.INV(1-B1,B8/2,0.5)-1)) for the critical value t α/2 .",
       "In B10 type =B9*SQRT(B3^2/B4+B6^2/B7) for the margin of error E .",
       "In B11 type =(B2-B5)-B10 , and in B12 type =(B2-B5)+B10 , for the lower and upper limits."
      ],
      "syntax": [
       "=(B3^2/B4+B6^2/B7)^2/((B3^2/B4)^2/(B4-1)+(B6^2/B7)^2/(B7-1))",
-      "=T.INV.2T(1-B1,B8)",
+      "=SQRT(B8*(1/BETA.INV(1-B1,B8/2,0.5)-1))",
       "=B9*SQRT(B3^2/B4+B6^2/B7)",
       "=(B2-B5)-B10",
       "=(B2-B5)+B10"
@@ -10403,7 +10403,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: confidence interval ≈ (−12.118733, −1.881267)"
+     "builder_result": "Result: confidence interval ≈ (−12.1005, −1.89946)"
     },
     "ds": {
      "label": "Desmos",
@@ -11068,7 +11068,8 @@
      "tier": "A",
      "evidence": "screenshot",
      "captures": [
-      "ex_9_3_1"
+      "ex_9_3_1",
+      "ex_9_3_1_full"
      ],
      "lead": "Each paired difference is the April bill minus the March bill.",
      "steps": [
@@ -11148,13 +11149,14 @@
       "=B1-A1",
       "=AVERAGE(C1:C5)"
      ],
-     "result": "Result: mean of the paired differences ≈",
-     "values": [],
+     "result": "Result: mean of the paired differences ≈ 0.67",
+     "values": [
+      "0.67"
+     ],
      "verified": false,
      "media": [
       "image"
-     ],
-     "builder_result": "Result: mean of the paired differences ≈ 0.67"
+     ]
     },
     "ds": {
      "label": "Desmos",
@@ -11335,7 +11337,7 @@
       "Choose Data from Input , type the second measurement of each pair in Sample 1 data ( x 1 ) and the first measurement of each pair in Sample 2 data ( x 2 ) , one per line in the same order, and click Calculate ."
      ],
      "syntax": [],
-     "result": "Result: mean of the paired differences ( d̄ ) ≈ 0.670000",
+     "result": "Result: mean of the paired differences ( d̄ ) = 0.670000",
      "values": [
       "0.670000"
      ],
@@ -13118,17 +13120,17 @@
      ],
      "lead": "The margin of error is written the way the lesson derives it—critical value × standard error—rather than as a single built-in call, because R’s two-sample interval functions want the raw data and this example gives summary statistics.",
      "steps": [
-      "At the console type 0.592105 - 0.679487 and press Enter ."
+      "At the console type 0.763158 - 0.846154 and press Enter ."
      ],
      "syntax": [
-      "0.592105 - 0.679487",
+      "0.763158 - 0.846154",
       "Enter"
      ],
-     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ -0.087382",
+     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ -0.082996",
      "values": [
       "1",
       "2",
-      "-0.087382"
+      "-0.082996"
      ],
      "verified": false,
      "media": []
@@ -13168,20 +13170,20 @@
      "steps": [
       "In Variable View name a placeholder variable v ; in Data View , row 1, type 1 .",
       "Choose Transform › Compute Variable… and enter diff as the Target Variable .",
-      "In Numeric Expression type 0.592105 - 0.679487 .",
+      "In Numeric Expression type 0.763158 - 0.846154 .",
       "Click OK and read diff in Data View ."
      ],
      "syntax": [
       "v",
       "diff",
-      "0.592105 - 0.679487",
+      "0.763158 - 0.846154",
       "diff"
      ],
-     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ -0.087382",
+     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ -0.082996",
      "values": [
       "1",
       "2",
-      "-0.087382"
+      "-0.082996"
      ],
      "verified": false,
      "media": []
@@ -13327,17 +13329,17 @@
      "lead": "Built in stages, the same three steps as the worksheet: the critical value first, then the margin of error against it. Split across lines so no command runs off the edge of the console.",
      "steps": [
       "At the console type zc <- qnorm(1 - (1 - 0.90)/2) and press Enter .",
-      "Then zc * sqrt(0.592105*(1 - 0.592105)/76 + 0.679487*(1 - 0.679487)/78) , Enter —it reads the stored value back rather than re-typing it."
+      "Then zc * sqrt(0.763158*(1 - 0.763158)/76 + 0.846154*(1 - 0.846154)/78) , Enter —it reads the stored value back rather than re-typing it."
      ],
      "syntax": [
       "zc <- qnorm(1 - (1 - 0.90)/2)",
       "Enter",
-      "zc * sqrt(0.592105*(1 - 0.592105)/76 + 0.679487*(1 - 0.679487)/78)",
+      "zc * sqrt(0.763158*(1 - 0.763158)/76 + 0.846154*(1 - 0.846154)/78)",
       "Enter"
      ],
-     "result": "Result: margin of error (E) ≈ 0.12709045",
+     "result": "Result: margin of error (E) ≈ 0.10464169",
      "values": [
-      "0.12709045"
+      "0.10464169"
      ],
      "verified": false,
      "media": []
@@ -13376,24 +13378,25 @@
      "captures": [
       "ex_9_4_2b",
       "ex_9_4_2b_dialog",
-      "ex_9_4_2b_output"
+      "ex_9_4_2b_output",
+      "ex_9_4_2b_output_full"
      ],
      "lead": "Use Transform › Compute Variable . Compute Variable needs at least one case, so put any value in the Data Editor first—it is only a placeholder; every number in this calculation is a constant.",
      "steps": [
       "In Variable View name a placeholder variable v ; in Data View , row 1, type 1 .",
       "Choose Transform › Compute Variable… and enter E as the Target Variable .",
-      "In Numeric Expression type IDF.NORMAL(1-(1-0.90)/2,0,1)*SQRT(0.592105*(1-0.592105)/76+0.679487*(1-0.679487)/78) .",
+      "In Numeric Expression type IDF.NORMAL(1-(1-0.90)/2,0,1)*SQRT(0.763158*(1-0.763158)/76+0.846154*(1-0.846154)/78) .",
       "Click OK and read E in Data View ."
      ],
      "syntax": [
       "v",
       "E",
-      "IDF.NORMAL(1-(1-0.90)/2,0,1)*SQRT(0.592105*(1-0.592105)/76+0.679487*(1-0.679487)/78)",
+      "IDF.NORMAL(1-(1-0.90)/2,0,1)*SQRT(0.763158*(1-0.763158)/76+0.846154*(1-0.846154)/78)",
       "E"
      ],
-     "result": "Result: margin of error (E) ≈ 0.12709045",
+     "result": "Result: margin of error (E) ≈ 0.10464169",
      "values": [
-      "0.12709045"
+      "0.10464169"
      ],
      "verified": false,
      "media": []
@@ -13416,8 +13419,8 @@
      "steps": [
       "Choose Parameter Estimation › Two Population Proportions .",
       "Type 0.90 in Confidence level ( c ) and keep Number of successes ( x ) in Sample statistic .",
-      "In the Sample 1 column, type 76 in Sample size ( n ) and 45 in Successes ( x ) .",
-      "In the Sample 2 column, type 78 and 53 in the same rows, and click Calculate ."
+      "In the Sample 1 column, type 76 in Sample size ( n ) and 58 in Successes ( x ) .",
+      "In the Sample 2 column, type 78 and 66 in the same rows, and click Calculate ."
      ],
      "syntax": [],
      "result": "Result: confidence interval (difference of proportions) ≈ (−0.187638, 0.021646) confidence interval, difference of proportions approximately equal to the interval from negative 0.187638 to 0.021646",
@@ -13527,17 +13530,17 @@
      ],
      "lead": "The margin of error is written the way the lesson derives it—critical value × standard error—rather than as a single built-in call, because R’s two-sample interval functions want the raw data and this example gives summary statistics.",
      "steps": [
-      "At the console type 0.9 - 0.745098 and press Enter ."
+      "At the console type 0.85 - 0.682927 and press Enter ."
      ],
      "syntax": [
-      "0.9 - 0.745098",
+      "0.85 - 0.682927",
       "Enter"
      ],
-     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ 0.154902",
+     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ 0.167073",
      "values": [
       "1",
       "2",
-      "0.154902"
+      "0.167073"
      ],
      "verified": false,
      "media": []
@@ -13577,20 +13580,20 @@
      "steps": [
       "In Variable View name a placeholder variable v ; in Data View , row 1, type 1 .",
       "Choose Transform › Compute Variable… and enter diff as the Target Variable .",
-      "In Numeric Expression type 0.9 - 0.745098 .",
+      "In Numeric Expression type 0.85 - 0.682927 .",
       "Click OK and read diff in Data View ."
      ],
      "syntax": [
       "v",
       "diff",
-      "0.9 - 0.745098",
+      "0.85 - 0.682927",
       "diff"
      ],
-     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ 0.154902",
+     "result": "Result: point estimate (p-hat1 - p-hat2) ≈ 0.167073",
      "values": [
       "1",
       "2",
-      "0.154902"
+      "0.167073"
      ],
      "verified": false,
      "media": []
@@ -13733,17 +13736,17 @@
      "lead": "Built in stages, the same three steps as the worksheet: the critical value first, then the margin of error against it. Split across lines so no command runs off the edge of the console.",
      "steps": [
       "At the console type zc <- qnorm(1 - (1 - 0.95)/2) and press Enter .",
-      "Then zc * sqrt(0.9*(1 - 0.9)/50 + 0.745098*(1 - 0.745098)/51) , Enter —it reads the stored value back rather than re-typing it."
+      "Then zc * sqrt(0.85*(1 - 0.85)/80 + 0.682927*(1 - 0.682927)/82) , Enter —it reads the stored value back rather than re-typing it."
      ],
      "syntax": [
       "zc <- qnorm(1 - (1 - 0.95)/2)",
       "Enter",
-      "zc * sqrt(0.9*(1 - 0.9)/50 + 0.745098*(1 - 0.745098)/51)",
+      "zc * sqrt(0.85*(1 - 0.85)/80 + 0.682927*(1 - 0.682927)/82)",
       "Enter"
      ],
-     "result": "Result: margin of error (E) ≈ 0.14567238",
+     "result": "Result: margin of error (E) ≈ 0.12754011",
      "values": [
-      "0.14567238"
+      "0.12754011"
      ],
      "verified": false,
      "media": []
@@ -13782,24 +13785,25 @@
      "captures": [
       "ex_9_4_3b",
       "ex_9_4_3b_dialog",
-      "ex_9_4_3b_output"
+      "ex_9_4_3b_output",
+      "ex_9_4_3b_output_full"
      ],
      "lead": "Use Transform › Compute Variable . Compute Variable needs at least one case, so put any value in the Data Editor first—it is only a placeholder; every number in this calculation is a constant.",
      "steps": [
       "In Variable View name a placeholder variable v ; in Data View , row 1, type 1 .",
       "Choose Transform › Compute Variable… and enter E as the Target Variable .",
-      "In Numeric Expression type IDF.NORMAL(1-(1-0.95)/2,0,1)*SQRT(0.9*(1-0.9)/50+0.745098*(1-0.745098)/51) .",
+      "In Numeric Expression type IDF.NORMAL(1-(1-0.95)/2,0,1)*SQRT(0.85*(1-0.85)/80+0.682927*(1-0.682927)/82) .",
       "Click OK and read E in Data View ."
      ],
      "syntax": [
       "v",
       "E",
-      "IDF.NORMAL(1-(1-0.95)/2,0,1)*SQRT(0.9*(1-0.9)/50+0.745098*(1-0.745098)/51)",
+      "IDF.NORMAL(1-(1-0.95)/2,0,1)*SQRT(0.85*(1-0.85)/80+0.682927*(1-0.682927)/82)",
       "E"
      ],
-     "result": "Result: margin of error (E) ≈ 0.14567238",
+     "result": "Result: margin of error (E) ≈ 0.12754011",
      "values": [
-      "0.14567238"
+      "0.12754011"
      ],
      "verified": false,
      "media": []
@@ -13822,8 +13826,8 @@
      "steps": [
       "Choose Parameter Estimation › Two Population Proportions .",
       "Type 0.95 in Confidence level ( c ) and keep Number of successes ( x ) in Sample statistic .",
-      "In the Sample 1 column, type 50 in Sample size ( n ) and 45 in Successes ( x ) .",
-      "In the Sample 2 column, type 51 and 38 in the same rows, and click Calculate ."
+      "In the Sample 1 column, type 80 in Sample size ( n ) and 68 in Successes ( x ) .",
+      "In the Sample 2 column, type 82 and 56 in the same rows, and click Calculate ."
      ],
      "syntax": [],
      "result": "Result: confidence interval (difference of proportions) ≈ (0.039533, 0.294613) confidence interval, difference of proportions approximately equal to the interval from 0.039533 to 0.294613",
@@ -13930,10 +13934,10 @@
      ],
      "lead": "The margin of error is written the way the lesson derives it—critical value × standard error—rather than as a single built-in call, because R’s two-sample interval functions want the raw data and this example gives summary statistics.",
      "steps": [
-      "At the console type 12.3/11.9 and press Enter ."
+      "At the console type 1.23/1.19 and press Enter ."
      ],
      "syntax": [
-      "12.3/11.9",
+      "1.23/1.19",
       "Enter"
      ],
      "result": "Result: point estimate (s1^2 / s2^2) ≈ 1.033613",
@@ -13969,13 +13973,13 @@
      "steps": [
       "In Variable View name a placeholder variable v ; in Data View , row 1, type 1 .",
       "Choose Transform › Compute Variable… and enter ratio as the Target Variable .",
-      "In Numeric Expression type 12.3/11.9 .",
+      "In Numeric Expression type 1.23/1.19 .",
       "Click OK and read ratio in Data View ."
      ],
      "syntax": [
       "v",
       "ratio",
-      "12.3/11.9",
+      "1.23/1.19",
       "ratio"
      ],
      "result": "Result: point estimate (s1^2 / s2^2) ≈ 1.033613",
@@ -25147,7 +25151,7 @@
      "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down, fill in mean 100.8 and stdev sqrt(112(0.90)(1-0.90)) , and click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 100.8 and stdev sqrt(112(0.90)(1-0.90)) (the standard deviation, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Right region, and enter 100.5 as the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ).",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -25215,11 +25219,12 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type 1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90))) and press Enter . The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . pnorm gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis ."
+      "At the console, type 1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90))) and press Enter . An argument may itself be an expression, so the standard deviation, sqrt(112*0.90*(1-0.90)) the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis , is computed inside the command and is not rounded first. The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . pnorm gives P ( X ≤ 100.5 ) P open parenthesis X less than or equal to 100.5 close parenthesis , so 1 minus it is P ( X > 100.5 ) P open parenthesis X greater than 100.5 close parenthesis ."
      ],
      "syntax": [
       "1 - pnorm(100.5, 100.8, sqrt(112*0.90*(1-0.90)))",
       "Enter",
+      "sqrt(112*0.90*(1-0.90))",
       "pnorm",
       "pnorm"
      ],
@@ -25248,7 +25253,7 @@
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 100.8 and the 1 in SD (σ) with sqrt(112*0.90*(1-0.90)) the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis . Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 100.8 and the 1 in SD (σ) with sqrt(112*0.90*(1-0.90)) the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis (the standard deviation, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Above and enter 100.5 , the bound with the continuity correction for more than 100 ( 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -25328,11 +25333,12 @@
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90))) 1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . Normal Distribution returns P(X < 100.5), so 1 minus it is P(X > 100.5).",
+      "Enter 1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90))) 1 minus Normal Distribution, open parenthesis, 100.5, comma, 100.8, comma, the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard deviation, Sqrt(112*0.90*(1-0.90)) the square root of, open parenthesis, 112 times 0.90 times, open parenthesis, 1 minus 0.90, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first. The bound with the continuity correction for more than 100 is 100 + 0.5 = 100.5 100 plus 0.5 equals 100.5 . Normal Distribution returns P(X < 100.5), so 1 minus it is P(X > 100.5).",
       "Read the value in the new column: 0.5376404813."
      ],
      "syntax": [
       "1 - Normal Distribution(100.5, 100.8, Sqrt(112*0.90*(1-0.90)))",
+      "Sqrt(112*0.90*(1-0.90))",
       "Normal Distribution",
       "Normal Distribution"
      ],
@@ -25447,7 +25453,7 @@
      "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down, fill in mean 37.5 and stdev sqrt(50(0.75)(1-0.75)) , and click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 37.5 and stdev sqrt(50(0.75)(1-0.75)) (the standard deviation, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Left region, and enter 25.5 as the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ).",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -25514,11 +25520,12 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75))) and press Enter . The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ."
+      "At the console, type pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75))) and press Enter . An argument may itself be an expression, so the standard deviation, sqrt(50*0.75*(1-0.75)) the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis , is computed inside the command and is not rounded first. The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ."
      ],
      "syntax": [
       "pnorm(25.5, 37.5, sqrt(50*0.75*(1-0.75)))",
       "Enter",
+      "sqrt(50*0.75*(1-0.75))",
       "pnorm"
      ],
      "result": "Result: P ( X < 25.5 ) ≈ 4.442471e-05",
@@ -25546,7 +25553,7 @@
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 37.5 and the 1 in SD (σ) with sqrt(50*0.75*(1-0.75)) the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis . Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 37.5 and the 1 in SD (σ) with sqrt(50*0.75*(1-0.75)) the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis (the standard deviation, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Below and enter 25.5 , the bound with the continuity correction for no more than 25 ( 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -25626,11 +25633,12 @@
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75))) Normal Distribution, open parenthesis, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 .",
+      "Enter Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75))) Normal Distribution, open parenthesis, 25.5, comma, 37.5, comma, the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard deviation, Sqrt(50*0.75*(1-0.75)) the square root of, open parenthesis, 50 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first. The bound with the continuity correction for no more than 25 is 25 + 0.5 = 25.5 25 plus 0.5 equals 25.5 .",
       "Read the value in the new column: 0.0000444247."
      ],
      "syntax": [
       "Normal Distribution(25.5, 37.5, Sqrt(50*0.75*(1-0.75)))",
+      "Sqrt(50*0.75*(1-0.75))",
       "Normal Distribution"
      ],
      "result": "Result: P ( X < 25.5 ) ≈ 0.0000444247",
@@ -25749,7 +25757,7 @@
      "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down, fill in mean 300 and stdev sqrt(400(0.75)(1-0.75)) , and click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 300 and stdev sqrt(400(0.75)(1-0.75)) (the standard deviation, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Inner region, and enter 299.5 and 300.5 as the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ).",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -25823,11 +25831,12 @@
      ],
      "lead": "Use pnorm for a cumulative probability.",
      "steps": [
-      "At the console, type pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75))) Copy and press Enter . The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ."
+      "At the console, type pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75))) Copy and press Enter . An argument may itself be an expression, so the standard deviation, sqrt(400*0.75*(1-0.75)) the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis , is computed inside the command and is not rounded first. The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ."
      ],
      "syntax": [
       "pnorm(300.5, 300, sqrt(400*0.75*(1-0.75))) - pnorm(299.5, 300, sqrt(400*0.75*(1-0.75)))",
       "Enter",
+      "sqrt(400*0.75*(1-0.75))",
       "pnorm"
      ],
      "result": "Result: P ( 299.5 < X < 300.5 ) ≈ 0.04604031",
@@ -25856,7 +25865,7 @@
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 300 and the 1 in SD (σ) with sqrt(400*0.75*(1-0.75)) the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis . Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 300 and the 1 in SD (σ) with sqrt(400*0.75*(1-0.75)) the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis (the standard deviation, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Between and enter 299.5 in the first box and 300.5 in the box after and , the bounds with the continuity correction for exactly 300 ( 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 ).",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -25938,11 +25947,12 @@
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75))) Normal Distribution, open parenthesis, 300.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 299.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 .",
+      "Enter Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75))) Normal Distribution, open parenthesis, 300.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 299.5, comma, 300, comma, the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard deviation, Sqrt(400*0.75*(1-0.75)) the square root of, open parenthesis, 400 times 0.75 times, open parenthesis, 1 minus 0.75, close parenthesis, close parenthesis , is computed inside the formula and is not rounded first. The bounds with the continuity correction for exactly 300 are 300 − 0.5 = 299.5 300 minus 0.5 equals 299.5 and 300 + 0.5 = 300.5 300 plus 0.5 equals 300.5 .",
       "Read the value in the new column: 0.0460403072."
      ],
      "syntax": [
       "Normal Distribution(300.5, 300, Sqrt(400*0.75*(1-0.75))) - Normal Distribution(299.5, 300, Sqrt(400*0.75*(1-0.75)))",
+      "Sqrt(400*0.75*(1-0.75))",
       "Normal Distribution"
      ],
      "result": "Result: P ( 299.5 < X < 300.5 ) ≈ 0.0460403072",
@@ -25993,8 +26003,8 @@
    "op": "nL",
    "res": "0.3446",
    "dp": null,
-   "label": "P(X < 183)",
-   "prompt": "P(X < 183) for one randomly selected adult—the cholesterol example, part a (μ = 197 mg/dL, σ = 35 mg/dL, normally distributed)",
+   "label": "P(x < 183)",
+   "prompt": "P(x < 183) for one randomly selected adult—the cholesterol example, part a (μ = 197 mg/dL, σ = 35 mg/dL, normally distributed)",
    "inputs": {
     "v": "183",
     "m": "197",
@@ -26014,9 +26024,9 @@
      "captures": [
       "ex_7_2_1a"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve. This part is one individual, so the third argument is the population standard deviation.",
+     "lead": "The function NORM.DIST with TRUE returns the area to the left of x . This part is one individual, so the third argument is the population standard deviation.",
      "steps": [
-      "In A1 type value and in B1 type 183 ; in A2 type pop. mean (mu) and in B2 type 197 ; in A3 type pop. std. dev. (sigma) and in B3 type 35 . In A4 type P(X < 183) P, open parenthesis, X, less than, 183, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
+      "In A1 type value and in B1 type 183 ; in A2 type pop. mean (mu) and in B2 type 197 ; in A3 type pop. std. dev. (sigma) and in B3 type 35 . In A4 type P(x < 183) P, open parenthesis, x, less than, 183, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B4 , type =NORM.DIST(B1,B2,B3,TRUE) and press Enter .",
       "To enter the formula directly, type =NORM.DIST(183,197,35,TRUE) in an empty cell. Copy"
      ],
@@ -26030,9 +26040,10 @@
       "=NORM.DIST(B1,B2,B3,TRUE)",
       "Enter",
       "=NORM.DIST(183,197,35,TRUE)",
-      "NORM.DIST"
+      "NORM.DIST",
+      "TRUE"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.344578",
+     "result": "Result: P ( x < 183 ) ≈ 0.344578",
      "values": [
       "183",
       "0.344578"
@@ -26041,7 +26052,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "ds": {
      "label": "Desmos",
@@ -26051,10 +26062,10 @@
      "captures": [
       "ex_7_2_1a_dist"
      ],
-     "lead": "The inference menu builds the normal model from the mean and the standard deviation, shades the region and reports its area.",
+     "lead": "The inference menu builds the normal distribution, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 197 as the mean and 35 as the stdev . Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 197 and stdev 35 , and click Create Distribution .",
       "Expand Cumulative Probability , click the Left region, and enter 183 as the bound.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value.",
       "To enter the expression directly, type normaldist(197,35).cdf(183) Copy in an expression line."
@@ -26066,7 +26077,7 @@
       "183",
       "normaldist(197,35).cdf(183)"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.34457825839",
+     "result": "Result: P ( x < 183 ) ≈ 0.34457825839",
      "values": [
       "183",
       "0.34457825839"
@@ -26075,7 +26086,7 @@
      "media": [
       "video"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "mt": {
      "label": "Minitab",
@@ -26102,7 +26113,7 @@
       "197",
       "35"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.344578",
+     "result": "Result: P ( x < 183 ) ≈ 0.344578",
      "values": [
       "183",
       "0.344578"
@@ -26111,7 +26122,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "r": {
      "label": "R",
@@ -26130,7 +26141,7 @@
       "Enter",
       "pnorm"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.3445783",
+     "result": "Result: P ( x < 183 ) ≈ 0.3445783",
      "values": [
       "183",
       "0.3445783"
@@ -26139,7 +26150,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "rg": {
      "label": "Rguroo",
@@ -26161,16 +26172,16 @@
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
      ],
      "syntax": [],
-     "result": "Result: P ( X < 183 ) ≈ 0.3446",
+     "result": "Result: P ( x < 183 ) ≈ 0.34458",
      "values": [
       "183",
-      "0.3446"
+      "0.34458"
      ],
      "verified": false,
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "sp": {
      "label": "SPSS",
@@ -26199,7 +26210,7 @@
       "p",
       "Cdf.Normal"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.34458",
+     "result": "Result: P ( x < 183 ) ≈ 0.34458",
      "values": [
       "183",
       "0.34458"
@@ -26208,7 +26219,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "jmp": {
      "label": "JMP",
@@ -26234,22 +26245,22 @@
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
       "Enter Normal Distribution(183, 197, 35) Normal Distribution, open parenthesis, 183, comma, 197, comma, 35, close parenthesis , click an empty part of the formula editor, then click OK twice.",
-      "Read the value in the new column: 0.34458."
+      "Read the value in the new column: 0.3445782584."
      ],
      "syntax": [
       "Normal Distribution(183, 197, 35)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( X < 183 ) ≈ 0.3446",
+     "result": "Result: P ( x < 183 ) ≈ 0.3445782584",
      "values": [
       "183",
-      "0.3446"
+      "0.3445782584"
      ],
      "verified": false,
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     },
     "hk": {
      "label": "Hawkes",
@@ -26263,7 +26274,7 @@
       "Choose Left tail from Region , type 197 in Mean (μ) , 35 in Standard deviation (σ) and 183 in x value , and click Calculate ."
      ],
      "syntax": [],
-     "result": "Result: P ( X < 183 ) ≈ 0.344578",
+     "result": "Result: P ( x < 183 ) ≈ 0.344578",
      "values": [
       "183",
       "0.344578"
@@ -26272,7 +26283,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P(X < 183) ≈ 0.3446"
+     "builder_result": "Result: P(x < 183) ≈ 0.3446"
     }
    },
    "page": "ch07\\Example_7.2.1a_other_technologies_inline.html"
@@ -26305,7 +26316,7 @@
      "captures": [
       "ex_7_2_1b"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
       "In A1 type value and in B1 type 183 ; in A2 type pop. mean (mu) and in B2 type 197 ; in A3 type pop. std. dev. (sigma) and in B3 type 35 ; in A4 type sample size (n) and in B4 type 150 . In A5 type P(x-bar < 183) P, open parenthesis, x bar, less than, 183, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B5 , type =NORM.DIST(B1,B2,B3/SQRT(B4),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first."
@@ -26343,10 +26354,10 @@
       "ex_7_2_1b",
       "ex_7_2_1b_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 197 as the mean and the standard error 35/sqrt(150) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 197 and stdev 35/sqrt(150) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Left region, and enter 183 as the bound.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -26386,7 +26397,7 @@
       "Replace Value with 183 .",
       "Set Distribution to Normal .",
       "Replace Mean with 197 .",
-      "Replace Standard deviation with 2.857738 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 2.857738 (the standard error 35 / 150 35 divided by the square root of 150 , typed to six decimal places because this field takes a number only).",
       "Click OK ."
      ],
      "syntax": [
@@ -26415,12 +26426,11 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type pnorm(183, 197, 35/sqrt(150)) and press Enter . R evaluates 35/sqrt(150) itself, so the standard error is never rounded."
+      "At the console, type pnorm(183, 197, 35/sqrt(150)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "pnorm(183, 197, 35/sqrt(150))",
       "Enter",
-      "35/sqrt(150)",
       "pnorm"
      ],
      "result": "Result: P ( x ¯ < 183 ) ≈ 4.816785e-07",
@@ -26444,11 +26454,11 @@
       "ex_7_2_1b_dialog",
       "ex_7_2_1b_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 197 and the 1 in SD (σ) with 35/sqrt(150) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 197 and the 1 in SD (σ) with 35/sqrt(150) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Below and enter 183 .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -26522,25 +26532,26 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 197 and Std. Dev. 2.857738 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 197 and Std. Dev. 2.857738 (the standard error 35 / 150 35 divided by the square root of 150 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X <= q and enter Value 183, then press Tab .",
       "Read Probability : it prints <.0001. 183 is off the auto-scaled axis, so nothing is shaded on the graph.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(183, 197, 35/Sqrt(150)) Normal Distribution, open parenthesis, 183, comma, 197, comma, 35 divided by the square root of, open parenthesis, 150, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so 35/Sqrt(150) computes the standard error inside the formula.",
-      "Read the value in the new column. At the column’s default five decimal places it shows 0.00000—that is the display, not the value. Widen Format › Fixed Dec to 7 places to see 0.0000005."
+      "Enter Normal Distribution(183, 197, 35/Sqrt(150)) Normal Distribution, open parenthesis, 183, comma, 197, comma, 35 divided by the square root of, open parenthesis, 150, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first.",
+      "Read the value in the new column: 4.816785e-7 4.816785 e minus 7 ."
      ],
      "syntax": [
       "Normal Distribution(183, 197, 35/Sqrt(150))",
-      "35/Sqrt(150)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( x ¯ < 183 ) ≈ 0.0000005",
+     "result": "Result: P ( x ¯ < 183 ) ≈ 4.816785 × 10 − 7",
      "values": [
       "183",
-      "0.0000005"
+      "4.816785",
+      "10",
+      "7"
      ],
      "verified": false,
      "media": [
@@ -26606,10 +26617,10 @@
      "captures": [
       "ex_7_2_2"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
       "In A1 type value and in B1 type 200 ; in A2 type pop. mean (mu) and in B2 type 194.7 ; in A3 type pop. std. dev. (sigma) and in B3 type 32 ; in A4 type sample size (n) and in B4 type 10 . In A5 type P(x-bar > 200) P, open parenthesis, x bar, greater than, 200, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
-      "Click B5 , type =1-NORM.DIST(B1,B2,B3/SQRT(B4),TRUE) and press Enter . NORM.DIST gives P ( x ¯ ≤ 200 ) P open parenthesis x bar less than or equal to 200 close parenthesis , so 1 minus it is P ( x ¯ > 200 ) P open parenthesis x bar greater than 200 close parenthesis . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
+      "Click B5 , type =1-NORM.DIST(B1,B2,B3/SQRT(B4),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first. NORM.DIST gives P ( x ¯ ≤ 200 ) P open parenthesis x bar less than or equal to 200 close parenthesis , so 1 minus it is P ( x ¯ > 200 ) P open parenthesis x bar greater than 200 close parenthesis .",
       "To enter the formula directly, type =1-NORM.DIST(200,194.7,32/SQRT(10),TRUE) in an empty cell. Copy"
      ],
      "syntax": [
@@ -26647,10 +26658,10 @@
       "ex_7_2_2",
       "ex_7_2_2_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 194.7 as the mean and the standard error 32/sqrt(10) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 194.7 and stdev 32/sqrt(10) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Right region, and enter 200 as the bound.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -26688,7 +26699,7 @@
       "Replace Value with 200 .",
       "Set Distribution to Normal .",
       "Replace Mean with 194.7 .",
-      "Replace Standard deviation with 10.119289 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 10.119289 (the standard error 32 / 10 32 divided by the square root of 10 , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "Subtract the cumulative result from 1: P( x > 200) = 1 − P( x ≤ 200) = 1 − 0.699775 = 0.300225 equals 1 minus 0.699775 equals 0.300225 ."
      ],
@@ -26718,13 +26729,12 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type 1 - pnorm(200, 194.7, 32/sqrt(10)) and press Enter . pnorm gives P ( x ¯ ≤ 200 ) P open parenthesis x bar less than or equal to 200 close parenthesis , so 1 minus it is P ( x ¯ > 200 ) P open parenthesis x bar greater than 200 close parenthesis . R evaluates 32/sqrt(10) itself, so the standard error is never rounded."
+      "At the console, type 1 - pnorm(200, 194.7, 32/sqrt(10)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first. pnorm gives P ( x ¯ ≤ 200 ) P open parenthesis x bar less than or equal to 200 close parenthesis , so 1 minus it is P ( x ¯ > 200 ) P open parenthesis x bar greater than 200 close parenthesis ."
      ],
      "syntax": [
       "1 - pnorm(200, 194.7, 32/sqrt(10))",
       "Enter",
       "pnorm",
-      "32/sqrt(10)",
       "pnorm"
      ],
      "result": "Result: P ( x ¯ > 200 ) ≈ 0.3002254",
@@ -26748,11 +26758,11 @@
       "ex_7_2_2_dialog",
       "ex_7_2_2_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 194.7 and the 1 in SD (σ) with 32/sqrt(10) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 194.7 and the 1 in SD (σ) with 32/sqrt(10) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Above and enter 200 .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -26761,10 +26771,10 @@
       "32/sqrt(10)",
       "sqrt"
      ],
-     "result": "Result: P ( x ¯ > 200 ) ≈ 0.3002",
+     "result": "Result: P ( x ¯ > 200 ) ≈ 0.30023",
      "values": [
       "200",
-      "0.3002"
+      "0.30023"
      ],
      "verified": false,
      "media": [
@@ -26826,26 +26836,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 194.7 and Std. Dev. 10.119289 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 194.7 and Std. Dev. 10.119289 (the standard error 32 / 10 32 divided by the square root of 10 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X > q and enter Value 200, then press Tab .",
       "Read Probability beneath the options: 0.3002.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 1 - Normal Distribution(200, 194.7, 32/Sqrt(10)) 1 minus Normal Distribution, open parenthesis, 200, comma, 194.7, comma, 32 divided by the square root of, open parenthesis, 10, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. Normal Distribution returns P(x̄ < 200), so 1 minus it is P(x̄ > 200). An argument may be a whole expression, so 32/Sqrt(10) computes the standard error inside the formula.",
-      "Read the value in the new column: 0.30023."
+      "Enter 1 - Normal Distribution(200, 194.7, 32/Sqrt(10)) 1 minus Normal Distribution, open parenthesis, 200, comma, 194.7, comma, 32 divided by the square root of, open parenthesis, 10, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first. Normal Distribution returns P(x̄ < 200), so 1 minus it is P(x̄ > 200).",
+      "Read the value in the new column: 0.3002254388."
      ],
      "syntax": [
       "1 - Normal Distribution(200, 194.7, 32/Sqrt(10))",
       "Normal Distribution",
-      "32/Sqrt(10)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( x ¯ > 200 ) ≈ 0.3002",
+     "result": "Result: P ( x ¯ > 200 ) ≈ 0.3002254388",
      "values": [
       "200",
-      "0.3002"
+      "0.3002254388"
      ],
      "verified": false,
      "media": [
@@ -26910,7 +26919,7 @@
      "captures": [
       "ex_7_2_3"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
       "In A1 type lower bound and in B1 type 70.15 ; in A2 type upper bound and in B2 type 80.15 ; in A3 type pop. mean (mu) and in B3 type 75.15 ; in A4 type pop. std. dev. (sigma) and in B4 type 17.89 ; in A5 type sample size (n) and in B5 type 50 . In A6 type P(70.15 < x-bar < 80.15) P, open parenthesis, 70.15, less than, x bar, less than, 80.15, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B6 , type =NORM.DIST(B2,B3,B4/SQRT(B5),TRUE)-NORM.DIST(B1,B3,B4/SQRT(B5),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
@@ -26953,10 +26962,10 @@
       "ex_7_2_3",
       "ex_7_2_3_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 75.15 as the mean and the standard error 17.89/sqrt(50) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 75.15 and stdev 17.89/sqrt(50) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Inner region, and enter 70.15 and 80.15 as the bounds.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -26998,7 +27007,7 @@
       "Set Values in to C1 .",
       "Set Distribution to Normal .",
       "Replace Mean with 75.15 .",
-      "Replace Standard deviation with 2.530028 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 2.530028 (the standard error 17.89 / 50 17.89 divided by the square root of 50 , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "The table shows P(X≤70.15) and P(X≤80.15). Subtract: P ( upper ) − P ( lower ) P open parenthesis upper close parenthesis minus P open parenthesis lower close parenthesis = 0.975937 − 0.024063 = 0.951874 equals 0.975937 minus 0.024063 equals 0.951874 ."
      ],
@@ -27030,12 +27039,11 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type pnorm(80.15, 75.15, 17.89/sqrt(50)) - pnorm(70.15, 75.15, 17.89/sqrt(50)) Copy and press Enter . R evaluates 17.89/sqrt(50) itself, so the standard error is never rounded."
+      "At the console, type pnorm(80.15, 75.15, 17.89/sqrt(50)) - pnorm(70.15, 75.15, 17.89/sqrt(50)) Copy and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "pnorm(80.15, 75.15, 17.89/sqrt(50)) - pnorm(70.15, 75.15, 17.89/sqrt(50))",
       "Enter",
-      "17.89/sqrt(50)",
       "pnorm"
      ],
      "result": "Result: P ( 70.15 < x ¯ < 80.15 ) ≈ 0.951875",
@@ -27060,11 +27068,11 @@
       "ex_7_2_3_dialog",
       "ex_7_2_3_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 75.15 and the 1 in SD (σ) with 17.89/sqrt(50) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 75.15 and the 1 in SD (σ) with 17.89/sqrt(50) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Between and enter 70.15 in the first box and 80.15 in the box after and .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -27073,11 +27081,11 @@
       "17.89/sqrt(50)",
       "sqrt"
      ],
-     "result": "Result: P ( 70.15 < x ¯ < 80.15 ) ≈ 0.9519",
+     "result": "Result: P ( 70.15 < x ¯ < 80.15 ) ≈ 0.95187",
      "values": [
       "70.15",
       "80.15",
-      "0.9519"
+      "0.95187"
      ],
      "verified": false,
      "media": [
@@ -27140,26 +27148,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 75.15 and Std. Dev. 2.530028 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 75.15 and Std. Dev. 2.530028 (the standard error 17.89 / 50 17.89 divided by the square root of 50 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose q1 < X <= q2 , type 80.15 in Value 2 and press Tab , then type 70.15 in Value 1 and press Tab . JMP does not accept a Value 1 larger than the Value 2 shown.",
       "Read Probability beneath the options: 0.9519.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(80.15, 75.15, 17.89/Sqrt(50)) - Normal Distribution(70.15, 75.15, 17.89/Sqrt(50)) Normal Distribution, open parenthesis, 80.15, comma, 75.15, comma, 17.89 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 70.15, comma, 75.15, comma, 17.89 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so 17.89/Sqrt(50) computes the standard error inside the formula.",
-      "Read the value in the new column: 0.95187."
+      "Enter Normal Distribution(80.15, 75.15, 17.89/Sqrt(50)) - Normal Distribution(70.15, 75.15, 17.89/Sqrt(50)) Normal Distribution, open parenthesis, 80.15, comma, 75.15, comma, 17.89 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 70.15, comma, 75.15, comma, 17.89 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first.",
+      "Read the value in the new column: 0.9518749641."
      ],
      "syntax": [
       "Normal Distribution(80.15, 75.15, 17.89/Sqrt(50)) - Normal Distribution(70.15, 75.15, 17.89/Sqrt(50))",
-      "17.89/Sqrt(50)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( 70.15 < x ¯ < 80.15 ) ≈ 0.9519",
+     "result": "Result: P ( 70.15 < x ¯ < 80.15 ) ≈ 0.9518749641",
      "values": [
       "70.15",
       "80.15",
-      "0.9519"
+      "0.9518749641"
      ],
      "verified": false,
      "media": [
@@ -27227,7 +27234,7 @@
      "captures": [
       "ex_7_2_4"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
      "steps": [
       "In A1 type lower bound and in B1 type 1.621 ; in A2 type pop. mean (mu) and in B2 type 1.625 ; in A3 type pop. std. dev. (sigma) and in B3 type 0.010 ; in A4 type sample size (n) and in B4 type 50 . In A5 type P(x-bar < 1.621 or x-bar > 1.629) P, open parenthesis, x bar, less than, 1.621, or, x bar, greater than, 1.629, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B5 , type =2*NORM.DIST(B1,B2,B3/SQRT(B4),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
@@ -27267,10 +27274,10 @@
       "ex_7_2_4",
       "ex_7_2_4_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 1.625 as the mean and the standard error 0.010/sqrt(50) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 1.625 and stdev 0.010/sqrt(50) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Outer region, and enter 1.621 and 1.629 as the bounds.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -27309,7 +27316,7 @@
       "Replace Value with 1.621 .",
       "Set Distribution to Normal .",
       "Replace Mean with 1.625 .",
-      "Replace Standard deviation with 0.001414 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 0.001414 (the standard error 0.010 / 50 0.010 divided by the square root of 50 , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "The table shows P(X≤1.621), the area in the lower tail. Double it: 2 × P ( lower ) 2 times P open parenthesis lower close parenthesis = 2 × 0.00233575 = 0.00467150 equals 2 times 0.00233575 equals 0.00467150 ."
      ],
@@ -27339,12 +27346,11 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
      "steps": [
-      "At the console, type 2 * pnorm(1.621, 1.625, 0.010/sqrt(50)) and press Enter . R evaluates 0.010/sqrt(50) itself, so the standard error is never rounded."
+      "At the console, type 2 * pnorm(1.621, 1.625, 0.010/sqrt(50)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "2 * pnorm(1.621, 1.625, 0.010/sqrt(50))",
       "Enter",
-      "0.010/sqrt(50)",
       "pnorm"
      ],
      "result": "Result: P ( x ¯ < 1.621 or x ¯ > 1.629 )",
@@ -27367,11 +27373,11 @@
       "ex_7_2_4_dialog",
       "ex_7_2_4_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 1.625 and the 1 in SD (σ) with 0.010/sqrt(50) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 1.625 and the 1 in SD (σ) with 0.010/sqrt(50) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Outside and enter 1.621 in the first box and 1.629 in the box after or .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -27445,25 +27451,24 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 1.625 and Std. Dev. 0.001414 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 1.625 and Std. Dev. 0.001414 (the standard error 0.010 / 50 0.010 divided by the square root of 50 , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X <= q1 OR X > q2 , type 1.629 in Value 2 and press Tab , then type 1.621 in Value 1 and press Tab . JMP does not accept a Value 1 larger than the Value 2 shown.",
       "Read Probability beneath the options: 0.0047.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 2 * Normal Distribution(1.621, 1.625, 0.010/Sqrt(50)) 2 times Normal Distribution, open parenthesis, 1.621, comma, 1.625, comma, 0.010 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so 0.010/Sqrt(50) computes the standard error inside the formula. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
-      "Read the value in the new column: 0.00468."
+      "Enter 2 * Normal Distribution(1.621, 1.625, 0.010/Sqrt(50)) 2 times Normal Distribution, open parenthesis, 1.621, comma, 1.625, comma, 0.010 divided by the square root of, open parenthesis, 50, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
+      "Read the value in the new column: 0.004677735."
      ],
      "syntax": [
       "2 * Normal Distribution(1.621, 1.625, 0.010/Sqrt(50))",
-      "0.010/Sqrt(50)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( x ¯ < 1.621 or x ¯ > 1.629 ) ≈ 0.0047",
+     "result": "Result: P ( x ¯ < 1.621 or x ¯ > 1.629 ) ≈ 0.004677735",
      "values": [
       "1.629",
-      "0.0047"
+      "0.004677735"
      ],
      "verified": false,
      "media": [
@@ -27527,10 +27532,10 @@
      "captures": [
       "ex_7_3_1"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
       "In A1 type value and in B1 type 0.68 ; in A2 type pop. proportion (p) and in B2 type 0.79 ; in A3 type sample size (n) and in B3 type 100 . In A4 type P(p-hat >= 0.68) P, open parenthesis, p hat, greater than or equal to, 0.68, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
-      "Click B4 , type =1-NORM.DIST(B1,B2,SQRT(B2*(1-B2)/B3),TRUE) and press Enter . NORM.DIST gives P ( p ^ < 0.68 ) P open parenthesis p hat less than 0.68 close parenthesis , so 1 minus it is P ( p ^ ≥ 0.68 ) P open parenthesis p hat greater than or equal to 0.68 close parenthesis . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
+      "Click B4 , type =1-NORM.DIST(B1,B2,SQRT(B2*(1-B2)/B3),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first. NORM.DIST gives P ( p ^ < 0.68 ) P open parenthesis p hat less than 0.68 close parenthesis , so 1 minus it is P ( p ^ ≥ 0.68 ) P open parenthesis p hat greater than or equal to 0.68 close parenthesis .",
       "To enter the formula directly, type =1-NORM.DIST(0.68,0.79,SQRT(0.79*(1-0.79)/100),TRUE) in an empty cell. Copy"
      ],
      "syntax": [
@@ -27566,10 +27571,10 @@
       "ex_7_3_1",
       "ex_7_3_1_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 0.79 as the mean and the standard error sqrt(0.79(1-0.79)/100) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 0.79 and stdev sqrt(0.79(1-0.79)/100) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Right region, and enter 0.68 as the bound.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -27607,7 +27612,7 @@
       "Replace Value with 0.68 .",
       "Set Distribution to Normal .",
       "Replace Mean with 0.79 .",
-      "Replace Standard deviation with 0.040731 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 0.040731 (the standard error 0.79 ( 1 − 0.79 ) / 100 the square root of, open parenthesis, 0.79 times, open parenthesis, 1 minus 0.79, close parenthesis, divided by 100, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "Subtract the cumulative result from 1: P( p ≥ 0.68) = 1 − P( p < 0.68) = 1 − 0.00346025 = 0.99653975 equals 1 minus 0.00346025 equals 0.99653975 ."
      ],
@@ -27637,13 +27642,12 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type 1 - pnorm(0.68, 0.79, sqrt(0.79*(1-0.79)/100)) and press Enter . pnorm gives P ( p ^ < 0.68 ) P open parenthesis p hat less than 0.68 close parenthesis , so 1 minus it is P ( p ^ ≥ 0.68 ) P open parenthesis p hat greater than or equal to 0.68 close parenthesis . R evaluates sqrt(0.79*(1-0.79)/100) itself, so the standard error is never rounded."
+      "At the console, type 1 - pnorm(0.68, 0.79, sqrt(0.79*(1-0.79)/100)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first. pnorm gives P ( p ^ < 0.68 ) P open parenthesis p hat less than 0.68 close parenthesis , so 1 minus it is P ( p ^ ≥ 0.68 ) P open parenthesis p hat greater than or equal to 0.68 close parenthesis ."
      ],
      "syntax": [
       "1 - pnorm(0.68, 0.79, sqrt(0.79*(1-0.79)/100))",
       "Enter",
       "pnorm",
-      "sqrt(0.79*(1-0.79)/100)",
       "pnorm"
      ],
      "result": "Result: P ( p ^ ≥ 0.68 ) ≈ 0.9965399",
@@ -27667,11 +27671,11 @@
       "ex_7_3_1_dialog",
       "ex_7_3_1_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 0.79 and the 1 in SD (σ) with sqrt(0.79*(1-0.79)/100) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 0.79 and the 1 in SD (σ) with sqrt(0.79*(1-0.79)/100) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Above and enter 0.68 .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -27680,10 +27684,10 @@
       "sqrt(0.79*(1-0.79)/100)",
       "sqrt"
      ],
-     "result": "Result: P ( p ^ ≥ 0.68 ) ≈ 0.9965",
+     "result": "Result: P ( p ^ ≥ 0.68 ) ≈ 0.99654",
      "values": [
       "0.68",
-      "0.9965"
+      "0.99654"
      ],
      "verified": false,
      "media": [
@@ -27745,26 +27749,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 0.79 and Std. Dev. 0.040731 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 0.79 and Std. Dev. 0.040731 (the standard error 0.79 ( 1 − 0.79 ) / 100 the square root of, open parenthesis, 0.79 times, open parenthesis, 1 minus 0.79, close parenthesis, divided by 100, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X > q and enter Value 0.68, then press Tab .",
       "Read Probability beneath the options: 0.9965.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 1 - Normal Distribution(0.68, 0.79, Sqrt(0.79*(1-0.79)/100)) 1 minus Normal Distribution, open parenthesis, 0.68, comma, 0.79, comma, the square root of, open parenthesis, 0.79 times, open parenthesis, 1 minus 0.79, close parenthesis, divided by 100, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. Normal Distribution returns P(p̂ < 0.68), so 1 minus it is P(p̂ ≥ 0.68). An argument may be a whole expression, so Sqrt(0.79*(1-0.79)/100) computes the standard error inside the formula.",
-      "Read the value in the new column: 0.99654."
+      "Enter 1 - Normal Distribution(0.68, 0.79, Sqrt(0.79*(1-0.79)/100)) 1 minus Normal Distribution, open parenthesis, 0.68, comma, 0.79, comma, the square root of, open parenthesis, 0.79 times, open parenthesis, 1 minus 0.79, close parenthesis, divided by 100, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first. Normal Distribution returns P(p̂ < 0.68), so 1 minus it is P(p̂ ≥ 0.68).",
+      "Read the value in the new column: 0.9965398707."
      ],
      "syntax": [
       "1 - Normal Distribution(0.68, 0.79, Sqrt(0.79*(1-0.79)/100))",
       "Normal Distribution",
-      "Sqrt(0.79*(1-0.79)/100)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( p ^ ≥ 0.68 ) ≈ 0.9965",
+     "result": "Result: P ( p ^ ≥ 0.68 ) ≈ 0.9965398707",
      "values": [
       "0.68",
-      "0.9965"
+      "0.9965398707"
      ],
      "verified": false,
      "media": [
@@ -27807,8 +27810,8 @@
    "op": "nL",
    "res": "0.3994",
    "dp": null,
-   "label": "P( p < 0.80)",
-   "prompt": "P( p < 0.80) for the sampling distribution of the proportion—the competing coffee shop chain example, where no more than 80 of 100 customers used the app (p = 0.81, n = 100)",
+   "label": "P( p ≤ 0.80)",
+   "prompt": "P( p ≤ 0.80) for the sampling distribution of the proportion—the competing coffee shop chain example, where no more than 80 of 100 customers used the app (p = 0.81, n = 100)",
    "inputs": {
     "v": "0.8",
     "m": "0.81",
@@ -27817,7 +27820,7 @@
     "s": "0.0392300904919",
     "se_words": "the standard error &radic;(pq/n) = &radic;(0.81&middot;0.19/100)",
     "s6": "0.039230",
-    "s6_jmp": "0.03923"
+    "s6_jmp": "0.039230"
    },
    "tools": {
     "xl": {
@@ -27828,9 +27831,9 @@
      "captures": [
       "ex_7_3_2"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
-      "In A1 type value and in B1 type 0.8 ; in A2 type pop. proportion (p) and in B2 type 0.81 ; in A3 type sample size (n) and in B3 type 100 . In A4 type P(p-hat < 0.80) P, open parenthesis, p hat, less than, 0.80, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
+      "In A1 type value and in B1 type 0.8 ; in A2 type pop. proportion (p) and in B2 type 0.81 ; in A3 type sample size (n) and in B3 type 100 . In A4 type P(p-hat <= 0.80) P, open parenthesis, p hat, less than or equal to, 0.80, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B4 , type =NORM.DIST(B1,B2,SQRT(B2*(1-B2)/B3),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
       "To enter the formula directly, type =NORM.DIST(0.8,0.81,SQRT(0.81*(1-0.81)/100),TRUE) in an empty cell. Copy"
      ],
@@ -27846,7 +27849,7 @@
       "=NORM.DIST(0.8,0.81,SQRT(0.81*(1-0.81)/100),TRUE)",
       "NORM.DIST"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.399398",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.399398",
      "values": [
       "0.80",
       "0.399398"
@@ -27855,7 +27858,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "ds": {
      "label": "Desmos",
@@ -27866,10 +27869,10 @@
       "ex_7_3_2",
       "ex_7_3_2_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 0.81 as the mean and the standard error sqrt(0.81(1-0.81)/100) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 0.81 and stdev sqrt(0.81(1-0.81)/100) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Left region, and enter 0.8 as the bound.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -27879,7 +27882,7 @@
       "Create Distribution",
       "0.8"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.399397707731",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.399397707731",
      "values": [
       "0.80",
       "0.399397707731"
@@ -27888,7 +27891,7 @@
      "media": [
       "video"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "mt": {
      "label": "Minitab",
@@ -27907,7 +27910,7 @@
       "Replace Value with 0.8 .",
       "Set Distribution to Normal .",
       "Replace Mean with 0.81 .",
-      "Replace Standard deviation with 0.039230 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 0.039230 (the standard error 0.81 ( 1 − 0.81 ) / 100 the square root of, open parenthesis, 0.81 times, open parenthesis, 1 minus 0.81, close parenthesis, divided by 100, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Click OK ."
      ],
      "syntax": [
@@ -27915,7 +27918,7 @@
       "0.81",
       "0.039230"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.399397",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.399397",
      "values": [
       "0.80",
       "0.399397"
@@ -27924,7 +27927,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "r": {
      "label": "R",
@@ -27936,15 +27939,14 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type pnorm(0.8, 0.81, sqrt(0.81*(1-0.81)/100)) and press Enter . R evaluates sqrt(0.81*(1-0.81)/100) itself, so the standard error is never rounded."
+      "At the console, type pnorm(0.8, 0.81, sqrt(0.81*(1-0.81)/100)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "pnorm(0.8, 0.81, sqrt(0.81*(1-0.81)/100))",
       "Enter",
-      "sqrt(0.81*(1-0.81)/100)",
       "pnorm"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.3993977",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.3993977",
      "values": [
       "0.80",
       "0.3993977"
@@ -27953,7 +27955,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "rg": {
      "label": "Rguroo",
@@ -27965,11 +27967,11 @@
       "ex_7_3_2_dialog",
       "ex_7_3_2_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 0.81 and the 1 in SD (σ) with sqrt(0.81*(1-0.81)/100) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 0.81 and the 1 in SD (σ) with sqrt(0.81*(1-0.81)/100) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Below and enter 0.8 .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -27978,7 +27980,7 @@
       "sqrt(0.81*(1-0.81)/100)",
       "sqrt"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.3994",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.3994",
      "values": [
       "0.80",
       "0.3994"
@@ -27987,7 +27989,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "sp": {
      "label": "SPSS",
@@ -28016,7 +28018,7 @@
       "p",
       "Cdf.Normal"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.39940",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.39940",
      "values": [
       "0.80",
       "0.39940"
@@ -28025,7 +28027,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "jmp": {
      "label": "JMP",
@@ -28043,31 +28045,30 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 0.81 and Std. Dev. 0.03923 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 0.81 and Std. Dev. 0.039230 (the standard error 0.81 ( 1 − 0.81 ) / 100 the square root of, open parenthesis, 0.81 times, open parenthesis, 1 minus 0.81, close parenthesis, divided by 100, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X <= q and enter Value 0.8, then press Tab .",
       "Read Probability beneath the options: 0.3994.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(0.8, 0.81, Sqrt(0.81*(1-0.81)/100)) Normal Distribution, open parenthesis, 0.8, comma, 0.81, comma, the square root of, open parenthesis, 0.81 times, open parenthesis, 1 minus 0.81, close parenthesis, divided by 100, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so Sqrt(0.81*(1-0.81)/100) computes the standard error inside the formula.",
-      "Read the value in the new column: 0.39940."
+      "Enter Normal Distribution(0.8, 0.81, Sqrt(0.81*(1-0.81)/100)) Normal Distribution, open parenthesis, 0.8, comma, 0.81, comma, the square root of, open parenthesis, 0.81 times, open parenthesis, 1 minus 0.81, close parenthesis, divided by 100, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first.",
+      "Read the value in the new column: 0.3993977077."
      ],
      "syntax": [
       "Normal Distribution(0.8, 0.81, Sqrt(0.81*(1-0.81)/100))",
-      "Sqrt(0.81*(1-0.81)/100)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.3994",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.3993977077",
      "values": [
       "0.80",
-      "0.3994"
+      "0.3993977077"
      ],
      "verified": false,
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     },
     "hk": {
      "label": "Hawkes",
@@ -28083,7 +28084,7 @@
      "syntax": [
       "sqrt(0.81*(1-0.81)/100)"
      ],
-     "result": "Result: P ( p ^ < 0.80 ) ≈ 0.399398",
+     "result": "Result: P ( p ^ ≤ 0.80 ) ≈ 0.399398",
      "values": [
       "0.80",
       "0.399398"
@@ -28092,7 +28093,7 @@
      "media": [
       "image"
      ],
-     "builder_result": "Result: P( p < 0.80) ≈ 0.3994"
+     "builder_result": "Result: P( p ≤ 0.80) ≈ 0.3994"
     }
    },
    "page": "ch07\\Example_7.3.2_other_technologies_inline.html"
@@ -28126,7 +28127,7 @@
      "captures": [
       "ex_7_3_3"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error.",
      "steps": [
       "In A1 type lower bound and in B1 type 0.073 ; in A2 type upper bound and in B2 type 0.093 ; in A3 type pop. proportion (p) and in B3 type 0.083 ; in A4 type sample size (n) and in B4 type 174 . In A5 type P(0.073 < p-hat < 0.093) P, open parenthesis, 0.073, less than, p hat, less than, 0.093, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B5 , type =NORM.DIST(B2,B3,SQRT(B3*(1-B3)/B4),TRUE)-NORM.DIST(B1,B3,SQRT(B3*(1-B3)/B4),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
@@ -28167,10 +28168,10 @@
       "ex_7_3_3",
       "ex_7_3_3_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 0.083 as the mean and the standard error sqrt(0.083(1-0.083)/174) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 0.083 and stdev sqrt(0.083(1-0.083)/174) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Inner region, and enter 0.073 and 0.093 as the bounds.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -28212,7 +28213,7 @@
       "Set Values in to C1 .",
       "Set Distribution to Normal .",
       "Replace Mean with 0.083 .",
-      "Replace Standard deviation with 0.020915 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 0.020915 (the standard error 0.083 ( 1 − 0.083 ) / 174 the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "The table shows P(X≤0.073) and P(X≤0.093). Subtract: P ( upper ) − P ( lower ) P open parenthesis upper close parenthesis minus P open parenthesis lower close parenthesis = 0.683720 − 0.316280 = 0.367440 equals 0.683720 minus 0.316280 equals 0.367440 ."
      ],
@@ -28244,12 +28245,11 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments.",
      "steps": [
-      "At the console, type pnorm(0.093, 0.083, sqrt(0.083*(1-0.083)/174)) - pnorm(0.073, 0.083, sqrt(0.083*(1-0.083)/174)) Copy and press Enter . R evaluates sqrt(0.083*(1-0.083)/174) itself, so the standard error is never rounded."
+      "At the console, type pnorm(0.093, 0.083, sqrt(0.083*(1-0.083)/174)) - pnorm(0.073, 0.083, sqrt(0.083*(1-0.083)/174)) Copy and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "pnorm(0.093, 0.083, sqrt(0.083*(1-0.083)/174)) - pnorm(0.073, 0.083, sqrt(0.083*(1-0.083)/174))",
       "Enter",
-      "sqrt(0.083*(1-0.083)/174)",
       "pnorm"
      ],
      "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.3674462",
@@ -28274,11 +28274,11 @@
       "ex_7_3_3_dialog",
       "ex_7_3_3_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 0.083 and the 1 in SD (σ) with sqrt(0.083*(1-0.083)/174) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 0.083 and the 1 in SD (σ) with sqrt(0.083*(1-0.083)/174) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Between and enter 0.073 in the first box and 0.093 in the box after and .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -28287,11 +28287,11 @@
       "sqrt(0.083*(1-0.083)/174)",
       "sqrt"
      ],
-     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.3674",
+     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.36745",
      "values": [
       "0.073",
       "0.093",
-      "0.3674"
+      "0.36745"
      ],
      "verified": false,
      "media": [
@@ -28319,18 +28319,18 @@
       "In Target Variable , type p .",
       "In Function group , choose CDF & Noncentral CDF , then double-click Cdf.Normal in Functions and Special Variables ; CDF.NORMAL(?,?,?) appears in Numeric Expression .",
       "P ( 0.073 < p ^ < 0.093 ) = P ( p ^ < 0.093 ) − P ( p ^ < 0.073 ) P open parenthesis 0.073 less than p hat less than 0.093 close parenthesis equals P open parenthesis p hat less than 0.093 close parenthesis minus P open parenthesis p hat less than 0.073 close parenthesis , so complete the expression so it reads CDF.NORMAL(0.093,0.083,SQRT(0.083*(1-0.083)/174)) - CDF.NORMAL(0.073,0.083,SQRT(0.083*(1-0.083)/174)) , then click OK . An argument may itself be an expression, so nothing is rounded before the area is computed.",
-      "In Variable View , click the Decimals cell for p , select its value, type 5 and press Enter ; then read the value in column p in Data View ."
+      "In Variable View , click the Decimals cell for p , select its value, type 6 and press Enter ; then read the value in column p in Data View ."
      ],
      "syntax": [
       "p",
       "p",
       "Cdf.Normal"
      ],
-     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.36745",
+     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.367446",
      "values": [
       "0.073",
       "0.093",
-      "0.36745"
+      "0.367446"
      ],
      "verified": false,
      "media": [
@@ -28354,26 +28354,25 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 0.083 and Std. Dev. 0.020915 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 0.083 and Std. Dev. 0.020915 (the standard error 0.083 ( 1 − 0.083 ) / 174 the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose q1 < X <= q2 , type 0.073 in Value 1 and press Tab , then type 0.093 in Value 2 and press Tab .",
       "Read Probability beneath the options: 0.3674.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter Normal Distribution(0.093, 0.083, Sqrt(0.083*(1-0.083)/174)) - Normal Distribution(0.073, 0.083, Sqrt(0.083*(1-0.083)/174)) Normal Distribution, open parenthesis, 0.093, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 0.073, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so Sqrt(0.083*(1-0.083)/174) computes the standard error inside the formula.",
-      "Read the value in the new column: 0.36745."
+      "Enter Normal Distribution(0.093, 0.083, Sqrt(0.083*(1-0.083)/174)) - Normal Distribution(0.073, 0.083, Sqrt(0.083*(1-0.083)/174)) Normal Distribution, open parenthesis, 0.093, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis, close parenthesis, minus Normal Distribution, open parenthesis, 0.073, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 174, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first.",
+      "Read the value in the new column: 0.367446171."
      ],
      "syntax": [
       "Normal Distribution(0.093, 0.083, Sqrt(0.083*(1-0.083)/174)) - Normal Distribution(0.073, 0.083, Sqrt(0.083*(1-0.083)/174))",
-      "Sqrt(0.083*(1-0.083)/174)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.3674",
+     "result": "Result: P ( 0.073 < p ^ < 0.093 ) ≈ 0.367446171",
      "values": [
       "0.073",
       "0.093",
-      "0.3674"
+      "0.367446171"
      ],
      "verified": false,
      "media": [
@@ -28440,7 +28439,7 @@
      "captures": [
       "ex_7_3_4"
      ],
-     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the centre of the sampling distribution and the standard deviation is the standard error. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
+     "lead": "NORM.DIST gives the cumulative area to the left of a value under the normal curve; the mean is the center of the sampling distribution and the standard deviation is the standard error. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
      "steps": [
       "In A1 type lower bound and in B1 type 0.063 ; in A2 type pop. proportion (p) and in B2 type 0.083 ; in A3 type sample size (n) and in B3 type 191 . In A4 type P(p-hat < 0.063 or p-hat > 0.103) P, open parenthesis, p hat, less than, 0.063, or, p hat, greater than, 0.103, close parenthesis . Double-click the border between the A and B column headings to show the full labels.",
       "Click B4 , type =2*NORM.DIST(B1,B2,SQRT(B2*(1-B2)/B3),TRUE) and press Enter . An argument may itself be a formula, so the standard error is computed inside the formula and is not rounded first.",
@@ -28478,10 +28477,10 @@
       "ex_7_3_4",
       "ex_7_3_4_dist"
      ],
-     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region and reports its area.",
+     "lead": "The inference menu builds the sampling distribution from the mean and the standard error, shades the region, and reports its area.",
      "steps": [
       "Click + › inference › Probability Distribution above the expression list.",
-      "Choose Normal distribution from the drop-down. Enter 0.083 as the mean and the standard error sqrt(0.083(1-0.083)/191) as the stdev —the box accepts a formula, so it can be typed the way it is written. Click Create Distribution .",
+      "Choose Normal distribution from the drop-down, fill in mean 0.083 and stdev sqrt(0.083(1-0.083)/191) (the standard error, typed as an expression so it is not rounded first), and click Create Distribution .",
       "Expand Cumulative Probability , click the Outer region, and enter 0.063 and 0.103 as the bounds.",
       "Read the probability beside P( … ) = , then click the caret at the end of that field to show the full value."
      ],
@@ -28520,7 +28519,7 @@
       "Replace Value with 0.063 .",
       "Set Distribution to Normal .",
       "Replace Mean with 0.083 .",
-      "Replace Standard deviation with 0.019962 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Replace Standard deviation with 0.019962 (the standard error 0.083 ( 1 − 0.083 ) / 191 the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 191, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Click OK .",
       "The table shows P(X≤0.063), the area in the lower tail. Double it: 2 × P ( lower ) 2 times P open parenthesis lower close parenthesis = 2 × 0.158195 = 0.316390 equals 2 times 0.158195 equals 0.316390 ."
      ],
@@ -28550,12 +28549,11 @@
      ],
      "lead": "Use pnorm with the mean and the standard error as the second and third arguments. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
      "steps": [
-      "At the console, type 2 * pnorm(0.063, 0.083, sqrt(0.083*(1-0.083)/191)) and press Enter . R evaluates sqrt(0.083*(1-0.083)/191) itself, so the standard error is never rounded."
+      "At the console, type 2 * pnorm(0.063, 0.083, sqrt(0.083*(1-0.083)/191)) and press Enter . An argument may itself be an expression, so the standard error is computed inside the command and is not rounded first."
      ],
      "syntax": [
       "2 * pnorm(0.063, 0.083, sqrt(0.083*(1-0.083)/191))",
       "Enter",
-      "sqrt(0.083*(1-0.083)/191)",
       "pnorm"
      ],
      "result": "Result: P ( p ^ < 0.063 or p ^ > 0.103 ) ≈ 0.3163935",
@@ -28579,11 +28577,11 @@
       "ex_7_3_4_dialog",
       "ex_7_3_4_output"
      ],
-     "lead": "Use the Probability Calculator’s continuous Normal distribution. Its parameter boxes accept a formula, so the standard error can be typed the way it is written.",
+     "lead": "Use the Probability Calculator’s continuous Normal distribution.",
      "steps": [
       "Open the Probability-Simulation toolbox and choose Probability › Probability Calculator › Continuous . The Continuous Distributions Probability Calculator opens.",
       "Leave Values ⇒ Probability and Normal selected (the defaults).",
-      "Replace the 0 in Mean (μ) with 0.083 and the 1 in SD (σ) with sqrt(0.083*(1-0.083)/191) (the standard error). Type sqrt in lower case.",
+      "Replace the 0 in Mean (μ) with 0.083 and the 1 in SD (σ) with sqrt(0.083*(1-0.083)/191) (the standard error, typed as an expression so it is not rounded first). Type sqrt in lower case.",
       "From the region dropdown choose Outside and enter 0.063 in the first box and 0.103 in the box after or .",
       "Tick Graph so the output shows the shaded curve.",
       "Click Preview (the eye, Alt + P ) and read the probability in the box at the top of the panel."
@@ -28592,10 +28590,10 @@
       "sqrt(0.083*(1-0.083)/191)",
       "sqrt"
      ],
-     "result": "Result: P ( p ^ < 0.063 or p ^ > 0.103 ) ≈ 0.3164",
+     "result": "Result: P ( p ^ < 0.063 or p ^ > 0.103 ) ≈ 0.31639",
      "values": [
       "0.103",
-      "0.3164"
+      "0.31639"
      ],
      "verified": false,
      "media": [
@@ -28657,25 +28655,24 @@
       "Choose Help › Sample Index .",
       "Set Content Type to Tool and Tool Type to Teaching Modules .",
       "Open DistributionCalculator.jsl .",
-      "Leave Distribution on Normal and enter Mean 0.083 and Std. Dev. 0.019962 (the standard error, typed to six decimal places because this field takes a number only).",
+      "Leave Distribution on Normal and enter Mean 0.083 and Std. Dev. 0.019962 (the standard error 0.083 ( 1 − 0.083 ) / 191 the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 191, close parenthesis , typed to six decimal places because this field takes a number only).",
       "Leave Input values and calculate probability selected.",
       "Under Probability Options choose X <= q1 OR X > q2 , type 0.063 in Value 1 and press Tab , then type 0.103 in Value 2 and press Tab .",
       "Read Probability beneath the options: 0.3164.",
       "——METHOD 2: formula column——",
       "Choose File › New › Data Table , and type 1 in row 1 of Column 1 .",
       "Choose Cols › New Columns… , name the column p , then open Column Properties › Formula .",
-      "Enter 2 * Normal Distribution(0.063, 0.083, Sqrt(0.083*(1-0.083)/191)) 2 times Normal Distribution, open parenthesis, 0.063, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 191, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may be a whole expression, so Sqrt(0.083*(1-0.083)/191) computes the standard error inside the formula. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
-      "Read the value in the new column: 0.31639."
+      "Enter 2 * Normal Distribution(0.063, 0.083, Sqrt(0.083*(1-0.083)/191)) 2 times Normal Distribution, open parenthesis, 0.063, comma, 0.083, comma, the square root of, open parenthesis, 0.083 times, open parenthesis, 1 minus 0.083, close parenthesis, divided by 191, close parenthesis, close parenthesis , click an empty part of the formula editor, then click OK twice. An argument may itself be an expression, so the standard error is computed inside the formula and is not rounded first. The two bounds are the same distance from the mean, so the tails are equal and the lower one doubled is the whole area.",
+      "Read the value in the new column: 0.3163934653."
      ],
      "syntax": [
       "2 * Normal Distribution(0.063, 0.083, Sqrt(0.083*(1-0.083)/191))",
-      "Sqrt(0.083*(1-0.083)/191)",
       "Normal Distribution"
      ],
-     "result": "Result: P ( p ^ < 0.063 or p ^ > 0.103 ) ≈ 0.3164",
+     "result": "Result: P ( p ^ < 0.063 or p ^ > 0.103 ) ≈ 0.3163934653",
      "values": [
       "0.103",
-      "0.3164"
+      "0.3163934653"
      ],
      "verified": false,
      "media": [
