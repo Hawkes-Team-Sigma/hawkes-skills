@@ -185,8 +185,10 @@ verbatim; the list there wins (aligned 2026-12-05, 9.2 walk): `Business / Manage
 `Data Science / Analytics`, `Technology`, `Education`, `Environmental Science`,
 `Agriculture / Food Science`, `Communications / Journalism`,
 `Criminal Justice / Criminology`, `Medicine / Pre-Med`, `General`,
-`Mixed (Iterated scenario)`, `Sports`. Never `Business` alone or `Manufacturing`
-(manufacturing and quality control go under `Engineering`).
+`Mixed (Iterated scenario)`, `Sports`, `Transportation`. Never `Business` alone or `Manufacturing`
+(manufacturing and quality control go under `Engineering`). `Transportation` (commuting, transit,
+airlines, vehicles) is Hala's tag from commit de742c062 (2026-08-01), added to the list with her approval
+2026-12-21 (BEG4 1.2 walk).
 - An abstract concept question with no real-world scenario → `"field": "General"`.
 - A scenario that rotates disciplines per iteration → `"Mixed (Iterated scenario)"`.
   Rotating disciplines are Mixed even when some versions share a field; `"General"` is for a question where

@@ -6937,7 +6937,9 @@ def check_tutor_header_connector(q, warnings):
             head = t.split("<br />\n<br />\n")[0]
             if "for the following" not in head:
                 continue
-            if not re.search(r",\s*for the following", head):
+            # the comma may sit inside a closing quote (rule 7c: "for &ldquo;blood type,&rdquo; for the
+            # following information."; BEG4 1.2 fresh review R1, Hala 2026-12-21)
+            if not re.search(r",(?:&rdquo;|\u201d|&rsquo;|\u2019)?\s*for the following", head):
                 warnings.append(
                     f"steps[{si}].{k}: no comma before 'for the following' — "
                     f"the comma separates the ask from the information given "
@@ -7578,7 +7580,7 @@ def check_sbs_header_matches_solution(q, warnings):
             # Say which one is right, so the fix goes the right way: the tutor-header standard is
             # 'You were asked to ..., for the following ...' (Elite, lesson 3.2). 3.2.CQ1, 2026-12-16:
             # the SBS lacked the comma and a fix that copied the SBS into the Solution broke the standard.
-            std = re.compile(r",\s+for the following\b")
+            std = re.compile(r",(?:&rdquo;|\u201d|&rsquo;|\u2019)?\s+for the following\b")
             h_ok, s_ok = bool(std.search(mh.group(1))), bool(std.search(ms.group(1)))
             if s_ok and not h_ok:
                 fix = (f"the Solution's opener is the standard; copy it, and the setup after it, into the SBS "

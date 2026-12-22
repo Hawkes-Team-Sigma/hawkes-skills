@@ -225,9 +225,9 @@ Distractor values that land too close to the correct value (for example, 0.31 ag
 
 One misconception per item, a realistic setup, and a stem that does not assume an error exists (“Is there an error in …? If so, which statement best explains it?”).
 
-**D5. Discrete vs continuous.** [5.1.CQ1 review]
+**D5. Discrete vs continuous.** [5.1.CQ1 review; book wording added 2026-12-21, BEG4 1.2 walk]
 
-Discrete means a count with gaps between the possible values, not “whole numbers only”.
+Discrete means a count with gaps between the possible values, not “whole numbers only”. For data classification (BEG4 1.2) the book’s definitions are the wording: discrete data “can take on only particular values and are usually counts”, continuous data “can take on any value in a given interval and are usually measurements”; quantitative data are one or the other, and only qualitative data are “neither” (section 1.2 below).
 
 **D6. Tables.** [2026-10-15, 2026-11-08]
 
@@ -266,7 +266,8 @@ Chapter 1 sets the design conditions that every later inference depends on: a re
 *Qualitative vs quantitative, discrete vs continuous, nominal, ordinal, interval, ratio*
 
 - Classify by what the variable means, not how it is coded (ZIP codes and jersey numbers are labels)
-- discrete data are a count with gaps between the possible values, not “whole numbers only”; continuous data are a measurement that can fall anywhere in a range (D5)
+- use the book’s definitions (BEG4 1.2): continuous data are “quantitative data that can take on any value in a given interval and are usually measurements”; discrete data are “quantitative data that can take on only particular values and are usually counts”. Discrete is not “whole numbers only” (D5)
+- quantitative data are either continuous or discrete (book: “If quantitative data are not continuous, then they are considered to be discrete”); “neither” is the answer for qualitative data only (book: “Qualitative data are neither discrete nor continuous”). Never offer “neither” as right for a quantitative variable, and never say qualitative data are discrete or continuous (Hala 2026-12-21, BEG4 1.2 walk)
 - ordinal data order but do not give meaningful differences
 - interval data have differences but no true zero
 - ratio data need a true zero for ratios to make sense

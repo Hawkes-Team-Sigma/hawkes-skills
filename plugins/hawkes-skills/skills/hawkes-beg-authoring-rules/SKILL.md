@@ -732,7 +732,8 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   themselves out of because it "looks fine". An abbreviated unit goes through the builder too,
   as `\unitapplication\unit{[unit]}`; a full name is plain text (§Units below). The only survivors are the documented exceptions: numbers drawn
   on an SVG figure (they cannot use the Builder, so they are MathML in a
-  `<foreignObject>` instead, see the figure rules, 2026-12-03), and citation labels.
+  `<foreignObject>` instead, see the figure rules, 2026-12-03), citation labels, and codes and
+  identifiers (ZIP codes, course numbers, jersey numbers; see Exceptions below).
 - Variable columns hold **bare numbers only** (no `%`); add `%`, `=`, `( )` in
   the expression `value`.
 - **The percent sign is `\percent`, never `\%`** (QB editors, 2026-08-05). `\%` is
@@ -844,7 +845,17 @@ baseline** flags files the commit never touched (verify against `HEAD` instead).
   text** — `years`, `age`, `days`, `students`, column labels — stay as normal text.
   **This lands hardest in the tables** that are part of the question: a static
   one-iteration data-table is where raw numeric `<td>`s slip through. See §4.
-- Exceptions: numbers drawn on an SVG figure (axis ticks; MathML in a `<foreignObject>`, not the Builder, 2026-12-03); citation labels.
+- Exceptions: numbers drawn on an SVG figure (axis ticks; MathML in a `<foreignObject>`, not the Builder, 2026-12-03); citation labels;
+  codes and identifiers.
+
+  **Codes and identifiers stay plain text, like citation labels** (Hala 2026-12-21, BEG4 1.2 walk
+  decision 46b). A number that names or labels something rather than measuring or counting it (a ZIP
+  code, a course number, a jersey number, a room or ticket number, an area code: `ZIP code 35094`,
+  `course 101`, `jersey 23`, `Room 412`, `Ticket #1023`, `area code 205`) is typed as text, so a screen
+  reader reads it as a label and not as a quantity ("thirty-five thousand ninety-four"). It takes no
+  thousands comma either (`35094`, never `35{,}094`). **Not a code:** a code legend written as an
+  equation (`1 = very dissatisfied`, `1 = White, 2 = Black`) is still mathematics and is still built as
+  an expression (1.2 walk item 45); so is any number the question computes with.
 
   **Where "citation label" stops and "data" starts** (2026-08-25, Chapter 6
   sweep). A source line usually contains both, and they go opposite ways:
@@ -4602,7 +4613,11 @@ Political Science; Biology; Public Health; Nursing / Allied Health; Engineering;
 Computer Science; Data Science / Analytics; Technology; Education;
 Environmental Science; Agriculture / Food Science; Communications / Journalism;
 Criminal Justice / Criminology; Medicine / Pre-Med; General;
-Mixed (Iterated scenario); Sports.
+Mixed (Iterated scenario); Sports; Transportation.
+
+- **Transportation** is for a scenario that is mainly about travel or moving people and goods (commuting,
+  transit, airlines, vehicles). Hala added it in commit de742c062 (2026-08-01, six questions retagged,
+  1.2.RD2 among them) and approved it for this list on 2026-12-21 (BEG4 1.2 walk).
 
 - Pick the single best academic field for the scenario's context.
 - Use **Mixed (Iterated scenario)** only when iterations span different fields.
