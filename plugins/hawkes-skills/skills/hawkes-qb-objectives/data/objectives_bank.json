@@ -1,5 +1,5 @@
 {
- "count": 867,
+ "count": 871,
  "objectives": [
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
@@ -10,6 +10,17 @@
    "cognitiveType": "Reasoning",
    "gaise": "Data Analysis",
    "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate and interpret the confidence interval for the reversed paired difference",
+   "objectiveId": "CM-30-A-07",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Paired Data",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
    "source": "seed"
   },
   {
@@ -508,6 +519,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine whether the conditions for a paired t-interval are met and its degrees of freedom",
+   "objectiveId": "CM-30-R-02",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Paired Data",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Analysis",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether the equal-variance assumption for ANOVA is met using the rule of thumb for standard deviations",
    "objectiveId": "CM-70-R-04",
    "unit": "CM",
@@ -876,6 +898,17 @@
    "unit": "CM",
    "topic": "Comparing Two or More Populations",
    "subtopic": "Two Independent Means",
+   "cognitiveType": "Understanding",
+   "gaise": "Communicating Results",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Interpret a confidence interval for the mean of the paired differences",
+   "objectiveId": "CM-30-U-07",
+   "unit": "CM",
+   "topic": "Comparing Two or More Populations",
+   "subtopic": "Paired Data",
    "cognitiveType": "Understanding",
    "gaise": "Communicating Results",
    "questionType": "Understanding",
@@ -3755,6 +3788,17 @@
   {
    "objective": "Calculate the margin of error of a confidence interval for a population mean when sigma is known",
    "objectiveId": "EP-40-A-08",
+   "unit": "EP",
+   "topic": "Estimation: One Population",
+   "subtopic": "Interval for a Mean",
+   "cognitiveType": "Application",
+   "gaise": "Data Analysis",
+   "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Calculate the margin of error of a confidence interval for a population mean when sigma is unknown",
+   "objectiveId": "EP-40-A-09",
    "unit": "EP",
    "topic": "Estimation: One Population",
    "subtopic": "Interval for a Mean",
