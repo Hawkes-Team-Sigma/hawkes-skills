@@ -138,6 +138,7 @@ function fillSetMathML(p) {
     if (!v) return '';
     const n = num(v); if (n) return n;
     if (v === '=') return '<mo data-latex="=">=</mo>';
+    if (v === '$') return '<mo data-latex="$">$</mo>';   // money sign column: QB's own stored form (BEG 4e 3.2.CQ1, read-back 2026-12-22, 26 versions)
     if (v === '\u2248' || v === '&#x2248;' || v === '\\approx') return '<mo data-latex="\\approx">\u2248</mo>';
     let m;
     if ((m = v.match(/^(-?)(\d{1,3}(?:\{,\}\d{3})+(?:\.\d+)?)$/))) {          // 27{,}000 (house thousands)
