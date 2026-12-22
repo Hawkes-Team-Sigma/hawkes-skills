@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -10,7 +10,7 @@
    "ff": {},
    "ot": {},
    "qb": {
-    "icon": 11,
+    "icon": 12,
     "Mean": 2
    }
   },
@@ -150,6 +150,7 @@
    ],
    "routes": [
     "Barplot",
+    "Create New Dataset",
     "Level Editor"
    ],
    "key_routes": [
@@ -346,6 +347,7 @@
    ],
    "routes": [
     "Barplot",
+    "Create New Dataset",
     "Level Editor"
    ],
    "key_routes": [
@@ -393,6 +395,7 @@
     "Pie Chart"
    ],
    "routes": [
+    "Create New Dataset",
     "Level Editor",
     "Pie Chart"
    ],
@@ -483,10 +486,12 @@
     "Descriptive Statistics: One Variable"
    ],
    "routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Create New Dataset",
     "Numerical Summaries"
    ],
    "key_routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Numerical Summaries"
    ],
    "sources": [
@@ -506,8 +511,11 @@
     "3.2.3",
     "3.3.1",
     "3.3.3",
+    "3.3.4a",
     "3.3.4b",
-    "3.3.5"
+    "3.3.5",
+    "3.3.6",
+    "3.3.8"
    ],
    "qb_files": [
     "BEG_4e_3_1_CQ6",
@@ -519,7 +527,8 @@
     "BEG_4e_3_2_RD1_v1",
     "BEG_4e_3_2_TH6",
     "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TH6"
    ],
    "ot_versions": [
     "3.6",
@@ -538,12 +547,15 @@
     "3.2.3",
     "3.3.1",
     "3.3.3",
+    "3.3.4a",
     "3.3.4b",
-    "3.3.5"
+    "3.3.5",
+    "3.3.6",
+    "3.3.8"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 14 of 14 OT panels"
+   "why": "walked in 17 of 17 OT panels"
   },
   {
    "operation": "Percentile",
@@ -649,22 +661,42 @@
     "Box Plot"
    ],
    "routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Boxplot"
    ],
    "key_routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Boxplot"
    ],
    "sources": [
     "http://files.rguroo.com/guides/plots-for-numerical-data.html#boxplot"
    ],
    "typed_inference": [],
-   "ot_examples": [],
-   "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_examples": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.6",
+    "3.3.8"
+   ],
+   "qb_files": [
+    "BEG_4e_3_3_TH6"
+   ],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "3.3.3",
+    "3.3.4a",
+    "3.3.4b",
+    "3.3.5",
+    "3.3.6",
+    "3.3.8"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "Combination  (nCr)",
@@ -1602,7 +1634,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],
@@ -1920,10 +1954,10 @@
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -1934,8 +1968,9 @@
     "9.3.3",
     "9.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
   },
   {
    "operation": "Two-Sample t-Interval (independent)",
@@ -1986,10 +2021,10 @@
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -2000,8 +2035,9 @@
     "9.3.3",
     "9.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
   },
   {
    "operation": "Two-Sample t-Interval (paired)",
@@ -2051,10 +2087,10 @@
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -2065,8 +2101,9 @@
     "9.3.3",
     "9.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
   },
   {
    "operation": "Two-Sample Proportions z-Interval",
@@ -2104,15 +2141,53 @@
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
+  },
+  {
+   "operation": "Confidence Interval: Ratio of Two Variances",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "routes": [
+    "Variance Inference > Two Population"
+   ],
+   "key_routes": [
+    "Variance Inference > Two Population"
+   ],
+   "sources": [
+    "Rguroo 3.6 on the capture machine &mdash; Analytics &rsaquo; Analysis &rsaquo; Variance Inference &rsaquo; Two Population, the Two Population Variance / Std. Dev. Inference dialog (2026-12-18); the User's Guide has no chapter for this dialog"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "3.6"
+   ],
+   "ot_walked": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "z-Test (mean, sigma known)",
@@ -3373,16 +3448,16 @@
     "BEG_4e_9_2_RD2"
    ],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "11.6.2"
-   ],
-   "ot_not_walked": [
+    "11.6.2",
     "9.5.1"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 1 of 2 OT panels"
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "F-Probability (cdf)",
@@ -3514,6 +3589,7 @@
    ],
    "routes": [
     "Barplot",
+    "Create New Dataset",
     "Level Editor"
    ],
    "key_routes": [
@@ -3562,6 +3638,7 @@
    ],
    "routes": [
     "Barplot",
+    "Create New Dataset",
     "Level Editor"
    ],
    "key_routes": [
@@ -4167,7 +4244,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],

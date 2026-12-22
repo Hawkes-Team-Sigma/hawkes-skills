@@ -1,13 +1,13 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "tool": "Excel",
   "templates": 108,
   "with_card": 108,
   "findings": {
-   "R": 66,
+   "R": 70,
+   "D": 14,
    "E": 2,
-   "D": 10,
    "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -16,7 +16,7 @@
   {
    "template": "9.2_pooled_summary_critical_value",
    "kind": "question",
-   "source": "BEG 3e 9.2.PCN1",
+   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
     "T.INV.2T"
@@ -25,13 +25,13 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_critical_value: no label for column BP"
+    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_pooled_summary_critical_value: no label for column BP"
    ]
   },
   {
    "template": "9.2_pooled_summary_interval",
    "kind": "question",
-   "source": "BEG 3e 9.2.PCN1",
+   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "SQRT",
@@ -41,7 +41,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 3e 9.2.PCN1): 9.2_pooled_summary_interval: no label for column AP"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_summary_interval: no label for column AP"
    ]
   },
   {
@@ -62,7 +62,7 @@
   {
    "template": "7.3_sample_proportion_left",
    "kind": "question",
-   "source": "BEG 4e 7.3.TB7",
+   "source": "ch07/Example_7.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -72,13 +72,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB7): 7.3_sample_proportion_left: no label for column AX"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.3.2_other_technologies_inline.html): 7.3_sample_proportion_left: no label for column AX"
    ]
   },
   {
    "template": "7.2_sample_mean_right",
    "kind": "question",
-   "source": "BEG 4e 7.2.TB32",
+   "source": "ch07/Example_7.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -88,13 +88,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.TB32): 7.2_sample_mean_right: no label for column AD"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.2.2_other_technologies_inline.html): 7.2_sample_mean_right: no label for column AD"
    ]
   },
   {
    "template": "7.2_sample_mean_left",
    "kind": "question",
-   "source": "BEG 4e 7.2.CQ5",
+   "source": "ch07/Example_7.2.1b_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -104,13 +104,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ5): 7.2_sample_mean_left: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.2.1b_other_technologies_inline.html): 7.2_sample_mean_left: no label for column AF"
    ]
   },
   {
    "template": "7.2_sample_mean_between",
    "kind": "question",
-   "source": "BEG 4e 7.2.CQ3",
+   "source": "ch07/Example_7.2.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -120,13 +120,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.2.CQ3): 7.2_sample_mean_between: no label for column BB"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.2.3_other_technologies_inline.html): 7.2_sample_mean_between: no label for column BB"
    ]
   },
   {
    "template": "7.3_sample_proportion_right",
    "kind": "question",
-   "source": "BEG 4e 7.3.TB10",
+   "source": "ch07/Example_7.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -136,13 +136,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB10): 7.3_sample_proportion_right: no label for column AK"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.3.1_other_technologies_inline.html): 7.3_sample_proportion_right: no label for column AK"
    ]
   },
   {
    "template": "7.3_sample_proportion_between",
    "kind": "question",
-   "source": "BEG 4e 7.3.TB12",
+   "source": "ch07/Example_7.3.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST",
@@ -152,21 +152,24 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 7.3.TB12): 7.3_sample_proportion_between: no label for column BE"
+    "R: its recipe no longer rebuilds from the source (ch07/Example_7.3.3_other_technologies_inline.html): 7.3_sample_proportion_between: no label for column BA"
    ]
   },
   {
    "template": "7.3_sample_proportion_outside",
    "kind": "question",
-   "source": "BEG 4e 7.3.TB12",
+   "source": "ch07/Example_7.3.4_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "NORM.DIST"
+    "NORM.DIST",
+    "SQRT"
    ],
    "operations": [
     "Normal Probability"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch07/Example_7.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "8.2_critical_t",
@@ -343,7 +346,7 @@
   {
    "template": "9.2_pooled_raw_interval",
    "kind": "question",
-   "source": "BEG 4e 9.2.TH1",
+   "source": "ch09/Example_9.2.1_other_technologies_inline.html",
    "card": true,
    "routes": [
     "AVERAGE",
@@ -355,13 +358,13 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 9.2.TH1): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.1_other_technologies_inline.html): 9.2_pooled_raw_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
    ]
   },
   {
    "template": "9.3_paired_interval",
    "kind": "question",
-   "source": "BEG 4e 9.3.TH1",
+   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "AVERAGE",
@@ -372,7 +375,7 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 9.3.TH1): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
    ]
   },
   {
@@ -440,14 +443,14 @@
   {
    "template": "5.1_expected_value_ot",
    "kind": "question",
-   "source": "BEG 4e 5.1.CQ2",
+   "source": "ch05/Example_5.1.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "SUMPRODUCT"
    ],
    "operations": [],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.1.CQ2): 5.1_expected_value_ot: no label for column AD"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.1.3_other_technologies_inline.html): 5.1_expected_value_ot: no label for column AD"
    ]
   },
   {
@@ -481,7 +484,7 @@
   {
    "template": "5.2_binomial_equal_ot",
    "kind": "question",
-   "source": "BEG 4e 5.2.CQ10",
+   "source": "ch05/Example_5.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "BINOM.DIST"
@@ -490,7 +493,7 @@
     "Binomial Distribution"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ10): 5.2_binomial_equal_ot: no label for column AI"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.2_other_technologies_inline.html): 5.2_binomial_equal_ot: no label for column AI"
    ]
   },
   {
@@ -511,7 +514,7 @@
   {
    "template": "5.2_binomial_more_than_ot",
    "kind": "question",
-   "source": "BEG 4e 5.2.CQ7",
+   "source": "ch05/Example_5.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
     "BINOM.DIST"
@@ -520,13 +523,13 @@
     "Binomial Distribution"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ7): 5.2_binomial_more_than_ot: no label for column S"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.6_other_technologies_inline.html): 5.2_binomial_more_than_ot: no label for column S"
    ]
   },
   {
    "template": "5.2_binomial_at_least_ot",
    "kind": "question",
-   "source": "BEG 4e 5.2.CQ11",
+   "source": "ch05/Example_5.2.7_other_technologies_inline.html",
    "card": true,
    "routes": [
     "BINOM.DIST"
@@ -535,13 +538,13 @@
     "Binomial Distribution"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.2.CQ11): 5.2_binomial_at_least_ot: no label for column P"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.2.7_other_technologies_inline.html): 5.2_binomial_at_least_ot: no label for column P"
    ]
   },
   {
    "template": "5.3_poisson_equal_ot",
    "kind": "question",
-   "source": "BEG 4e 5.3.TB7-10",
+   "source": "ch05/Example_5.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
     "POISSON.DIST"
@@ -554,7 +557,7 @@
   {
    "template": "5.3_poisson_cumulative_ot",
    "kind": "question",
-   "source": "BEG 4e 5.3.TB11-12",
+   "source": "ch05/Example_5.3.5_other_technologies_inline.html",
    "card": true,
    "routes": [
     "POISSON.DIST"
@@ -563,7 +566,7 @@
     "Poisson Distribution"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.3.TB11-12); chapter locked (audited): review, then rebuild with --unlock"
+    "D: differs from a rebuild from its source (ch05/Example_5.3.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -584,7 +587,7 @@
   {
    "template": "5.3_poisson_fewer_than_ot",
    "kind": "question",
-   "source": "BEG 4e 5.3.TB13-14",
+   "source": "ch05/Example_5.3.7_other_technologies_inline.html",
    "card": true,
    "routes": [
     "POISSON.DIST"
@@ -597,7 +600,7 @@
   {
    "template": "5.3_poisson_at_least_ot",
    "kind": "question",
-   "source": "BEG 4e 5.3.TB15-16",
+   "source": "ch05/Example_5.3.6_other_technologies_inline.html",
    "card": true,
    "routes": [
     "POISSON.DIST"
@@ -606,13 +609,13 @@
     "Poisson Distribution"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 5.3.TB15-16); chapter locked (audited): review, then rebuild with --unlock"
+    "D: differs from a rebuild from its source (ch05/Example_5.3.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
    "template": "5.4_hypergeometric_ot",
    "kind": "question",
-   "source": "BEG 4e 5.4.CQ7",
+   "source": "ch05/Example_5.4.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "HYPGEOM.DIST"
@@ -621,7 +624,7 @@
     "Hypergeometric Distribution"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 5.4.CQ7): 5.4_hypergeometric_ot: no label for column U"
+    "R: its recipe no longer rebuilds from the source (ch05/Example_5.4.2_other_technologies_inline.html): 5.4_hypergeometric_ot: no label for column U"
    ]
   },
   {
@@ -705,6 +708,7 @@
    "source": "Two-Sample t-Interval (independent)",
    "card": true,
    "routes": [
+    "BETA.INV",
     "SQRT",
     "T.INV.2T",
     "ToolPak: t-Test: Two-Sample Assuming Equal Variances",
@@ -713,7 +717,9 @@
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (Two-Sample t-Interval (independent)): 9.2_welch_interval_ff: post_re pattern not found: <li>\\&mdash;\\&mdash;\\ <b>Method\\ 2:\\ Sample\\ data</b>\\ \\&mda"
+   ]
   },
   {
    "template": "9.4_two_proportion_interval_ff",
@@ -727,7 +733,9 @@
    "operations": [
     "Two-Sample Proportions z-Interval"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "10.2_z_test_ff",
@@ -1064,7 +1072,7 @@
     "Two-Sample Proportions z-Interval"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.1.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.1.1_other_technologies_inline.html): 9.1_margin_of_error_ot: post_re pattern not found: type the Label (Population [12]), "
    ]
   },
   {
@@ -1081,7 +1089,7 @@
     "Two-Sample Proportions z-Interval"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.1.3_other_technologies_inline.html): 9.1_two_z_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.1.3_other_technologies_inline.html): 9.1_two_z_interval_ot: post_re pattern not found: type the Label (Population [12]), "
    ]
   },
   {
@@ -1090,7 +1098,8 @@
    "source": "ch08/Example_8.2.6_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "T.INV.2T"
+    "BETA.INV",
+    "SQRT"
    ],
    "operations": [
     "Two-Sample t-Interval (independent)"
@@ -1105,14 +1114,14 @@
    "source": "ch09/Example_9.2.2_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "SQRT",
-    "T.INV.2T"
+    "BETA.INV",
+    "SQRT"
    ],
    "operations": [
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.2_other_technologies_inline.html): 9.2_welch_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.2_other_technologies_inline.html): 9.2_welch_interval_ot: post_re pattern not found: type the Label (Population [12]), "
    ]
   },
   {
@@ -1128,7 +1137,7 @@
     "Two-Sample t-Interval (independent)"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.2.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_interval_ot: post_re pattern not found: type the Label (Population [12]), "
    ]
   },
   {
@@ -1162,7 +1171,7 @@
     "Two-Sample Proportions z-Interval"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.4.2_other_technologies_inline.html): 9.4_two_proportion_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.4.2_other_technologies_inline.html): 9.4_two_proportion_interval_ot: post_re pattern not found: (?:&minus;|<span aria-hidden=\"true\">&minus;</span><span clas"
    ]
   },
   {
@@ -1174,10 +1183,11 @@
     "F.INV.RT"
    ],
    "operations": [
+    "Confidence Interval: Ratio of Two Variances",
     "F Critical Value"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style=\"backgroun"
    ]
   },
   {
@@ -1189,9 +1199,12 @@
     "F.INV.RT"
    ],
    "operations": [
+    "Confidence Interval: Ratio of Two Variances",
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "9.5_sd_ratio_interval_ot",
@@ -1203,9 +1216,12 @@
     "SQRT"
    ],
    "operations": [
+    "Confidence Interval: Ratio of Two Variances",
     "F Critical Value"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
   },
   {
    "template": "11.6_anova_ff",
@@ -1231,7 +1247,9 @@
    "operations": [
     "Correlation Coefficient  r"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
+   ]
   },
   {
    "template": "12.1_r_squared_ff",
@@ -1244,7 +1262,9 @@
    "operations": [
     "Coefficient of Determination  r²"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff"
+   ]
   },
   {
    "template": "12.2_regression_line_ff",
@@ -1257,7 +1277,9 @@
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
+   ]
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1311,24 +1333,26 @@
    "operations": [
     "Multiple Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
   },
   {
    "template": "6.2_area_one_z_ot",
    "kind": "question",
-   "source": "BEG 4e 6.2.RD1",
+   "source": "ch06/Example_6.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [],
    "operations": [],
    "findings": [
     "B: no Excel route recognised in the card",
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.RD1): 6.2_area_one_z_ot: no label for column W"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.3.1_other_technologies_inline.html): 6.2_area_one_z_ot: no label for column W"
    ]
   },
   {
    "template": "6.2_area_between_z_ot",
    "kind": "question",
-   "source": "BEG 4e 6.2.CQ2",
+   "source": "ch06/Example_6.3.3a_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST"
@@ -1337,13 +1361,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.2.CQ2): 6.2_area_between_z_ot: no label for column AF"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.3.3a_other_technologies_inline.html): 6.2_area_between_z_ot: no label for column AF"
    ]
   },
   {
    "template": "6.3_area_right_of_x_ot",
    "kind": "question",
-   "source": "BEG 4e 6.3.CQ4",
+   "source": "ch06/Example_6.3.2_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST"
@@ -1352,13 +1376,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ4): 6.3_area_right_of_x_ot: no label for column X"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.3.2_other_technologies_inline.html): 6.3_area_right_of_x_ot: no label for column X"
    ]
   },
   {
    "template": "6.3_area_left_of_x_ot",
    "kind": "question",
-   "source": "BEG 4e 6.3.CQ7",
+   "source": "ch06/Example_6.3.1_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST"
@@ -1367,13 +1391,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (BEG 4e 6.3.CQ7); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot"
+    "D: differs from a rebuild from its source (ch06/Example_6.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot"
    ]
   },
   {
    "template": "6.3_area_between_x_ot",
    "kind": "question",
-   "source": "BEG 4e 6.3.CQ3",
+   "source": "ch06/Example_6.3.3a_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST"
@@ -1382,13 +1406,13 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.3.CQ3): 6.3_area_between_x_ot: no label for column AB"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.3.3a_other_technologies_inline.html): 6.3_area_between_x_ot: no label for column AB"
    ]
   },
   {
    "template": "6.4_z_for_area_ot",
    "kind": "question",
-   "source": "BEG 4e 6.4.CQ6",
+   "source": "ch06/Example_6.4.1_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.S.INV"
@@ -1398,13 +1422,13 @@
     "Inverse Normal"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.CQ6): 6.4_z_for_area_ot: no label for column AU"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 6.4_z_for_area_ot: no label for column AU"
    ]
   },
   {
    "template": "6.4_value_for_area_ot",
    "kind": "question",
-   "source": "BEG 4e 6.4.RD2",
+   "source": "ch06/Example_6.4.6_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.INV"
@@ -1414,13 +1438,13 @@
     "Inverse Normal"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.4.RD2): 6.4_value_for_area_ot: no label for column AB"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.4.6_other_technologies_inline.html): 6.4_value_for_area_ot: no label for column AB"
    ]
   },
   {
    "template": "6.5_normal_approximation_ot",
    "kind": "question",
-   "source": "BEG 4e 6.5.CQ2",
+   "source": "ch06/Example_6.5.3_other_technologies_inline.html",
    "card": true,
    "routes": [
     "NORM.DIST"
@@ -1429,7 +1453,7 @@
     "Normal Probability"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (BEG 4e 6.5.CQ2): 6.5_normal_approximation_ot: no label for column AB"
+    "R: its recipe no longer rebuilds from the source (ch06/Example_6.5.3_other_technologies_inline.html): 6.5_normal_approximation_ot: no label for column AB"
    ]
   },
   {
@@ -1679,9 +1703,7 @@
    "operations": [
     "Factorial  (n!)"
    ],
-   "findings": [
-    "D: differs from a rebuild from its source (ch04/Example_4.5.4a_other_technologies_inline.html); run make_tech_block_templates.py --only 4.5_factorial_ot"
-   ]
+   "findings": []
   }
  ]
 }

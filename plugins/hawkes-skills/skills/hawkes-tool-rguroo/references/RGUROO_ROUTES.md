@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-20)
+# Rguroo routes (built 2026-12-21)
 
-Operations: 94 (Function Finder). walked 38, built, not walked 12, FF only 41, gap 3, not in Rguroo 0. OT Rguroo panels walked: 132 of 164. QB books scanned: BEG4 (101 files with a Rguroo card).
+Operations: 95 (Function Finder). walked 44, built, not walked 8, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 148 of 164. QB books scanned: BEG4 (103 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -14,7 +14,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Dot Plot | 2 | Dotplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Qualitative Frequency Distribution | 2 | Tabulation > Categorical | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Quantitative Frequency Distribution | 2 | Tabulation > Numerical (Binning) | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Box Plot | 3 | Boxplot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Chi-Square Critical Value | 10 | Continuous: Chi-Square, Probability => Values (inverse), Probability Calculator > Continuous | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Chi-Square Probability | 10 | Continuous: Chi-Square, Probability Calculator > Continuous | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Confidence Interval for Slope | 12 | Linear Regression > Simple & Multiple Regression | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
@@ -52,10 +51,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | R code (Transform), Transform | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
-| Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
-| Two-Sample z-Interval (means) | 9 | Mean Inference > One & Two Population | 9 (0) | 5 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Association | 10 | Contingency Table, Create New Dataset | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | Create New Dataset, Goodness of Fit | 2 (0) | 0 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for a Variance / Standard Deviation | 10 | Create New Dataset, Variance Inference > One Population | 3 (0) | 0 | built, not walked: no OT panel walked yet |
@@ -65,16 +60,17 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Coefficient of Determination  r² | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Create New Dataset, Random Selection | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Bar Charts | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Bar Charts | 2 | Barplot, Create New Dataset, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Histogram | 2 | Create New Dataset, Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Line Graph | 2 | Create New Dataset, Scatterplot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Pareto Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Pie Chart | 2 | Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Side-by-Side Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Stacked Bar Chart | 2 | Barplot, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pareto Chart | 2 | Barplot, Create New Dataset, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Pie Chart | 2 | Create New Dataset, Level Editor, Pie Chart | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Side-by-Side Bar Chart | 2 | Barplot, Create New Dataset, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Stacked Bar Chart | 2 | Barplot, Create New Dataset, Level Editor | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Stem-and-Leaf Plot | 2 | Create New Dataset, Stem-and-Leaf | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Time Series Plot | 2 | Create New Dataset, Scatterplot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
-| Descriptive Statistics: One Variable | 3 | Create New Dataset, Numerical Summaries | 14 (14) | 10 | walked: walked in 14 of 14 OT panels |
+| Box Plot | 3 | Art of Stat > Explore Quantitative Data, Boxplot | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
+| Descriptive Statistics: One Variable | 3 | Art of Stat > Explore Quantitative Data, Create New Dataset, Numerical Summaries | 17 (17) | 11 | walked: walked in 17 of 17 OT panels |
 | Percentile | 3 | Numerical Summaries, Tabulation > Numerical (Binning) | 15 (15) | 11 | walked: walked in 15 of 15 OT panels |
 | Combination  (nCr) | 4 | Scientific Calculator (Desmos), nCr | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
 | Distinguishable Permutations | 4 | !, Scientific Calculator (Desmos) | 20 (20) | 8 | walked: walked in 20 of 20 OT panels |
@@ -89,12 +85,17 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Confidence Interval: Proportion | 8 | Proportion Inference > One Population | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | Create New Dataset, Variance Inference > One Population | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | Create New Dataset, Variance Inference > One Population | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
-| Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
+| Inverse t  (t critical value) | 8 | Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous | 5 (5) | 9 | walked: walked in 5 of 5 OT panels |
 | Minimum Sample Size | 8 | Art of Stat > Find Sample Size, R code (Transform), Transform | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Create New Dataset, Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
-| t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (5) | 7 | walked: walked in 5 of 5 OT panels |
+| t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (5) | 9 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
-| F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (1) | 4 | walked: walked in 1 of 2 OT panels |
+| Confidence Interval: Ratio of Two Variances | 9 | Variance Inference > Two Population | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
+| Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
+| Two-Sample z-Interval (means) | 9 | Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
+| F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (2) | 4 | walked: walked in 2 of 2 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | Two-Proportion z-Test | 11 | Create New Dataset, Import Dataset, Proportion Inference > Two Populations | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
@@ -112,7 +113,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 
 - FF: none
 - OT: none
-- QB: icon (11), Mean (2)
+- QB: icon (12), Mean (2)
 
 ## Where used
 
@@ -120,7 +121,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 |---|---|---|---|---|---|
 | ! | typed | 7 | 1 | 2 | rguroo_applets, desmos_counting |
 | ANOVA | analytics | 1 | 0 | 4 | rguroo_anova |
-| Art of Stat > Explore Quantitative Data | applet | 6 | 1 | 0 | rguroo_aos_explore |
+| Art of Stat > Explore Quantitative Data | applet | 6 | 1 | 2 | rguroo_aos_explore |
 | Art of Stat > Find Sample Size | applet | 3 | 2 | 1 | rguroo_applets_samplesize |
 | Barplot | plot | 4 | 0 | 4 | rguroo_qualitative |
 | Boxplot | plot | 0 | 0 | 1 | rguroo_boxplot_raw |
@@ -128,8 +129,8 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: Chi-Square | distribution | 0 | 0 | 3 | rguroo_prob_calc |
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
-| Continuous: Student t | distribution | 5 | 9 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 40 | 17 | 25 | rguroo_new_dataset, rguroo_create_dataset |
+| Continuous: Student t | distribution | 5 | 11 | 2 | rguroo_prob_calc |
+| Create New Dataset | data | 40 | 17 | 30 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
@@ -147,12 +148,12 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Non-Parametric ANOVA | analytics | 0 | 0 | 1 | rguroo_np_anova |
 | Numerical Summaries | analytics | 16 | 12 | 6 | rguroo_numerical_summaries, rguroo_summary_stat |
 | Pie Chart | plot | 1 | 0 | 1 | rguroo_pie |
-| Probability => Values (inverse) | probability | 14 | 20 | 5 | rguroo_inverse |
-| Probability Calculator > Continuous | probability | 37 | 43 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
+| Probability => Values (inverse) | probability | 14 | 22 | 5 | rguroo_inverse |
+| Probability Calculator > Continuous | probability | 37 | 45 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
 | Probability Calculator > Discrete | probability | 17 | 16 | 11 | rguroo_probability_calculator |
 | Proportion Inference > One Population | analytics | 6 | 2 | 2 | rguroo_one_prop_ci, rguroo_prop_ht |
 | Proportion Inference > Two Populations | analytics | 4 | 4 | 2 | rguroo_two_prop_ci |
-| R code (Transform) | typed | 1 | 0 | 3 | rguroo_transform |
+| R code (Transform) | typed | 2 | 0 | 3 | rguroo_transform |
 | Random Selection | probability | 1 | 0 | 1 | rguroo_random_selection |
 | Scatterplot | plot | 1 | 0 | 6 | rguroo_numerical_plots |
 | Scientific Calculator (Desmos) | applet | 20 | 8 | 4 | rguroo_applets |
@@ -164,7 +165,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Time Series | analytics | 0 | 0 | 9 | rguroo_time_series |
 | Transform | data | 3 | 0 | 4 | rguroo_transform |
 | Variance Inference > One Population | analytics | 7 | 2 | 3 | rguroo_one_var |
-| Variance Inference > Two Population | analytics | 6 | 0 | 1 | rguroo_two_var |
+| Variance Inference > Two Population | analytics | 6 | 0 | 2 | rguroo_two_var |
 | nCr | typed | 8 | 5 | 1 | rguroo_applets, desmos_counting |
 | nPr | typed | 5 | 2 | 1 | rguroo_applets, desmos_counting |
 | sqrt | typed | 11 | 12 | 0 | rguroo_formula_field |

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "minitab_version_now": "web-2026-12-20",
   "ot_panels_no_route": [],
@@ -123,11 +123,11 @@
     "8.4.5": "walked",
     "8.4.6a": "walked",
     "8.5.6": "walked",
-    "9.1.1": "not walked",
-    "9.3.1": "not walked",
-    "9.3.2": "not walked",
-    "9.4.1": "not walked",
-    "9.5.1": "not walked"
+    "9.1.1": "walked",
+    "9.3.1": "walked",
+    "9.3.2": "walked",
+    "9.4.1": "walked",
+    "9.5.1": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/ceiling-function/",
@@ -208,8 +208,8 @@
     "11.1.1": "walked",
     "11.1.2": "walked",
     "11.1.3": "walked",
-    "9.1.2": "not walked",
-    "9.1.3": "not walked"
+    "9.1.2": "walked",
+    "9.1.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/make-patterned-data/create-an-arbitrary-set-of-numbers/"
@@ -567,8 +567,8 @@
     "6.4.7": "walked",
     "8.4.5": "walked",
     "8.4.6a": "walked",
-    "9.1.1": "not walked",
-    "9.5.1": "not walked"
+    "9.1.1": "walked",
+    "9.5.1": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/probability-distributions-random-data-and-resampling-analyses/supporting-topics/basics/using-the-inverse-cumulative-distribution-function-icdf/"
@@ -596,6 +596,7 @@
     "8.5_chi_square_critical",
     "9.1_critical_z_ot",
     "9.1_margin_of_error_ot",
+    "9.5_f_critical_ff",
     "9.5_f_critical_ot"
    ]
   },
@@ -981,7 +982,7 @@
    "ot_walk": {
     "3.2.3": "walked",
     "5.1.4": "walked",
-    "9.1.1": "not walked"
+    "9.1.1": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/calculations-data-generation-and-matrices/calculator/calculator-functions/arithmetic-calculator-functions/square-root-function/"
@@ -1104,8 +1105,8 @@
     "5.1.3",
     "5.1.4",
     "9.1.1",
-    "9.3.1",
-    "9.4.1"
+    "9.4.1",
+    "9.5.1"
    ],
    "qb": [
     "BEG_4e_5_1_RD2"
@@ -1132,9 +1133,9 @@
     "4.6.2b": "walked",
     "5.1.3": "walked",
     "5.1.4": "walked",
-    "9.1.1": "not walked",
-    "9.3.1": "not walked",
-    "9.4.1": "not walked"
+    "9.1.1": "walked",
+    "9.4.1": "walked",
+    "9.5.1": "walked"
    },
    "minitab_support": [
     "https://www.minitab.com/en-us/support/minitab/minitab-software-updates/"
@@ -1415,7 +1416,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_2_RD1",
@@ -1554,8 +1557,8 @@
     "11.1.1": "walked",
     "11.1.2": "walked",
     "11.1.3": "walked",
-    "9.1.2": "not walked",
-    "9.1.3": "not walked"
+    "9.1.2": "walked",
+    "9.1.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/data-input-and-output/run-scripts/run-script-in-web-app/",
@@ -1803,8 +1806,8 @@
    "ot_walk": {
     "11.4.1": "walked",
     "11.4.2": "walked",
-    "9.4.2": "not walked",
-    "9.4.3": "not walked"
+    "9.4.2": "walked",
+    "9.4.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-proportions/interpret-the-results/all-statistics/",
@@ -1833,6 +1836,7 @@
    ],
    "qb": [],
    "ff": [
+    "Confidence Interval: Ratio of Two Variances",
     "Two-Sample F-Test (variances)"
    ],
    "ff_desktop": [],
@@ -1840,8 +1844,8 @@
     "11.5.1": "walked",
     "11.5.2": "walked",
     "11.5.3": "walked",
-    "9.5.2": "not walked",
-    "9.5.3": "not walked"
+    "9.5.2": "walked",
+    "9.5.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-variances/perform-the-analysis/enter-your-data/",
@@ -1879,9 +1883,9 @@
    "ot_walk": {
     "11.2.1": "walked",
     "11.2.2": "walked",
-    "9.2.1": "not walked",
-    "9.2.2": "not walked",
-    "9.2.3": "not walked"
+    "9.2.1": "walked",
+    "9.2.2": "walked",
+    "9.2.3": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/2-sample-t/methods-and-formulas/methods-and-formulas/",
@@ -1961,7 +1965,7 @@
     "3.3.3": "walked",
     "3.3.4b": "walked",
     "3.3.5": "walked",
-    "9.3.2": "not walked"
+    "9.3.2": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/display-descriptive-statistics/methods-and-formulas/methods-and-formulas/",
@@ -2022,8 +2026,8 @@
    "ot_walk": {
     "11.3.2": "walked",
     "11.3.3": "walked",
-    "9.3.3": "not walked",
-    "9.3.4": "not walked"
+    "9.3.3": "walked",
+    "9.3.4": "walked"
    },
    "minitab_support": [
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/paired-t/methods-and-formulas/methods-and-formulas/",

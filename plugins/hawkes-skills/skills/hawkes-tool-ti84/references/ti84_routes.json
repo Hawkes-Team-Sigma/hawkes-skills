@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -1099,12 +1099,14 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],
    "status": "built",
-   "why": "book screens 5, QB cards 6"
+   "why": "book screens 5, QB cards 8"
   },
   {
    "operation": "z-Interval (mean, sigma known)",
@@ -1440,6 +1442,24 @@
    ],
    "status": "built",
    "why": "book screens 1, QB cards 2"
+  },
+  {
+   "operation": "Confidence Interval: Ratio of Two Variances",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {},
+   "ff_cards": [],
+   "routes": [],
+   "key_routes": [],
+   "main_routes": [],
+   "not_main": {},
+   "sources": [],
+   "book_screens": [],
+   "qb_files": [],
+   "status": "gap",
+   "why": "no TI-84 card in the Function Finder"
   },
   {
    "operation": "z-Test (mean, sigma known)",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "spss_version_now": "32.0.0.0.0",
   "ot_panels_no_route": [],
@@ -18,7 +18,7 @@
     "IN": 1
    },
    "qb": {
-    "Variable": 13,
+    "Variable": 16,
     "vvCDF.NORMAL": 1,
     "Row": 1,
     "Column": 1
@@ -46,6 +46,7 @@
    ],
    "routes": [
     "Data > Select Cases > Random sample",
+    "File > New > Data",
     "Function: RV.UNIFORM",
     "Function: TRUNC",
     "Transform > Compute Variable",
@@ -98,7 +99,8 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Frequencies"
@@ -135,6 +137,7 @@
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Transform > Visual Binning"
    ],
    "key_routes": [
@@ -173,12 +176,13 @@
    ],
    "routes": [
     "Data > Weight Cases",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -187,7 +191,7 @@
    "ot_walked": [],
    "ot_not_walked": [],
    "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases, Edit > Paste with Variable Names)"
+   "why": "only shared helpers or a template (Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data)"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -234,6 +238,7 @@
     "Dot Plot"
    ],
    "routes": [
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Scatter/Dot"
    ],
@@ -280,6 +285,7 @@
    "routes": [
     "Data > Weight Cases",
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Histogram"
    ],
@@ -329,7 +335,9 @@
    "ff_cards": [
     "Line Graph"
    ],
-   "routes": [],
+   "routes": [
+    "File > New > Data"
+   ],
    "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_graph.html"
@@ -341,7 +349,7 @@
    "ot_walked": [],
    "ot_not_walked": [],
    "status": "FF only",
-   "why": "no catalog route in the card (sourced)"
+   "why": "only shared helpers or a template (File > New > Data)"
   },
   {
    "operation": "Pareto Chart",
@@ -362,7 +370,8 @@
    ],
    "routes": [
     "Analyze > Quality Control > Pareto Charts",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Quality Control > Pareto Charts"
@@ -405,6 +414,7 @@
    "routes": [
     "Data > Weight Cases",
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Graphs > Pie"
    ],
    "key_routes": [
@@ -412,7 +422,7 @@
    ],
    "sources": [
     "https://www.ibm.com/docs/en/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_pie_groups.html",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -448,7 +458,8 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Explore",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Explore"
@@ -502,6 +513,8 @@
     "Analyze > Descriptive Statistics > Explore",
     "Analyze > Descriptive Statistics > Frequencies",
     "Analyze > Descriptive Statistics > Population Descriptives",
+    "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "key_routes": [
@@ -597,7 +610,9 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Frequencies",
-    "Analyze > Descriptive Statistics > Percentiles"
+    "Analyze > Descriptive Statistics > Percentiles",
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Frequencies",
@@ -672,6 +687,7 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Chart Builder > Boxplot"
    ],
@@ -719,6 +735,7 @@
     "Combination  (nCr)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: EXP",
     "Function: LNGAMMA",
     "Function: RND",
@@ -813,6 +830,7 @@
     "Factorial  (n!)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: EXP",
     "Function: LNGAMMA",
     "Function: RND",
@@ -907,6 +925,7 @@
     "Permutation  (nPr)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: EXP",
     "Function: LNGAMMA",
     "Function: RND",
@@ -994,6 +1013,7 @@
     "Distinguishable Permutations"
    ],
    "routes": [
+    "File > New > Data",
     "Function: EXP",
     "Function: LNGAMMA",
     "Function: RND",
@@ -1499,7 +1519,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5"
    ],
@@ -1535,6 +1557,7 @@
     "z-Interval (mean, sigma known)"
    ],
    "routes": [
+    "File > New > Data",
     "Function: IDF.NORMAL",
     "Function: SQRT",
     "Transform > Compute Variable"
@@ -1588,6 +1611,7 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Explore",
+    "File > New > Data",
     "File > New > Syntax",
     "Syntax: DESCRIPTIVES",
     "Syntax: MATRIX DATA",
@@ -1648,7 +1672,8 @@
    ],
    "routes": [
     "Analyze > Compare Means and Proportions > One-Sample Proportions",
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Compare Means and Proportions > One-Sample Proportions"
@@ -1812,8 +1837,8 @@
     "Analyze > Descriptive Statistics > Descriptives"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/cd?topic=descriptives-options"
    ],
    "typed_inference": [],
@@ -1846,6 +1871,7 @@
     "Analyze > Compare Means and Proportions > Independent-Samples T Test",
     "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test",
     "Extensions > Extension Hub",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "key_routes": [
@@ -1854,7 +1880,7 @@
    ],
    "sources": [
     "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-independent-samples-t-test"
    ],
    "typed_inference": [],
    "ot_examples": [
@@ -1871,18 +1897,19 @@
     "BEG_4e_9_2_TH1"
    ],
    "ot_versions": [
+    "32.0.0.0.0",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.2",
     "9.1.3",
     "9.2.1",
     "9.2.2",
     "9.2.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Two-Sample t-Interval (paired)",
@@ -1902,7 +1929,8 @@
     "Two-Sample t-Interval (paired)"
    ],
    "routes": [
-    "Analyze > Compare Means and Proportions > Paired-Samples T Test"
+    "Analyze > Compare Means and Proportions > Paired-Samples T Test",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Compare Means and Proportions > Paired-Samples T Test"
@@ -1923,14 +1951,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.3.2",
     "9.3.3",
     "9.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Two-Sample Proportions z-Interval",
@@ -1951,46 +1979,80 @@
    ],
    "routes": [
     "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
+    "Data > Weight Cases",
+    "Edit > Paste with Variable Names",
     "File > New > Data",
-    "Function: IDF.NORMAL",
-    "Function: SQRT",
-    "Transform > Compute Variable"
+    "Pivot table > Cell Format decimals"
    ],
    "key_routes": [
-    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
-    "Function: IDF.NORMAL"
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions"
    ],
    "sources": [
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=compute-overview-command",
-    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=proportions-independent-samples",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
+    "9.4.1",
     "9.4.2",
     "9.4.3"
    ],
    "qb_files": [
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_1_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "32.0.0.0.0"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
-    "9.1.1",
-    "9.1.2",
-    "9.1.3",
+   "ot_walked": [
+    "9.4.1",
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
+  },
+  {
+   "operation": "Confidence Interval: Ratio of Two Variances",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "routes": [
+    "File > New > Data",
+    "Function: IDF.F",
+    "Function: SQRT",
+    "Transform > Compute Variable"
+   ],
+   "key_routes": [
+    "Function: IDF.F"
+   ],
+   "sources": [
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution"
+   ],
+   "typed_inference": [],
+   "ot_examples": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "9.5.1",
+    "9.5.2",
+    "9.5.3"
+   ],
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "z-Test (mean, sigma known)",
@@ -2504,10 +2566,10 @@
    ],
    "sources": [
     "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=extensions-extension-hub",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-cumulative-distribution",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
@@ -2566,8 +2628,8 @@
    ],
    "sources": [
     "https://github.com/IBMPredictiveAnalytics/SPSSINC_SUMMARY_TTEST",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=functions-inverse-distribution",
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=tests-independent-samples-t-test",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-computing-variables"
    ],
    "typed_inference": [],
@@ -2843,6 +2905,7 @@
     "Scatterplot"
    ],
    "routes": [
+    "File > New > Data",
     "Graphs > Scatter/Dot"
    ],
    "key_routes": [
@@ -2878,7 +2941,8 @@
     "Correlation Coefficient  r"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -2916,7 +2980,8 @@
     "Coefficient of Determination  r²"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -2954,7 +3019,8 @@
     "Simple Linear Regression"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -2992,7 +3058,8 @@
     "Confidence Intervals for Slope & y-Intercept"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -3030,7 +3097,8 @@
     "Multiple Regression"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -3066,7 +3134,8 @@
     "Fisher's LSD"
    ],
    "routes": [
-    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+    "Analyze > Compare Means and Proportions > One-Way ANOVA",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Compare Means and Proportions > One-Way ANOVA"
@@ -3100,7 +3169,8 @@
     "Tukey's HSD"
    ],
    "routes": [
-    "Analyze > Compare Means and Proportions > One-Way ANOVA"
+    "Analyze > Compare Means and Proportions > One-Way ANOVA",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Compare Means and Proportions > One-Way ANOVA"
@@ -3136,7 +3206,8 @@
     "ANOVA (Two-Way)"
    ],
    "routes": [
-    "Analyze > General Linear Model > Univariate"
+    "Analyze > General Linear Model > Univariate",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > General Linear Model > Univariate"
@@ -3351,6 +3422,7 @@
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives",
     "Data > Weight Cases",
+    "File > New > Data",
     "Pivot table > Cell Format decimals"
    ],
    "key_routes": [
@@ -3428,15 +3500,14 @@
     "11.5.1",
     "11.5.2",
     "11.5.3",
-    "11.6.2"
-   ],
-   "ot_not_walked": [
+    "11.6.2",
     "9.5.1",
     "9.5.2",
     "9.5.3"
    ],
+   "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 4 of 7 OT panels"
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "F-Probability (cdf)",
@@ -3502,6 +3573,7 @@
     "Multivariate Graphs"
    ],
    "routes": [
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Scatter/Dot"
    ],
@@ -3538,7 +3610,8 @@
     "Normal Probability Plot"
    ],
    "routes": [
-    "Analyze > Descriptive Statistics > Explore"
+    "Analyze > Descriptive Statistics > Explore",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Explore"
@@ -3574,12 +3647,13 @@
     "Side-by-Side Bar Chart"
    ],
    "routes": [
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "File > New > Data"
    ],
    "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -3588,7 +3662,7 @@
    "ot_walked": [],
    "ot_not_walked": [],
    "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases)"
+   "why": "only shared helpers or a template (Data > Weight Cases, File > New > Data)"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3608,12 +3682,13 @@
     "Stacked Bar Chart"
    ],
    "routes": [
-    "Data > Weight Cases"
+    "Data > Weight Cases",
+    "File > New > Data"
    ],
    "key_routes": [],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html",
-    "https://www.ibm.com/docs/en/spss-statistics/30.0.0?topic=transformations-weight-cases"
+    "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
    "ot_examples": [],
@@ -3622,7 +3697,7 @@
    "ot_walked": [],
    "ot_not_walked": [],
    "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases)"
+   "why": "only shared helpers or a template (Data > Weight Cases, File > New > Data)"
   },
   {
    "operation": "Time Series Plot",
@@ -3642,7 +3717,8 @@
     "Time Series Plot"
    ],
    "routes": [
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [],
    "sources": [
@@ -3656,7 +3732,7 @@
    "ot_walked": [],
    "ot_not_walked": [],
    "status": "FF only",
-   "why": "only shared helpers or a template (Edit > Paste with Variable Names)"
+   "why": "only shared helpers or a template (Edit > Paste with Variable Names, File > New > Data)"
   },
   {
    "operation": "Kruskal-Wallis Test",
@@ -3674,7 +3750,8 @@
     "Kruskal-Wallis Test"
    ],
    "routes": [
-    "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples"
+    "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > K Independent Samples"
@@ -3707,7 +3784,8 @@
     "Runs Test for Randomness"
    ],
    "routes": [
-    "Analyze > Nonparametric Tests > Legacy Dialogs > Runs"
+    "Analyze > Nonparametric Tests > Legacy Dialogs > Runs",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > Runs"
@@ -3741,7 +3819,8 @@
    ],
    "routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples"
@@ -3774,7 +3853,8 @@
     "Spearman Rank Correlation"
    ],
    "routes": [
-    "Analyze > Correlate > Bivariate"
+    "Analyze > Correlate > Bivariate",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Correlate > Bivariate"
@@ -3807,7 +3887,8 @@
     "Wilcoxon Rank-Sum Test"
    ],
    "routes": [
-    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples"
+    "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples"
@@ -3841,7 +3922,8 @@
    ],
    "routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples"
@@ -3875,7 +3957,8 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Q-Q Plots",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Q-Q Plots"
@@ -3909,7 +3992,8 @@
    ],
    "routes": [
     "Analyze > Descriptive Statistics > Explore",
-    "Edit > Paste with Variable Names"
+    "Edit > Paste with Variable Names",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Descriptive Statistics > Explore"
@@ -3981,7 +4065,8 @@
     "Confidence Interval for Slope"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -4019,7 +4104,8 @@
     "Hypothesis Test for Slope"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -4056,6 +4142,7 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Scatter/Dot"
    ],
@@ -4093,6 +4180,7 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Graphs > Chart Builder",
     "Graphs > Scatter/Dot"
    ],
@@ -4130,6 +4218,7 @@
    ],
    "routes": [
     "Analyze > Regression > Linear",
+    "File > New > Data",
     "Transform > Create Dummy Variables"
    ],
    "key_routes": [
@@ -4167,7 +4256,8 @@
     "Regression Prediction Intervals"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Regression > Linear",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Regression > Linear"
@@ -4239,7 +4329,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4272,7 +4363,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4305,7 +4397,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4338,7 +4431,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4371,7 +4465,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4405,6 +4500,7 @@
    "routes": [
     "Analyze > Forecasting > Sequence Charts",
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Transform > Create Time Series"
    ],
    "key_routes": [
@@ -4438,7 +4534,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4471,7 +4568,8 @@
    ],
    "routes": [
     "Analyze > Forecasting > Create Traditional Models",
-    "Data > Define Date and Time"
+    "Data > Define Date and Time",
+    "File > New > Data"
    ],
    "key_routes": [
     "Analyze > Forecasting > Create Traditional Models",
@@ -4504,6 +4602,7 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Transform > Create Time Series"
    ],
    "key_routes": [
@@ -4535,6 +4634,7 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
+    "File > New > Data",
     "Function: LAG",
     "Transform > Compute Variable",
     "Transform > Create Time Series"

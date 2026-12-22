@@ -1,6 +1,6 @@
-# Minitab routes (built 2026-12-20)
+# Minitab routes (built 2026-12-21)
 
-Operations: 94 (Function Finder). walked 39, built, not walked 12, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 132 of 164. QB books scanned: BEG4 (100 files with a Minitab card). Minitab now: web-2026-12-20.
+Operations: 95 (Function Finder). walked 44, built, not walked 8, FF only 28, gap 14, not in Minitab 1. OT Minitab panels walked: 148 of 164. QB books scanned: BEG4 (102 files with a Minitab card). Minitab now: web-2026-12-20.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB BEG_4e_3_3_TB8.
 
@@ -50,10 +50,6 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Weighted Moving Average | - | Calc > Calculator; Calc: SUM; Format Column | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Stat > Nonparametrics > Mann-Whitney | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Calc > Calculator; Stat > Nonparametrics > 1-Sample Wilcoxon | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (0) | 2 | built, not walked: no OT panel walked yet |
-| Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (0) | 1 | built, not walked: no OT panel walked yet |
-| Two-Sample z-Interval (means) | 9 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Macro: TwoZTest.mac | 2 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Critical Value | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 16 (0) | 1 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Association | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Tables > Chi-Square Test for Association | 16 (0) | 2 | built, not walked: no OT panel walked yet |
 | Chi-Square Test for Goodness of Fit | 10 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable) | 16 (0) | 1 | built, not walked: no OT panel walked yet |
@@ -89,12 +85,17 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Confidence Interval: Proportion | 8 | Stat > Basic Statistics > 1 Proportion | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | Confidence Interval: Standard Deviation | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Confidence Interval: Variance | 8 | Stat > Basic Statistics > 1 Variance | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
-| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (7) | 8 | walked: walked in 7 of 7 OT panels |
+| Inverse t  (t critical value) | 8 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Graph > Probability Distribution Plot | 7 (7) | 10 | walked: walked in 7 of 7 OT panels |
 | Minimum Sample Size | 8 | Calc > Calculator; Calc > Make Patterned Data > Simple Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Calc: CEIL; Calc: MIN; Stat > Power and Sample Size > Sample Size for Estimation | 4 (4) | 3 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Stat > Basic Statistics > 1-Sample t | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
-| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
+| t-Probability (cdf) | 8 | Graph > Probability Distribution Plot | 5 (5) | 8 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Stat > Basic Statistics > 1-Sample Z | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
-| F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (13) | 1 | walked: walked in 13 of 15 OT panels |
+| Confidence Interval: Ratio of Two Variances | 9 | Stat > Basic Statistics > 2 Variances | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Two-Sample Proportions z-Interval | 9 | Stat > Basic Statistics > 2 Proportions | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Two-Sample t-Interval (independent) | 9 | Stat > Basic Statistics > 2-Sample t | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
+| Two-Sample t-Interval (paired) | 9 | Stat > Basic Statistics > Paired t | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
+| Two-Sample z-Interval (means) | 9 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Macro: TwoZTest.mac | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| F Critical Value | 9,11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function | 15 (15) | 1 | walked: walked in 15 of 15 OT panels |
 | ANOVA (One-Way) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > ANOVA > One-Way | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
 | Two-Proportion z-Test | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Proportions | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Two-Sample F-Test (variances) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2 Variances | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
@@ -153,7 +154,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Graph > Graph Builder: Pareto Chart | 1 | 0 | 1 | 0 | yes |
 | Graph > Histogram | 2 | 0 | 1 | 1 | yes |
 | Graph > Pie Chart | 1 | 0 | 1 | 1 | yes |
-| Graph > Probability Distribution Plot | 5 | 9 | 2 | 0 | yes |
+| Graph > Probability Distribution Plot | 5 | 11 | 2 | 0 | yes |
 | Graph > Probability Plot | 0 | 0 | 1 | 0 | yes |
 | Graph > Scatterplot | 0 | 0 | 1 | 0 | yes |
 | Graph > Stem-and-Leaf | 3 | 0 | 1 | 1 | yes |
@@ -166,7 +167,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Basic Statistics > 1-Sample Z | 4 | 2 | 2 | 1 | yes |
 | Stat > Basic Statistics > 1-Sample t | 5 | 2 | 2 | 1 | yes |
 | Stat > Basic Statistics > 2 Proportions | 4 | 4 | 2 | 1 | yes |
-| Stat > Basic Statistics > 2 Variances | 5 | 0 | 1 | 0 | yes |
+| Stat > Basic Statistics > 2 Variances | 5 | 0 | 2 | 0 | yes |
 | Stat > Basic Statistics > 2-Sample t | 5 | 3 | 2 | 0 | yes |
 | Stat > Basic Statistics > Correlation | 0 | 0 | 2 | 0 | yes |
 | Stat > Basic Statistics > Display Descriptive Statistics | 11 | 4 | 1 | 1 | yes |

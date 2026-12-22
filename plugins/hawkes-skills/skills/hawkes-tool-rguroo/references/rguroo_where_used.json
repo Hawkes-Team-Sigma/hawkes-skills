@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -10,7 +10,7 @@
    "ff": {},
    "ot": {},
    "qb": {
-    "icon": 11,
+    "icon": 12,
     "Mean": 2
    }
   },
@@ -97,7 +97,10 @@
    "qb": [
     "BEG_4e_3_3_TH6"
    ],
-   "ff": [],
+   "ff": [
+    "Box Plot",
+    "Descriptive Statistics: One Variable"
+   ],
    "ot_walk": {
     "3.3.3": "walked",
     "3.3.4a": "walked",
@@ -269,7 +272,7 @@
    ],
    "ot_walk": {
     "11.6.2": "walked",
-    "9.5.1": "not walked"
+    "9.5.1": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables"
@@ -436,7 +439,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_2_RD1",
@@ -534,6 +539,7 @@
    ],
    "ff": [
     "ANOVA (One-Way)",
+    "Bar Charts",
     "Chi-Square Test for Association",
     "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for a Variance / Standard Deviation",
@@ -544,7 +550,11 @@
     "Histogram",
     "Line Graph",
     "One-Proportion z-Test",
+    "Pareto Chart",
+    "Pie Chart",
     "Random Samples",
+    "Side-by-Side Bar Chart",
+    "Stacked Bar Chart",
     "Stem-and-Leaf Plot",
     "Time Series Plot",
     "Two-Proportion z-Test",
@@ -595,11 +605,11 @@
     "5.1.3": "walked",
     "5.1.4": "walked",
     "8.3.4": "walked",
-    "9.2.1": "not walked",
-    "9.3.1": "not walked",
-    "9.3.2": "not walked",
-    "9.3.3": "not walked",
-    "9.3.4": "not walked"
+    "9.2.1": "walked",
+    "9.3.1": "walked",
+    "9.3.2": "walked",
+    "9.3.3": "walked",
+    "9.3.4": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/rguroo-dataset-editor.html",
@@ -900,11 +910,11 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.6.2": "walked",
-    "9.2.1": "not walked",
-    "9.3.1": "not walked",
-    "9.3.2": "not walked",
-    "9.3.3": "not walked",
-    "9.3.4": "not walked"
+    "9.2.1": "walked",
+    "9.3.1": "walked",
+    "9.3.2": "walked",
+    "9.3.3": "walked",
+    "9.3.4": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/importing-datasets.html"
@@ -1063,15 +1073,15 @@
     "11.2.2": "walked",
     "11.3.2": "walked",
     "11.3.3": "walked",
-    "9.1.1": "not walked",
-    "9.1.2": "not walked",
-    "9.1.3": "not walked",
-    "9.2.1": "not walked",
-    "9.2.2": "not walked",
-    "9.2.3": "not walked",
-    "9.3.2": "not walked",
-    "9.3.3": "not walked",
-    "9.3.4": "not walked"
+    "9.1.1": "walked",
+    "9.1.2": "walked",
+    "9.1.3": "walked",
+    "9.2.1": "walked",
+    "9.2.2": "walked",
+    "9.2.3": "walked",
+    "9.3.2": "walked",
+    "9.3.3": "walked",
+    "9.3.4": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/mean-inference.html",
@@ -1359,7 +1369,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_1_RD1",
@@ -1387,7 +1399,7 @@
     "8.2.4": "walked",
     "8.2.5": "walked",
     "8.2.6": "walked",
-    "9.5.1": "not walked"
+    "9.5.1": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/probability-calculator.html#inverse-probabilities-continuous-normal-student-t-chi-square-f-and-more"
@@ -1491,7 +1503,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_9_1_RD1",
@@ -1551,7 +1565,7 @@
     "8.2.4": "walked",
     "8.2.5": "walked",
     "8.2.6": "walked",
-    "9.5.1": "not walked"
+    "9.5.1": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/probability-calculator.html#probability-calculator---continuous-random-variables",
@@ -1711,7 +1725,7 @@
     "10.4.4": "not walked",
     "8.4.4": "walked",
     "8.4.6c": "walked",
-    "9.4.1": "not walked"
+    "9.4.1": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/proportion-inference.html#test-of-hypothesis-for-a-single-population-proportion",
@@ -1749,8 +1763,8 @@
    "ot_walk": {
     "11.4.1": "walked",
     "11.4.2": "walked",
-    "9.4.2": "not walked",
-    "9.4.3": "not walked"
+    "9.4.2": "walked",
+    "9.4.3": "walked"
    },
    "rguroo_help": [
     "http://files.rguroo.com/guides/proportion-inference.html#with-summary-statistics-1"
@@ -1770,7 +1784,8 @@
    "kind": "typed",
    "generic": true,
    "ot": [
-    "8.5.6"
+    "8.5.6",
+    "9.3.1"
    ],
    "qb": [],
    "ff": [
@@ -1779,7 +1794,8 @@
     "Weighted Moving Average"
    ],
    "ot_walk": {
-    "8.5.6": "walked"
+    "8.5.6": "walked",
+    "9.3.1": "walked"
    },
    "rguroo_help": [
     "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
@@ -2076,7 +2092,7 @@
    "ot_walk": {
     "3.3.10": "walked",
     "8.5.6": "walked",
-    "9.3.1": "not walked"
+    "9.3.1": "walked"
    },
    "rguroo_help": [
     "https://files.rguroo.com/guides/functions-for-data-manipulation.html"
@@ -2148,15 +2164,16 @@
    ],
    "qb": [],
    "ff": [
+    "Confidence Interval: Ratio of Two Variances",
     "Two-Sample F-Test (variances)"
    ],
    "ot_walk": {
     "11.5.1": "walked",
     "11.5.2": "walked",
     "11.5.3": "walked",
-    "9.5.1": "not walked",
-    "9.5.2": "not walked",
-    "9.5.3": "not walked"
+    "9.5.1": "walked",
+    "9.5.2": "walked",
+    "9.5.3": "walked"
    },
    "rguroo_help": [
     "record: rguroo_two_var"

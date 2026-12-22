@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-20",
+  "built": "2026-12-21",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-ceccc175",
   "ot_panels_no_route": [],
@@ -1472,7 +1472,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
@@ -1754,7 +1756,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
@@ -1849,7 +1853,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
@@ -1903,18 +1909,11 @@
    ],
    "routes": [
     "Menu: Confidence Interval",
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
     "Menu: inference > z-test",
-    "sqrt",
     "ztest"
    ],
    "key_routes": [
     "Menu: Confidence Interval",
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
     "Menu: inference > z-test",
     "ztest"
    ],
@@ -1931,7 +1930,6 @@
     "9.1.3",
     "9.2.1",
     "9.2.2",
-    "9.2.3",
     "9.3.3",
     "9.3.4",
     "9.4.2",
@@ -1940,31 +1938,29 @@
    "qb_files": [
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_1_RD2",
-    "BEG_4e_9_2_RD1",
-    "BEG_4e_9_2_RD2",
     "BEG_4e_9_2_TH1",
     "BEG_4e_9_3_TH1",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
     "9.2.1",
     "9.2.2",
-    "9.2.3",
     "9.3.3",
     "9.3.4",
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
   },
   {
    "operation": "Two-Sample t-Interval (independent)",
@@ -2030,10 +2026,10 @@
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
@@ -2045,8 +2041,9 @@
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Two-Sample t-Interval (paired)",
@@ -2067,18 +2064,11 @@
    ],
    "routes": [
     "Menu: Confidence Interval",
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
     "Menu: inference > t-test",
-    "sqrt",
     "ttest"
    ],
    "key_routes": [
     "Menu: Confidence Interval",
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution",
     "Menu: inference > t-test",
     "ttest"
    ],
@@ -2095,39 +2085,35 @@
     "9.1.3",
     "9.2.1",
     "9.2.2",
-    "9.2.3",
     "9.3.3",
     "9.3.4",
     "9.4.2",
     "9.4.3"
    ],
    "qb_files": [
-    "BEG_4e_9_1_RD1",
-    "BEG_4e_9_2_RD1",
-    "BEG_4e_9_2_RD2",
     "BEG_4e_9_2_TH1",
     "BEG_4e_9_3_TH1",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "9.1.1",
     "9.1.2",
     "9.1.3",
     "9.2.1",
     "9.2.2",
-    "9.2.3",
     "9.3.3",
     "9.3.4",
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
   },
   {
    "operation": "Two-Sample Proportions z-Interval",
@@ -2163,6 +2149,7 @@
     "zproptest"
    ],
    "ot_examples": [
+    "9.1.1",
     "9.1.2",
     "9.1.3",
     "9.2.1",
@@ -2179,10 +2166,11 @@
     "BEG_4e_9_4_TH9"
    ],
    "ot_versions": [
+    "bundle-ceccc175",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
+    "9.1.1",
     "9.1.2",
     "9.1.3",
     "9.2.1",
@@ -2192,8 +2180,38 @@
     "9.4.2",
     "9.4.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 9 of 9 OT panels"
+  },
+  {
+   "operation": "Confidence Interval: Ratio of Two Variances",
+   "topic": "Two-sample CI",
+   "beg4_chapters": [
+    9
+   ],
+   "other_books": {},
+   "ff_cards": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "routes": [
+    "Template 5whlbposov",
+    "sqrt"
+   ],
+   "key_routes": [],
+   "sources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "https://help.desmos.com/hc/en-us/articles/4406810279693",
+    "https://help.desmos.com/hc/en-us/articles/4406972958733"
+   ],
+   "typed_inference": [],
+   "ot_examples": [],
+   "qb_files": [],
+   "ot_versions": [],
+   "ot_walked": [],
+   "ot_not_walked": [],
+   "status": "FF only",
+   "why": "only shared helpers or a template (Template 5whlbposov, sqrt)"
   },
   {
    "operation": "z-Test (mean, sigma known)",
@@ -3535,7 +3553,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
@@ -4499,7 +4519,9 @@
     "BEG_4e_8_2_RD1",
     "BEG_4e_8_2_RD2",
     "BEG_4e_8_3_RD1",
+    "BEG_4e_8_3_TB10",
     "BEG_4e_8_3_TB21-22",
+    "BEG_4e_8_3_TB9",
     "BEG_4e_8_3_TH1",
     "BEG_4e_8_3_TH5",
     "BEG_4e_8_4_CQ3",
