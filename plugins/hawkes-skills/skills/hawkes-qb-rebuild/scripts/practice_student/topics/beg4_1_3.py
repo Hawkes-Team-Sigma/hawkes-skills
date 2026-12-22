@@ -76,7 +76,7 @@ KIND = {'population': _population, 'digits': _digits, 'interval': _interval}
 def check_choice(q, row, unit, spec, lab):
     if unit.get('answerType') != 'multipleChoice': return None
     part = int(re.search(r'\d+', lab).group())
-    stem = _low(q.render(q.d.get('questionStatement') or '', row))
+    stem = _low(q.render((q.d.get('questionHeader') or '') + ' ' + (q.d.get('questionStatement') or ''), row))
     allq = [_low(q.render(s.get('questionStatement') or '', row)) for s in q.steps]
     ques = allq[part - 1]
     if spec['kind'] == 'cues':

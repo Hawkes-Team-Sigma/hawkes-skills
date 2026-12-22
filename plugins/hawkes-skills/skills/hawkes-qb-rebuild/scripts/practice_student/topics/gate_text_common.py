@@ -16,6 +16,7 @@ def norm(t):
     t = re.sub(r'\bQ (\d)\b', r'Q\1', t)
     t = re.sub(r'(\d) (st|nd|rd|th)\b', r'\1\2', t)
     t = re.sub(r'(\d) %', r'\1%', t)
+    t = t.replace('{,}', ',')          # 24{,}500 is 24,500 (BEG4 1.1 walk, GRADING-5)
     t = re.sub(r'\{\s*(-?\d)', r'\1', t).replace('}', '')
     t = re.sub(r'\s+', ' ', t)
     # a unary minus split from its number by the renderer ("between - 2 and 2")

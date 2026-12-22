@@ -105,6 +105,14 @@ def numbers_in_prose(q):
                 t = re.sub(r'\b\d+(\.\d+)?(st|nd|rd|th)\b', ' ', t)   # ordinals stay plain (house rule), 2.5th too
                 # a group label ('Layout 1', 'App 2', 'Drug A') is a name, not a quantity (9.2 walk item 43, 2026-12-11)
                 t = re.sub(r'\b(?:Layout|App|Setting|Font|Model|Method|Plan|Drug|Chair|Brand|Group)\s+\d\b', ' ', t)
+                # a calendar date stays plain like its year: a day or day range right after a month name ('May 27',
+                # 'May 10-16'), BEG4 3.1.RD1 / 3.2.RD1. Before the
+                # under-10 rule, which would take the '1' out of 'November 1 to 7, 2021' and leave the 7 (BEG4 1.1.RD1)
+                t = re.sub(r'\b(January|February|March|April|May|June|July|August|September|October|November|December|'
+                           # entities are already spaces here (May&nbsp;10&ndash;16), and a spoken copy may follow
+                           # ('10 to 16'), so the day list takes spaces, dashes and 'to' between days
+                           r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+\d{1,2}(?:\s*(?:[–—-]|to)?\s*\d{1,2}\b)*\b',
+                           r'\1 ', t)
                 # a whole number under 10 before a word stays plain, unless the word is a unit (house rule,
                 # residual_maths_audit 1.71.88)
                 t = re.sub(r'(?<![\w.,$&;−-])\b\d\b(?![.,]\d)(?=\s+(?!(?:seconds?|minutes?|hours?|days?|weeks?|months?|'
@@ -117,13 +125,6 @@ def numbers_in_prose(q):
                            r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|spring|summer|fall|autumn|winter|the)\.?\s+|,\s*|\(\s*|'
                            r'[a-z]-)'
                            r'(1[89]|20)\d\d(?![\w]|[.,]\d)', r'\1 ', t, flags=re.I)
-                # a calendar date stays plain like its year: a day or day range right after a month name ('May 27',
-                # 'May 10-16'), BEG4 3.1.RD1 / 3.2.RD1
-                t = re.sub(r'\b(January|February|March|April|May|June|July|August|September|October|November|December|'
-                           # entities are already spaces here (May&nbsp;10&ndash;16), and a spoken copy may follow
-                           # ('10 to 16'), so the day list takes spaces, dashes and 'to' between days
-                           r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+\d{1,2}(?:\s*(?:[–—-]|to)?\s*\d{1,2}\b)*\b',
-                           r'\1 ', t)
                 # the citation form puts the day first ('21 July 2023', source-line-form, BEG4 1.3.RD1)
                 t = re.sub(r'\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|'
                            r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b', ' ', t)

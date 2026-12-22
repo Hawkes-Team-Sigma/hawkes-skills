@@ -1,5 +1,5 @@
 {
- "count": 864,
+ "count": 867,
  "objectives": [
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
@@ -8428,7 +8428,7 @@
    "source": "seed"
   },
   {
-   "objective": "Assess whether a reported claim is supported by a study’s sampling frame",
+   "objective": "Assess whether a reported claim is supported by the group a study can contact",
    "objectiveId": "DS-30-R-04",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
@@ -8538,6 +8538,17 @@
    "source": "seed"
   },
   {
+   "objective": "Classify data as categorical or measurement data",
+   "objectiveId": "DS-50-U-12",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Types and Levels of Measurement",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Classify data as discrete or continuous",
    "objectiveId": "DS-50-U-02",
    "unit": "DS",
@@ -8615,17 +8626,6 @@
    "source": "seed"
   },
   {
-   "objective": "Compare two study designs and determine which presents a greater threat of a specified bias type, then justify the choice from procedural differences between the designs",
-   "objectiveId": "DS-30-R-06",
-   "unit": "DS",
-   "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Sampling Methods and Sources of Bias",
-   "cognitiveType": "Reasoning",
-   "gaise": "Data Gathering",
-   "questionType": "Reasoning",
-   "source": "seed"
-  },
-  {
    "objective": "Compare two variables to determine differences in their levels of measurement",
    "objectiveId": "DS-50-R-04",
    "unit": "DS",
@@ -8645,6 +8645,17 @@
    "cognitiveType": "Application",
    "gaise": "Data Gathering",
    "questionType": "Application",
+   "source": "seed"
+  },
+  {
+   "objective": "Determine how a research question defines the population of a study and whether the results apply to an individual",
+   "objectiveId": "DS-10-R-08",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Reasoning",
+   "gaise": "Communicating Results",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -8725,13 +8736,13 @@
    "source": "seed"
   },
   {
-   "objective": "Determine whether the results of a study apply to an individual based on the population studied",
-   "objectiveId": "DS-10-R-08",
+   "objective": "Determine which of two study designs presents a greater threat of a specified bias, and justify the choice from differences between the designs",
+   "objectiveId": "DS-30-R-06",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
-   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "subtopic": "Sampling Methods and Sources of Bias",
    "cognitiveType": "Reasoning",
-   "gaise": "Communicating Results",
+   "gaise": "Data Gathering",
    "questionType": "Reasoning",
    "source": "seed"
   },
@@ -8780,7 +8791,7 @@
    "source": "seed"
   },
   {
-   "objective": "Distinguish between a study’s population and its sampling frame and explain why gaps between them matter",
+   "objective": "Distinguish between a study’s population and the group the study can contact and explain why gaps between them matter",
    "objectiveId": "DS-30-U-09",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
@@ -8865,6 +8876,17 @@
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
    "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Evaluate a published study's source, variables, setup, and conclusions, and decide on a reasonable action",
+   "objectiveId": "DS-30-R-14",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Reasoning",
+   "gaise": "Communicating Results",
+   "questionType": "Reasoning",
    "source": "seed"
   },
   {
@@ -8996,6 +9018,17 @@
    "subtopic": "Sampling Methods and Sources of Bias",
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify how to define a population clearly",
+   "objectiveId": "DS-10-U-22",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Understanding",
+   "gaise": "Understand Research Context",
    "questionType": "Understanding",
    "source": "seed"
   },
@@ -9176,7 +9209,7 @@
    "source": "seed"
   },
   {
-   "objective": "Identify the questions to ask about the source of a study before accepting its conclusion",
+   "objective": "Identify the questions to ask about the source of a study and explain why the source matters before accepting its conclusion",
    "objectiveId": "DS-30-U-12",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
