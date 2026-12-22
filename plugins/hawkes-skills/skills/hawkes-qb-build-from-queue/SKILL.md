@@ -97,10 +97,18 @@ Map the queue row into the build:
   iterated question, and save its build script in the author's local QB build
   scripts folder, never in the repo (`_build_<code>.py`, starting rows at the top
   with their `BASIS` sources; `hawkes-qb-authoring`, Iteration).
-- Nothing else to track: on the next publish the coverage tracker's TB scan flips the
-  exercise(s) to **built**, and the Build Plan shows the task **In progress** (then
-  the team sets SME/Sigma review → Approved → Done in the QB library; the plan reads
-  it live). Do NOT set status here — QB is the single source of truth.
+- **Publish, then check the logs (Hala 2026-12-21, BINDING).** The publish is NOT automatic:
+  the "Publish QB library" workflow runs only when someone starts it. Until it runs, the new
+  question is missing from the TOC, the Objective Manager, the Instructor Guide (it still says
+  "Not in the Question Bank yet"), the coverage tracker and the Build Plan. Right after the
+  question is committed, run it: GitHub Actions > Publish QB library > Run workflow, or, with no
+  GitHub sign-in, run its steps in a clean worktree of origin/main (never in a working copy with
+  someone else's open edits) and push that commit. Then open the BEG4 Instructor Guide and
+  confirm each exercise the question closes shows the question. The build is not finished until it
+  does. (8.3.TB9/TB10, 2026-12-21: built, walked and signed off, but not on any tracker, because
+  this line said "nothing else to track".)
+- Do NOT set review status here: the team sets SME/Sigma review → Approved → Done in the QB
+  library, and the Build Plan reads it live.
 
 ## Batch mode
 
