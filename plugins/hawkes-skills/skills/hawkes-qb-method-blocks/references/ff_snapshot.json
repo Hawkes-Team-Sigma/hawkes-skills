@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-21",
  "source": "C:\\Users\\hassaf\\GitHub\\beg-evaluation/stat-tools/BEG_Function_Finder.html",
- "sha256": "0d2a2067b65a4fe39a0c714948ec88571f29f1a85c77cd819895a51d5ca24c1a",
+ "sha256": "c49ea3adf57482a66a4491e3d38d2c10eab80ca267a14c6895a01010c65838be",
  "operation_count": 95,
  "operations": {
   "Random Samples": {
@@ -15163,13 +15163,13 @@
      {
       "t": "<p class=\"sact\">In <b>B9</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT(B8*(1/BETA.INV(1-B1,B8/2,0.5)-1))</span><span class=\"sr-only\">equals the square root of open parenthesis B8 times open parenthesis 1 divided by BETA dot INV open parenthesis 1 minus B1 comma B8 divided by 2 comma 0.5 close parenthesis minus 1 close parenthesis close parenthesis&nbsp;</span></kbd> for the critical value <span aria-hidden=\"true\"><var>t</var><sub>&alpha;/2</sub></span><span class=\"sr-only\">t sub alpha over 2</span>.</p>",
       "img": "img/xl/ci9_tw_s3.png",
-      "alt": "Excel worksheet. Cell A1 holds confidence level and cell B1 shows 0.90. Cell A2 holds sample 1 mean and cell B2 shows 75.0. Cell A3 holds sample 1 standard deviation and cell B3 shows 8.0. Cell A4 holds sample 1 size and cell B4 shows 11. Cell A5 holds sample 2 mean and cell B5 shows 82.0. Cell A6 holds sample 2 standard deviation and cell B6 shows 5.0. Cell A7 holds sample 2 size and cell B7 shows 9. Cell A8 holds degrees of freedom and cell B8 shows 16.987771. Cell A9 holds critical value and cell B9 shows 1.745884. Cell B9 is selected; its formula is equals T dot INV dot 2T, open parenthesis, 1 minus B1, comma, B8, close parenthesis.",
-      "cap": "Excel worksheet with T.INV.2T, critical value"
+      "alt": "Excel worksheet. Cell A1 holds confidence level and cell B1 shows 0.90. Cell A2 holds sample 1 mean and cell B2 shows 75.0. Cell A3 holds sample 1 standard deviation and cell B3 shows 8.0. Cell A4 holds sample 1 size and cell B4 shows 11. Cell A5 holds sample 2 mean and cell B5 shows 82.0. Cell A6 holds sample 2 standard deviation and cell B6 shows 5.0. Cell A7 holds sample 2 size and cell B7 shows 9. Cell A8 holds degrees of freedom and cell B8 shows 16.987771. Cell A9 holds critical value and cell B9 shows 1.739679. Cell B9 is selected; its formula is equals the square root of, open parenthesis, B8 times, open parenthesis, 1 divided by BETA dot INV, open parenthesis, 1 minus B1, comma, B8 divided by 2, comma, 0.5, close parenthesis, minus 1, close parenthesis, close parenthesis.",
+      "cap": "Excel worksheet with BETA.INV, critical value"
      },
      {
       "t": "<p class=\"sact\">In <b>B10</b> type <kbd class=\"kbd\"><span aria-hidden=\"true\">=B9*SQRT(B3^2/B4+B6^2/B7)</span><span class=\"sr-only\">equals B9 times the square root of open parenthesis B3 to the power of 2 divided by B4 plus B6 to the power of 2 divided by B7 close parenthesis&nbsp;</span></kbd> for the margin of error <var>E</var>.</p>",
       "img": "img/xl/ci9_tw_s4.png",
-      "alt": "Excel worksheet. Cell A1 holds confidence level and cell B1 shows 0.90. Cell A2 holds sample 1 mean and cell B2 shows 75.0. Cell A3 holds sample 1 standard deviation and cell B3 shows 8.0. Cell A4 holds sample 1 size and cell B4 shows 11. Cell A5 holds sample 2 mean and cell B5 shows 82.0. Cell A6 holds sample 2 standard deviation and cell B6 shows 5.0. Cell A7 holds sample 2 size and cell B7 shows 9. Cell A8 holds degrees of freedom and cell B8 shows 16.987771. Cell A9 holds critical value and cell B9 shows 1.745884. Cell A10 holds margin of error and cell B10 shows 5.118733. Cell B10 is selected; its formula is equals B9 times the square root of open parenthesis, B3 to the power of 2 divided by B4 plus B6 to the power of 2 divided by B7, close parenthesis.",
+      "alt": "Excel worksheet. Cell A1 holds confidence level and cell B1 shows 0.90. Cell A2 holds sample 1 mean and cell B2 shows 75.0. Cell A3 holds sample 1 standard deviation and cell B3 shows 8.0. Cell A4 holds sample 1 size and cell B4 shows 11. Cell A5 holds sample 2 mean and cell B5 shows 82.0. Cell A6 holds sample 2 standard deviation and cell B6 shows 5.0. Cell A7 holds sample 2 size and cell B7 shows 9. Cell A8 holds degrees of freedom and cell B8 shows 16.987771. Cell A9 holds critical value and cell B9 shows 1.739679. Cell A10 holds margin of error and cell B10 shows 5.100541. Cell B10 is selected; its formula is equals B9 times the square root of open parenthesis, B3 to the power of 2 divided by B4 plus B6 to the power of 2 divided by B7, close parenthesis.",
       "cap": "Excel worksheet, margin of error"
      },
      {
@@ -15235,7 +15235,7 @@
      {
       "t": "<p class=\"sact\">To find the Method 1 margin of error in one cell, type <kbd class=\"kbd\"><span aria-hidden=\"true\">=SQRT(df*(1/BETA.INV(1-c,df/2,0.5)-1))*SQRT(s1^2/n1+s2^2/n2)</span><span class=\"sr-only\">equals the square root of open parenthesis df times open parenthesis 1 divided by BETA dot INV open parenthesis 1 minus c comma df divided by 2 comma 0.5 close parenthesis minus 1 close parenthesis close parenthesis times the square root of open parenthesis s1 to the power of 2 divided by n1 plus s2 to the power of 2 divided by n2 close parenthesis&nbsp;</span></kbd> with the question's numbers in place of the names.</p>",
       "img": "img/xl/ci9_t_short.png",
-      "alt": "Excel worksheet. Cell A1 holds margin of error and cell B1 shows 5.118733. Cell B1 is selected; its formula is equals T dot INV dot 2T, open parenthesis, 1 minus 0.90, comma, 16.987771, close parenthesis, times the square root of open parenthesis, 8 to the power of 2 divided by 11 plus 5 to the power of 2 divided by 9, close parenthesis.",
+      "alt": "Excel worksheet. Cell A1 holds margin of error and cell B1 shows 5.100541. Cell B1 is selected; its formula is equals the square root of, open parenthesis, 16.987771 times, open parenthesis, 1 divided by BETA dot INV, open parenthesis, 1 minus 0.9, comma, 16.987771 divided by 2, comma, 0.5, close parenthesis, minus 1, close parenthesis, close parenthesis, times the square root of open parenthesis, 8 to the power of 2 divided by 11 plus 5 to the power of 2 divided by 9, close parenthesis.",
       "cap": "Excel worksheet, unequal-variances margin of error in one formula"
      },
      {
@@ -15313,7 +15313,7 @@
     ],
     "r": [
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: tsum.test (summary statistics)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">If R says there is no package called 'BSDA', type <kbd class=\"kbd\"><span aria-hidden=\"true\">install.packages(\"BSDA\")</span><span class=\"sr-only\">install dot packages, open parenthesis, quote BSDA quote, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then run the BSDA command again (once on each computer or Posit Cloud project).</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 1: Summary statistics (tsum.test)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">If R says there is no package called 'BSDA', type <kbd class=\"kbd\"><span aria-hidden=\"true\">install.packages(\"BSDA\")</span><span class=\"sr-only\">install dot packages, open parenthesis, quote BSDA quote, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then run the BSDA command again (once on each computer or Posit Cloud project).</p>",
       "img": null
      },
      {
@@ -15327,7 +15327,7 @@
       "cap": "R console, Method 1 (tsum.test)"
      },
      {
-      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: T.test (data values)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Store each sample in a vector, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow.</p>",
+      "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Data values (t.test)</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Store each sample in a vector, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow.</p>",
       "img": null
      },
      {
@@ -16216,7 +16216,7 @@
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">r / qf(1 - (1 - c)/2, df1, df2, lower.tail = FALSE)</span><span class=\"sr-only\">r divided by qf, open parenthesis, 1 minus, open parenthesis, 1 minus c, close parenthesis, divided by 2, comma, df1, comma, df2, comma, lower dot tail equals FALSE, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd> for the upper limit.</p><p class=\"stail\">For <span aria-hidden=\"true\">&sigma;&#8321;/&sigma;&#8322;</span><span class=\"sr-only\">sigma sub 1 over sigma sub 2</span>, type each limit inside <kbd class=\"kbd\"><span aria-hidden=\"true\">sqrt( )</span><span class=\"sr-only\">sqrt, open parenthesis, close parenthesis&nbsp;</span></kbd>, the square root.</p>",
       "img": "img/r/ci9_ratio_var.png",
-      "alt": "RStudio console. The command r gets 0.93 divided by 0.36, then the command r divided by qf, open parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, divided by 2, comma, 15, comma, 17, comma, lower dot tail equals FALSE, close parenthesis returns 1.119444, then the command r divided by qf, open parenthesis, 1 minus, open parenthesis, 1 minus 0.90, close parenthesis, divided by 2, comma, 15, comma, 17, comma, lower dot tail equals FALSE, close parenthesis returns 6.118031.",
+      "alt": "RStudio console. The command r gets 0.93 divided by 0.36, then the command r divided by qf, open parenthesis, open parenthesis, 1 minus 0.90, close parenthesis, divided by 2, comma, df1 equals 15, comma, df2 equals 17, comma, lower dot tail equals FALSE, close parenthesis returns 1.119444, then the command r divided by qf, open parenthesis, 1 minus, open parenthesis, 1 minus 0.90, close parenthesis, divided by 2, comma, df1 equals 15, comma, df2 equals 17, comma, lower dot tail equals FALSE, close parenthesis returns 6.118031.",
       "cap": "RStudio console"
      }
     ],
@@ -17099,25 +17099,25 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Type the data as a vector and press <kbd class=\"kbd\">Enter</kbd>, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow. Type the hypothesized mean and press <kbd class=\"kbd\">Enter</kbd>. Type <kbd class=\"kbd\"><span aria-hidden=\"true\">xbar &lt;- mean(x)</span><span class=\"sr-only\">xbar gets mean, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, <kbd class=\"kbd\"><span aria-hidden=\"true\">s &lt;- sd(x)</span><span class=\"sr-only\">s gets sd, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- length(x)</span><span class=\"sr-only\">n gets length, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. Type <span class=\"mono\">xbar</span>, <span class=\"mono\">s</span> and <span class=\"mono\">n</span> to show them.</p>",
       "img": "img/r/ht10_t_r1.png",
-      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0); mu0 gets 50; xbar gets mean(x), s gets sd(x) and n gets length(x); typing xbar, s and n prints 48.35, 1.706405 and 12.",
+      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0), mu0 gets 50, xbar gets mean(x), s gets sd(x) and n gets length(x), typing xbar, s and n prints 48.35, 1.706405 and 12.",
       "cap": "R console, the data, mean, s and n"
      },
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">t &lt;- (xbar - mu0)/(s/sqrt(n))</span><span class=\"sr-only\">t gets, open parenthesis, xbar minus mu0, close parenthesis, divided by, open parenthesis, s divided by the square root of open parenthesis, n, close parenthesis, close parenthesis</span></kbd>, then <span class=\"mono\">t</span>, as in Method 1.</p>",
       "img": "img/r/ht10_t_r2.png",
-      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0); mu0 gets 50; xbar gets mean(x), s gets sd(x) and n gets length(x); t gets (xbar minus mu0) divided by (s divided by the square root of(n)), and typing t prints -3.349596.",
+      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0), mu0 gets 50, xbar gets mean(x), s gets sd(x) and n gets length(x), t gets (xbar minus mu0) divided by (s divided by the square root of(n)), and typing t prints -3.349596.",
       "cap": "R console, the test statistic"
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> type the critical value as in Method 1.</p>",
       "img": "img/r/ht10_t_r3.png",
-      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0); mu0 gets 50; xbar gets mean(x), s gets sd(x) and n gets length(x), and t as before; qt(0.05, df = n - 1) prints -1.795885.",
+      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0), mu0 gets 50, xbar gets mean(x), s gets sd(x) and n gets length(x), and t as before, qt(0.05, df = n - 1) prints -1.795885.",
       "cap": "R console, the critical value"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> type the p-value as in Method 1.</p>",
       "img": "img/r/ht10_t_r4.png",
-      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0); mu0 gets 50; xbar gets mean(x), s gets sd(x) and n gets length(x), and t as before; pt(t, df = n - 1) prints 0.003241113.",
+      "alt": "R console. x gets the 12 commute times c(48.2, 51.5, 46.9, 49.8, 47.3, 50.6, 45.8, 48.9, 47.7, 49.1, 46.4, 48.0), mu0 gets 50, xbar gets mean(x), s gets sd(x) and n gets length(x), and t as before, pt(t, df = n - 1) prints 0.003241113.",
       "cap": "R console, the p-value"
      },
      {
@@ -17639,7 +17639,7 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Type the answers as a vector and press <kbd class=\"kbd\">Enter</kbd>, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow. Type <kbd class=\"kbd\"><span aria-hidden=\"true\">k &lt;- sum(x == \"Yes\")</span><span class=\"sr-only\">k gets sum, open parenthesis, x equals quote Yes quote, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- length(x)</span><span class=\"sr-only\">n gets length, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then <span class=\"mono\">k</span> and <span class=\"mono\">n</span> to show them.</p>",
       "img": "img/r/ht10_p_r1.png",
-      "alt": "R console. x gets the 40 answers c(\"Yes\", \"Yes\", \"No\", ...), written out in full; k gets sum(x == \"Yes\") and n gets length(x); typing k and n prints 26 and 40.",
+      "alt": "R console. x gets the 40 answers c(\"Yes\", \"Yes\", \"No\", ...), written out in full, k gets sum(x == \"Yes\") and n gets length(x), typing k and n prints 26 and 40.",
       "cap": "R console, the answers, x and n"
      },
      {
@@ -18078,25 +18078,25 @@
      {
       "t": "<p><span aria-hidden=\"true\">&mdash;&mdash;</span> <b>Method 2: Raw data</b> <span aria-hidden=\"true\">&mdash;&mdash;</span></p><p class=\"sact\">Type the data as a vector and press <kbd class=\"kbd\">Enter</kbd>, or copy the command from the <b>Textbook data</b> panel, paste it at the console and press <kbd class=\"kbd\">Enter</kbd>, then use the name it gives the data in the commands that follow. Type the hypothesized standard deviation and press <kbd class=\"kbd\">Enter</kbd>, or the hypothesized variance as <span class=\"mono\">sigma2</span>. Type <kbd class=\"kbd\"><span aria-hidden=\"true\">s &lt;- sd(x)</span><span class=\"sr-only\">s gets sd, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>, then <kbd class=\"kbd\"><span aria-hidden=\"true\">n &lt;- length(x)</span><span class=\"sr-only\">n gets length, open parenthesis, x, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. Type <span class=\"mono\">s</span> and <span class=\"mono\">n</span> to show them.</p>",
       "img": "img/r/ht10_v_r_r1.png",
-      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2); sigma0 gets 0.6; s gets sd(x) and n gets length(x); typing s and n prints 0.8096015 and 12.",
+      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2), sigma0 gets 0.6, s gets sd(x) and n gets length(x), typing s and n prints 0.8096015 and 12.",
       "cap": "R console, the data, s and n"
      },
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">chisq &lt;- (n - 1)*s^2/sigma0^2</span><span class=\"sr-only\">chisq gets, open parenthesis, n minus 1, close parenthesis, times s to the power of 2 divided by sigma0 to the power of 2</span></kbd>, then <span class=\"mono\">chisq</span>, as in Method 1.</p>",
       "img": "img/r/ht10_v_r_r2.png",
-      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2); sigma0 gets 0.6; s gets sd(x) and n gets length(x); chisq gets (n minus 1) times s squared divided by sigma0 squared, and typing chisq prints 20.02778.",
+      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2), sigma0 gets 0.6, s gets sd(x) and n gets length(x), chisq gets (n minus 1) times s squared divided by sigma0 squared, and typing chisq prints 20.02778.",
       "cap": "R console, the test statistic"
      },
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> type the critical value as in Method 1.</p>",
       "img": "img/r/ht10_v_r_r3.png",
-      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2); sigma0 gets 0.6; s gets sd(x) and n gets length(x); chisq gets (n minus 1) times s squared divided by sigma0 squared; qchisq(0.05, df = n - 1, lower.tail = FALSE) prints 19.67514.",
+      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2), sigma0 gets 0.6, s gets sd(x) and n gets length(x), chisq gets (n minus 1) times s squared divided by sigma0 squared, qchisq(0.05, df = n - 1, lower.tail = FALSE) prints 19.67514.",
       "cap": "R console, the critical value"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> type the p-value as in Method 1.</p>",
       "img": "img/r/ht10_v_r_r4.png",
-      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2); sigma0 gets 0.6; s gets sd(x) and n gets length(x); chisq gets (n minus 1) times s squared divided by sigma0 squared; pchisq(chisq, df = n - 1, lower.tail = FALSE) prints 0.04496118.",
+      "alt": "R console. x gets the 12 bolt lengths c(50.6, 49.3, 51.2, 50.1, 48.9, 50.8, 49.6, 51.0, 49.8, 50.4, 48.7, 50.2), sigma0 gets 0.6, s gets sd(x) and n gets length(x), chisq gets (n minus 1) times s squared divided by sigma0 squared, pchisq(chisq, df = n - 1, lower.tail = FALSE) prints 0.04496118.",
       "cap": "R console, the p-value"
      }
     ],
@@ -21688,7 +21688,7 @@
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> compute <var>z</var> from its formula: type <kbd class=\"kbd\"><span aria-hidden=\"true\">pbar &lt;- (x1 + x2)/(n1 + n2)</span><span class=\"sr-only\">pbar gets, open parenthesis, x1 plus x2, close parenthesis, divided by, open parenthesis, n1 plus n2, close parenthesis</span></kbd>, then <kbd class=\"kbd\"><span aria-hidden=\"true\">z &lt;- (x1/n1 - x2/n2)/sqrt(pbar*(1 - pbar)*(1/n1 + 1/n2))</span><span class=\"sr-only\">z gets, open parenthesis, x1 divided by n1 minus x2 divided by n2, close parenthesis, divided by the square root of open parenthesis, pbar times, open parenthesis, 1 minus pbar, close parenthesis, times, open parenthesis, 1 divided by n1 plus 1 divided by n2, close parenthesis, close parenthesis</span></kbd>, and <span class=\"mono\">z</span>; then the critical value with <span class=\"mono\">qnorm</span> as on the other z cards.</p>",
       "img": "img/r/ht11_p2_s_rr.png",
-      "alt": "RStudio console showing the commands x1 <- 480; n1 <- 1200; x2 <- 550; n2 <- 1180; pbar <- (x1 + x2)/(n1 + n2); z <- (x1/n1 - x2/n2)/the square root of(pbar*(1 - pbar)*(1/n1 + 1/n2)); z; qnorm(0.05) and R's output, including -3.254222 and -1.644854.",
+      "alt": "RStudio console showing the commands x1 <- 480; n1 <- 1200; x2 <- 550; n2 <- 1180; pbar <- (x1 + x2)/(n1 + n2); z <- (x1/n1 - x2/n2)/sqrt(pbar*(1 - pbar)*(1/n1 + 1/n2)); z; qnorm(0.05) and R's output, including negative 3.254222 and negative 1.644854.",
       "cap": "RStudio console, the critical value"
      },
      {
@@ -21704,13 +21704,13 @@
      {
       "t": "<p class=\"sact\"><b>Rejection Region Method:</b> compute the pooled <var>z</var> as in Method 1 and the critical value.</p>",
       "img": "img/r/ht11_p2_r_rr.png",
-      "alt": "RStudio console showing the commands g1 <- c(rep(\"Yes\", 21), rep(\"No\", 19)); g2 <- c(rep(\"Yes\", 13), rep(\"No\", 25)); x1 <- sum(g1 == \"Yes\"); n1 <- length(g1); x2 <- sum(g2 == \"Yes\"); n2 <- length(g2); pbar <- (x1 + x2)/(n1 + n2); z <- (x1/n1 - x2/n2)/the square root of(pbar*(1 - pbar)*(1/n1 + 1/n2)); z; qnorm(0.05/2, lower.tail = FALSE) and R's output, including 1.628188 and 1.959964.",
+      "alt": "RStudio console showing the commands g1 <- c(rep(\"Yes\", 21), rep(\"No\", 19)), g2 <- c(rep(\"Yes\", 13), rep(\"No\", 25)), x1 <- sum(g1 == \"Yes\"), n1 <- length(g1), x2 <- sum(g2 == \"Yes\"), n2 <- length(g2), pbar <- (x1 + x2)/(n1 + n2), z <- (x1/n1 - x2/n2)/the square root of(pbar*(1 - pbar)*(1/n1 + 1/n2)), z, qnorm(0.05/2, lower.tail = FALSE) and R's output, including 1.628188 and 1.959964.",
       "cap": "RStudio console, the critical value"
      },
      {
       "t": "<p class=\"sact\"><b>P-value Method:</b> Type <kbd class=\"kbd\"><span aria-hidden=\"true\">prop.test(c(x1, x2), c(n1, n2), correct = FALSE)</span><span class=\"sr-only\">prop dot test, open parenthesis, c, open parenthesis, x1, comma, x2, close parenthesis, comma, c, open parenthesis, n1, comma, n2, close parenthesis, comma, correct equals FALSE, close parenthesis&nbsp;</span></kbd> and press <kbd class=\"kbd\">Enter</kbd>. Read <b>p-value</b>.</p>",
       "img": "img/r/ht11_p2_r_pv.png",
-      "alt": "RStudio console showing the commands g1 <- c(rep(\"Yes\", 21), rep(\"No\", 19)); g2 <- c(rep(\"Yes\", 13), rep(\"No\", 25)); x1 <- sum(g1 == \"Yes\"); n1 <- length(g1); x2 <- sum(g2 == \"Yes\"); n2 <- length(g2); prop.test(c(x1, x2), c(n1, n2), correct = FALSE) and R's output, including X-squared = 2.651, p-value = 0.1035.",
+      "alt": "RStudio console showing the commands g1 <- c(rep(\"Yes\", 21), rep(\"No\", 19)), g2 <- c(rep(\"Yes\", 13), rep(\"No\", 25)), x1 <- sum(g1 == \"Yes\"), n1 <- length(g1), x2 <- sum(g2 == \"Yes\"), n2 <- length(g2), prop.test(c(x1, x2), c(n1, n2), correct = FALSE) and R's output, including X-squared = 2.651, p-value = 0.1035.",
       "cap": "RStudio console, the test"
      }
     ],
@@ -26042,7 +26042,7 @@
      {
       "t": "<p class=\"sact\">Type <kbd class=\"kbd\"><span aria-hidden=\"true\">qf(area, df1, df2, lower.tail = FALSE)</span><span class=\"sr-only\">qf, open parenthesis, area, comma, df1, comma, df2, comma, lower dot tail equals FALSE, close parenthesis&nbsp;</span></kbd> with the area to the <b>right</b> of the critical value: &alpha;/2 for <var>F</var><sub>&alpha;/2</sub>, 1 &minus; &alpha;/2 for <var>F</var><sub>1&minus;&alpha;/2</sub>, or &alpha; for a right-tail area &alpha;.</p>",
       "img": "img/r/ci9_f_crit.png",
-      "alt": "RStudio console. The command 1.23 divided by 1.19 returns 1.033613, then the command qf, open parenthesis, 0.025, comma, 17, comma, 24, comma, lower dot tail equals FALSE, close parenthesis returns 2.38648, then the command qf, open parenthesis, 0.975, comma, 17, comma, 24, comma, lower dot tail equals FALSE, close parenthesis returns 0.3906518.",
+      "alt": "RStudio console. The command 1.23 divided by 1.19 returns 1.033613, then the command qf, open parenthesis, 0.025, comma, df1 equals 17, comma, df2 equals 24, comma, lower dot tail equals FALSE, close parenthesis returns 2.38648, then the command qf, open parenthesis, 0.975, comma, df1 equals 17, comma, df2 equals 24, comma, lower dot tail equals FALSE, close parenthesis returns 0.3906518.",
       "cap": "RStudio console"
      },
      {
