@@ -1,5 +1,5 @@
 {
- "count": 856,
+ "count": 864,
  "objectives": [
   {
    "objective": "Analyze how the confidence level and the sample sizes affect the width of a confidence interval for the difference between two population means",
@@ -8670,6 +8670,17 @@
    "source": "seed"
   },
   {
+   "objective": "Determine what an IRB requires for a study with child participants",
+   "objectiveId": "DS-40-R-05",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
+   "cognitiveType": "Reasoning",
+   "gaise": "Data Gathering",
+   "questionType": "Reasoning",
+   "source": "seed"
+  },
+  {
    "objective": "Determine whether a sampling method is likely to produce a representative sample",
    "objectiveId": "DS-30-R-02",
    "unit": "DS",
@@ -8741,6 +8752,17 @@
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Distinguish anonymous data from confidential data",
+   "objectiveId": "DS-40-U-14",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
    "questionType": "Understanding",
@@ -8989,6 +9011,17 @@
    "source": "seed"
   },
   {
+   "objective": "Identify key vocabulary terms related to research ethics",
+   "objectiveId": "DS-40-U-13",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify key vocabulary terms related to sources of bias and error in research studies",
    "objectiveId": "DS-30-U-06",
    "unit": "DS",
@@ -9038,6 +9071,28 @@
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the data-cleaning issues in a data set and explain how an issue can affect an analysis",
+   "objectiveId": "DS-40-U-18",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the ethical issue in a research scenario",
+   "objectiveId": "DS-40-U-15",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
    "questionType": "Understanding",
@@ -9099,6 +9154,17 @@
    "source": "seed"
   },
   {
+   "objective": "Identify the question a study must answer, its population and sample, and whether a value is a parameter or a statistic",
+   "objectiveId": "DS-10-U-21",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Populations, Samples, and Statistical Concepts",
+   "cognitiveType": "Understanding",
+   "gaise": "Understand Research Context",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify the questions a statistically literate person asks when evaluating a statistical claim",
    "objectiveId": "DS-10-U-19",
    "unit": "DS",
@@ -9121,11 +9187,33 @@
    "source": "seed"
   },
   {
+   "objective": "Identify the research question a domain expert would ask",
+   "objectiveId": "DS-40-U-16",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
    "objective": "Identify the sampling technique used in a given study description",
    "objectiveId": "DS-30-U-01",
    "unit": "DS",
    "topic": "Statistical Thinking, Data, and Study Design",
    "subtopic": "Sampling Methods and Sources of Bias",
+   "cognitiveType": "Understanding",
+   "gaise": "Data Gathering",
+   "questionType": "Understanding",
+   "source": "seed"
+  },
+  {
+   "objective": "Identify the step of the data science process to return to when the data show something unexpected",
+   "objectiveId": "DS-40-U-17",
+   "unit": "DS",
+   "topic": "Statistical Thinking, Data, and Study Design",
+   "subtopic": "Data Science and Big Data",
    "cognitiveType": "Understanding",
    "gaise": "Data Gathering",
    "questionType": "Understanding",
