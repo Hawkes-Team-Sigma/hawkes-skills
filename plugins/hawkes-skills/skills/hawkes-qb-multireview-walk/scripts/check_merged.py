@@ -30,12 +30,16 @@ QUOTE = re.compile(r'"(' + OPEN + r'[^"]*)"|“(' + OPEN + r'[^”]*)”|‘(' +
                    r"'(" + OPEN + r".*?)'(?![A-Za-z])", re.S)
 FEEDBACK_SCREEN = re.compile(r'explain\s*error|\bEE\b|feedback', re.I)
 FEEDBACK_LABEL = re.compile(r'(?:\bEEs?\b|explain\s*errors?|feedback)[^"“‘\']{0,40}$', re.I)
+# a quote labelled Hint is never feedback, even when the item also names the Explain Error (BEG4 1.5 walk, 2026-12-22)
+HINT_LABEL = re.compile(r'\bhint\b[^"“‘\']{0,40}$', re.I)
 
 
 def feedback_quotes(item):
     after = str(item.get("after") or "")
     whole_item = bool(FEEDBACK_SCREEN.search(str(item.get("screen") or "")))
     for m in QUOTE.finditer(after):
+        if HINT_LABEL.search(after[max(0, m.start() - 60):m.start()]):
+            continue
         if whole_item or FEEDBACK_LABEL.search(after[max(0, m.start() - 60):m.start()]):
             yield next(g for g in m.groups() if g is not None)
 
