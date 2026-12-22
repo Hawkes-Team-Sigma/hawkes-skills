@@ -242,11 +242,12 @@ def r_dot_names(doc):
 # Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('"multiplied by 100" ... Every number should be coded as math'). A number a
 # student reads in a sentence is a math expression. Not numbers: names and labels (Part 1, TI-84, Value 2, row 1,
 # Population 1), years (2026), dates and citations, ordinals (35<sup>th</sup>), table cells, code, figures, spoken twins.
+# Minitab's dialog fields "Probability 1" and "Probability 2" are labels too (Hala 2026-12-21 'Yes, both', 8.3.TB9/TB10).
 PN_DROP = re.compile(r"<(math|svg|style|code|td|th|kbd)\b.*?</\1>|<span[^>]*class=\"sr-only\"[^>]*>.*?</span>", re.S)
 PN_NUM = re.compile(r"(?<![\w.,/:@\[#&-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![.,]?\d|\w|\s*<sup|-[A-Za-z])")
 PN_LABEL = re.compile(r"(?i)(\b(part|step|value|population|sample|group|table|example|figure|section|chapter|lesson|"
                       r"row|column|exercise|version|list|thread|level|option|data set|condition|tab|week|plot|graph|"
-                      r"model|case|method|route|line|box|card|panel|stage|phase|round|question|problem|"
+                      r"model|case|method|route|line|box|card|panel|stage|phase|round|question|problem|probability|"
                       r"jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|"
                       r"august|september|october|november|december)\.?|\bTI|\bL|\bC|\bv|\bno\.|\bp\.|\bpp\.)\s*-?$")
 PN_SKIP_KEYS = {"variables", "expressions", "visuals", "metadata", "objective", "objectiveId", "name", "folder",
@@ -469,7 +470,7 @@ RULES = [
                 "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21",
          check=r_prose_numbers,
          right=[Q('Remember, not the probability multiplied by @Expression[0].<br />In Part 1, TI-84 shows it; '
-                  'enter <b>Value 2</b> is @Expression[0]. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
+                  'enter <b>Value 2</b> is @Expression[0]. <b>Probability 1</b> and <b>Probability 2</b> are both @Expression[0]. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
                   [("100", "<math><mn>100</mn></math>")])],
          wrong=[Q('Remember, not the probability multiplied by 100.<br />'), Q('A sample of 40 students.<br />')]),
 ]
