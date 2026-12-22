@@ -55,7 +55,7 @@ def doc_from_template(text, name=""):
         return {"html": [], "mathml": mm, "q": None}
     mm = [H.unescape(m) for m in re.findall(r'data-mml="([^"]*)"', text)]
     q = {"steps": [{"solution": text, "answers": []}], "expressions": []}
-    return {"html": [text], "mathml": mm, "q": q}
+    return {"html": [text], "mathml": mm, "q": q, "template": True}
 
 
 def doc_from_question(text):
@@ -258,8 +258,10 @@ PN_TEXT_KEYS = {"text", "explainError", "hint", "solution", "questionStatement",
 
 
 def r_prose_numbers(doc):
+    # Questions only (Hala 2026-12-21 'Yes, all as recommended', ch9 QB template sync D-GUARD): a template's numbers in
+    # slot labels, math spans and typed values become math expressions in the question, where the rule is checked.
     q = doc["q"]
-    if not isinstance(q, dict):
+    if not isinstance(q, dict) or doc.get("template"):
         return []
     f = []
 
@@ -465,13 +467,15 @@ RULES = [
          wrong=[Q('<caption>Table. The row z = @Variable.V[A]</caption>', [], [["1.5"], ["2.1"]])]),
     dict(id="prose-numbers-math", kind="K math as plain text",
          rule="A number a student reads in a sentence (stem, answer, feedback, hint, Solution) is a math expression; "
-              "labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain.",
+              "labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain. Checked on questions only, "
+              "number by number (a template's numbers become math expressions in its questions).",
          source="Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('Some numbers written in sentences are plain text instead of math, "
-                "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21",
+                "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21; questions only, compared by number: Hala 'Yes, all as recommended' 2026-12-21 (ch9 template sync D-GUARD)",
          check=r_prose_numbers,
          right=[Q('Remember, not the probability multiplied by @Expression[0].<br />In Part 1, TI-84 shows it; '
                   'enter <b>Value 2</b> is @Expression[0]. <b>Probability 1</b> and <b>Probability 2</b> are both @Expression[0]. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
-                  [("100", "<math><mn>100</mn></math>")])],
+                  [("100", "<math><mn>100</mn></math>")]),
+                doc_from_template('<li>Type <b>Sample 1</b> size 40 (slot label in a template).</li>', "9.2_x.html")],
          wrong=[Q('Remember, not the probability multiplied by 100.<br />'), Q('A sample of 40 students.<br />')]),
 ]
 REQUIRED = {"kbd-panel-tabstop", "kbd-choose-described", "kbd-radio-focus", "forced-colours", "table-named-once",
@@ -562,11 +566,14 @@ def compare(repo, files):
         old = old.stdout.decode("utf-8") if old.returncode == 0 else None
         fn, fo = findings(new, p), (findings(old, p) if old is not None else {})
         for rid, items in fn.items():
-            before = list(fo.get(rid, []))
+            # prose-numbers-math is compared by the number alone, not the text before it (Hala 2026-12-21 D-GUARD):
+            # joining two steps changes the 20 characters before a number that was already there.
+            key = (lambda it: it.split("' after '")[0]) if rid == "prose-numbers-math" else (lambda it: it)
+            before = [key(x) for x in fo.get(rid, [])]
             extra = []
             for it in items:
-                if it in before:
-                    before.remove(it)
+                if key(it) in before:
+                    before.remove(key(it))
                 else:
                     extra.append(it)
             if extra:

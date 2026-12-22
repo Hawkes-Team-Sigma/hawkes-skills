@@ -25,7 +25,7 @@ committed copy did is blocked. To change one: quote its source to Hala, get her 
 | `ncr-choose` | nCr is spoken 'n choose r', one way everywhere. | Elite 4.5.TB35 2026-10-29 ('nCr should be read as "n choose r" not "sub n C sub r"') |
 | `negatives` | A negative number is read 'negative', never 'minus ... period'. | Elite 3.2.RD1 2026-09-18 ('read as "minus 1 period 3 6" instead of "negative 1 point 3 6"'), 20 notes |
 | `caption-values-math` | A number in a Table-tab caption sentence is a math expression, never a plain @Variable. | Elite 6.3.CQ3 2026-11-22; Hala 'Keep Elite's note' 2026-12-14 (fix E closed) |
-| `prose-numbers-math` | A number a student reads in a sentence (stem, answer, feedback, hint, Solution) is a math expression; labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain. | Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('Some numbers written in sentences are plain text instead of math, for example "multiplied by 100" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21 |
+| `prose-numbers-math` | A number a student reads in a sentence (stem, answer, feedback, hint, Solution) is a math expression; labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain. Checked on questions only, number by number (a template's numbers become math expressions in its questions). | Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('Some numbers written in sentences are plain text instead of math, for example "multiplied by 100" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21; questions only, compared by number: Hala 'Yes, all as recommended' 2026-12-21 (ch9 template sync D-GUARD) |
 
 ## Every kind of Elite note and what covers it
 
@@ -33,7 +33,7 @@ committed copy did is blocked. To change one: quote its source to Hala, get her 
 |---|---|
 | A function names in full (51) | dot-is-dot, function-one-expression; speech: validator check_function_speech, walk NVDA (nvda_judge S1) |
 | B '.' read period (19) | dot-is-dot |
-| C symbols ('*', A1:A4, 'â€º', parentheses) (18) | star-is-times, hidden-command-no-math; walk nvda_judge S4/S5 |
+| C symbols ('*', A1:A4, '›', parentheses) (18) | star-is-times, hidden-command-no-math; walk nvda_judge S4/S5 |
 | D negatives (20) | negatives; walk nvda_judge S6 |
 | E notation (nCr, complement) (26) | ncr-choose; walk NVDA |
 | F acronyms, ordinals (11) | walk NVDA only (no static form) |
