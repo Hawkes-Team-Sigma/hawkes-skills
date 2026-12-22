@@ -31,6 +31,7 @@ literal: a number (12) or a string that starts with "=" ("=4.2").
 
 Free-response topics (right routes and real misconceptions as wrong routes)
   ch8_me_z        {"n", "sigma", "cl"}                    E = z sigma / sqrt(n)            8.1.TB5-8
+  ch8_me_t        {"n", "s", "cl"}                        E = t s / sqrt(n), df = n - 1    8.3.TB9, TB10
   ch8_se_clt      {"n", "sigma"}                          sigma / sqrt(n) (+ MC Part 1)    8.1.TB32
   ch8_ci_z        {"xbar", "sigma", "n", "cl", "mc"}      x-bar, x-bar -/+ z sigma/sqrt(n) 8.1.RD2, TB17-24
   ch8_n_mean      {"sigma", "E", "cl", "n2", "E2"}        n = (z sigma / E)^2 rounded up   8.1.RD1
@@ -55,7 +56,7 @@ from . import variance_ci
 
 TOPIC_NAMES = (
     # free response (with their multiple-choice screens)
-    'ch8_me_z', 'ch8_se_clt', 'ch8_ci_z', 'ch8_n_mean', 'ch8_t_crit', 'ch8_ci_t_data', 'ch8_ci_parts',
+    'ch8_me_z', 'ch8_me_t', 'ch8_se_clt', 'ch8_ci_z', 'ch8_n_mean', 'ch8_t_crit', 'ch8_ci_t_data', 'ch8_ci_parts',
     'ch8_n_prop', 'ch8_prop_ci_pct', 'ch8_sd_ci',
     # multiple choice only
     'ch8_width_n', 'ch8_width_cl', 'ch8_ci_interpret', 'ch8_sigma_compare', 'ch8_plan_narrower',
@@ -337,6 +338,11 @@ def quantities(q, row, spec):
     if t == 'ch8_me_z':
         n, sigma, cl = v('n'), v('sigma'), level(v('cl'))
         return dict(ci_routes(D(0), sigma, n, z_crits(cl), z_alpha_wrong(cl)))
+    if t == 'ch8_me_t':
+        # 2026-12-21, 8.3.TB9/TB10: the table t (next smaller printed row) and the exact t; wrong: z for t,
+        # t for alpha, n degrees of freedom, the standard error alone, n for sqrt(n), not divided by sqrt(n)
+        n, s, cl = int(v('n')), v('s'), level(v('cl'))
+        return dict(ci_routes(D(0), s, n, t_crits(n - 1, cl), t_wrong(n, cl)))
     if t == 'ch8_se_clt':
         n, sigma = v('n'), v('sigma')
         return dict([_q('se', 'se', 'right', sigma / sqrt(n), 'sigma / sqrt(n)'),
@@ -444,7 +450,7 @@ def check_version(q, row, spec):
     t = spec['topic']
     v = lambda k: val(q, row, spec, k)
     out = []
-    if t == 'ch8_ci_z':
+    if t in ('ch8_ci_z', 'ch8_me_t'):
         n = v('n')
         st = stem(q, row)
         if n < 30 and not re.search(r'normal', st, re.I):
