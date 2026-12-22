@@ -87,12 +87,13 @@ function finish(p) {
 // <mn data-latex="9">9</mn> (a negative one <mrow><mo data-latex="-">−</mo><mn ...>),
 // every other cell is ''.
 function fillSetMathML(p) {
-  const used = new Set();
+  const used = new Set(), inAnswer = new Set();   // inAnswer: columns an answer box holds
   const scan = t => { for (const m of String(t || '').matchAll(/(?:\\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]/g)) used.add(m[1] + '|' + m[2]); };
   for (const e of p.Expressions || []) { scan(e.Value); scan(e.MathML); }
   const scanStep = st => {
     for (const k of ['FreeResponseAnswers', 'MultipleChoiceAnswers', 'Answers'])
-      for (const a of st[k] || []) for (const tb of a.TextBoxes || []) { scan(tb.Value); scan(tb.MathML); }
+      for (const a of st[k] || []) for (const tb of a.TextBoxes || []) { scan(tb.Value); scan(tb.MathML);
+        for (const m of `${tb.Value || ''} ${tb.MathML || ''}`.matchAll(/(?:\\variable\[|@Variable\.)(\w+)[\]\[]+(\w+)\]/g)) inAnswer.add(m[1] + '|' + m[2]); }
     if (st.StepByStep && st.StepByStep.Steps) st.StepByStep.Steps.forEach(scanStep);
   };
   p.Steps.forEach(scanStep);
@@ -181,6 +182,9 @@ function fillSetMathML(p) {
         if (mml === null) { cellMathMLErrors.push(`${p.Name}: ${v.Name}[${colName(c)}] version ${r + 1} = ${JSON.stringify(String(cell).slice(0, 60))} is shown through <mtext> in an expression but has no MathML form; Learn would show it blank`); return ''; }
         return mml;
       }
+      // An answer box cell with house thousands (12{,}200.000) needs its form too: left '', Learn's Explain Error
+      // failed (HTTP 500) on that wrong answer in 11 versions of BEG 4e 3.2.CQ1 (deploy + Learn, 2026-12-22).
+      if (inAnswer.has(key) && /^-?\d{1,3}(?:\{,\}\d{3})+(?:\.\d+)?$/.test(String(cell).trim())) return cellMML(cell);
       return used.has(key) ? num(cell) : '';
     }));
   }
