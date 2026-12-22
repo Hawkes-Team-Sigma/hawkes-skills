@@ -4168,6 +4168,10 @@ _TABLE_CELL = re.compile(r'(?:<div\b[^>]*>\s*)*(?:<p id="qbx-[^"]*-title"[^>]*>.
 # words a student reads; when every version highlights the same column its selectors repeat
 # (BEG 4e 7.2.TB32 after version 1 was dropped, 2026-12-09)
 _STYLE_CELL = re.compile(r'\s*<style\b[^>]*>[^<]*</style>\s*$')
+# a whole source line ("Source: ... (22 Dec. 2026).") is one object too: Learn drops the italic
+# style and adds gaps around a @Variable set inside the line on a one-step question's screen, so
+# the line goes whole into the cell (Hala, 2026-12-22, BEG 4e 1.3.RD3)
+_SOURCE_CELL = re.compile(r'\s*(?:<(?:small|em)>\s*)*Source: .+\(\d{1,2} [A-Z][a-z]+\.? \d{4}\)\.\s*(?:</(?:small|em)>\s*)*$', re.S)
 
 
 def check_static_text_in_variables(q, errors):
@@ -4183,7 +4187,8 @@ def check_static_text_in_variables(q, errors):
     a figure as one object (BEG 4e Chapter 6 notes, Aug-Sep 2026) and never asked
     for its text to leave the table. A whole table cell (a lookup-table excerpt such as
     the highlighted critical-value table, or any cell that is one <table>) is exempt
-    the same way (author, 2026-11-06)."""
+    the same way (author, 2026-11-06). So is a whole source line (Hala, 2026-12-22,
+    BEG 4e 1.3.RD3)."""
     for v in q.get("variables") or []:
         if not isinstance(v, dict):
             continue
@@ -4192,7 +4197,8 @@ def check_static_text_in_variables(q, errors):
             continue
         for i in range(max(len(r) for r in rows)):
             cells = [str(r[i]).strip() for r in rows if i < len(r) and str(r[i]).strip()]
-            if cells and all(_FIGURE_CELL.match(c) or _TABLE_CELL.match(c) or _STYLE_CELL.match(c) for c in cells):
+            if cells and all(_FIGURE_CELL.match(c) or _TABLE_CELL.match(c) or _STYLE_CELL.match(c)
+                             or _SOURCE_CELL.match(c) for c in cells):
                 continue
             vals = [_html.unescape(re.sub(r"<[^>]+>", " ", str(r[i]))).split() if i < len(r) else [] for r in rows]
             if any(len(w) < 5 for w in vals):

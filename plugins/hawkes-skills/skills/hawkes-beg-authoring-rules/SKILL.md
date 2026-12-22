@@ -421,6 +421,10 @@ Rulings on the conflicts no date settled (author, 2026-10-25):
   stem. Elite reviews each figure as one object; what they check is that the title
   and description are plain text, the description states each detail once and names
   every labelled value, and the numbers drawn on the graph are Math.
+  **A whole source line is exempt too** (Hala, 2026-12-22, BEG 4e 1.3.RD3): when a year or
+  date in it varies, the complete line ("Source: ... (22 Dec. 2026).") goes in one column and
+  the stem holds `<small><em>@Variable...</em></small>`. A variable inside the line loses the
+  italic style and gets gaps around it on a one-step question's screen in Learn.
 - **No bold for the final answer** (and no decorative bold anywhere).
 - **A label and its value are one expression**: "Mean = 4" is built as one
   expression, never "Mean =" typed as text beside a built number.
