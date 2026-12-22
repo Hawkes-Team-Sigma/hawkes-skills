@@ -274,6 +274,11 @@ def source_variants(data):
         joined = "<br /><br />".join(trimmed)
         if normalise(joined):
             out.append(joined)
+    # The ask straight after a list: list-break-spacing puts ONE <br /> between
+    # them, so the ask shares the list's paragraph (BEG4 1.3.RD2, 2026-12-22).
+    m = re.search(r"(.*</[uo]l>)\s*<br\s*/?>\s*([^<>]*\?)\s*$", src, re.S | re.I)
+    if m and normalise(m.group(1)):
+        out.append(m.group(1))
     return out
 
 

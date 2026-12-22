@@ -124,6 +124,9 @@ def numbers_in_prose(q):
                            # ('10 to 16'), so the day list takes spaces, dashes and 'to' between days
                            r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+\d{1,2}(?:\s*(?:[–—-]|to)?\s*\d{1,2}\b)*\b',
                            r'\1 ', t)
+                # the citation form puts the day first ('21 July 2023', source-line-form, BEG4 1.3.RD1)
+                t = re.sub(r'\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|'
+                           r'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b', ' ', t)
                 t = re.sub(r'\b(Part|Step|Table|Example|Chapter|Section)\s+\d+', ' ', t)   # labels, not math
                 # a number that is part of a name ('Order 52', 'Station 14', 'Seedling 27'): a capitalised noun
                 # followed by its ID number, not a quantity (BEG4 3.3.TB40)
