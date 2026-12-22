@@ -527,7 +527,7 @@ them, so the check reported and the author chose.
 >
 >   | step type | closer |
 >   |---|---|
->   | multiple choice | `Therefore, the correct answer is: &ldquo;<option>&rdquo;.` — never `Therefore, the answer is`; colon after *is* (2026-10-14) |
+>   | multiple choice | `Therefore, the correct answer is: &ldquo;<option>.&rdquo;` — never `Therefore, the answer is`; colon after *is* (2026-10-14); period inside the closing quotation mark (rule 7c; Hala 2026-12-06 on 6.5.CQ2, 2026-12-22 on 9.1.RD1 and RD2) |
 >   | free response | name the quantity asked: `Therefore, the relative frequency of the lowest magnitude class is approximately 72.2%.` — no "correct answer", no quotation marks around the value |
 >
 >   **Why this needed settling.** Elite's 2026-09-24 notes on 2.1.RD1, 2.1.RD2,
@@ -547,7 +547,7 @@ them, so the check reported and the author chose.
 >   (Hala, after the Elite review meeting, matching Elite's 3.2.CQ8 note of
 >   2026-09-30 and their 4.1 notes of 2026-10-05: *"The colon (:) is used
 >   because the learner is selecting the correct answer"*). Multiple choice:
->   `Therefore, the correct answer is: &ldquo;<option>&rdquo;.` Free response
+>   `Therefore, the correct answer is: &ldquo;<option>.&rdquo;` Free response
 >   is unchanged: name the quantity, no colon, no "correct answer", no
 >   quotation marks (`Therefore, the z-score for the SAT is 1.20.`). This
 >   OVERRULES the no-colon rulings of 2026-09-16 and 2026-09-28 and every
