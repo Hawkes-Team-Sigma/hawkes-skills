@@ -628,6 +628,10 @@ def check_tutor_standard(data, errors, warnings):
                             _ci = _ci * 26 + ord(_ch) - 64
                         return [str(r[_ci - 1]) if _ci - 1 < len(r) else "" for r in (_v.get("set") or [])]
                 return None
+            # a column whose every cell is a whole source line is the source, not a given
+            # (Hala, 2026-12-22, BEG 4e 1.3.RD3)
+            want = {w for w in want
+                    if not (any(_col_cells(w) or []) and all(_SOURCE_CELL.match(c) for c in _col_cells(w) if c))}
             def _same_figure_copy(w, _head):
                 _a = _col_cells(w)
                 if not _a or not all("<img" in c or "<svg" in c for c in _a):
