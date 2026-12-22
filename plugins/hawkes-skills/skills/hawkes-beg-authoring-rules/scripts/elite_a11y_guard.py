@@ -225,6 +225,28 @@ def r_star_times(doc):
     return ["'*' read 'asterisk': %s" % m[:90] for m in doc["mathml"] if STAR.search(m)]
 
 
+LONE_UPRIGHT = re.compile(r'<mi mathvariant="normal">\s*([A-Z]|@Variable\.(\w+)\[([A-Z]+)\])\s*</mi>')
+
+
+def r_group_letter(doc):
+    """One upright capital with no label is spoken as a unit: A 'amperes', B 'bytes', C 'Celsius' (others 'normal D').
+    A unit from the Builder carries class="MathML-Unit" and is not matched; a variable counts only when every version
+    holds one capital letter."""
+    sets = {v.get("name"): v.get("set") or [] for v in ((doc.get("q") or {}).get("variables") or [])}
+    out = []
+    for m in doc["mathml"]:
+        for tok, name, col in LONE_UPRIGHT.findall(m):
+            if name:
+                i = 0
+                for ch in col:
+                    i = i * 26 + ord(ch) - 64
+                cells = [str(r[i - 1]) for r in sets.get(name, []) if len(r) >= i]
+                if not cells or not all(re.fullmatch("[A-Z]", c) for c in cells):
+                    continue
+            out.append("upright letter %s has no spoken label" % tok)
+    return out
+
+
 DOTNAME = re.compile(r'(?<!">)<mtext>([A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)+)</mtext>')
 
 
@@ -453,6 +475,17 @@ RULES = [
          check=via(V.check_ncr_spoken_one_way),
          right=[Q('<span class="sr-only">10 choose 3</span>')],
          wrong=[Q('<span class="sr-only">10 n C r 3</span> and 5 choose 2')]),
+    dict(id="group-letter-spoken", kind="E notation",
+         rule="A single upright capital that names a group is spoken as the letter, never as a unit ('amperes', 'bytes', 'Celsius'): "
+              "<mi mathvariant=\"normal\" aria-label=\"A\">A</mi>; a letter from a variable is <mn>@Variable.V[A]</mn>, with no variable in the label.",
+         source="Learn check of 3.2.CQ1 2026-12-22 ('SD sub amperes equals dollar sign', 'M sub bytes'); same engine reads 9.4.CQ1-CQ9 "
+                "'p sub amperes minus p sub bytes'; Hala 'Yes, fix all ten' 2026-12-22",
+         check=r_group_letter,
+         right=[M('<math><msub><mi>p</mi><mi mathvariant="normal" aria-label="A">A</mi></msub></math>'),
+                M('<math><mi mathvariant="normal">SD</mi><mn>5</mn><mi class="MathML-Unit" mathvariant="normal">A</mi></math>'),
+                {"html": [], "mathml": ['<math><mn>@Variable.V[A]</mn></math>'], "q": {"variables": [{"name": "V", "set": [["A"], ["C"]]}]}}],
+         wrong=[M('<math><msub><mi>p</mi><mi mathvariant="normal">A</mi></msub></math>'),
+                {"html": [], "mathml": ['<math><mi mathvariant="normal">@Variable.V[A]</mi></math>'], "q": {"variables": [{"name": "V", "set": [["A"], ["C"]]}]}}]),
     dict(id="negatives", kind="D negatives", rule="A negative number is read 'negative', never 'minus ... period'.",
          source="Elite 3.2.RD1 2026-09-18 ('read as \"minus 1 period 3 6\" instead of \"negative 1 point 3 6\"'), 20 notes",
          check=via(V.check_signed_number_token),
@@ -481,7 +514,7 @@ RULES = [
 REQUIRED = {"kbd-panel-tabstop", "kbd-choose-described", "kbd-radio-focus", "forced-colours", "table-named-once",
             "table-scrollbox-tabstop", "table-caption-colour", "link-underline", "bar-captions-silent",
             "hidden-command-no-math", "star-is-times", "dot-is-dot", "list-endings", "sronly-class-only",
-            "function-one-expression", "label-value", "ncr-choose", "negatives", "caption-values-math", "result-no-hidden-math",
+            "function-one-expression", "label-value", "ncr-choose", "group-letter-spoken", "negatives", "caption-values-math", "result-no-hidden-math",
             "prose-numbers-math"}
 
 # Elite's note kinds (Claude outputs/TB_walk_ch7_2026-12-14/a11y_checklist.md, 244 notes) and what covers each.
@@ -490,7 +523,7 @@ COVERAGE = {
     "B '.' read period (19)": "dot-is-dot",
     "C symbols ('*', A1:A4, '›', parentheses) (18)": "star-is-times, hidden-command-no-math; walk nvda_judge S4/S5",
     "D negatives (20)": "negatives; walk nvda_judge S6",
-    "E notation (nCr, complement) (26)": "ncr-choose; walk NVDA",
+    "E notation (nCr, complement) (26)": "ncr-choose, group-letter-spoken; walk NVDA",
     "F acronyms, ordinals (11)": "walk NVDA only (no static form)",
     "G words run together (5)": "label-value; walk nvda_judge S8",
     "H highlighted table order (37)": "caption-values-math, table-named-once; walk T1",

@@ -69,6 +69,12 @@ the value stays a real `<mn>` and only the C carries a label. MathSpeak reads
 it "Subscript 8 Baseline choose Subscript 3"; ClearSpeak, which is what the
 reviewer heard ("sub n C sub r"), reads it right. Check one on the live page.
 
+**A letter that names a group (Hala 2026-12-22, 3.2.CQ1 and 9.4.CQ1-CQ9).** A single upright capital from `\minorm{A}`
+is spoken as a unit: A "amperes", B "bytes", C "Celsius"; other letters "normal D". Write
+`<mi mathvariant="normal" aria-label="A">A</mi>` ("p sub A"). When the letter comes from a variable, write
+`<mn>@Variable.VAR[AH]</mn>` ("SD sub cap A"): a variable is not known to be filled inside the label. The look is the
+same. Guard rule `group-letter-spoken`. The Builder drops the label when the expression is opened, so re-add it.
+
 | Category | Visual | sr-only text |
 |---|---|---|
 | Superscript, variable | `<var>n</var><sup>th</sup>` | `n superscript th` |
