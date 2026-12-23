@@ -190,9 +190,9 @@ def check_choice(q, row, unit, spec, lab):
         def key(m):
             return (_eq(m.group(1), cl) and way is not None and _eq(_num(m.group(2)), a)
                     and _eq(_num(m.group(3)), b) and m.group(4) == way)
-        rules = [(r'^We are (\d+) % confident that .* is between (' + NUM + r') % and (' + NUM + r') % (higher|lower) ', key),
+        rules = [(r'^We are (\d+) % confident that .* is between (' + NUM + r')(?: %)? and (' + NUM + r')(?: %| percentage points) (higher|lower) ', key),
                  (r'^There is a \d+ % probability that the true difference', F),
-                 (r' is exactly ' + NUM + r' % (?:higher|lower) ', F),
+                 (r' is exactly ' + NUM + r'(?: %| percentage points) (?:higher|lower) ', F),
                  (r'^Between ' + NUM + r' % and ' + NUM + r' % of all .* at least one of the two', F)]
         return _judge(ch, _rules(rules), 'interval (%s, %s), %s' % (lo, hi, way))
 
