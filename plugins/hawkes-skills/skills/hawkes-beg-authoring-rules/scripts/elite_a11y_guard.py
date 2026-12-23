@@ -272,6 +272,9 @@ PN_LABEL = re.compile(r"(?i)(\b(part|step|value|population|sample|group|table|ex
                       r"model|case|method|route|line|box|card|panel|stage|phase|round|question|problem|probability|"
                       r"jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|"
                       r"august|september|october|november|december)\.?|\bTI|\bL|\bC|\bv|\bno\.|\bp\.|\bpp\.)\s*-?$")
+# Minitab's Basic Statistics menu names "1 Proportion", "2 Proportions", "1 Variance", "2 Variances" are labels too
+# (Hala 2026-12-23 'Yes, both', found on BEG 4e 9.4.RD1/RD2).
+PN_MENU = re.compile(r"\s+(?:1 (?:Proportion|Variance)|2 (?:Proportions|Variances))\b")
 PN_SKIP_KEYS = {"variables", "expressions", "visuals", "metadata", "objective", "objectiveId", "name", "folder",
                 "questionId", "difficulty", "field", "source", "scenario", "id"}
 
@@ -304,6 +307,8 @@ def r_prose_numbers(doc):
                 n = m.group(1)
                 pre = t[max(0, m.start() - 24):m.start()]
                 post = t[m.end():m.end() + 12]
+                if n in "12" and PN_MENU.match(" " + t[m.start():m.end() + 14]):
+                    continue
                 if re.fullmatch(r"(19|20)\d\d", n) or PN_LABEL.search(pre) or re.search(r"[A-Za-z]-$", pre) or \
                         re.match(r"(?i)\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(19|20)\d\d", post):
                     continue
@@ -500,16 +505,16 @@ RULES = [
          wrong=[Q('<caption>Table. The row z = @Variable.V[A]</caption>', [], [["1.5"], ["2.1"]])]),
     dict(id="prose-numbers-math", kind="K math as plain text",
          rule="A number a student reads in a sentence (stem, answer, feedback, hint, Solution) is a math expression; "
-              "labels (Part 1, TI-84, Value 2), years, citation dates and ordinals stay plain. Checked on questions only, "
+              "labels (Part 1, TI-84, Value 2, Minitab's 2 Proportions), years, citation dates and ordinals stay plain. Checked on questions only, "
               "number by number (a template's numbers become math expressions in its questions).",
          source="Elite 6.3.CQ3/CQ6/CQ7 2026-12-21 ('Some numbers written in sentences are plain text instead of math, "
-                "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21; questions only, compared by number: Hala 'Yes, all as recommended' 2026-12-21 (ch9 template sync D-GUARD)",
+                "for example \"multiplied by 100\" ... Every number should be coded as math'); Hala 'Yes, all seven' 2026-12-21; questions only, compared by number: Hala 'Yes, all as recommended' 2026-12-21 (ch9 template sync D-GUARD); Minitab menu names 1 Proportion, 2 Proportions, 1 Variance, 2 Variances stay text: Hala 'Yes, both' 2026-12-23",
          check=r_prose_numbers,
          right=[Q('Remember, not the probability multiplied by @Expression[0].<br />In Part 1, TI-84 shows it; '
-                  'enter <b>Value 2</b> is @Expression[0]. <b>Probability 1</b> and <b>Probability 2</b> are both @Expression[0]. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
+                  'enter <b>Value 2</b> is @Expression[0]. <b>Probability 1</b> and <b>Probability 2</b> are both @Expression[0]. Choose <b>1 Proportion</b>, <b>2 Proportions</b>, <b>1 Variance</b> or <b>2 Variances</b>. In 2026 (accessed 5 Dec. 2026), the 35<sup>th</sup> one.',
                   [("100", "<math><mn>100</mn></math>")]),
                 doc_from_template('<li>Type <b>Sample 1</b> size 40 (slot label in a template).</li>', "9.2_x.html")],
-         wrong=[Q('Remember, not the probability multiplied by 100.<br />'), Q('A sample of 40 students.<br />')]),
+         wrong=[Q('Remember, not the probability multiplied by 100.<br />'), Q('Compare the 2 proportions.<br />'), Q('A sample of 40 students.<br />')]),
 ]
 REQUIRED = {"kbd-panel-tabstop", "kbd-choose-described", "kbd-radio-focus", "forced-colours", "table-named-once",
             "table-scrollbox-tabstop", "table-caption-colour", "link-underline", "bar-captions-silent",
