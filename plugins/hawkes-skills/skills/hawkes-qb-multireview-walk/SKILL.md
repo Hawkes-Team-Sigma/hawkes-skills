@@ -201,10 +201,11 @@ changed after its walk is not a leftover to report: walk it, fix it, recheck it,
   9.1.RD1, 2026-12-05): the entry lists only the files that walk covered; the section's earlier entry covers the
   rest. Before closing, check every file of the section reads `ok` with `math_signoff.walk_status` once the new
   walk is recorded.
-- The page shows a check mark beside each question ONLY when its whole section is walked and approved and no
-  question in it changed since (Hala 2026-12-05: "just a check mark next to each question", "once the whole
-  section walked and approved"). Until then no question of the section has a mark, and none can be set to
-  "Approved (needs sync)". A later edit to any question removes the section's marks until it is walked again.
+- The page shows each question its own mark (Hala 2026-12-22 "Yes, per question"; replaces the whole-section mark of
+  2026-12-05): a check mark when it is walked and unchanged since, an arrow "Changed after its walk" when it was edited
+  later, nothing when it was never walked. "Approved (needs sync)" still waits for the whole section: every question
+  walked and unchanged. **Before any fix to walked questions, tell Hala which walk marks it will clear** and that they
+  need a recheck; 68 questions in Ch3, 6, 7 and 8 lost theirs to later fixes without a word to her.
 
 ## Thread mode (TH1-TH12)
 Piloted on TH10 (2026-12-03, QB-source `Claude outputs/TH10_multiagent_2026-12-03/`; fixes a847911f). A thread is
