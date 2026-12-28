@@ -231,7 +231,7 @@ def _judge(segs, rels):
         x, y = a[1], b[1]
         if n_line and b[0] == 'num' and y == int(y) and y == math.ceil(x - 1e-9):
             continue
-        exact = abs(x - y) <= 1e-11 * max(1.0, abs(y))
+        exact = abs(x - y) <= 1e-11 * max(1e-4, abs(y))   # small variances (0.0000188...) too: BEG 4e 9.5.RD1, 2026-12-28
         rel = rels[i]
         if b[0] == 'num':
             if rel == '=' and not exact:
