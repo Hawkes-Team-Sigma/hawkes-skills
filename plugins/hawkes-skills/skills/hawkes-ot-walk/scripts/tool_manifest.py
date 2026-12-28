@@ -261,6 +261,8 @@ def cmd_stale(m, args):
     rows = []
     for key, rec in sorted(m["panels"].items()):
         ex, k = key.split("|")
+        if "file" not in rec:      # a version recorded for a panel build did not find (OT walk ch10, 2026-12-28)
+            continue
         if only and k != only:
             continue
         why = []

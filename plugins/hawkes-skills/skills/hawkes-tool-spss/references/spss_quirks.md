@@ -25,6 +25,8 @@ only with its evidence; remove one the moment new evidence contradicts it.
 - **Three decimals by default.** Output tables show 3 decimal places; Pivot Table window > Cell Format
   tab > Decimals shows more (`spss_cell_properties`, `spss_format_value`). Never write "SPSS reports N
   decimals" as a limit.
+- **"<.001" does not respond to Decimals** (one-sample proportions table, seen live in SPSS 32 on 2026-12-28, OT walk
+  chapter 10): double-click the value to read it. Ordinary p-values do show more digits when Decimals is raised.
 - **Wald H0 is the default** two-proportion test: "By default, the WALDH0 test statistic and associated
   probabilities are displayed." (`spss_proportions_waldh0_default`). Wald H0 uses variance estimates
   under H0, the pooled proportion (`spss_independent_proportions_tests`).
