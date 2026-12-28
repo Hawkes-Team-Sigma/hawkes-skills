@@ -1,6 +1,6 @@
-# Excel routes (built 2026-12-21)
+# Excel routes (built 2026-12-28)
 
-Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, gap 0. OT Excel panels walked: 148 of 164. QB books scanned: BEG4 (103 files with an Excel card). Excel now: 16.0.20625.20232.
+Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, gap 0. OT Excel panels walked: 164 of 164. QB books scanned: BEG4 (111 files with an Excel card). Excel now: 16.0.20729.20116.
 
 ## Operations
 
@@ -42,14 +42,6 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 (0) | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
-| Chi-Square Critical Value | 10 | CHISQ.INV, CHISQ.INV.RT | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, MIN, ROWS, STDEV.S, SUM, SUMPRODUCT | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 6 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, MIN, STDEV.S | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (0) | 0 | built, not walked: no OT panel walked yet |
-| t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | Coefficient of Determination  r² | 12 | RSQ | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Interval for Slope | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
@@ -71,7 +63,7 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | Time Series Plot | 2 | Chart: Line | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Box Plot | 3 | Chart: Box and Whisker | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Descriptive Statistics: One Variable | 3 | AVERAGE, MAX, MEDIAN, MIN, MODE.MULT, MODE.SNGL, QUARTILE.EXC, STDEV.P, STDEV.S, VAR.P, VAR.S, ToolPak: Descriptive Statistics | 14 (14) | 6 | walked: walked in 14 of 14 OT panels |
-| Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Percentile | 3 | COUNTIF, PERCENTILE.EXC, PERCENTRANK.INC, SMALL | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
 | Combination  (nCr) | 4 | COMBIN | 8 (8) | 5 | walked: walked in 8 of 8 OT panels |
 | Distinguishable Permutations | 4 | MULTINOMIAL | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Factorial  (n!) | 4 | FACT | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
@@ -88,12 +80,20 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | Minimum Sample Size | 8 | CHISQ.DIST.RT, FILTER, LET, MIN, NORM.S.INV, ROUNDUP, SEQUENCE | 4 (4) | 3 | walked: walked in 4 of 4 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | AVERAGE, CONFIDENCE.T, COUNT, STDEV.S, ToolPak: Descriptive Statistics | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
 | z-Interval (mean, sigma known) | 8 | CONFIDENCE.NORM | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
-| Confidence Interval: Ratio of Two Variances | 9 | F.INV.RT, SQRT | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
-| Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (5) | 4 | walked: walked in 5 of 5 OT panels |
-| Two-Sample t-Interval (independent) | 9 | BETA.INV, SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
-| Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Two-Sample z-Interval (means) | 9 | NORM.S.INV, SQRT | 5 (5) | 4 | walked: walked in 5 of 5 OT panels |
-| F Critical Value | 9,11 | F.INV.RT | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Confidence Interval: Ratio of Two Variances | 9 | F.INV.RT, SQRT | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
+| Two-Sample Proportions z-Interval | 9 | NORM.S.INV, SQRT | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
+| Two-Sample t-Interval (independent) | 9 | BETA.INV, SQRT, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 3 (3) | 6 | walked: walked in 3 of 3 OT panels |
+| Two-Sample t-Interval (paired) | 9 | AVERAGE, CONFIDENCE.T, STDEV.S | 2 (2) | 3 | walked: walked in 2 of 2 OT panels |
+| Two-Sample z-Interval (means) | 9 | NORM.S.INV, SQRT | 5 (5) | 6 | walked: walked in 5 of 5 OT panels |
+| F Critical Value | 9,11 | F.INV.RT | 5 (5) | 2 | walked: walked in 5 of 5 OT panels |
+| Chi-Square Critical Value | 10 | CHISQ.INV, CHISQ.INV.RT | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Probability | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNT, COUNTA, COUNTIF, COUNTIFS, MIN, ROWS, STDEV.S, SUM, SUMPRODUCT | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Test for Association | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COLUMNS, COUNTIFS, ROWS, SUM, SUMPRODUCT | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
+| Chi-Square Test for Goodness of Fit | 10 | CHISQ.DIST.RT, CHISQ.INV.RT, CHISQ.TEST, COUNT, COUNTA, COUNTIF, SUM, SUMPRODUCT | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | CHISQ.DIST, CHISQ.DIST.RT, CHISQ.INV, CHISQ.INV.RT, COUNT, MIN, STDEV.S | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| One-Proportion z-Test | 10 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
+| t-Test (mean, sigma unknown) | 10 | ABS, AVERAGE, COUNT, SQRT, STDEV.S, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| z-Test (mean, sigma known) | 10 | ABS, AVERAGE, COUNT, MIN, NORM.S.DIST, NORM.S.INV, SQRT, Z.TEST | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
 | ANOVA (One-Way) | 11 | ToolPak: Anova: Single Factor | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | F.DIST | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Two-Proportion z-Test | 11 | ABS, COUNTA, COUNTIF, NORM.S.DIST, NORM.S.INV, SQRT | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
@@ -110,7 +110,7 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | Route | OT | QB | FF | Microsoft |
 |---|---|---|---|---|
 | ABS | 1 | 0 | 14 | yes |
-| AVERAGE | 8 | 6 | 12 | yes |
+| AVERAGE | 8 | 9 | 12 | yes |
 | BETA.DIST | 1 | 0 | 1 | yes |
 | BETA.INV | 2 | 1 | 2 | yes |
 | BINOM.DIST | 6 | 0 | 4 | yes |
@@ -122,11 +122,11 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | COLUMNS | 2 | 1 | 1 | yes |
 | COMBIN | 8 | 5 | 1 | yes |
 | CONFIDENCE.NORM | 3 | 4 | 2 | yes |
-| CONFIDENCE.T | 4 | 2 | 2 | yes |
+| CONFIDENCE.T | 4 | 5 | 2 | yes |
 | CORREL | 0 | 1 | 1 | yes |
-| COUNT | 5 | 2 | 11 | yes |
+| COUNT | 5 | 5 | 11 | yes |
 | COUNTA | 0 | 0 | 3 | yes |
-| COUNTIF | 1 | 0 | 5 | yes |
+| COUNTIF | 1 | 2 | 5 | yes |
 | COUNTIFS | 0 | 0 | 1 | yes |
 | Chart: Box and Whisker | 1 | 0 | 1 | yes |
 | Chart: Clustered Column | 4 | 0 | 3 | yes |
@@ -140,7 +140,7 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | F.DIST | 1 | 0 | 2 | yes |
 | F.DIST.RT | 2 | 0 | 1 | yes |
 | F.INV | 2 | 0 | 1 | yes |
-| F.INV.RT | 5 | 0 | 3 | yes |
+| F.INV.RT | 5 | 2 | 3 | yes |
 | FACT | 7 | 2 | 1 | yes |
 | FILTER | 0 | 0 | 1 | yes |
 | Formula: typed arithmetic | 3 | 0 | 2 | yes |
@@ -164,7 +164,7 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | NORM.DIST | 16 | 0 | 4 | yes |
 | NORM.INV | 2 | 0 | 2 | yes |
 | NORM.S.DIST | 17 | 0 | 7 | yes |
-| NORM.S.INV | 24 | 7 | 10 | yes |
+| NORM.S.INV | 24 | 9 | 10 | yes |
 | PERCENTILE.EXC | 0 | 0 | 1 | yes |
 | PERCENTRANK.INC | 0 | 0 | 1 | yes |
 | PERMUT | 5 | 2 | 1 | yes |
@@ -174,16 +174,16 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | RANDBETWEEN | 1 | 0 | 1 | yes |
 | RANK.AVG | 0 | 0 | 2 | yes |
 | RANK.EQ | 0 | 0 | 1 | yes |
-| ROUNDUP | 4 | 2 | 1 | yes |
+| ROUNDUP | 4 | 4 | 1 | yes |
 | ROWS | 2 | 1 | 1 | yes |
 | RSQ | 0 | 1 | 1 | yes |
 | SEQUENCE | 1 | 0 | 2 | yes |
-| SMALL | 1 | 0 | 1 | yes |
+| SMALL | 1 | 2 | 1 | yes |
 | SORTBY | 1 | 0 | 1 | yes |
-| SQRT | 40 | 14 | 22 | yes |
+| SQRT | 40 | 16 | 22 | yes |
 | STANDARDIZE | 1 | 0 | 1 | yes |
 | STDEV.P | 1 | 2 | 1 | yes |
-| STDEV.S | 3 | 3 | 5 | yes |
+| STDEV.S | 3 | 6 | 5 | yes |
 | SUBTOTAL | 0 | 0 | 1 | yes |
 | SUM | 6 | 5 | 12 | yes |
 | SUMPRODUCT | 4 | 4 | 7 | yes |
@@ -191,7 +191,7 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | T.DIST.2T | 1 | 0 | 2 | yes |
 | T.DIST.RT | 1 | 0 | 3 | yes |
 | T.INV | 5 | 0 | 4 | yes |
-| T.INV.2T | 5 | 10 | 5 | yes |
+| T.INV.2T | 5 | 14 | 5 | yes |
 | TAKE | 1 | 0 | 1 | yes |
 | TEXTJOIN | 3 | 0 | 1 | yes |
 | ToolPak: Anova: Single Factor | 1 | 0 | 1 | yes |
@@ -206,5 +206,5 @@ Operations: 95 (Function Finder). walked 43, built, not walked 16, FF only 36, g
 | ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 1 | 0 | 2 | yes |
 | ToolPak: z-Test: Two Sample for Means | 0 | 0 | 1 | yes |
 | VAR.P | 0 | 0 | 1 | yes |
-| VAR.S | 1 | 0 | 3 | yes |
+| VAR.S | 1 | 2 | 3 | yes |
 | Z.TEST | 0 | 0 | 1 | yes |

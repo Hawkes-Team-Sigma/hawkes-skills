@@ -1,6 +1,6 @@
-# SPSS tech-block template drift (2026-12-21)
+# SPSS tech-block template drift (2026-12-28)
 
-108 templates in tech_block_templates.json; 108 have a SPSS card. Findings: C 1, D 22, E 2, R 70.
+111 templates in tech_block_templates.json; 111 have a SPSS card. Findings: C 1, D 27, E 11, R 69.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,7 +16,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - 8.1_min_sample_size_mean_ot: teaches Analyze > Power Analysis > Means > One-Sample T Test > Precision, which no Finder card teaches
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (22)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (27)
 
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (ch07/Example_7.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 3.1_mean_median_mode_ot: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot
@@ -28,6 +28,10 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.4_two_proportion_interval_ff: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock
 - 8.5_chi_square_critical: differs from a rebuild from its source (Chi-Square Critical Value); chapter locked (audited): review, then rebuild with --unlock
 - 11.2_welch_t_statistic: differs from a rebuild from its source (ch11/Example_11.2.1_other_technologies_inline.html); run make_tech_block_templates.py --only 11.2_welch_t_statistic
+- 9.3_paired_interval_raw: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 9.4_two_proportion_margin_of_error: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 9.5_f_critical_values: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 9.5_variance_ratio_estimate_raw: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_variance_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_sd_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 12.1_correlation_ff: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff
@@ -38,13 +42,12 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 12.3_prediction_interval_ff: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff
 - 12.4_multiple_regression_ff: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff
 - 6.3_area_left_of_x_ot: differs from a rebuild from its source (ch06/Example_6.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot
+- 3.2_sample_variance_two_lists_ot: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot
 - 3.3_percentile_value_ot: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot
 - 3.3_percentile_rank_ot: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (70)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (69)
 
-- 9.2_pooled_summary_critical_value: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_pooled_summary_critical_value: no label for column BP
-- 9.2_pooled_summary_interval: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_summary_interval: no label for column AP
 - 3.2_sample_variance_ot: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \(<b>Ctrl</
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (ch07/Example_7.3.2_other_technologies_inline.html): 7.3_sample_proportion_left: no label for column AX
 - 7.2_sample_mean_right: its recipe no longer rebuilds from the source (ch07/Example_7.2.2_other_technologies_inline.html): 7.2_sample_mean_right: no label for column AD
@@ -83,6 +86,7 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 11.4_two_proportion_z_statistic: its recipe no longer rebuilds from the source (BEG 4e 11.4.TH10): 11.4_two_proportion_z_statistic: pattern not found: 'Highlight\\ <span\\ aria\\-hidden="true">\\&gt;p2</span><span\\ class="sr\\-only">greater\\ than\\ p\\ 2</s
 - 10.7_association: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
 - 10.7_association_statistic: its recipe no longer rebuilds from the source (BEG 4e 10.7.TH10): 10.7_association_statistic: pattern not found: 'choose\\ <b>1:\\[A\\]</b>'
+- 10.7_association_ff: its recipe no longer rebuilds from the source (Chi-Square Test for Association): 10.7_association_ff: post_re pattern not found: <li>To\ see\ how\ much\ each\ cell\ adds\ to\ the\ test\ sta
 - 11.2_welch_test_critical_value: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 11.2_welch_test_critical_value: post_re pattern not found: Read\ <b>Value</b>\ beneath\ the\ options
 - 9.5_f_critical_ff: its recipe no longer rebuilds from the source (F Critical Value): 9.5_f_critical_ff: post_re pattern not found: in\ <b>Probability</b>\.\ Read\ <b>Value</b>\.
 - 9.1_critical_z_ot: its recipe no longer rebuilds from the source (ch06/Example_6.4.1_other_technologies_inline.html): 9.1_critical_z_ot: post_re pattern not found: (fill in|enter) (<b>(?:(?!</b>).)*</b>) 0 and (<b>(?:(?!</b>
@@ -114,7 +118,16 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 3.3_percentile_value_file_ot: its recipe no longer rebuilds from the source (ch03/Example_3.3.1_other_technologies_inline.html): 3.3_percentile_value_file_ot: post_re pattern not found: (<div class="qbx-pan-t3pvf qbx-p-t3pvf-rg">(?:(?!<div class=
 - 3.3_percentile_rank_file_ot: its recipe no longer rebuilds from the source (ch03/Example_3.3.2_other_technologies_inline.html): 3.3_percentile_rank_file_ot: post_re pattern not found: (<div class="qbx-pan-t3prf qbx-p-t3prf-rg">(?:(?!<div class=
 
-## E. QB questions that differ from the template (advisory) (2)
+## E. QB questions that differ from the template (advisory) (11)
 
 - 8.3_t_interval_raw: BEG_4e_8_3_RD1 shares Analyze > Descriptive Statistics > Explore but also teaches Function: IDF.T (advisory)
 - 8.3_t_interval_raw: BEG_4e_8_3_TH1 shares Analyze > Descriptive Statistics > Explore but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval: BEG_4e_9_3_RD1 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval: BEG_4e_9_3_TB10 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval: BEG_4e_9_3_TB17 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_raw: BEG_4e_9_3_RD1 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_raw: BEG_4e_9_3_TB10 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_raw: BEG_4e_9_3_TB17 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_ot: BEG_4e_9_3_RD1 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_ot: BEG_4e_9_3_TB10 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)
+- 9.3_paired_interval_ot: BEG_4e_9_3_TB17 shares Analyze > Compare Means and Proportions > Paired-Samples T Test but also teaches Function: IDF.T (advisory)

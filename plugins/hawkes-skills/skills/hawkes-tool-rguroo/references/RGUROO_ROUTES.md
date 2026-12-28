@@ -1,6 +1,6 @@
-# Rguroo routes (built 2026-12-21)
+# Rguroo routes (built 2026-12-28)
 
-Operations: 95 (Function Finder). walked 44, built, not walked 8, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 148 of 164. QB books scanned: BEG4 (103 files with a Rguroo card).
+Operations: 95 (Function Finder). walked 50, built, not walked 2, FF only 40, gap 3, not in Rguroo 0. OT Rguroo panels walked: 164 of 164. QB books scanned: BEG4 (111 files with a Rguroo card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -51,12 +51,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Weighted Moving Average | - | R code (Transform), Transform | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Rank-Sum Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Median Inference > Two Population | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Chi-Square Test for Association | 10 | Contingency Table, Create New Dataset | 2 (0) | 2 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for Goodness of Fit | 10 | Create New Dataset, Goodness of Fit | 2 (0) | 0 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | Create New Dataset, Variance Inference > One Population | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| One-Proportion z-Test | 10 | Create New Dataset, Proportion Inference > One Population | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| t-Test (mean, sigma unknown) | 10 | Create New Dataset, Mean Inference > One Population | 6 (0) | 0 | built, not walked: no OT panel walked yet |
-| z-Test (mean, sigma known) | 10 | Create New Dataset, Mean Inference > One Population | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | Coefficient of Determination  r² | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Simple Linear Regression | 12 | Linear Regression > Simple Regression | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Create New Dataset, Random Selection | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
@@ -90,12 +84,18 @@ Panels and QB files with no catalog route: OT none; QB none.
 | t-Interval (mean, sigma unknown) | 8 | Create New Dataset, Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | t-Probability (cdf) | 8 | Continuous: Student t, Probability Calculator > Continuous | 5 (5) | 9 | walked: walked in 5 of 5 OT panels |
 | z-Interval (mean, sigma known) | 8 | Mean Inference > One Population | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
-| Confidence Interval: Ratio of Two Variances | 9 | Variance Inference > Two Population | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
-| Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
-| Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
-| Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
-| Two-Sample z-Interval (means) | 9 | Mean Inference > One & Two Population | 9 (9) | 5 | walked: walked in 9 of 9 OT panels |
-| F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (2) | 4 | walked: walked in 2 of 2 OT panels |
+| Confidence Interval: Ratio of Two Variances | 9 | Variance Inference > Two Population | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
+| Two-Sample Proportions z-Interval | 9 | Proportion Inference > Two Populations | 2 (2) | 4 | walked: walked in 2 of 2 OT panels |
+| Two-Sample t-Interval (independent) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 8 | walked: walked in 9 of 9 OT panels |
+| Two-Sample t-Interval (paired) | 9 | Create New Dataset, Mean Inference > One & Two Population | 9 (9) | 8 | walked: walked in 9 of 9 OT panels |
+| Two-Sample z-Interval (means) | 9 | Mean Inference > One & Two Population | 9 (9) | 8 | walked: walked in 9 of 9 OT panels |
+| F Critical Value | 9,11 | Continuous: F, Probability => Values (inverse), Probability Calculator > Continuous | 2 (2) | 9 | walked: walked in 2 of 2 OT panels |
+| Chi-Square Test for Association | 10 | Contingency Table, Create New Dataset | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Chi-Square Test for Goodness of Fit | 10 | Create New Dataset, Goodness of Fit | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | Create New Dataset, Variance Inference > One Population | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| One-Proportion z-Test | 10 | Create New Dataset, Proportion Inference > One Population | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| t-Test (mean, sigma unknown) | 10 | Create New Dataset, Mean Inference > One Population | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
+| z-Test (mean, sigma known) | 10 | Create New Dataset, Mean Inference > One Population | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
 | ANOVA (One-Way) | 11 | ANOVA, Continuous: F, Create New Dataset, Import Dataset, Probability => Values (inverse), Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | F-Probability (cdf) | 11 | Continuous: F, Probability Calculator > Continuous | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
 | Two-Proportion z-Test | 11 | Create New Dataset, Import Dataset, Proportion Inference > Two Populations | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
@@ -113,7 +113,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 
 - FF: none
 - OT: none
-- QB: icon (12), Mean (2)
+- QB: icon (13), Mean (2)
 
 ## Where used
 
@@ -129,30 +129,30 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: Chi-Square | distribution | 0 | 0 | 3 | rguroo_prob_calc |
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
-| Continuous: Student t | distribution | 5 | 11 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 40 | 17 | 30 | rguroo_new_dataset, rguroo_create_dataset |
+| Continuous: Student t | distribution | 5 | 15 | 2 | rguroo_prob_calc |
+| Create New Dataset | data | 40 | 22 | 30 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
 | Dotplot | plot | 1 | 0 | 1 | rguroo_dotplot |
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
-| Import Dataset | data | 12 | 6 | 6 | rguroo_import |
+| Import Dataset | data | 12 | 9 | 6 | rguroo_import |
 | Level Editor | data | 5 | 0 | 5 | rguroo_level_editor |
 | Linear Regression > Simple & Multiple Regression | analytics | 0 | 0 | 8 | rguroo_linear_regression |
 | Linear Regression > Simple Regression | analytics | 0 | 2 | 2 | rguroo_simple_regression |
-| Mean Inference > One & Two Population | analytics | 16 | 7 | 6 | rguroo_two_mean_ci, rguroo_two_mean_ci_data, rguroo_two_mean_test_hyp_value, rguroo_paired_needs_data |
+| Mean Inference > One & Two Population | analytics | 16 | 10 | 6 | rguroo_two_mean_ci, rguroo_two_mean_ci_data, rguroo_two_mean_test_hyp_value, rguroo_paired_needs_data |
 | Mean Inference > One Population | analytics | 9 | 4 | 6 | rguroo_mean_ci, rguroo_mean_ht |
 | Median Inference > One Population | analytics | 0 | 0 | 1 | rguroo_median |
 | Median Inference > Two Population | analytics | 0 | 0 | 3 | rguroo_median_two |
 | Non-Parametric ANOVA | analytics | 0 | 0 | 1 | rguroo_np_anova |
-| Numerical Summaries | analytics | 16 | 12 | 6 | rguroo_numerical_summaries, rguroo_summary_stat |
+| Numerical Summaries | analytics | 16 | 13 | 6 | rguroo_numerical_summaries, rguroo_summary_stat |
 | Pie Chart | plot | 1 | 0 | 1 | rguroo_pie |
-| Probability => Values (inverse) | probability | 14 | 22 | 5 | rguroo_inverse |
-| Probability Calculator > Continuous | probability | 37 | 45 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
+| Probability => Values (inverse) | probability | 14 | 27 | 5 | rguroo_inverse |
+| Probability Calculator > Continuous | probability | 37 | 50 | 14 | rguroo_prob_calc, rguroo_probability_calculator |
 | Probability Calculator > Discrete | probability | 17 | 16 | 11 | rguroo_probability_calculator |
 | Proportion Inference > One Population | analytics | 6 | 2 | 2 | rguroo_one_prop_ci, rguroo_prop_ht |
-| Proportion Inference > Two Populations | analytics | 4 | 4 | 2 | rguroo_two_prop_ci |
+| Proportion Inference > Two Populations | analytics | 4 | 6 | 2 | rguroo_two_prop_ci |
 | R code (Transform) | typed | 2 | 0 | 3 | rguroo_transform |
 | Random Selection | probability | 1 | 0 | 1 | rguroo_random_selection |
 | Scatterplot | plot | 1 | 0 | 6 | rguroo_numerical_plots |
@@ -165,7 +165,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Time Series | analytics | 0 | 0 | 9 | rguroo_time_series |
 | Transform | data | 3 | 0 | 4 | rguroo_transform |
 | Variance Inference > One Population | analytics | 7 | 2 | 3 | rguroo_one_var |
-| Variance Inference > Two Population | analytics | 6 | 0 | 2 | rguroo_two_var |
+| Variance Inference > Two Population | analytics | 6 | 2 | 2 | rguroo_two_var |
 | nCr | typed | 8 | 5 | 1 | rguroo_applets, desmos_counting |
 | nPr | typed | 5 | 2 | 1 | rguroo_applets, desmos_counting |
 | sqrt | typed | 11 | 12 | 0 | rguroo_formula_field |

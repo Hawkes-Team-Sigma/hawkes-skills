@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "qb_books": "BEG4",
   "rguroo_version_now": "3.6",
   "ot_panels_no_route": [],
@@ -10,7 +10,7 @@
    "ff": {},
    "ot": {},
    "qb": {
-    "icon": 12,
+    "icon": 13,
     "Mean": 2
    }
   },
@@ -1951,6 +1951,9 @@
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
@@ -2018,6 +2021,9 @@
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
@@ -2084,6 +2090,9 @@
     "BEG_4e_9_1_RD2",
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
@@ -2137,6 +2146,8 @@
     "9.4.3"
    ],
    "qb_files": [
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_4_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
@@ -2176,7 +2187,10 @@
     "9.5.2",
     "9.5.3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_5_RD1",
+    "BEG_4e_9_5_RD2"
+   ],
    "ot_versions": [
     "3.6"
    ],
@@ -2229,10 +2243,10 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2240,8 +2254,9 @@
     "10.3.3",
     "10.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "t-Test (mean, sigma unknown)",
@@ -2283,10 +2298,10 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2294,8 +2309,9 @@
     "10.3.3",
     "10.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "One-Proportion z-Test",
@@ -2336,14 +2352,14 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.4.2",
     "10.4.3",
     "10.4.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Chi-Square Test for a Variance / Standard Deviation",
@@ -2373,16 +2389,17 @@
    ],
    "qb_files": [],
    "ot_versions": [
+    "3.6",
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Chi-Square Critical Value",
@@ -2497,15 +2514,15 @@
    ],
    "qb_files": [],
    "ot_versions": [
-    "unknown (before manifest)"
+    "3.6"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.6.1",
     "10.6.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Chi-Square Test for Association",
@@ -2548,13 +2565,13 @@
    "ot_versions": [
     "unknown (before manifest)"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Two-Sample z-Test (means)",
@@ -3445,7 +3462,12 @@
     "BEG_4e_11_2_TH5",
     "BEG_4e_9_1_RD1",
     "BEG_4e_9_2_RD1",
-    "BEG_4e_9_2_RD2"
+    "BEG_4e_9_2_RD2",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_RD2",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
+    "BEG_4e_9_5_RD1"
    ],
    "ot_versions": [
     "3.6",

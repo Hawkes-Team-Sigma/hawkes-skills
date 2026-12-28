@@ -1,51 +1,17 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "tool": "Desmos",
-  "templates": 108,
-  "with_card": 108,
+  "templates": 111,
+  "with_card": 111,
   "findings": {
-   "R": 70,
-   "D": 14,
+   "R": 69,
+   "D": 20,
    "E": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
  "templates": [
-  {
-   "template": "9.2_pooled_summary_critical_value",
-   "kind": "question",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution"
-   ],
-   "operations": [
-    "Two-Sample t-Interval (independent)"
-   ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_pooled_summary_critical_value: no label for column BP"
-   ]
-  },
-  {
-   "template": "9.2_pooled_summary_interval",
-   "kind": "question",
-   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Menu: Cumulative Probability",
-    "Menu: Cumulative Probability > Bounds",
-    "Menu: Probability Distribution"
-   ],
-   "operations": [
-    "Two-Sample t-Interval (independent)"
-   ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_summary_interval: no label for column AP"
-   ]
-  },
   {
    "template": "3.2_sample_variance_ot",
    "kind": "ot",
@@ -1007,6 +973,7 @@
     "Menu: Cumulative Probability",
     "Menu: Export Diagram",
     "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
     "Menu: inference > chi-square goodness of fit test",
     "chisqgof",
     "length"
@@ -1031,9 +998,6 @@
     "chisqtest"
    ],
    "operations": [
-    "z-Test (mean, sigma known)",
-    "t-Test (mean, sigma unknown)",
-    "One-Proportion z-Test",
     "Chi-Square Test for Association"
    ],
    "findings": [
@@ -1052,9 +1016,6 @@
     "chisqtest"
    ],
    "operations": [
-    "z-Test (mean, sigma known)",
-    "t-Test (mean, sigma unknown)",
-    "One-Proportion z-Test",
     "Chi-Square Test for Association"
    ],
    "findings": [
@@ -1071,6 +1032,7 @@
     "Menu: Cumulative Probability",
     "Menu: Export Diagram",
     "Menu: Export to the expression list",
+    "Menu: Hypothesis Test",
     "Menu: inference > chi-square test for independence",
     "chisqtest",
     "total"
@@ -1078,7 +1040,9 @@
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (Chi-Square Test for Association): 10.7_association_ff: post_re pattern not found: <li>To\\ see\\ how\\ much\\ each\\ cell\\ adds\\ to\\ the\\ test\\ sta"
+   ]
   },
   {
    "template": "11.2_welch_t_statistic",
@@ -1279,6 +1243,25 @@
    ]
   },
   {
+   "template": "9.3_paired_interval_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
+    "Menu: inference > t-test"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
    "template": "9.3_paired_interval_ot",
    "kind": "ot",
    "source": "ch09/Example_9.3.3_other_technologies_inline.html",
@@ -1317,6 +1300,24 @@
    ]
   },
   {
+   "template": "9.4_two_proportion_margin_of_error",
+   "kind": "ot",
+   "source": "ch09/Example_9.4.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "Menu: Confidence Interval",
+    "Menu: Export to the expression list",
+    "Menu: inference > z-test for proportions"
+   ],
+   "operations": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
    "template": "9.5_f_critical_ot",
    "kind": "ot",
    "source": "ch09/Example_9.5.1_other_technologies_inline.html",
@@ -1328,6 +1329,33 @@
    "operations": [],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style=\"backgroun"
+   ]
+  },
+  {
+   "template": "9.5_f_critical_values",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Template 5whlbposov"
+   ],
+   "operations": [],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
+   "template": "9.5_variance_ratio_estimate_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "var"
+   ],
+   "operations": [],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -1372,7 +1400,9 @@
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
+   ]
   },
   {
    "template": "12.1_correlation_ff",
@@ -1691,6 +1721,22 @@
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_sd_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
+  },
+  {
+   "template": "3.2_sample_variance_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "List",
+    "var"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot"
    ]
   },
   {

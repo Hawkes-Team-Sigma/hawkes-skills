@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "qb_books": "BEG4",
   "ti_version_now": "6.0.4.688",
   "book_screens_no_route": [],
@@ -1398,10 +1398,13 @@
     "ex_9_3_4"
    ],
    "qb_files": [
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "status": "built",
-   "why": "book screens 1, QB cards 1"
+   "why": "book screens 1, QB cards 4"
   },
   {
    "operation": "Two-Sample Proportions z-Interval",
@@ -1437,11 +1440,13 @@
     "ex_9_4_3"
    ],
    "qb_files": [
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_4_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
    "status": "built",
-   "why": "book screens 1, QB cards 2"
+   "why": "book screens 1, QB cards 4"
   },
   {
    "operation": "Confidence Interval: Ratio of Two Variances",

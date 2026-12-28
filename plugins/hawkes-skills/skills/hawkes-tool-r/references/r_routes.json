@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "qb_books": "BEG4",
   "r_version_now": "4.6.2",
   "ot_panels_no_route": [],
@@ -1734,7 +1734,12 @@
    "qb_files": [
     "BEG_4e_9_2_RD1",
     "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1",
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_4_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
@@ -1799,6 +1804,9 @@
    ],
    "qb_files": [
     "BEG_4e_9_2_TH1",
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
@@ -1852,6 +1860,8 @@
     "9.4.3"
    ],
    "qb_files": [
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_4_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
@@ -1894,7 +1904,10 @@
     "9.5.2",
     "9.5.3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_5_RD1",
+    "BEG_4e_9_5_RD2"
+   ],
    "ot_versions": [
     "4.6.2"
    ],
@@ -1955,8 +1968,7 @@
    "ot_versions": [
     "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -1964,8 +1976,9 @@
     "10.4.3",
     "10.4.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "t-Test (mean, sigma unknown)",
@@ -2019,14 +2032,14 @@
    "ot_versions": [
     "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.3.2",
     "10.3.3",
     "10.3.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "One-Proportion z-Test",
@@ -2073,8 +2086,7 @@
    "ot_versions": [
     "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2082,8 +2094,9 @@
     "10.4.3",
     "10.4.4"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "Chi-Square Test for a Variance / Standard Deviation",
@@ -2109,6 +2122,8 @@
     "sd"
    ],
    "sources": [
+    "https://search.r-project.org/CRAN/refmans/EnvStats/html/varTest.html",
+    "https://search.r-project.org/R/refmans/stats/html/00Index.html",
     "https://search.r-project.org/R/refmans/stats/html/Chisquare.html",
     "https://search.r-project.org/R/refmans/stats/html/sd.html"
    ],
@@ -2125,11 +2140,9 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "4.6.2",
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3",
@@ -2138,8 +2151,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Chi-Square Critical Value",
@@ -2180,11 +2194,9 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "4.6.2",
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3",
@@ -2193,8 +2205,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Chi-Square Probability",
@@ -2230,14 +2243,14 @@
    "ot_versions": [
     "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 3 of 3 OT panels"
   },
   {
    "operation": "Chi-Square Test for Goodness of Fit",
@@ -2285,11 +2298,9 @@
     "BEG_4e_10_7_TH5"
    ],
    "ot_versions": [
-    "4.6.2",
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3",
@@ -2298,8 +2309,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Chi-Square Test for Association",
@@ -2320,19 +2332,12 @@
    ],
    "routes": [
     "chisq.test",
-    "colSums",
-    "outer",
     "qchisq",
-    "rowSums",
-    "sum",
     "table"
    ],
    "key_routes": [
     "chisq.test",
-    "colSums",
-    "outer",
     "qchisq",
-    "rowSums",
     "table"
    ],
    "sources": [
@@ -2353,11 +2358,9 @@
     "BEG_4e_10_7_TH5"
    ],
    "ot_versions": [
-    "4.6.2",
-    "unknown (before manifest)"
+    "4.6.2"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.5.1",
     "10.5.2",
     "10.5.3",
@@ -2366,8 +2369,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 7 of 7 OT panels"
   },
   {
    "operation": "Two-Sample z-Test (means)",
@@ -3245,7 +3249,10 @@
     "9.5.2",
     "9.5.3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_5_RD1",
+    "BEG_4e_9_5_RD2"
+   ],
    "ot_versions": [
     "4.6.2",
     "unknown (before manifest)"

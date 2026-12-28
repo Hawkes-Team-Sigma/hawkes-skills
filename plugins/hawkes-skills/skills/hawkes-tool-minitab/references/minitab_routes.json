@@ -1,12 +1,10 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-20",
+  "minitab_version_now": "web-2026-12-28",
   "ot_panels_no_route": [],
-  "qb_files_no_route": [
-   "BEG_4e_3_3_TB8"
-  ],
+  "qb_files_no_route": [],
   "about": "Written by hawkes-tool-minitab/scripts/build_minitab_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/minitab_quirks.md."
  },
  "operations": [
@@ -607,7 +605,8 @@
    ],
    "qb_files": [
     "BEG_4e_3_3_TB5,7,9",
-    "BEG_4e_3_3_TB6"
+    "BEG_4e_3_3_TB6",
+    "BEG_4e_3_3_TB8"
    ],
    "ot_versions": [
     "web-2026-12-19"
@@ -1842,6 +1841,9 @@
     "9.3.4"
    ],
    "qb_files": [
+    "BEG_4e_9_3_RD1",
+    "BEG_4e_9_3_TB10",
+    "BEG_4e_9_3_TB17",
     "BEG_4e_9_3_TH1"
    ],
    "ot_versions": [
@@ -1890,6 +1892,8 @@
     "9.4.3"
    ],
    "qb_files": [
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_4_RD2",
     "BEG_4e_9_4_TH10",
     "BEG_4e_9_4_TH9"
    ],
@@ -1929,7 +1933,10 @@
     "9.5.2",
     "9.5.3"
    ],
-   "qb_files": [],
+   "qb_files": [
+    "BEG_4e_9_5_RD1",
+    "BEG_4e_9_5_RD2"
+   ],
    "ot_versions": [
     "unknown (before manifest)"
    ],
@@ -1994,10 +2001,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2015,8 +2022,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "t-Test (mean, sigma unknown)",
@@ -2071,10 +2079,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2092,8 +2100,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "One-Proportion z-Test",
@@ -2148,10 +2157,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2169,8 +2178,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "Chi-Square Test for a Variance / Standard Deviation",
@@ -2218,10 +2228,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2239,8 +2249,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "Chi-Square Critical Value",
@@ -2291,10 +2302,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2312,8 +2323,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "Chi-Square Probability",
@@ -2403,10 +2415,10 @@
     "BEG_4e_10_7_TH10"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2424,8 +2436,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "Chi-Square Test for Association",
@@ -2481,10 +2494,10 @@
     "BEG_4e_10_7_TH5"
    ],
    "ot_versions": [
-    "unknown (before manifest)"
+    "unknown (before manifest)",
+    "web-2026-12-28"
    ],
-   "ot_walked": [],
-   "ot_not_walked": [
+   "ot_walked": [
     "10.2.1",
     "10.2.2",
     "10.2.3",
@@ -2502,8 +2515,9 @@
     "10.7.1",
     "10.7.2"
    ],
-   "status": "built, not walked",
-   "why": "no OT panel walked yet"
+   "ot_not_walked": [],
+   "status": "walked",
+   "why": "walked in 16 of 16 OT panels"
   },
   {
    "operation": "Two-Sample z-Test (means)",
@@ -3471,7 +3485,9 @@
     "9.5.1"
    ],
    "qb_files": [
-    "BEG_4e_9_1_RD1"
+    "BEG_4e_9_1_RD1",
+    "BEG_4e_9_4_RD1",
+    "BEG_4e_9_5_RD1"
    ],
    "ot_versions": [
     "unknown (before manifest)",

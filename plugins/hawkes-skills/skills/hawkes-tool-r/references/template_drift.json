@@ -1,47 +1,18 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "tool": "R",
-  "templates": 108,
-  "with_card": 108,
+  "templates": 111,
+  "with_card": 111,
   "findings": {
-   "R": 70,
-   "D": 11,
-   "E": 2,
+   "R": 69,
+   "D": 16,
+   "E": 11,
    "B": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
  "templates": [
-  {
-   "template": "9.2_pooled_summary_critical_value",
-   "kind": "question",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "qt"
-   ],
-   "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_pooled_summary_critical_value: no label for column BP"
-   ]
-  },
-  {
-   "template": "9.2_pooled_summary_interval",
-   "kind": "question",
-   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Arithmetic",
-    "c",
-    "qt",
-    "sqrt"
-   ],
-   "operations": [],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_summary_interval: no label for column AP"
-   ]
-  },
   {
    "template": "3.2_sample_variance_ot",
    "kind": "ot",
@@ -376,7 +347,10 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'",
+    "E: BEG_4e_9_3_RD1 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB10 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB17 shares t.test but also teaches qt (advisory)"
    ]
   },
   {
@@ -914,14 +888,11 @@
    "routes": [
     "c",
     "chisq.test",
-    "colSums",
     "matrix",
-    "outer",
-    "qchisq",
-    "rowSums",
-    "sum"
+    "qchisq"
    ],
    "operations": [
+    "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for Association"
    ],
    "findings": [
@@ -936,13 +907,10 @@
    "routes": [
     "c",
     "chisq.test",
-    "colSums",
-    "matrix",
-    "outer",
-    "rowSums",
-    "sum"
+    "matrix"
    ],
    "operations": [
+    "Chi-Square Test for Goodness of Fit",
     "Chi-Square Test for Association"
    ],
    "findings": [
@@ -956,17 +924,15 @@
    "card": true,
    "routes": [
     "chisq.test",
-    "colSums",
-    "outer",
     "qchisq",
-    "rowSums",
-    "sum",
     "table"
    ],
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (Chi-Square Test for Association): 10.7_association_ff: post_re pattern not found: <li>To\\ see\\ how\\ much\\ each\\ cell\\ adds\\ to\\ the\\ test\\ sta"
+   ]
   },
   {
    "template": "11.2_welch_t_statistic",
@@ -1134,6 +1100,26 @@
    ]
   },
   {
+   "template": "9.3_paired_interval_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "c",
+    "t.test"
+   ],
+   "operations": [
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_9_3_RD1 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB10 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB17 shares t.test but also teaches qt (advisory)"
+   ]
+  },
+  {
    "template": "9.3_paired_interval_ot",
    "kind": "ot",
    "source": "ch09/Example_9.3.3_other_technologies_inline.html",
@@ -1148,7 +1134,10 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo",
+    "E: BEG_4e_9_3_RD1 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB10 shares t.test but also teaches qt (advisory)",
+    "E: BEG_4e_9_3_TB17 shares t.test but also teaches qt (advisory)"
    ]
   },
   {
@@ -1169,6 +1158,23 @@
    ]
   },
   {
+   "template": "9.4_two_proportion_margin_of_error",
+   "kind": "ot",
+   "source": "ch09/Example_9.4.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "c",
+    "diff",
+    "prop.test"
+   ],
+   "operations": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
    "template": "9.5_f_critical_ot",
    "kind": "ot",
    "source": "ch09/Example_9.5.1_other_technologies_inline.html",
@@ -1182,6 +1188,36 @@
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style=\"backgroun"
+   ]
+  },
+  {
+   "template": "9.5_f_critical_values",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "qf"
+   ],
+   "operations": [
+    "Confidence Interval: Ratio of Two Variances",
+    "F Critical Value"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
+   "template": "9.5_variance_ratio_estimate_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "c",
+    "var"
+   ],
+   "operations": [],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
    ]
   },
   {
@@ -1534,6 +1570,22 @@
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_sd_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
+  },
+  {
+   "template": "3.2_sample_variance_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "c",
+    "var"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot"
    ]
   },
   {

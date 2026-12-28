@@ -1,51 +1,17 @@
 {
  "meta": {
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "tool": "Rguroo",
-  "templates": 108,
-  "with_card": 108,
+  "templates": 111,
+  "with_card": 111,
   "findings": {
-   "R": 70,
-   "D": 12,
-   "E": 4
+   "R": 69,
+   "D": 19,
+   "E": 17
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
  "templates": [
-  {
-   "template": "9.2_pooled_summary_critical_value",
-   "kind": "question",
-   "source": "ch08/Example_8.2.6_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Continuous: Student t",
-    "Probability => Values (inverse)",
-    "Probability Calculator > Continuous"
-   ],
-   "operations": [
-    "F Critical Value"
-   ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch08/Example_8.2.6_other_technologies_inline.html): 9.2_pooled_summary_critical_value: no label for column BP"
-   ]
-  },
-  {
-   "template": "9.2_pooled_summary_interval",
-   "kind": "question",
-   "source": "ch09/Example_9.2.3_other_technologies_inline.html",
-   "card": true,
-   "routes": [
-    "Mean Inference > One & Two Population"
-   ],
-   "operations": [
-    "Two-Sample z-Interval (means)",
-    "Two-Sample t-Interval (independent)",
-    "Two-Sample t-Interval (paired)"
-   ],
-   "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.2.3_other_technologies_inline.html): 9.2_pooled_summary_interval: no label for column AP"
-   ]
-  },
   {
    "template": "3.2_sample_variance_ot",
    "kind": "ot",
@@ -376,7 +342,10 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval: pattern not found: 'replace <b>Confidence Level</b> with (?=<span style=\\\\\"background:#fff3bf[^>]*>\\\\[confidence level, decimal\\\\])'",
+    "E: BEG_4e_9_3_RD1 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB10 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB17 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
    ]
   },
   {
@@ -902,7 +871,9 @@
    "operations": [
     "Chi-Square Test for Goodness of Fit"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Chi-Square Test for Goodness of Fit); run make_tech_block_templates.py --only 10.6_goodness_of_fit_ff"
+   ]
   },
   {
    "template": "10.7_association",
@@ -950,7 +921,9 @@
    "operations": [
     "Chi-Square Test for Association"
    ],
-   "findings": []
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (Chi-Square Test for Association): 10.7_association_ff: post_re pattern not found: <li>To\\ see\\ how\\ much\\ each\\ cell\\ adds\\ to\\ the\\ test\\ sta"
+   ]
   },
   {
    "template": "11.2_welch_t_statistic",
@@ -965,7 +938,9 @@
     "Two-Sample t-Test (independent)",
     "Two-Sample t-Test (paired)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ch11/Example_11.2.1_other_technologies_inline.html); run make_tech_block_templates.py --only 11.2_welch_t_statistic"
+   ]
   },
   {
    "template": "11.2_welch_test_critical_value",
@@ -1137,6 +1112,28 @@
    ]
   },
   {
+   "template": "9.3_paired_interval_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.3.3_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Create New Dataset",
+    "Import Dataset",
+    "Mean Inference > One & Two Population"
+   ],
+   "operations": [
+    "Two-Sample z-Interval (means)",
+    "Two-Sample t-Interval (independent)",
+    "Two-Sample t-Interval (paired)"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_9_3_RD1 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB10 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB17 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
+   ]
+  },
+  {
    "template": "9.3_paired_interval_ot",
    "kind": "ot",
    "source": "ch09/Example_9.3.3_other_technologies_inline.html",
@@ -1152,7 +1149,10 @@
     "Two-Sample t-Interval (paired)"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo",
+    "E: BEG_4e_9_3_RD1 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB10 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)",
+    "E: BEG_4e_9_3_TB17 shares Mean Inference > One & Two Population but also teaches Continuous: Student t, Probability => Values (inverse), Probability Calculator > Continuous (advisory)"
    ]
   },
   {
@@ -1171,12 +1171,26 @@
    ]
   },
   {
+   "template": "9.4_two_proportion_margin_of_error",
+   "kind": "ot",
+   "source": "ch09/Example_9.4.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Proportion Inference > Two Populations"
+   ],
+   "operations": [
+    "Two-Sample Proportions z-Interval"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
    "template": "9.5_f_critical_ot",
    "kind": "ot",
    "source": "ch09/Example_9.5.1_other_technologies_inline.html",
    "card": true,
    "routes": [
-    "Continuous: F",
     "Probability => Values (inverse)",
     "Probability Calculator > Continuous",
     "Variance Inference > Two Population"
@@ -1185,7 +1199,41 @@
     "F Critical Value"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style=\"backgroun"
+    "R: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style=\"backgroun",
+    "E: BEG_4e_9_5_RD2 shares Variance Inference > Two Population but also teaches Numerical Summaries (advisory)"
+   ]
+  },
+  {
+   "template": "9.5_f_critical_values",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Probability => Values (inverse)",
+    "Probability Calculator > Continuous"
+   ],
+   "operations": [
+    "F Critical Value"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+   ]
+  },
+  {
+   "template": "9.5_variance_ratio_estimate_raw",
+   "kind": "ot",
+   "source": "ch09/Example_9.5.1_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Create New Dataset",
+    "Variance Inference > Two Population"
+   ],
+   "operations": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_9_5_RD2 shares Variance Inference > Two Population but also teaches Numerical Summaries (advisory)"
    ]
   },
   {
@@ -1200,7 +1248,8 @@
     "Confidence Interval: Ratio of Two Variances"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "D: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_9_5_RD2 shares Variance Inference > Two Population but also teaches Numerical Summaries (advisory)"
    ]
   },
   {
@@ -1215,7 +1264,8 @@
     "Confidence Interval: Ratio of Two Variances"
    ],
    "findings": [
-    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock"
+    "D: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock",
+    "E: BEG_4e_9_5_RD2 shares Variance Inference > Two Population but also teaches Numerical Summaries (advisory)"
    ]
   },
   {
@@ -1547,6 +1597,23 @@
    ],
    "findings": [
     "R: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_sd_ot: post_re pattern not found: check <b>Variance</b>, <b>Continue</b>"
+   ]
+  },
+  {
+   "template": "3.2_sample_variance_two_lists_ot",
+   "kind": "ot",
+   "source": "ch03/Example_3.2.2_other_technologies_inline.html",
+   "card": true,
+   "routes": [
+    "Create New Dataset",
+    "Numerical Summaries"
+   ],
+   "operations": [
+    "Descriptive Statistics: One Variable",
+    "Percentile"
+   ],
+   "findings": [
+    "D: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot"
    ]
   },
   {

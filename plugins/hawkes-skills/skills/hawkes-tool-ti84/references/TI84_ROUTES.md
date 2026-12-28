@@ -1,6 +1,6 @@
-# TI-84 routes (built 2026-12-21)
+# TI-84 routes (built 2026-12-28)
 
-Operations: 95 (Function Finder). built 48, FF only 11, gap 13, not in TI-84 23. Book screens: 128 examples. QB books scanned: BEG4 (92 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
+Operations: 95 (Function Finder). built 48, FF only 11, gap 13, not in TI-84 23. Book screens: 128 examples. QB books scanned: BEG4 (100 files with a TI-84 card). TI-SmartView CE 6.0.4.688.
 
 Book screens and QB files with no catalog route: book none; QB BEG_4e_8_5_CQ5, BEG_4e_8_5_RD1.
 
@@ -62,9 +62,9 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 | Minimum Sample Size | 8 | DISTR 3:invNorm( | 0 | 3 | 1 | built: book screens 0, QB cards 3 |
 | t-Interval (mean, sigma unknown) | 8 | STAT EDIT 1:Edit (list editor), STAT TESTS 8:TInterval | 2 | 2 | 1 | built: book screens 2, QB cards 2 |
 | z-Interval (mean, sigma known) | 8 | STAT EDIT 1:Edit (list editor), STAT TESTS 7:ZInterval | 1 | 2 | 1 | built: book screens 1, QB cards 2 |
-| Two-Sample Proportions z-Interval | 9 | STAT TESTS B:2-PropZInt | 1 | 2 | 1 | built: book screens 1, QB cards 2 |
+| Two-Sample Proportions z-Interval | 9 | STAT TESTS B:2-PropZInt | 1 | 4 | 1 | built: book screens 1, QB cards 4 |
 | Two-Sample t-Interval (independent) | 9 | STAT TESTS 0:2-SampTInt | 2 | 2 | 1 | built: book screens 2, QB cards 2 |
-| Two-Sample t-Interval (paired) | 9 | STAT EDIT 1:Edit (list editor), STAT TESTS 8:TInterval | 1 | 1 | 1 | built: book screens 1, QB cards 1 |
+| Two-Sample t-Interval (paired) | 9 | STAT EDIT 1:Edit (list editor), STAT TESTS 8:TInterval | 1 | 4 | 1 | built: book screens 1, QB cards 4 |
 | Two-Sample z-Interval (means) | 9 | STAT TESTS 9:2-SampZInt | 1 | 2 | 1 | built: book screens 1, QB cards 2 |
 | Chi-Square Probability | 10 | DISTR 8:χ²cdf( | 2 | 0 | 1 | built: book screens 2, QB cards 0 |
 | Chi-Square Test for Association | 10 | LIST MATH 5:sum(, MATRIX EDIT ([A], [B]), STAT TESTS C:χ²-Test | 2 | 2 | 2 | built: book screens 2, QB cards 2 |
@@ -111,7 +111,7 @@ Finder cards that only point to another card: Time Series Plot -> Line Graph, Te
 Helpers are listed too; only non-helper routes make an operation a gap.
 
 - STAT EDIT 1:Edit (list editor) (helper) (book 16, QB 1, FF 34)
-- VARS Statistics / Y-Vars (helper) (book 0, QB 0, FF 3)
+- VARS Statistics / Y-Vars (helper) (book 0, QB 2, FF 3)
 
 ## Commands not in the catalog
 
@@ -128,7 +128,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | DISTR 0:Fcdf( | distr | 0 | 0 | 1 | ti_ref_f_functions |
 | DISTR 2:normalcdf( | distr | 24 | 23 | 4 | ti_ref_normalcdf |
 | DISTR 3:invNorm( | distr | 7 | 13 | 6 | ti_ref_inverse_functions |
-| DISTR 4:invT( | distr | 5 | 11 | 5 | ti_ref_inverse_functions |
+| DISTR 4:invT( | distr | 5 | 15 | 5 | ti_ref_inverse_functions |
 | DISTR 6:tcdf( | distr | 0 | 0 | 1 | ti_ref_tcdf |
 | DISTR 8:χ²cdf( | distr | 2 | 0 | 3 | ti_ref_chi2cdf |
 | DISTR A:binompdf( | distr | 1 | 2 | 2 | ti_ref_binompdf |
@@ -148,7 +148,7 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | MATH PRB 8:randIntNoRep( | prob | 1 | 0 | 1 | ti_ref_randint |
 | MATRIX EDIT ([A], [B]) | helper | 2 | 3 | 1 | ti_ref_chi2_test |
 | MEMORY 4:ClrAllLists | helper | 30 | 0 | 0 | ti_ref_clralllists |
-| STAT CALC 1:1-Var Stats | calc | 11 | 8 | 4 | ti_ref_1varstats |
+| STAT CALC 1:1-Var Stats | calc | 11 | 10 | 4 | ti_ref_1varstats |
 | STAT CALC 2:2-Var Stats | calc | 1 | 0 | 0 | ti_ref_1varstats |
 | STAT CALC 4:LinReg(ax+b) | calc | 8 | 0 | 1 | ti_ref_linreg |
 | STAT CALC 8:LinReg(a+bx) | calc | 0 | 2 | 3 | ti_ref_linreg |
@@ -162,10 +162,10 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | STAT TESTS 5:1-PropZTest | test | 3 | 0 | 1 | ti_ref_prop_z |
 | STAT TESTS 6:2-PropZTest | test | 2 | 2 | 1 | ti_ref_prop_z |
 | STAT TESTS 7:ZInterval | test | 1 | 2 | 1 | ti_ref_zinterval |
-| STAT TESTS 8:TInterval | test | 3 | 3 | 2 | ti_ref_tinterval |
+| STAT TESTS 8:TInterval | test | 3 | 6 | 2 | ti_ref_tinterval |
 | STAT TESTS 9:2-SampZInt | test | 1 | 2 | 1 | ti_ref_2samp_z |
 | STAT TESTS A:1-PropZInt | test | 2 | 2 | 1 | ti_ref_prop_z |
-| STAT TESTS B:2-PropZInt | test | 1 | 2 | 1 | ti_ref_prop_z |
+| STAT TESTS B:2-PropZInt | test | 1 | 4 | 1 | ti_ref_prop_z |
 | STAT TESTS C:χ²-Test | test | 2 | 2 | 1 | ti_ref_chi2_test |
 | STAT TESTS D:χ²GOF-Test | test | 1 | 0 | 1 | ti_ref_chi2gof |
 | STAT TESTS E:2-SampFTest | test | 3 | 0 | 1 | ti_ref_2samp_f |
@@ -173,5 +173,5 @@ Helpers are listed too; only non-helper routes make an operation a gap.
 | STAT TESTS G:LinRegTInt | test | 0 | 0 | 1 | ti_ref_linreg_tests |
 | STAT TESTS H:ANOVA( | test | 0 | 0 | 1 | ti_ref_anova |
 | STO→ | helper | 32 | 0 | 14 | ti_ref_store |
-| VARS Statistics / Y-Vars | helper | 0 | 0 | 3 | **no** |
+| VARS Statistics / Y-Vars | helper | 0 | 2 | 3 | **no** |
 | ZOOM 9:ZoomStat | plot | 0 | 0 | 5 | ti_ref_zoomstat |

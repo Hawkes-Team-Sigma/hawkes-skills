@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-21)
+# SPSS routes (built 2026-12-28)
 
-Operations: 95 (Function Finder). walked 38, built, not walked 16, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 148 of 164. QB books scanned: BEG4 (103 files with a SPSS card).
+Operations: 95 (Function Finder). walked 46, built, not walked 8, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 164 of 164. QB books scanned: BEG4 (111 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -49,14 +49,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Wilcoxon Rank-Sum Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples, Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | q Critical Value (Tukey) | - | File > New > Data, Function: IDF.SRANGE, Transform > Compute Variable | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Chi-Square Critical Value | 10 | File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Probability | 10 | File > New > Data, Function: CDF.CHISQ, Function: SIG.CHISQ, Transform > Compute Variable | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for Association | 10 | Analyze > Descriptive Statistics > Crosstabs, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 2 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for Goodness of Fit | 10 | Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| Chi-Square Test for a Variance / Standard Deviation | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: CDF.CHISQ, Function: IDF.CHISQ, Function: MIN, Transform > Compute Variable | 7 (0) | 1 | built, not walked: no OT panel walked yet |
-| One-Proportion z-Test | 10 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 6 (0) | 0 | built, not walked: no OT panel walked yet |
-| t-Test (mean, sigma unknown) | 10 | Analyze > Compare Means and Proportions > One-Sample T Test, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.T, Function: IDF.T, Transform > Compute Variable | 3 (0) | 0 | built, not walked: no OT panel walked yet |
-| z-Test (mean, sigma known) | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.NORMAL, Function: IDF.NORMAL, Transform > Compute Variable | 6 (0) | 0 | built, not walked: no OT panel walked yet |
 | Coefficient of Determination  r² | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Interval for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Confidence Intervals for Slope & y-Intercept | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
@@ -91,11 +83,19 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Minimum Sample Size | 8 | Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision, File > New > Data, File > New > Syntax, Function: IDF.NORMAL, Function: SIG.CHISQ, Syntax: COMPUTE, Syntax: DESCRIPTIVES, Syntax: INPUT PROGRAM, Syntax: LOOP, Syntax: SELECT IF, Transform > Compute Variable | 6 (6) | 5 | walked: walked in 6 of 6 OT panels |
 | t-Interval (mean, sigma unknown) | 8 | Analyze > Descriptive Statistics > Explore, File > New > Data, File > New > Syntax, Syntax: DESCRIPTIVES, Syntax: MATRIX DATA, Syntax: ONEWAY | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
 | z-Interval (mean, sigma known) | 8 | File > New > Data, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 2 (2) | 4 | walked: walked in 2 of 2 OT panels |
-| Confidence Interval: Ratio of Two Variances | 9 | File > New > Data, Function: IDF.F, Function: SQRT, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
-| Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Pivot table > Cell Format decimals | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
+| Confidence Interval: Ratio of Two Variances | 9 | File > New > Data, Function: IDF.F, Function: SQRT, Transform > Compute Variable | 3 (3) | 2 | walked: walked in 3 of 3 OT panels |
+| Two-Sample Proportions z-Interval | 9 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Pivot table > Cell Format decimals | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
 | Two-Sample t-Interval (independent) | 9 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, File > New > Data, Pivot table > Cell Format decimals | 5 (5) | 4 | walked: walked in 5 of 5 OT panels |
-| Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test, File > New > Data | 3 (3) | 1 | walked: walked in 3 of 3 OT panels |
-| F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (7) | 0 | walked: walked in 7 of 7 OT panels |
+| Two-Sample t-Interval (paired) | 9 | Analyze > Compare Means and Proportions > Paired-Samples T Test, File > New > Data | 3 (3) | 4 | walked: walked in 3 of 3 OT panels |
+| F Critical Value | 9,11 | File > New > Data, Function: IDF.F, Transform > Compute Variable | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Critical Value | 10 | File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Probability | 10 | File > New > Data, Function: CDF.CHISQ, Function: SIG.CHISQ, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Chi-Square Test for Association | 10 | Analyze > Descriptive Statistics > Crosstabs, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Test for Goodness of Fit | 10 | Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.CHISQ, Transform > Compute Variable | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| Chi-Square Test for a Variance / Standard Deviation | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: CDF.CHISQ, Function: IDF.CHISQ, Function: MIN, Transform > Compute Variable | 7 (7) | 1 | walked: walked in 7 of 7 OT panels |
+| One-Proportion z-Test | 10 | Analyze > Compare Means and Proportions > One-Sample Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
+| t-Test (mean, sigma unknown) | 10 | Analyze > Compare Means and Proportions > One-Sample T Test, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.T, Function: IDF.T, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| z-Test (mean, sigma known) | 10 | Data > Aggregate, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.NORMAL, Function: IDF.NORMAL, Transform > Compute Variable | 6 (6) | 0 | walked: walked in 6 of 6 OT panels |
 | ANOVA (One-Way) | 11 | Analyze > Compare Means and Proportions > One-Way ANOVA, File > New > Data, Function: IDF.F, Transform > Compute Variable | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | F-Probability (cdf) | 11 | File > New > Data, Function: CDF.F, Transform > Compute Variable | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
 | Two-Proportion z-Test | 11 | Analyze > Compare Means and Proportions > Independent-Samples Proportions, Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Function: IDF.NORMAL, Transform > Compute Variable | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
@@ -108,32 +108,32 @@ Panels and QB files with no catalog route: OT none; QB none.
 
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
-- Edit > Paste with Variable Names (helper) (wanted -; OT 30, QB 4, FF 33)
-- File > New > Data (helper) (wanted -; OT 158, QB 100, FF 107)
+- Edit > Paste with Variable Names (helper) (wanted -; OT 30, QB 7, FF 33)
+- File > New > Data (helper) (wanted -; OT 158, QB 108, FF 107)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
 
 - FF: Independent (7), Variable (2), CILEVEL (1), IN (1)
 - OT: CILEVEL (1), IN (1)
-- QB: Variable (16), vvCDF.NORMAL (1), Row (1), Column (1)
+- QB: Variable (20), vvCDF.NORMAL (1), Row (1), Column (1)
 
 ## Where used
 
 | Route | Kind | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Analyze > Compare Means and Proportions > Independent-Samples Proportions | analyze | 5 | 2 | 2 | spss_independent_proportions |
+| Analyze > Compare Means and Proportions > Independent-Samples Proportions | analyze | 5 | 4 | 2 | spss_independent_proportions |
 | Analyze > Compare Means and Proportions > Independent-Samples T Test | analyze | 3 | 3 | 2 | spss_independent_samples_t |
 | Analyze > Compare Means and Proportions > One-Sample Proportions | analyze | 5 | 2 | 2 | spss_one_sample_proportions_ci, spss_one_sample_proportions_tests |
 | Analyze > Compare Means and Proportions > One-Sample T Test | analyze | 1 | 0 | 2 | spss_one_sample_t |
 | Analyze > Compare Means and Proportions > One-Way ANOVA | analyze | 2 | 0 | 3 | spss_oneway_anova, spss_oneway_matrix_input |
-| Analyze > Compare Means and Proportions > Paired-Samples T Test | analyze | 5 | 2 | 2 | spss_paired_samples_t, spss_paired_samples_ci_level, spss_t_test_pairs |
+| Analyze > Compare Means and Proportions > Paired-Samples T Test | analyze | 5 | 5 | 2 | spss_paired_samples_t, spss_paired_samples_ci_level, spss_t_test_pairs |
 | Analyze > Compare Means and Proportions > Summary Independent-Samples T Test | analyze | 4 | 2 | 2 | spss_summary_t_test_ext, spss_summary_t_hartley |
 | Analyze > Correlate > Bivariate | analyze | 0 | 0 | 1 | spss_bivariate |
 | Analyze > Descriptive Statistics > Crosstabs | analyze | 2 | 1 | 1 | spss_crosstabs_statistics |
 | Analyze > Descriptive Statistics > Descriptives | analyze | 0 | 0 | 5 | spss_descriptives_sd |
 | Analyze > Descriptive Statistics > Explore | analyze | 9 | 3 | 5 | spss_explore_stemleaf, spss_stemleaf_nocontrol, spss_explore_percentile_rows |
-| Analyze > Descriptive Statistics > Frequencies | analyze | 10 | 8 | 5 | spss_frequencies_mode |
+| Analyze > Descriptive Statistics > Frequencies | analyze | 10 | 10 | 5 | spss_frequencies_mode |
 | Analyze > Descriptive Statistics > Percentiles | analyze | 1 | 2 | 1 | spss_percentiles |
 | Analyze > Descriptive Statistics > Population Descriptives | analyze | 3 | 4 | 2 | spss_population_descriptives |
 | Analyze > Descriptive Statistics > Q-Q Plots | analyze | 0 | 0 | 1 | spss_qq_plots |
@@ -155,10 +155,10 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Select Cases > Random sample | data | 1 | 0 | 1 | spss_select_random |
 | Data > Sort Cases | data | 0 | 0 | 1 | spss_sort_cases |
 | Data > Split File | data | 0 | 0 | 1 | spss_split_file |
-| Data > Weight Cases | data | 24 | 10 | 14 | spss_weight_cases |
-| Edit > Paste with Variable Names | file | 30 | 4 | 33 | **no** |
+| Data > Weight Cases | data | 24 | 12 | 14 | spss_weight_cases |
+| Edit > Paste with Variable Names | file | 30 | 7 | 33 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 158 | 100 | 107 | **no** |
+| File > New > Data | file | 158 | 108 | 107 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |
@@ -170,10 +170,10 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: CDF.T | function | 3 | 0 | 2 | spss_cdf_functions, spss_cdf_normal |
 | Function: EXP | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: IDF.CHISQ | function | 11 | 3 | 6 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.F | function | 7 | 0 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.NORMAL | function | 23 | 15 | 7 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.F | function | 7 | 2 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.NORMAL | function | 23 | 16 | 7 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.SRANGE | function | 0 | 0 | 1 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.T | function | 12 | 11 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.T | function | 12 | 15 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
 | Function: LNGAMMA | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: MIN | function | 1 | 0 | 1 | spss_statistical_functions |
@@ -183,14 +183,14 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: RND | function | 18 | 8 | 4 | spss_arithmetic_functions |
 | Function: RV.UNIFORM | function | 1 | 0 | 1 | spss_rv_functions |
 | Function: SIG.CHISQ | function | 1 | 0 | 2 | spss_sig_chisq |
-| Function: SQRT | function | 30 | 20 | 7 | spss_arithmetic_functions |
+| Function: SQRT | function | 30 | 21 | 7 | spss_arithmetic_functions |
 | Function: TRUNC | function | 1 | 0 | 1 | spss_trunc, spss_arithmetic_functions |
 | Graphs > Chart Builder | graph | 3 | 0 | 6 | spss_chartbuilder_percent |
 | Graphs > Chart Builder > Boxplot | graph | 1 | 0 | 1 | spss_boxplot_raw |
 | Graphs > Histogram | graph | 1 | 0 | 1 | spss_histogram |
 | Graphs > Pie | graph | 1 | 0 | 1 | spss_pie_groups |
 | Graphs > Scatter/Dot | graph | 1 | 0 | 5 | spss_dot_plot |
-| Pivot table > Cell Format decimals | output | 19 | 6 | 4 | spss_cell_properties, spss_format_value |
+| Pivot table > Cell Format decimals | output | 18 | 9 | 4 | spss_cell_properties, spss_format_value |
 | Syntax: COMPUTE | syntax | 1 | 0 | 1 | spss_compute |
 | Syntax: DESCRIPTIVES | syntax | 2 | 0 | 2 | spss_sig_chisq |
 | Syntax: INPUT PROGRAM | syntax | 1 | 0 | 1 | spss_sig_chisq |
@@ -198,7 +198,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Syntax: MATRIX DATA | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: ONEWAY | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: SELECT IF | syntax | 1 | 0 | 1 | spss_sig_chisq |
-| Transform > Compute Variable | transform | 116 | 79 | 49 | spss_compute |
+| Transform > Compute Variable | transform | 116 | 86 | 49 | spss_compute |
 | Transform > Create Dummy Variables | transform | 0 | 0 | 1 | spss_dummy_variables |
 | Transform > Create Time Series | transform | 0 | 0 | 3 | spss_create_time_series |
 | Transform > Random Number Generators | transform | 1 | 0 | 1 | spss_set_seed |
