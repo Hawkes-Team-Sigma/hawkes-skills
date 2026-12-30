@@ -1,6 +1,6 @@
-# Excel routes (built 2026-12-28)
+# Excel routes (built 2026-12-30)
 
-Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, gap 0. OT Excel panels walked: 164 of 164. QB books scanned: BEG4 (111 files with an Excel card). Excel now: 16.0.20729.20116.
+Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 35, gap 0. OT Excel panels walked: 180 of 180. QB books scanned: BEG4 (111 files with an Excel card). Excel now: 16.0.20729.20116.
 
 ## Operations
 
@@ -11,7 +11,6 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | Quantitative Frequency Distribution | 2 | Menu: PivotTable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Discrete Random Variable | 5 | SQRT, SUMPRODUCT | 0 (0) | 0 | FF only: only shared helper functions (SQRT, SUMPRODUCT); OT/QB use not matched |
 | t-Probability (cdf) | 8 | T.DIST, T.DIST.RT | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Scatterplot | 12 | Chart: Scatter | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | ANOVA (Two-Way) | - | ToolPak: Anova: Two-Factor Without Replication | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Adjusted Exponential Smoothing | - | SUM | 0 (0) | 0 | FF only: only shared helper functions (SUM); OT/QB use not matched |
 | Filtering Data | - | Menu: Filter | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
@@ -42,14 +41,6 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | Wilcoxon Rank-Sum Test | - | COUNT, RANK.AVG, SUM | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | ABS, COUNT, IF, MIN, SUM | 0 (0) | 0 | FF only: only shared helper functions (ABS, COUNT, IF, MIN, SUM); OT/QB use not matched |
 | q Critical Value (Tukey) | - | - | 0 (0) | 0 | FF only: no Excel function; the card gives the table route (absence sourced) |
-| Coefficient of Determination  r² | 12 | RSQ | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Interval for Slope | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Correlation Coefficient  r | 12 | CORREL | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Multiple Regression | 12 | IF, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Simple Linear Regression | 12 | ToolPak: Regression | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | RANDARRAY, RANDBETWEEN, SEQUENCE, SORTBY, TAKE | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Bar Charts | 2 | Chart: Clustered Column | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Dot Plot | 2 | IF, Chart: Scatter, Menu: Sort | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
@@ -101,9 +92,21 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | Two-Sample t-Test (independent) | 11 | ABS, BETA.DIST, BETA.INV, SQRT, T.DIST, T.DIST.2T, T.DIST.RT, T.INV, T.INV.2T, ToolPak: t-Test: Two-Sample Assuming Equal Variances, ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
 | Two-Sample t-Test (paired) | 11 | ToolPak: t-Test: Paired Two Sample for Means | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
 | Two-Sample z-Test (means) | 11 | ABS, NORM.S.DIST, NORM.S.INV, SQRT, ToolPak: z-Test: Two Sample for Means | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Coefficient of Determination  r² | 12 | RSQ | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
+| Confidence Interval for Slope | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Correlation Coefficient  r | 12 | CORREL | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
+| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Multiple Regression | 12 | IF, ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 11 (11) | 1 | walked: walked in 11 of 11 OT panels |
+| Scatterplot | 12 | Chart: Scatter | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Simple Linear Regression | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
 
-## Routes with no Microsoft source (0)
+## Routes with no Microsoft source (3)
 
+- INTERCEPT (OT 4, QB 0, FF 0)
+- SLOPE (OT 3, QB 0, FF 0)
+- STEYX (OT 1, QB 0, FF 0)
 
 ## Where used
 
@@ -123,7 +126,7 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | COMBIN | 8 | 5 | 1 | yes |
 | CONFIDENCE.NORM | 3 | 4 | 2 | yes |
 | CONFIDENCE.T | 4 | 5 | 2 | yes |
-| CORREL | 0 | 1 | 1 | yes |
+| CORREL | 6 | 1 | 1 | yes |
 | COUNT | 5 | 5 | 11 | yes |
 | COUNTA | 0 | 0 | 3 | yes |
 | COUNTIF | 1 | 2 | 5 | yes |
@@ -134,7 +137,7 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | Chart: Line | 3 | 0 | 4 | yes |
 | Chart: Pareto | 1 | 0 | 1 | yes |
 | Chart: Pie | 1 | 0 | 1 | yes |
-| Chart: Scatter | 1 | 0 | 6 | yes |
+| Chart: Scatter | 3 | 0 | 6 | yes |
 | Chart: Stacked Column | 1 | 0 | 1 | yes |
 | DEVSQ | 0 | 0 | 1 | yes |
 | F.DIST | 1 | 0 | 2 | yes |
@@ -143,10 +146,11 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | F.INV.RT | 5 | 2 | 3 | yes |
 | FACT | 7 | 2 | 1 | yes |
 | FILTER | 0 | 0 | 1 | yes |
-| Formula: typed arithmetic | 3 | 0 | 2 | yes |
+| Formula: typed arithmetic | 4 | 0 | 2 | yes |
 | HYPGEOM.DIST | 4 | 0 | 3 | yes |
 | IF | 1 | 0 | 4 | yes |
 | INT | 1 | 0 | 0 | yes |
+| INTERCEPT | 4 | 0 | 0 | **no** |
 | LET | 1 | 0 | 1 | yes |
 | MAX | 1 | 0 | 1 | yes |
 | MEDIAN | 7 | 2 | 2 | yes |
@@ -176,14 +180,16 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | RANK.EQ | 0 | 0 | 1 | yes |
 | ROUNDUP | 4 | 4 | 1 | yes |
 | ROWS | 2 | 1 | 1 | yes |
-| RSQ | 0 | 1 | 1 | yes |
+| RSQ | 1 | 1 | 1 | yes |
 | SEQUENCE | 1 | 0 | 2 | yes |
+| SLOPE | 3 | 0 | 0 | **no** |
 | SMALL | 1 | 2 | 1 | yes |
 | SORTBY | 1 | 0 | 1 | yes |
-| SQRT | 40 | 16 | 22 | yes |
+| SQRT | 41 | 16 | 22 | yes |
 | STANDARDIZE | 1 | 0 | 1 | yes |
 | STDEV.P | 1 | 2 | 1 | yes |
 | STDEV.S | 3 | 6 | 5 | yes |
+| STEYX | 1 | 0 | 0 | **no** |
 | SUBTOTAL | 0 | 0 | 1 | yes |
 | SUM | 6 | 5 | 12 | yes |
 | SUMPRODUCT | 4 | 4 | 7 | yes |
@@ -191,16 +197,17 @@ Operations: 95 (Function Finder). walked 51, built, not walked 8, FF only 36, ga
 | T.DIST.2T | 1 | 0 | 2 | yes |
 | T.DIST.RT | 1 | 0 | 3 | yes |
 | T.INV | 5 | 0 | 4 | yes |
-| T.INV.2T | 5 | 14 | 5 | yes |
+| T.INV.2T | 7 | 14 | 5 | yes |
 | TAKE | 1 | 0 | 1 | yes |
 | TEXTJOIN | 3 | 0 | 1 | yes |
 | ToolPak: Anova: Single Factor | 1 | 0 | 1 | yes |
 | ToolPak: Anova: Two-Factor Without Replication | 0 | 0 | 1 | yes |
+| ToolPak: Correlation | 2 | 0 | 0 | yes |
 | ToolPak: Descriptive Statistics | 9 | 0 | 2 | yes |
 | ToolPak: F-Test Two-Sample for Variances | 0 | 0 | 1 | yes |
 | ToolPak: Histogram | 0 | 0 | 1 | yes |
 | ToolPak: Moving Average | 0 | 0 | 1 | yes |
-| ToolPak: Regression | 0 | 1 | 9 | yes |
+| ToolPak: Regression | 10 | 1 | 9 | yes |
 | ToolPak: t-Test: Paired Two Sample for Means | 2 | 1 | 1 | yes |
 | ToolPak: t-Test: Two-Sample Assuming Equal Variances | 0 | 0 | 2 | yes |
 | ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 1 | 0 | 2 | yes |

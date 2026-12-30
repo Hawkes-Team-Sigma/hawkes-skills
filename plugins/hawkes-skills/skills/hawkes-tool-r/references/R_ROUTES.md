@@ -1,6 +1,6 @@
-# R routes (built 2026-12-28)
+# R routes (built 2026-12-30)
 
-Operations: 95 (Function Finder). walked 50, built, not walked 7, FF only 38, gap 0, not in R 0. OT R panels walked: 164 of 164. QB books scanned: BEG4 (111 files with an R card). R now: 4.6.2.
+Operations: 95 (Function Finder). walked 59, built, not walked 0, FF only 36, gap 0, not in R 0. OT R panels walked: 180 of 180. QB books scanned: BEG4 (111 files with an R card). R now: 4.6.2.
 
 Panels and QB files with no catalog function in their code: OT none; QB none.
 
@@ -14,8 +14,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Quantitative Frequency Distribution | 2 | c, cut, prop.table, seq, table | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Discrete Random Variable | 5 | sqrt, sum | 0 (0) | 0 | FF only: only shared helpers (sqrt, sum) |
 | t-Probability (cdf) | 8 | abs, pt | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Regression Prediction Intervals | 12 | list, predict | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Scatterplot | 12 | c, plot, read.csv | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | ANOVA (Two-Way) | - | aov, c, factor, summary | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Adjusted Exponential Smoothing | - | HoltWinters, c, fitted, predict | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Filtering Data | - | c, data.frame, subset | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
@@ -46,13 +44,6 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Wilcoxon Rank-Sum Test | - | c, wilcox.test | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | c, wilcox.test | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | q Critical Value (Tukey) | - | qtukey | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Coefficient of Determination  r² | 12 | lm, summary | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Interval for Slope | 12 | c, confint, lm | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Intervals for Slope & y-Intercept | 12 | confint, lm | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Correlation Coefficient  r | 12 | cor | 0 (0) | 1 | built, not walked: no OT walk recorded (QB card only) |
-| Hypothesis Test for Slope | 12 | c, lm, summary | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Multiple Regression | 12 | c, lm, summary | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Simple Linear Regression | 12 | c, fitted, lines, lm, plot, sort, summary | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | sample | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Bar Charts | 2 | barplot, c | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
 | Histogram | 2 | c, hist | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
@@ -103,18 +94,30 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Two-Sample t-Test (independent) | 11 | install.packages, qt, t.test, BSDA::tsum.test | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Two-Sample t-Test (paired) | 11 | length, qt, t.test | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Two-Sample z-Test (means) | 11 | install.packages, qnorm, BSDA::z.test, BSDA::zsum.test | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Coefficient of Determination  r² | 12 | lm, summary | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Confidence Interval for Slope | 12 | c, confint, lm | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | confint, lm | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Correlation Coefficient  r | 12 | c, cor, cor.test | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
+| Hypothesis Test for Slope | 12 | c, lm, summary | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Multiple Regression | 12 | c, lm, summary | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Regression Prediction Intervals | 12 | c, data.frame, lm, predict | 12 (12) | 2 | walked: walked in 12 of 12 OT panels |
+| Scatterplot | 12 | c, plot, read.csv | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Simple Linear Regression | 12 | c, fitted, lines, lm, plot, sort, summary | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 
-## Functions with no quoted R help page (7)
+## Functions with no quoted R help page (10)
 
 Helpers (generic) are listed too; only non-helper functions make an operation a gap.
 
-- data.frame (helper) (base help topic data.frame; OT 0, QB 0, FF 6)
+- coef (stats help topic coef; OT 1, QB 0, FF 0)
+- data.frame (helper) (base help topic data.frame; OT 2, QB 0, FF 7)
 - library (helper) (base help topic library; OT 0, QB 0, FF 2)
-- list (helper) (base help topic list; OT 1, QB 0, FF 2)
+- list (helper) (base help topic list; OT 1, QB 0, FF 1)
 - max (helper) (base help topic Extremes; OT 0, QB 0, FF 3)
 - min (helper) (base help topic Extremes; OT 2, QB 0, FF 5)
 - names (helper) (base help topic names; OT 1, QB 0, FF 0)
 - read.csv (helper) (utils help topic read.table; OT 0, QB 0, FF 2)
+- resid (stats help topic residuals; OT 4, QB 0, FF 0)
+- sigma (stats help topic sigma; OT 2, QB 0, FF 0)
 
 ## Functions not in the catalog
 
@@ -128,27 +131,28 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 
 | Function | Help page | OT | QB | FF | Source |
 |---|---|---|---|---|---|
-| Arithmetic | base/Arithmetic | 48 | 26 | 14 | yes |
+| Arithmetic | base/Arithmetic | 49 | 26 | 14 | yes |
 | HoltWinters | stats/HoltWinters | 0 | 0 | 7 | yes |
 | IQR | stats/IQR | 1 | 0 | 1 | yes |
 | TukeyHSD | stats/TukeyHSD | 0 | 0 | 1 | yes |
-| abline | graphics/abline | 1 | 0 | 2 | yes |
+| abline | graphics/abline | 4 | 0 | 2 | yes |
 | abs | base/MathFun | 0 | 0 | 5 | yes |
 | aov | stats/aov | 1 | 0 | 3 | yes |
 | barplot | graphics/barplot | 5 | 0 | 4 | yes |
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
 | boxplot | graphics/boxplot | 0 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
-| c | base/c | 53 | 28 | 55 | yes |
+| c | base/c | 69 | 28 | 57 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
 | choose | base/Special | 8 | 5 | 1 | yes |
+| coef | stats/coef | 1 | 0 | 0 | **no** |
 | colnames | base/colnames | 2 | 0 | 0 | yes |
-| confint | stats/confint | 0 | 0 | 2 | yes |
-| cor | stats/cor | 0 | 1 | 2 | yes |
-| cor.test | stats/cor.test | 0 | 0 | 1 | yes |
+| confint | stats/confint | 1 | 0 | 2 | yes |
+| cor | stats/cor | 5 | 1 | 2 | yes |
+| cor.test | stats/cor.test | 1 | 0 | 2 | yes |
 | choroplethr::county_choropleth | choroplethr/county_choropleth | 0 | 0 | 1 | yes |
 | cut | base/cut | 0 | 0 | 1 | yes |
-| data.frame | base/data.frame | 0 | 0 | 6 | **no** |
+| data.frame | base/data.frame | 2 | 0 | 7 | **no** |
 | dbinom | stats/Binomial | 3 | 2 | 2 | yes |
 | dhyper | stats/Hypergeometric | 2 | 1 | 1 | yes |
 | diff | base/diff | 4 | 4 | 2 | yes |
@@ -167,8 +171,8 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | length | base/length | 2 | 0 | 11 | yes |
 | library | base/library | 0 | 0 | 2 | **no** |
 | lines | graphics/lines | 0 | 0 | 2 | yes |
-| list | base/list | 1 | 0 | 2 | **no** |
-| lm | stats/lm | 0 | 2 | 9 | yes |
+| list | base/list | 1 | 0 | 1 | **no** |
+| lm | stats/lm | 12 | 2 | 10 | yes |
 | matlines | graphics/matplot | 0 | 0 | 2 | yes |
 | matrix | base/matrix | 3 | 2 | 1 | yes |
 | max | base/Extremes | 0 | 0 | 3 | **no** |
@@ -185,10 +189,10 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | pf | stats/Fdist | 3 | 0 | 2 | yes |
 | phyper | stats/Hypergeometric | 2 | 0 | 2 | yes |
 | pie | graphics/pie | 1 | 0 | 1 | yes |
-| plot | graphics/plot.default | 1 | 0 | 8 | yes |
+| plot | graphics/plot.default | 5 | 0 | 8 | yes |
 | pnorm | stats/Normal | 23 | 23 | 5 | yes |
 | ppois | stats/Poisson | 3 | 6 | 2 | yes |
-| predict | stats/predict.lm | 0 | 0 | 6 | yes |
+| predict | stats/predict.lm | 2 | 0 | 6 | yes |
 | prop.table | base/proportions | 0 | 0 | 2 | yes |
 | prop.test | stats/prop.test | 7 | 4 | 3 | yes |
 | pt | stats/TDist | 0 | 0 | 1 | yes |
@@ -197,12 +201,13 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | qnorm | stats/Normal | 20 | 13 | 5 | yes |
 | qqline | stats/qqnorm | 0 | 0 | 2 | yes |
 | qqnorm | stats/qqnorm | 0 | 0 | 3 | yes |
-| qt | stats/TDist | 12 | 15 | 4 | yes |
+| qt | stats/TDist | 13 | 15 | 4 | yes |
 | qtukey | stats/Tukey | 0 | 0 | 1 | yes |
 | quantile | stats/quantile | 6 | 3 | 2 | yes |
 | rbind | base/cbind | 2 | 0 | 0 | yes |
 | read.csv | utils/read.table | 0 | 0 | 2 | **no** |
 | rep | base/rep | 3 | 0 | 3 | yes |
+| resid | stats/residuals | 4 | 0 | 0 | **no** |
 | round | base/Round | 1 | 0 | 0 | yes |
 | rownames | base/colnames | 2 | 0 | 0 | yes |
 | randtests::runs.test | randtests/runs.test | 0 | 0 | 1 | yes |
@@ -211,13 +216,14 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | sd | stats/sd | 4 | 1 | 4 | yes |
 | seq | base/seq | 1 | 0 | 3 | yes |
 | shapiro.test | stats/shapiro.test | 0 | 0 | 1 | yes |
+| sigma | stats/sigma | 2 | 0 | 0 | **no** |
 | sort | base/sort | 1 | 0 | 3 | yes |
 | sqrt | base/MathFun | 23 | 21 | 13 | yes |
 | stem | graphics/stem | 3 | 0 | 1 | yes |
 | stripchart | graphics/stripchart | 1 | 0 | 1 | yes |
 | subset | base/subset | 0 | 0 | 1 | yes |
-| sum | base/sum | 4 | 2 | 7 | yes |
-| summary | base/summary | 1 | 1 | 8 | yes |
+| sum | base/sum | 5 | 2 | 7 | yes |
+| summary | base/summary | 5 | 1 | 8 | yes |
 | t.test | stats/t.test | 6 | 8 | 6 | yes |
 | table | base/table | 3 | 0 | 9 | yes |
 | tapply | base/tapply | 0 | 0 | 1 | yes |

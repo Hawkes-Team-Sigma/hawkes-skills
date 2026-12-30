@@ -1,6 +1,6 @@
-# Excel tech-block template drift (2026-12-28)
+# Excel tech-block template drift (2026-12-30)
 
-111 templates in tech_block_templates.json; 111 have a Excel card. Findings: B 1, D 19, E 11, R 69.
+111 templates in tech_block_templates.json; 111 have a Excel card. Findings: B 1, D 25, E 11, R 69.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -16,22 +16,28 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (19)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (25)
 
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (ch07/Example_7.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 3.1_mean_median_mode_ot: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot
 - 5.3_poisson_cumulative_ot: differs from a rebuild from its source (ch05/Example_5.3.5_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 5.3_poisson_at_least_ot: differs from a rebuild from its source (ch05/Example_5.3.6_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.4_two_proportion_interval_ff: differs from a rebuild from its source (Two-Sample Proportions z-Interval); chapter locked (audited): review, then rebuild with --unlock
+- 11.1_two_sample_z_test_ff: differs from a rebuild from its source (Two-Sample z-Test (means)); run make_tech_block_templates.py --only 11.1_two_sample_z_test_ff
+- 11.2_two_sample_t_test_ff: differs from a rebuild from its source (Two-Sample t-Test (independent)); run make_tech_block_templates.py --only 11.2_two_sample_t_test_ff
+- 11.5_f_test_ff: differs from a rebuild from its source (Two-Sample F-Test (variances)); run make_tech_block_templates.py --only 11.5_f_test_ff
 - 9.3_paired_interval_raw: differs from a rebuild from its source (ch09/Example_9.3.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.4_two_proportion_margin_of_error: differs from a rebuild from its source (ch09/Example_9.4.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_f_critical_values: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_variance_ratio_estimate_raw: differs from a rebuild from its source (ch09/Example_9.5.1_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_variance_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_sd_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
+- 11.6_anova_ff: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff
 - 12.1_correlation_ff: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff
 - 12.1_r_squared_ff: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff
 - 12.2_regression_line_ff: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff
+- 12.3_slope_interval_ff: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff
+- 12.3_slope_test_ff: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff
 - 12.4_multiple_regression_ff: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff
 - 6.3_area_left_of_x_ot: differs from a rebuild from its source (ch06/Example_6.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 6.3_area_left_of_x_ot
 - 3.2_sample_variance_two_lists_ot: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot

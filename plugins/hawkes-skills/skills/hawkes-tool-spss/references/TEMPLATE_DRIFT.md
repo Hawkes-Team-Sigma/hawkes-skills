@@ -1,6 +1,6 @@
-# SPSS tech-block template drift (2026-12-28)
+# SPSS tech-block template drift (2026-12-30)
 
-111 templates in tech_block_templates.json; 111 have a SPSS card. Findings: C 1, D 27, E 11, R 69.
+111 templates in tech_block_templates.json; 111 have a SPSS card. Findings: C 2, D 27, E 11, R 69.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -12,9 +12,10 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## C. Template routes the Finder card does not teach (1)
+## C. Template routes the Finder card does not teach (2)
 
 - 8.1_min_sample_size_mean_ot: teaches Analyze > Power Analysis > Means > One-Sample T Test > Precision, which no Finder card teaches
+- 12.1_correlation_ff: teaches Analyze > Regression > Linear; the Finder card (Correlation Coefficient  r) teaches Analyze > Correlate > Bivariate
 
 ## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (27)
 

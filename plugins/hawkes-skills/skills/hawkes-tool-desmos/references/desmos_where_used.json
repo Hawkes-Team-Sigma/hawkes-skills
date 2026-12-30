@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-bbe05312",
   "ot_panels_no_route": [],
@@ -46,6 +46,30 @@
     "10.7.2",
     [
      "chisqtest"
+    ]
+   ],
+   [
+    "12.1.6",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.5",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.6",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.7",
+    [
+     "ttest"
     ]
    ]
   ],
@@ -170,6 +194,7 @@
    "kind": "method",
    "generic": false,
    "ot": [
+    "12.3.4",
     "6.4.1",
     "6.4.2",
     "6.4.3",
@@ -199,6 +224,7 @@
     "Test for Normality"
    ],
    "ot_walk": {
+    "12.3.4": "walked",
     "6.4.1": "walked",
     "6.4.2": "walked",
     "6.4.3": "walked",
@@ -295,6 +321,10 @@
     "11.5.1",
     "11.5.2",
     "11.5.3",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
     "3.3.10",
     "3.3.8",
     "4.5.4d",
@@ -337,6 +367,7 @@
    "ff": [
     "Chi-Square Test for a Variance / Standard Deviation",
     "Minimum Sample Size",
+    "Regression Prediction Intervals",
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Test (independent)"
    ],
@@ -347,6 +378,10 @@
     "11.5.1": "walked",
     "11.5.2": "walked",
     "11.5.3": "walked",
+    "12.3.1": "walked",
+    "12.3.2": "walked",
+    "12.3.3": "walked",
+    "12.3.4": "walked",
     "3.3.10": "walked",
     "3.3.8": "walked",
     "4.5.4d": "walked",
@@ -409,6 +444,8 @@
     "11.3.2",
     "11.3.3",
     "11.6.2",
+    "12.3.4",
+    "12.4.1",
     "2.2.2",
     "2.2.3",
     "2.2.4",
@@ -489,14 +526,11 @@
     "Box Plot",
     "Chi-Square Test for Association",
     "Chi-Square Test for Goodness of Fit",
-    "Confidence Interval for Slope",
-    "Confidence Intervals for Slope & y-Intercept",
     "Descriptive Statistics: One Variable",
     "Discrete Random Variable",
     "Dot Plot",
     "Forecasting Errors",
     "Histogram",
-    "Hypothesis Test for Slope",
     "Mean Absolute Deviation (MAD)",
     "Minimum Sample Size",
     "Normal Probability Graph",
@@ -508,6 +542,7 @@
     "Qualitative Frequency Distribution",
     "Quantitative Frequency Distribution",
     "Random Samples",
+    "Regression Prediction Intervals",
     "Side-by-Side Bar Chart",
     "Simple Moving Average",
     "Stacked Bar Chart",
@@ -521,6 +556,8 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.6.2": "walked",
+    "12.3.4": "walked",
+    "12.4.1": "walked",
     "2.2.2": "walked",
     "2.2.3": "walked",
     "2.2.4": "walked",
@@ -676,6 +713,7 @@
    "kind": "menu",
    "generic": false,
    "ot": [
+    "12.3.5",
     "8.1.6",
     "8.3.3",
     "8.3.4",
@@ -715,6 +753,7 @@
     "z-Interval (mean, sigma known)"
    ],
    "ot_walk": {
+    "12.3.5": "walked",
     "8.1.6": "walked",
     "8.3.3": "walked",
     "8.3.4": "walked",
@@ -784,6 +823,7 @@
     "11.3.3",
     "11.4.1",
     "11.4.2",
+    "12.1.6",
     "5.2.2",
     "5.2.3",
     "5.2.4",
@@ -969,6 +1009,7 @@
     "11.3.3": "walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
+    "12.1.6": "walked",
     "5.2.2": "walked",
     "5.2.3": "walked",
     "5.2.4": "walked",
@@ -1228,7 +1269,8 @@
     "11.3.2",
     "11.3.3",
     "11.4.1",
-    "11.4.2"
+    "11.4.2",
+    "12.1.6"
    ],
    "qb": [
     "BEG_4e_10_7_TH5",
@@ -1269,7 +1311,8 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.4.1": "walked",
-    "11.4.2": "walked"
+    "11.4.2": "walked",
+    "12.1.6": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
@@ -1319,6 +1362,10 @@
     "11.3.3",
     "11.4.1",
     "11.4.2",
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
     "5.1.4",
     "8.1.8",
     "8.4.5",
@@ -1394,6 +1441,10 @@
     "11.3.3": "walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
+    "12.1.6": "walked",
+    "12.3.5": "walked",
+    "12.3.6": "walked",
+    "12.3.7": "walked",
     "5.1.4": "walked",
     "8.1.8": "walked",
     "8.4.5": "walked",
@@ -1469,7 +1520,10 @@
     "11.3.2",
     "11.3.3",
     "11.4.1",
-    "11.4.2"
+    "11.4.2",
+    "12.1.6",
+    "12.3.6",
+    "12.3.7"
    ],
    "qb": [
     "BEG_4e_10_7_TH10",
@@ -1513,7 +1567,10 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.4.1": "walked",
-    "11.4.2": "walked"
+    "11.4.2": "walked",
+    "12.1.6": "walked",
+    "12.3.6": "walked",
+    "12.3.7": "walked"
    },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/36537968880141-Inference"
@@ -1830,7 +1887,10 @@
    "ot": [],
    "qb": [],
    "ff": [
+    "Confidence Interval for Slope",
+    "Confidence Intervals for Slope & y-Intercept",
     "Descriptive Statistics: One Variable",
+    "Hypothesis Test for Slope",
     "Moving Average Plot",
     "Scatterplot"
    ],
@@ -2087,6 +2147,20 @@
    "kind": "menu",
    "generic": false,
    "ot": [
+    "12.1.1",
+    "12.1.3",
+    "12.1.4",
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
     "2.3.8",
     "3.1.6",
     "3.3.1",
@@ -2108,6 +2182,20 @@
     "z-Test (mean, sigma known)"
    ],
    "ot_walk": {
+    "12.1.1": "walked",
+    "12.1.3": "walked",
+    "12.1.4": "walked",
+    "12.1.6": "walked",
+    "12.2.1": "walked",
+    "12.2.2": "walked",
+    "12.2.4": "walked",
+    "12.2.6": "walked",
+    "12.3.1": "walked",
+    "12.3.2": "walked",
+    "12.3.3": "walked",
+    "12.3.5": "walked",
+    "12.3.6": "walked",
+    "12.3.7": "walked",
     "2.3.8": "walked",
     "3.1.6": "walked",
     "3.3.1": "walked",
@@ -2134,23 +2222,26 @@
   "Regression (~)": {
    "kind": "language",
    "generic": false,
-   "ot": [],
+   "ot": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
    "ff": [
     "Coefficient of Determination  r²",
-    "Confidence Interval for Slope",
-    "Confidence Intervals for Slope & y-Intercept",
     "Correlation Coefficient  r",
-    "Hypothesis Test for Slope",
     "Multiple Regression",
     "Normal Probability Graph",
     "Regression Prediction Intervals",
     "Simple Linear Regression"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "12.3.4": "walked",
+    "12.4.1": "walked"
+   },
    "desmos_help": [
     "https://help.desmos.com/hc/en-us/articles/4406972958733",
     "https://www.desmos.com/calculator"
@@ -2629,6 +2720,7 @@
    "kind": "function",
    "generic": true,
    "ot": [
+    "12.3.4",
     "2.3.3",
     "2.3.4",
     "2.3.5",
@@ -2645,11 +2737,13 @@
     "Normal Probability Plot",
     "One-Proportion z-Test",
     "Percentile: Value at a Given Percentile",
+    "Regression Prediction Intervals",
     "Two-Proportion z-Test",
     "Two-Sample F-Test (variances)",
     "Two-Sample t-Test (independent)"
    ],
    "ot_walk": {
+    "12.3.4": "walked",
     "2.3.3": "walked",
     "2.3.4": "walked",
     "2.3.5": "walked",
@@ -2698,6 +2792,7 @@
    "kind": "function",
    "generic": false,
    "ot": [
+    "12.3.4",
     "3.1.1",
     "3.1.7",
     "3.1.8a",
@@ -2718,10 +2813,12 @@
     "Mean Absolute Deviation (MAD)",
     "Mean Absolute Percentage Error (MAPE)",
     "Mean Squared Error (MSE)",
+    "Regression Prediction Intervals",
     "Simple Moving Average",
     "Two-Sample t-Test (independent)"
    ],
    "ot_walk": {
+    "12.3.4": "walked",
     "3.1.1": "walked",
     "3.1.7": "walked",
     "3.1.8a": "walked",
@@ -3141,6 +3238,9 @@
    "kind": "function",
    "generic": true,
    "ot": [
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
     "6.5.3",
     "6.5.4",
     "6.5.5",
@@ -3178,10 +3278,14 @@
     "Confidence Interval: Standard Deviation",
     "Grouped Data",
     "Normal Probability: Binomial Approximation",
+    "Regression Prediction Intervals",
     "Two-Sample t-Interval (independent)",
     "Two-Sample t-Test (independent)"
    ],
    "ot_walk": {
+    "12.3.2": "walked",
+    "12.3.3": "walked",
+    "12.3.4": "walked",
     "6.5.3": "walked",
     "6.5.4": "walked",
     "6.5.5": "walked",
@@ -3345,6 +3449,7 @@
    "kind": "function",
    "generic": false,
    "ot": [
+    "12.3.4",
     "8.2.2",
     "8.2.3",
     "8.2.4",
@@ -3358,6 +3463,7 @@
     "t-Probability (cdf)"
    ],
    "ot_walk": {
+    "12.3.4": "walked",
     "8.2.2": "walked",
     "8.2.3": "walked",
     "8.2.4": "walked",
@@ -3381,6 +3487,10 @@
    "kind": "function",
    "generic": true,
    "ot": [
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
     "2.2.2",
     "3.1.3a",
     "3.1.3b"
@@ -3394,11 +3504,16 @@
     "Chi-Square Test for Association",
     "Grouped Data",
     "One-Proportion z-Test",
+    "Regression Prediction Intervals",
     "Two-Proportion z-Test",
     "Weighted Mean",
     "Weighted Moving Average"
    ],
    "ot_walk": {
+    "12.3.1": "walked",
+    "12.3.2": "walked",
+    "12.3.3": "walked",
+    "12.3.4": "walked",
     "2.2.2": "walked",
     "3.1.3a": "walked",
     "3.1.3b": "walked"
@@ -3422,6 +3537,10 @@
    "kind": "function",
    "generic": false,
    "ot": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
     "8.3.3",
     "8.3.4"
    ],
@@ -3435,6 +3554,10 @@
     "t-Interval (mean, sigma unknown)"
    ],
    "ot_walk": {
+    "12.1.6": "walked",
+    "12.3.5": "walked",
+    "12.3.6": "walked",
+    "12.3.7": "walked",
     "8.3.3": "walked",
     "8.3.4": "walked"
    },

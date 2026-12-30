@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "qb_books": "BEG4",
   "desmos_version_now": "bundle-bbe05312",
   "ot_panels_no_route": [],
@@ -46,6 +46,30 @@
     "10.7.2",
     [
      "chisqtest"
+    ]
+   ],
+   [
+    "12.1.6",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.5",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.6",
+    [
+     "ttest"
+    ]
+   ],
+   [
+    "12.3.7",
+    [
+     "ttest"
     ]
    ]
   ],
@@ -3345,16 +3369,24 @@
     "https://help.desmos.com/hc/en-us/articles/4406972958733"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -3383,16 +3415,24 @@
     "https://help.desmos.com/hc/en-us/articles/4406972958733"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Simple Linear Regression",
@@ -3421,16 +3461,24 @@
     "https://help.desmos.com/hc/en-us/articles/4406972958733"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Confidence Intervals for Slope & y-Intercept",
@@ -3450,14 +3498,12 @@
     "Confidence Intervals for Slope & y-Intercept"
    ],
    "routes": [
-    "List",
     "Menu: Confidence Interval",
-    "Regression (~)",
+    "Menu: Table",
     "ttest"
    ],
    "key_routes": [
     "Menu: Confidence Interval",
-    "Regression (~)",
     "ttest"
    ],
    "sources": [
@@ -3466,16 +3512,25 @@
    "typed_inference": [
     "ttest"
    ],
-   "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_12_1_TH6",
-    "BEG_4e_12_2_TH6"
+   "ot_examples": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Multiple Regression",
@@ -3504,16 +3559,24 @@
     "https://help.desmos.com/hc/en-us/articles/4406972958733"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Fisher's LSD",
@@ -4383,14 +4446,12 @@
     "Confidence Interval for Slope"
    ],
    "routes": [
-    "List",
     "Menu: Confidence Interval",
-    "Regression (~)",
+    "Menu: Table",
     "ttest"
    ],
    "key_routes": [
     "Menu: Confidence Interval",
-    "Regression (~)",
     "ttest"
    ],
    "sources": [
@@ -4399,16 +4460,25 @@
    "typed_inference": [
     "ttest"
    ],
-   "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_12_1_TH6",
-    "BEG_4e_12_2_TH6"
+   "ot_examples": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Hypothesis Test for Slope",
@@ -4428,16 +4498,14 @@
     "Hypothesis Test for Slope"
    ],
    "routes": [
-    "List",
     "Menu: Export to the expression list",
     "Menu: Hypothesis Test",
-    "Regression (~)",
+    "Menu: Table",
     "ttest"
    ],
    "key_routes": [
     "Menu: Export to the expression list",
     "Menu: Hypothesis Test",
-    "Regression (~)",
     "ttest"
    ],
    "sources": [
@@ -4446,16 +4514,25 @@
    "typed_inference": [
     "ttest"
    ],
-   "ot_examples": [],
-   "qb_files": [
-    "BEG_4e_12_1_TH6",
-    "BEG_4e_12_2_TH6"
+   "ot_examples": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "qb_files": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 4 of 4 OT panels"
   },
   {
    "operation": "Fitted Line Plot with Confidence Interval",
@@ -4551,12 +4628,19 @@
    ],
    "routes": [
     ".inversecdf",
+    "Arithmetic",
+    "List",
     "Regression (~)",
-    "tdist"
+    "length",
+    "mean",
+    "sqrt",
+    "tdist",
+    "total"
    ],
    "key_routes": [
     ".inversecdf",
     "Regression (~)",
+    "mean",
     "tdist"
    ],
    "sources": [
@@ -4564,16 +4648,24 @@
     "https://help.desmos.com/hc/en-us/articles/4406972958733"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6",
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "t-Probability (cdf)",

@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "tool": "Rguroo",
   "templates": 111,
   "with_card": 111,
   "findings": {
    "R": 69,
-   "D": 19,
+   "D": 20,
    "E": 17
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
@@ -1336,7 +1336,9 @@
    "operations": [
     "Confidence Interval for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff"
+   ]
   },
   {
    "template": "12.3_slope_test_ff",

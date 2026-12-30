@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "tool": "Excel",
   "templates": 111,
   "with_card": 111,
   "findings": {
    "R": 69,
-   "D": 19,
+   "D": 25,
    "E": 11,
    "B": 1
   },
@@ -744,7 +744,9 @@
    "operations": [
     "Two-Sample z-Test (means)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample z-Test (means)); run make_tech_block_templates.py --only 11.1_two_sample_z_test_ff"
+   ]
   },
   {
    "template": "10.3_t_test_ff",
@@ -982,7 +984,9 @@
    "operations": [
     "Two-Sample t-Test (independent)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample t-Test (independent)); run make_tech_block_templates.py --only 11.2_two_sample_t_test_ff"
+   ]
   },
   {
    "template": "11.5_f_test_ff",
@@ -999,7 +1003,9 @@
    "operations": [
     "Two-Sample F-Test (variances)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Two-Sample F-Test (variances)); run make_tech_block_templates.py --only 11.5_f_test_ff"
+   ]
   },
   {
    "template": "9.5_f_critical_ff",
@@ -1277,7 +1283,9 @@
    "operations": [
     "ANOVA (One-Way)"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff"
+   ]
   },
   {
    "template": "12.1_correlation_ff",
@@ -1335,7 +1343,9 @@
    "operations": [
     "Confidence Interval for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff"
+   ]
   },
   {
    "template": "12.3_slope_test_ff",
@@ -1348,7 +1358,9 @@
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
+   ]
   },
   {
    "template": "12.3_prediction_interval_ff",

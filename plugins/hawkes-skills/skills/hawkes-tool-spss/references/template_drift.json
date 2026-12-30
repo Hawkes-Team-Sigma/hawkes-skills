@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "tool": "SPSS",
   "templates": 111,
   "with_card": 111,
@@ -8,7 +8,7 @@
    "R": 69,
    "D": 27,
    "E": 11,
-   "C": 1
+   "C": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1394,6 +1394,7 @@
     "Correlation Coefficient  r"
    ],
    "findings": [
+    "C: teaches Analyze > Regression > Linear; the Finder card (Correlation Coefficient  r) teaches Analyze > Correlate > Bivariate",
     "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
    ]
   },

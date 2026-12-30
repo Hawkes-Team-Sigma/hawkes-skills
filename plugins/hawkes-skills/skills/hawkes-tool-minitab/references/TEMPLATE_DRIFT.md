@@ -1,4 +1,4 @@
-# Minitab tech-block template drift (2026-12-28)
+# Minitab tech-block template drift (2026-12-30)
 
 111 templates in tech_block_templates.json; 111 have a Minitab card. Findings: C 3, D 21, E 14, R 69.
 

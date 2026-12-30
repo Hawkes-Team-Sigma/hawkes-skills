@@ -8,6 +8,10 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-30: OT walk chapter 12 (Hala "Yes, all. All 75 fixes and my 3 recommendations", 2026-12-30)
+- The link text "User's Guide" uses a straight apostrophe, as on the panels.
+  PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).
+
 ## 2026-12-19: OT walk 3.3 rows (Hala "Yes" to the fix list, "Yes, publish 3.3" to the before/after page)
 - 3.3 Descriptive Statistics: One Variable: "can differ when n is odd"; the Art of Stat applet's Exclusive Method is named as the textbook's.
   PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).

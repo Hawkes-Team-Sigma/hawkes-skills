@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20729.20116",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -101,6 +101,9 @@
    ],
    "tool_docs_key": "excel_average",
    "mentioned_only": {
+    "ot": [
+     "12.3.4"
+    ],
     "qb": [
      "BEG_4e_2_4_TB21",
      "BEG_4e_9_2_TH1",
@@ -526,14 +529,28 @@
    ]
   },
   "CORREL": {
-   "ot": [],
+   "ot": [
+    "12.1.3",
+    "12.1.4",
+    "12.1.6",
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
    "qb": [
     "BEG_4e_12_1_TH6"
    ],
    "ff": [
     "Correlation Coefficient  r"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "12.1.3": "walked",
+    "12.1.4": "walked",
+    "12.1.6": "walked",
+    "12.2.1": "walked",
+    "12.2.4": "walked",
+    "12.2.6": "walked"
+   },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/correl-function"
    ],
@@ -795,6 +812,8 @@
   },
   "Chart: Scatter": {
    "ot": [
+    "12.1.1",
+    "12.2.6",
     "3.1.8b"
    ],
    "qb": [],
@@ -807,6 +826,8 @@
     "Scatterplot"
    ],
    "ot_walk": {
+    "12.1.1": "walked",
+    "12.2.6": "walked",
     "3.1.8b": "walked"
    },
    "microsoft": [
@@ -846,6 +867,9 @@
    ],
    "tool_docs_key": "excel_devsq",
    "mentioned_only": {
+    "ot": [
+     "12.3.4"
+    ],
     "ff": [
      "xl | Fitted Line Plot with Confidence Interval",
      "xl | Fitted Line Plot with Prediction Interval"
@@ -1015,6 +1039,7 @@
   },
   "Formula: typed arithmetic": {
    "ot": [
+    "12.4.1",
     "7.2.4",
     "9.3.1",
     "9.4.1"
@@ -1025,6 +1050,7 @@
     "Simple Exponential Smoothing"
    ],
    "ot_walk": {
+    "12.4.1": "walked",
     "7.2.4": "walked",
     "9.3.1": "walked",
     "9.4.1": "walked"
@@ -1112,6 +1138,26 @@
      "xl | Stem-and-Leaf Plot"
     ]
    },
+   "tpl": []
+  },
+  "INTERCEPT": {
+   "ot": [
+    "12.2.1",
+    "12.2.4",
+    "12.2.6",
+    "12.3.4"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "12.2.1": "walked",
+    "12.2.4": "walked",
+    "12.2.6": "walked",
+    "12.3.4": "walked"
+   },
+   "microsoft": [],
+   "tool_docs_key": null,
+   "mentioned_only": {},
    "tpl": []
   },
   "LET": {
@@ -2002,14 +2048,18 @@
    ]
   },
   "RSQ": {
-   "ot": [],
+   "ot": [
+    "12.2.6"
+   ],
    "qb": [
     "BEG_4e_12_1_TH6"
    ],
    "ff": [
     "Coefficient of Determination  r²"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "12.2.6": "walked"
+   },
    "microsoft": [
     "https://support.microsoft.com/en-us/excel/functions/rsq-function"
    ],
@@ -2044,6 +2094,28 @@
     "8.5_min_sample_sd",
     "8.5_min_sample_variance"
    ]
+  },
+  "SLOPE": {
+   "ot": [
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "12.2.1": "walked",
+    "12.2.4": "walked",
+    "12.2.6": "walked"
+   },
+   "microsoft": [],
+   "tool_docs_key": null,
+   "mentioned_only": {
+    "ot": [
+     "12.3.4"
+    ]
+   },
+   "tpl": []
   },
   "SMALL": {
    "ot": [
@@ -2105,6 +2177,7 @@
     "11.2.2",
     "11.4.1",
     "11.4.2",
+    "12.1.6",
     "5.1.4",
     "6.5.3",
     "6.5.4",
@@ -2189,6 +2262,7 @@
     "11.2.2": "walked",
     "11.4.1": "walked",
     "11.4.2": "walked",
+    "12.1.6": "walked",
     "5.1.4": "walked",
     "6.5.3": "walked",
     "6.5.4": "walked",
@@ -2220,6 +2294,7 @@
    "tool_docs_key": "excel_sqrt",
    "mentioned_only": {
     "ot": [
+     "12.3.4",
      "3.2.3",
      "7.2.4",
      "8.1.6"
@@ -2390,6 +2465,20 @@
     "9.3_paired_interval_ot",
     "9.3_paired_interval_raw"
    ]
+  },
+  "STEYX": {
+   "ot": [
+    "12.3.4"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "12.3.4": "walked"
+   },
+   "microsoft": [],
+   "tool_docs_key": null,
+   "mentioned_only": {},
+   "tpl": []
   },
   "SUBTOTAL": {
    "ot": [],
@@ -2632,6 +2721,8 @@
     "ot": [
      "10.3.4",
      "11.2.1",
+     "12.1.6",
+     "12.3.4",
      "8.2.4",
      "8.2.5",
      "8.2.6",
@@ -2671,6 +2762,8 @@
   "T.INV.2T": {
    "ot": [
     "10.3.4",
+    "12.1.6",
+    "12.3.4",
     "8.2.4",
     "8.2.5",
     "8.2.6",
@@ -2701,6 +2794,8 @@
    ],
    "ot_walk": {
     "10.3.4": "walked",
+    "12.1.6": "walked",
+    "12.3.4": "walked",
     "8.2.4": "walked",
     "8.2.5": "walked",
     "8.2.6": "walked",
@@ -2808,6 +2903,24 @@
    "mentioned_only": {},
    "tpl": []
   },
+  "ToolPak: Correlation": {
+   "ot": [
+    "12.1.6",
+    "12.2.6"
+   ],
+   "qb": [],
+   "ff": [],
+   "ot_walk": {
+    "12.1.6": "walked",
+    "12.2.6": "walked"
+   },
+   "microsoft": [
+    "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
+   ],
+   "tool_docs_key": null,
+   "mentioned_only": {},
+   "tpl": []
+  },
   "ToolPak: Descriptive Statistics": {
    "ot": [
     "3.1.1",
@@ -2888,7 +3001,18 @@
    "tpl": []
   },
   "ToolPak: Regression": {
-   "ot": [],
+   "ot": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb": [
     "BEG_4e_12_2_TH6"
    ],
@@ -2903,7 +3027,18 @@
     "Regression Prediction Intervals",
     "Simple Linear Regression"
    ],
-   "ot_walk": {},
+   "ot_walk": {
+    "12.1.6": "walked",
+    "12.2.2": "walked",
+    "12.2.6": "walked",
+    "12.3.1": "walked",
+    "12.3.2": "walked",
+    "12.3.3": "walked",
+    "12.3.5": "walked",
+    "12.3.6": "walked",
+    "12.3.7": "walked",
+    "12.4.1": "walked"
+   },
    "microsoft": [
     "https://support.microsoft.com/en-us/topic/6c67ccf0-f4a9-487c-8dec-bdb5a2cefab6"
    ],

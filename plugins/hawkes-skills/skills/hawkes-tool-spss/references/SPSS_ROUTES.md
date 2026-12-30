@@ -1,6 +1,6 @@
-# SPSS routes (built 2026-12-28)
+# SPSS routes (built 2026-12-30)
 
-Operations: 95 (Function Finder). walked 46, built, not walked 8, FF only 40, gap 1, not in SPSS 0. OT SPSS panels walked: 164 of 164. QB books scanned: BEG4 (111 files with a SPSS card).
+Operations: 95 (Function Finder). walked 55, built, not walked 0, FF only 39, gap 1, not in SPSS 0. OT SPSS panels walked: 180 of 180. QB books scanned: BEG4 (111 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -18,7 +18,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Time Series Plot | 2 | Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (Edit > Paste with Variable Names, File > New > Data) |
 | t-Probability (cdf) | 8 | File > New > Data, Function: CDF.T, Transform > Compute Variable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Two-Sample z-Interval (means) | 9 | Analyze > Descriptive Statistics > Descriptives, File > New > Data, Transform > Compute Variable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Scatterplot | 12 | File > New > Data, Graphs > Scatter/Dot | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | ANOVA (Two-Way) | - | Analyze > General Linear Model > Univariate, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Adjusted Exponential Smoothing | - | Analyze > Forecasting > Create Traditional Models, Data > Define Date and Time, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Filtering Data | - | Data > Select Cases | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
@@ -49,14 +48,6 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Wilcoxon Rank-Sum Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Independent Samples, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Wilcoxon Signed-Rank Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples, Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | q Critical Value (Tukey) | - | File > New > Data, Function: IDF.SRANGE, Transform > Compute Variable | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
-| Coefficient of Determination  r² | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Interval for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Confidence Intervals for Slope & y-Intercept | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Correlation Coefficient  r | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Hypothesis Test for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Multiple Regression | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Regression Prediction Intervals | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
-| Simple Linear Regression | 12 | Analyze > Regression > Linear, File > New > Data | 0 (0) | 2 | built, not walked: no OT walk recorded (QB card only) |
 | Random Samples | 1 | Data > Select Cases > Random sample, File > New > Data, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Dot Plot | 2 | File > New > Data, Graphs > Chart Builder, Graphs > Scatter/Dot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Histogram | 2 | Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Graphs > Chart Builder, Graphs > Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
@@ -103,18 +94,27 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Two-Sample t-Test (independent) | 11 | Analyze > Compare Means and Proportions > Independent-Samples T Test, Analyze > Compare Means and Proportions > Summary Independent-Samples T Test, Extensions > Extension Hub, File > New > Data, Function: IDF.T, Transform > Compute Variable | 4 (4) | 1 | walked: walked in 4 of 4 OT panels |
 | Two-Sample t-Test (paired) | 11 | Analyze > Compare Means and Proportions > One-Sample T Test, Analyze > Compare Means and Proportions > Paired-Samples T Test, Edit > Paste with Variable Names, File > New > Data, Function: IDF.T, Transform > Compute Variable | 4 (4) | 2 | walked: walked in 4 of 4 OT panels |
 | Two-Sample z-Test (means) | 11 | Analyze > Descriptive Statistics > Descriptives, Edit > Paste with Variable Names, File > New > Data, Function: ABS, Function: CDF.NORMAL, Function: IDF.NORMAL, Function: SQRT, Transform > Compute Variable | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Coefficient of Determination  r² | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Confidence Interval for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Correlation Coefficient  r | 12 | Analyze > Correlate > Bivariate, File > New > Data | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Hypothesis Test for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Multiple Regression | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Regression Prediction Intervals | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Scatterplot | 12 | File > New > Data, Graphs > Scatter/Dot | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
+| Simple Linear Regression | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 
 ## Routes with no quoted SPSS source (3)
 
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
-- Edit > Paste with Variable Names (helper) (wanted -; OT 30, QB 7, FF 33)
-- File > New > Data (helper) (wanted -; OT 158, QB 108, FF 107)
+- Edit > Paste with Variable Names (helper) (wanted -; OT 46, QB 7, FF 33)
+- File > New > Data (helper) (wanted -; OT 174, QB 108, FF 107)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
 
-- FF: Independent (7), Variable (2), CILEVEL (1), IN (1)
+- FF: Variable (2), CILEVEL (1), IN (1)
 - OT: CILEVEL (1), IN (1)
 - QB: Variable (20), vvCDF.NORMAL (1), Row (1), Column (1)
 
@@ -129,7 +129,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Analyze > Compare Means and Proportions > One-Way ANOVA | analyze | 2 | 0 | 3 | spss_oneway_anova, spss_oneway_matrix_input |
 | Analyze > Compare Means and Proportions > Paired-Samples T Test | analyze | 5 | 5 | 2 | spss_paired_samples_t, spss_paired_samples_ci_level, spss_t_test_pairs |
 | Analyze > Compare Means and Proportions > Summary Independent-Samples T Test | analyze | 4 | 2 | 2 | spss_summary_t_test_ext, spss_summary_t_hartley |
-| Analyze > Correlate > Bivariate | analyze | 0 | 0 | 1 | spss_bivariate |
+| Analyze > Correlate > Bivariate | analyze | 5 | 0 | 2 | spss_bivariate |
 | Analyze > Descriptive Statistics > Crosstabs | analyze | 2 | 1 | 1 | spss_crosstabs_statistics |
 | Analyze > Descriptive Statistics > Descriptives | analyze | 0 | 0 | 5 | spss_descriptives_sd |
 | Analyze > Descriptive Statistics > Explore | analyze | 9 | 3 | 5 | spss_explore_stemleaf, spss_stemleaf_nocontrol, spss_explore_percentile_rows |
@@ -148,7 +148,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Analyze > Power Analysis > Means > One-Sample T Test > Precision | analyze | 1 | 1 | 0 | spss_power_precision |
 | Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision | analyze | 2 | 1 | 1 | spss_power_onesample_binomial, spss_power_prop_precision |
 | Analyze > Quality Control > Pareto Charts | analyze | 1 | 0 | 1 | spss_pareto |
-| Analyze > Regression > Linear | analyze | 0 | 2 | 9 | spss_linear_regression |
+| Analyze > Regression > Linear | analyze | 13 | 2 | 8 | spss_linear_regression |
 | Data > Aggregate | data | 0 | 0 | 2 | spss_aggregate |
 | Data > Define Date and Time | data | 0 | 0 | 7 | spss_define_dates |
 | Data > Select Cases | data | 0 | 0 | 1 | spss_select_cases |
@@ -156,9 +156,9 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Sort Cases | data | 0 | 0 | 1 | spss_sort_cases |
 | Data > Split File | data | 0 | 0 | 1 | spss_split_file |
 | Data > Weight Cases | data | 24 | 12 | 14 | spss_weight_cases |
-| Edit > Paste with Variable Names | file | 30 | 7 | 33 | **no** |
+| Edit > Paste with Variable Names | file | 46 | 7 | 33 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 158 | 108 | 107 | **no** |
+| File > New > Data | file | 174 | 108 | 107 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |
@@ -173,7 +173,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: IDF.F | function | 7 | 2 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.NORMAL | function | 23 | 16 | 7 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: IDF.SRANGE | function | 0 | 0 | 1 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
-| Function: IDF.T | function | 12 | 15 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
+| Function: IDF.T | function | 13 | 15 | 4 | spss_idf_functions, spss_idf_normal, spss_idf_t, spss_idf_f |
 | Function: LAG | function | 0 | 0 | 1 | spss_lag |
 | Function: LNGAMMA | function | 20 | 8 | 4 | spss_arithmetic_functions |
 | Function: MIN | function | 1 | 0 | 1 | spss_statistical_functions |
@@ -189,8 +189,8 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Graphs > Chart Builder > Boxplot | graph | 1 | 0 | 1 | spss_boxplot_raw |
 | Graphs > Histogram | graph | 1 | 0 | 1 | spss_histogram |
 | Graphs > Pie | graph | 1 | 0 | 1 | spss_pie_groups |
-| Graphs > Scatter/Dot | graph | 1 | 0 | 5 | spss_dot_plot |
-| Pivot table > Cell Format decimals | output | 18 | 9 | 4 | spss_cell_properties, spss_format_value |
+| Graphs > Scatter/Dot | graph | 5 | 0 | 5 | spss_dot_plot |
+| Pivot table > Cell Format decimals | output | 21 | 9 | 4 | spss_cell_properties, spss_format_value |
 | Syntax: COMPUTE | syntax | 1 | 0 | 1 | spss_compute |
 | Syntax: DESCRIPTIVES | syntax | 2 | 0 | 2 | spss_sig_chisq |
 | Syntax: INPUT PROGRAM | syntax | 1 | 0 | 1 | spss_sig_chisq |
@@ -198,7 +198,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Syntax: MATRIX DATA | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: ONEWAY | syntax | 1 | 0 | 1 | spss_oneway_matrix_input |
 | Syntax: SELECT IF | syntax | 1 | 0 | 1 | spss_sig_chisq |
-| Transform > Compute Variable | transform | 116 | 86 | 49 | spss_compute |
+| Transform > Compute Variable | transform | 117 | 86 | 49 | spss_compute |
 | Transform > Create Dummy Variables | transform | 0 | 0 | 1 | spss_dummy_variables |
 | Transform > Create Time Series | transform | 0 | 0 | 3 | spss_create_time_series |
 | Transform > Random Number Generators | transform | 1 | 0 | 1 | spss_set_seed |

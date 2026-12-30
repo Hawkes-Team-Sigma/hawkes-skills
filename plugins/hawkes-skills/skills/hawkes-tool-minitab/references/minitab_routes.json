@@ -1,8 +1,8 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "qb_books": "BEG4",
-  "minitab_version_now": "web-2026-12-28",
+  "minitab_version_now": "web-2026-12-29",
   "ot_panels_no_route": [],
   "qb_files_no_route": [],
   "about": "Written by hawkes-tool-minitab/scripts/build_minitab_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/minitab_quirks.md."
@@ -2971,13 +2971,21 @@
     "Graph > Scatterplot"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.1",
+    "12.2.6"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.1",
+    "12.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Correlation Coefficient  r",
@@ -3007,13 +3015,27 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/interpret-the-results/key-results/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistics/basic-statistics/how-to/correlation/perform-the-analysis/select-the-analysis-options/"
    ],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.3",
+    "12.1.4",
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.3",
+    "12.1.4",
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 5 of 5 OT panels"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -3043,13 +3065,43 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/model-summary-table/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
    ],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Simple Linear Regression",
@@ -3078,15 +3130,45 @@
     "Stat > Regression > Fitted Line Plot"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Confidence Intervals for Slope & y-Intercept",
@@ -3113,13 +3195,43 @@
     "Stat > Regression > Fit Regression Model"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Multiple Regression",
@@ -3146,13 +3258,43 @@
     "Stat > Regression > Fit Regression Model"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Fisher's LSD",
@@ -4042,13 +4184,43 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/select-the-results-to-display/"
    ],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Hypothesis Test for Slope",
@@ -4078,13 +4250,43 @@
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/interpret-the-results/all-statistics-and-graphs/coefficients-table/",
     "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/regression/how-to/fit-regression-model/perform-the-analysis/enter-your-data/"
    ],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.1",
+    "12.2.2",
+    "12.2.4",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 13 of 13 OT panels"
   },
   {
    "operation": "Fitted Line Plot with Confidence Interval",
@@ -4198,13 +4400,21 @@
     "Stat > Regression > Predict"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "web-2026-12-29"
+   ],
+   "ot_walked": [
+    "12.3.4",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "t-Probability (cdf)",

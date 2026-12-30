@@ -1,12 +1,12 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "tool": "R",
   "templates": 111,
   "with_card": 111,
   "findings": {
    "R": 69,
-   "D": 16,
+   "D": 21,
    "E": 11,
    "B": 2
   },
@@ -1284,7 +1284,9 @@
    "operations": [
     "Correlation Coefficient  r"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
+   ]
   },
   {
    "template": "12.1_r_squared_ff",
@@ -1317,7 +1319,9 @@
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
+   ]
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1347,7 +1351,9 @@
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
+   ]
   },
   {
    "template": "12.3_prediction_interval_ff",
@@ -1359,7 +1365,8 @@
     "Regression Prediction Intervals"
    ],
    "findings": [
-    "B: no R route recognised in the card"
+    "B: no R route recognised in the card",
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
    ]
   },
   {
@@ -1375,7 +1382,9 @@
    "operations": [
     "Multiple Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
   },
   {
    "template": "6.2_area_one_z_ot",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "qb_books": "BEG4",
   "excel_version_now": "16.0.20729.20116",
   "about": "Written by hawkes-tool-excel/scripts/build_excel_routes.py; do not hand-edit. Hand-kept facts (quirks, decisions) go in references/excel_quirks.md."
@@ -2810,13 +2810,21 @@
     "Chart: Scatter"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.1",
+    "12.2.6"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.1",
+    "12.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "not yet in an OT panel or QB question of its chapter"
+   "status": "walked",
+   "why": "walked in 2 of 2 OT panels"
   },
   {
    "operation": "Correlation Coefficient  r",
@@ -2844,15 +2852,31 @@
     "CORREL"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.3",
+    "12.1.4",
+    "12.1.6",
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.3",
+    "12.1.4",
+    "12.1.6",
+    "12.2.1",
+    "12.2.4",
+    "12.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 6 of 6 OT panels"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -2880,15 +2904,21 @@
     "RSQ"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.2.6"
+   ],
    "qb_files": [
     "BEG_4e_12_1_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Simple Linear Regression",
@@ -2916,15 +2946,39 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Confidence Intervals for Slope & y-Intercept",
@@ -2952,15 +3006,39 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Multiple Regression",
@@ -2991,15 +3069,39 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Fisher's LSD",
@@ -3946,15 +4048,39 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Hypothesis Test for Slope",
@@ -3985,15 +4111,39 @@
     "Formula: typed arithmetic"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 10 of 10 OT panels"
   },
   {
    "operation": "Fitted Line Plot with Confidence Interval",
@@ -4134,15 +4284,41 @@
     "ToolPak: Regression"
    ],
    "sources": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "qb_files": [
     "BEG_4e_12_2_TH6"
    ],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "16.0.20729.20116"
+   ],
+   "ot_walked": [
+    "12.1.6",
+    "12.2.2",
+    "12.2.6",
+    "12.3.1",
+    "12.3.2",
+    "12.3.3",
+    "12.3.4",
+    "12.3.5",
+    "12.3.6",
+    "12.3.7",
+    "12.4.1"
+   ],
    "ot_not_walked": [],
-   "status": "built, not walked",
-   "why": "no OT walk recorded (QB card only)"
+   "status": "walked",
+   "why": "walked in 11 of 11 OT panels"
   },
   {
    "operation": "t-Probability (cdf)",

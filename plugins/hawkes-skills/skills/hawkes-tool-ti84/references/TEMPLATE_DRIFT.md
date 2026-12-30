@@ -1,4 +1,4 @@
-# TI-84 tech-block template drift (2026-12-28)
+# TI-84 tech-block template drift (2026-12-30)
 
 111 templates in tech_block_templates.json; 111 have a TI-84 card. Findings: B 1, C 1, D 15, E 11, R 69.
 

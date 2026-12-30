@@ -41,7 +41,7 @@ _C = {
         't.test': 't.test', 'prop.test': 'prop.test', 'chisq.test': 'chisq.test', 'var.test': 'var.test',
         'binom.test': 'binom.test', 'wilcox.test': 'wilcox.test', 'kruskal.test': 'kruskal.test',
         'shapiro.test': 'shapiro.test', 'cor.test': 'cor.test', 'pairwise.t.test': 'pairwise.t.test',
-        'lm': 'lm', 'predict.lm': 'predict', 'confint': 'confint', 'fitted.values': 'fitted',
+        'lm': 'lm', 'predict.lm': 'predict', 'confint': 'confint', 'residuals': 'residuals resid', 'sigma': 'sigma', 'fitted.values': 'fitted',
         'coef': 'coef coefficients', 'aov': 'aov', 'summary.aov': 'summary.aov', 'TukeyHSD': 'TukeyHSD',
         'cor': 'cor var', 'sd': 'sd', 'median': 'median', 'weighted.mean': 'weighted.mean',
         'quantile': 'quantile', 'fivenum': 'fivenum', 'IQR': 'IQR', 'ecdf': 'ecdf',
