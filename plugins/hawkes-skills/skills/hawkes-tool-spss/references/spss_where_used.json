@@ -291,7 +291,9 @@
     "12.2.4",
     "12.2.6"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
    "ff": [
     "Correlation Coefficient  r",
     "Spearman Rank Correlation"
@@ -310,7 +312,10 @@
     "spss_bivariate"
    ],
    "wanted_keys": [],
-   "tpl": []
+   "tpl": [
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared"
+   ]
   },
   "Analyze > Descriptive Statistics > Crosstabs": {
    "kind": "analyze",
@@ -866,9 +871,10 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff",
     "12.2_regression_line_ff",
+    "12.2_slope_two_refits",
     "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
@@ -1157,6 +1163,8 @@
     "9.4.3"
    ],
    "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_3_1_TH6",
     "BEG_4e_3_3_TH6",
     "BEG_4e_8_3_RD1",
@@ -1260,6 +1268,14 @@
     "11.1_two_sample_z_test_ff",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff",
     "2.1_frequency_distribution_ff",
     "3.1_mean_median_ot",
     "3.3_quartiles_iqr_ot",
@@ -1493,6 +1509,8 @@
     "BEG_4e_11_3_TH1",
     "BEG_4e_11_4_TH10",
     "BEG_4e_11_4_TH9",
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
@@ -1902,6 +1920,14 @@
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff",
     "2.1_frequency_distribution_ff",
     "3.1_frequency_mean_ot",
     "3.1_mean_median_mode_ot",
@@ -3436,6 +3462,7 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "12.3_slope_test_ff",
     "3.2_population_sd_cv_ot",
     "3.2_population_sd_ot",
     "3.2_population_variance",

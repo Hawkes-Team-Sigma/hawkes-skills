@@ -97,7 +97,7 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Coefficient of Determination  r² | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Confidence Interval for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Confidence Intervals for Slope & y-Intercept | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
-| Correlation Coefficient  r | 12 | Analyze > Correlate > Bivariate, File > New > Data | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
+| Correlation Coefficient  r | 12 | Analyze > Correlate > Bivariate, File > New > Data | 5 (5) | 1 | walked: walked in 5 of 5 OT panels |
 | Hypothesis Test for Slope | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Multiple Regression | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Regression Prediction Intervals | 12 | Analyze > Regression > Linear, File > New > Data | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
@@ -108,8 +108,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 
 Helpers are listed too; only non-helper routes make an operation a gap. `wanted` = the tool_docs key the catalog expects.
 
-- Edit > Paste with Variable Names (helper) (wanted -; OT 46, QB 7, FF 33)
-- File > New > Data (helper) (wanted -; OT 174, QB 108, FF 107)
+- Edit > Paste with Variable Names (helper) (wanted -; OT 46, QB 9, FF 33)
+- File > New > Data (helper) (wanted -; OT 174, QB 110, FF 107)
 - File > New > Syntax (helper) (wanted -; OT 2, QB 0, FF 2)
 
 ## Names not in the catalog
@@ -129,7 +129,7 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Analyze > Compare Means and Proportions > One-Way ANOVA | analyze | 2 | 0 | 3 | spss_oneway_anova, spss_oneway_matrix_input |
 | Analyze > Compare Means and Proportions > Paired-Samples T Test | analyze | 5 | 5 | 2 | spss_paired_samples_t, spss_paired_samples_ci_level, spss_t_test_pairs |
 | Analyze > Compare Means and Proportions > Summary Independent-Samples T Test | analyze | 4 | 2 | 2 | spss_summary_t_test_ext, spss_summary_t_hartley |
-| Analyze > Correlate > Bivariate | analyze | 5 | 0 | 2 | spss_bivariate |
+| Analyze > Correlate > Bivariate | analyze | 5 | 1 | 2 | spss_bivariate |
 | Analyze > Descriptive Statistics > Crosstabs | analyze | 2 | 1 | 1 | spss_crosstabs_statistics |
 | Analyze > Descriptive Statistics > Descriptives | analyze | 0 | 0 | 5 | spss_descriptives_sd |
 | Analyze > Descriptive Statistics > Explore | analyze | 9 | 3 | 5 | spss_explore_stemleaf, spss_stemleaf_nocontrol, spss_explore_percentile_rows |
@@ -156,9 +156,9 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Data > Sort Cases | data | 0 | 0 | 1 | spss_sort_cases |
 | Data > Split File | data | 0 | 0 | 1 | spss_split_file |
 | Data > Weight Cases | data | 24 | 12 | 14 | spss_weight_cases |
-| Edit > Paste with Variable Names | file | 46 | 7 | 33 | **no** |
+| Edit > Paste with Variable Names | file | 46 | 9 | 33 | **no** |
 | Extensions > Extension Hub | file | 4 | 2 | 2 | spss_extension_hub_search |
-| File > New > Data | file | 174 | 108 | 107 | **no** |
+| File > New > Data | file | 174 | 110 | 107 | **no** |
 | File > New > Syntax | file | 2 | 0 | 2 | **no** |
 | Function: ABS | function | 1 | 0 | 3 | spss_arithmetic_functions |
 | Function: CDF.BINOM | function | 3 | 5 | 2 | spss_cdf_functions, spss_cdf_normal |

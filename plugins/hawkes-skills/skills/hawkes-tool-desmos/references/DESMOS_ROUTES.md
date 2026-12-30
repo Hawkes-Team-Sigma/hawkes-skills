@@ -94,14 +94,14 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Two-Sample t-Test (independent) | 11 | Arithmetic, Menu: Cumulative Probability, Menu: Cumulative Probability > Bounds, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Probability Distribution, Menu: inference > t-test, length, mean, sqrt, stdev | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample t-Test (paired) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > t-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
 | Two-Sample z-Test (means) | 11 | Menu: Cumulative Probability, Menu: Export Diagram, Menu: Export to the expression list, Menu: Hypothesis Test, Menu: inference > z-test | 9 (9) | 4 | walked: walked in 9 of 9 OT panels |
-| Coefficient of Determination  r² | 12 | Regression (~) | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Coefficient of Determination  r² | 12 | Regression (~) | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
 | Confidence Interval for Slope | 12 | Menu: Confidence Interval, Menu: Table, ttest | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Confidence Intervals for Slope & y-Intercept | 12 | Menu: Confidence Interval, Menu: Table, ttest | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Correlation Coefficient  r | 12 | Regression (~) | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Correlation Coefficient  r | 12 | Regression (~) | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
 | Hypothesis Test for Slope | 12 | Menu: Export to the expression list, Menu: Hypothesis Test, Menu: Table, ttest | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
-| Multiple Regression | 12 | Regression (~) | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
-| Regression Prediction Intervals | 12 | .inversecdf, Arithmetic, List, Regression (~), length, mean, sqrt, tdist, total | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
-| Simple Linear Regression | 12 | Regression (~) | 2 (2) | 2 | walked: walked in 2 of 2 OT panels |
+| Multiple Regression | 12 | Regression (~) | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
+| Regression Prediction Intervals | 12 | .inversecdf, Arithmetic, Menu: Table, length, mean, sqrt, tdist, total | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Simple Linear Regression | 12 | Regression (~) | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | not in Desmos: Desmos has no route for it (source: desmos_visualizations (Supported Functions: the visualizations are histogram, dotplot and boxplot; no map)) |
 
 ## Routes with no quoted Desmos source (0)
@@ -146,7 +146,7 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | .pdf | method | 7 | 0 | 4 | desmos_pdf |
 | .random | method | 1 | 0 | 1 | desmos_random_help |
 | Arithmetic | language | 43 | 3 | 5 | desmos_evaluate |
-| List | language | 42 | 36 | 28 | desmos_lists |
+| List | language | 41 | 38 | 27 | desmos_lists |
 | List comprehension | language | 0 | 0 | 3 | desmos_list_comprehension |
 | List filter | language | 2 | 2 | 4 | desmos_lists |
 | Menu: Confidence Interval | menu | 15 | 10 | 9 | desmos_inference_ci |
@@ -156,14 +156,14 @@ Hala 2026-12-03: panels use the inference menus, never a typed formula the menu 
 | Menu: Export to the expression list | menu | 37 | 21 | 15 | desmos_export_expressions |
 | Menu: Hypothesis Test | menu | 25 | 6 | 10 | desmos_inference_hypothesis |
 | Menu: Probability Distribution | menu | 61 | 70 | 25 | desmos_distribution_menu, desmos_live_inference_menu |
-| Menu: Table | menu | 0 | 0 | 6 | desmos_tables_lines |
+| Menu: Table | menu | 0 | 0 | 7 | desmos_tables_lines |
 | Menu: inference > chi-square goodness of fit test | menu | 2 | 0 | 1 | desmos_inference_chisq_gof |
 | Menu: inference > chi-square test for independence | menu | 2 | 0 | 1 | desmos_inference_chisq_indep |
 | Menu: inference > t-test | menu | 13 | 9 | 6 | desmos_inference_ttest, desmos_inference_tests |
 | Menu: inference > z-test | menu | 10 | 4 | 4 | desmos_inference_ztest, desmos_inference_tests |
 | Menu: inference > z-test for proportions | menu | 9 | 8 | 4 | desmos_inference_zprop |
-| Paste data (table) | menu | 21 | 5 | 3 | desmos_paste_table |
-| Regression (~) | language | 2 | 2 | 6 | desmos_regressions, desmos_live_r2 |
+| Paste data (table) | menu | 22 | 5 | 3 | desmos_paste_table |
+| Regression (~) | language | 1 | 2 | 5 | desmos_regressions, desmos_live_r2 |
 | Template 5whlbposov | template | 7 | 2 | 5 | ours |
 | Template 9sk69ria4t | template | 1 | 0 | 1 | ours |
 | Template dpkkifdtyf | template | 1 | 0 | 1 | ours |

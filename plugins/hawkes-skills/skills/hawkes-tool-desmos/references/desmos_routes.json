@@ -3370,7 +3370,6 @@
    ],
    "typed_inference": [],
    "ot_examples": [
-    "12.3.4",
     "12.4.1"
    ],
    "qb_files": [
@@ -3381,12 +3380,11 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "12.3.4",
     "12.4.1"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 2 OT panels"
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Coefficient of Determination  r²",
@@ -3416,7 +3414,6 @@
    ],
    "typed_inference": [],
    "ot_examples": [
-    "12.3.4",
     "12.4.1"
    ],
    "qb_files": [
@@ -3427,12 +3424,11 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "12.3.4",
     "12.4.1"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 2 OT panels"
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Simple Linear Regression",
@@ -3462,7 +3458,6 @@
    ],
    "typed_inference": [],
    "ot_examples": [
-    "12.3.4",
     "12.4.1"
    ],
    "qb_files": [
@@ -3473,12 +3468,11 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "12.3.4",
     "12.4.1"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 2 OT panels"
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Confidence Intervals for Slope & y-Intercept",
@@ -3560,7 +3554,6 @@
    ],
    "typed_inference": [],
    "ot_examples": [
-    "12.3.4",
     "12.4.1"
    ],
    "qb_files": [
@@ -3571,12 +3564,11 @@
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "12.3.4",
     "12.4.1"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 2 OT panels"
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Fisher's LSD",
@@ -4629,8 +4621,7 @@
    "routes": [
     ".inversecdf",
     "Arithmetic",
-    "List",
-    "Regression (~)",
+    "Menu: Table",
     "length",
     "mean",
     "sqrt",
@@ -4639,7 +4630,6 @@
    ],
    "key_routes": [
     ".inversecdf",
-    "Regression (~)",
     "mean",
     "tdist"
    ],
@@ -4649,23 +4639,18 @@
    ],
    "typed_inference": [],
    "ot_examples": [
-    "12.3.4",
-    "12.4.1"
+    "12.3.4"
    ],
-   "qb_files": [
-    "BEG_4e_12_1_TH6",
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb_files": [],
    "ot_versions": [
     "unknown (before manifest)"
    ],
    "ot_walked": [
-    "12.3.4",
-    "12.4.1"
+    "12.3.4"
    ],
    "ot_not_walked": [],
    "status": "walked",
-   "why": "walked in 2 of 2 OT panels"
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "t-Probability (cdf)",

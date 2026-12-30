@@ -2,13 +2,13 @@
  "meta": {
   "built": "2026-12-30",
   "tool": "R",
-  "templates": 111,
-  "with_card": 111,
+  "templates": 113,
+  "with_card": 113,
   "findings": {
-   "R": 69,
-   "D": 21,
+   "R": 71,
+   "D": 23,
    "E": 11,
-   "B": 2
+   "B": 1
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1279,6 +1279,7 @@
    "source": "Correlation Coefficient  r",
    "card": true,
    "routes": [
+    "c",
     "cor"
    ],
    "operations": [
@@ -1294,13 +1295,16 @@
    "source": "Coefficient of Determination  r²",
    "card": true,
    "routes": [
+    "c",
     "lm",
     "summary"
    ],
    "operations": [
     "Coefficient of Determination  r²"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff"
+   ]
   },
   {
    "template": "12.2_regression_line_ff",
@@ -1309,12 +1313,7 @@
    "card": true,
    "routes": [
     "c",
-    "fitted",
-    "lines",
-    "lm",
-    "plot",
-    "sort",
-    "summary"
+    "lm"
    ],
    "operations": [
     "Simple Linear Regression"
@@ -1336,7 +1335,9 @@
    "operations": [
     "Confidence Interval for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff"
+   ]
   },
   {
    "template": "12.3_slope_test_ff",
@@ -1360,12 +1361,16 @@
    "kind": "ff",
    "source": "Regression Prediction Intervals",
    "card": true,
-   "routes": [],
+   "routes": [
+    "c",
+    "data.frame",
+    "lm",
+    "predict"
+   ],
    "operations": [
     "Regression Prediction Intervals"
    ],
    "findings": [
-    "B: no R route recognised in the card",
     "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
    ]
   },
@@ -1384,6 +1389,52 @@
    ],
    "findings": [
     "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
+  },
+  {
+   "template": "12.1_correlation_r_squared",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "c",
+    "cor",
+    "lm",
+    "summary"
+   ],
+   "operations": [
+    "Correlation Coefficient  r",
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope",
+    "Regression Prediction Intervals"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
+  },
+  {
+   "template": "12.2_slope_two_refits",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "lm"
+   ],
+   "operations": [
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope",
+    "Regression Prediction Intervals"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
    ]
   },
   {

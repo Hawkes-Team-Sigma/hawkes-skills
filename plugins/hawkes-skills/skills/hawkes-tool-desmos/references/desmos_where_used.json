@@ -425,6 +425,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "12.3_prediction_interval_ff",
     "6.5_normal_approximation_ot",
     "7.3_sample_proportion_between",
     "7.3_sample_proportion_left",
@@ -444,7 +445,6 @@
     "11.3.2",
     "11.3.3",
     "11.6.2",
-    "12.3.4",
     "12.4.1",
     "2.2.2",
     "2.2.3",
@@ -484,6 +484,8 @@
    "qb": [
     "BEG_4e_10_7_TH10",
     "BEG_4e_10_7_TH5",
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
@@ -542,7 +544,6 @@
     "Qualitative Frequency Distribution",
     "Quantitative Frequency Distribution",
     "Random Samples",
-    "Regression Prediction Intervals",
     "Side-by-Side Bar Chart",
     "Simple Moving Average",
     "Stacked Bar Chart",
@@ -556,7 +557,6 @@
     "11.3.2": "walked",
     "11.3.3": "walked",
     "11.6.2": "walked",
-    "12.3.4": "walked",
     "12.4.1": "walked",
     "2.2.2": "walked",
     "2.2.3": "walked",
@@ -607,6 +607,8 @@
     "10.7_association_statistic",
     "11.2_welch_test_critical_value",
     "11.6_anova_ff",
+    "12.3_prediction_interval_ff",
+    "12.4_multiple_regression_ff",
     "2.1_frequency_distribution_ff",
     "3.1_frequency_mean_ot",
     "3.1_mean_median_mode_ot",
@@ -1474,6 +1476,7 @@
     "11.1_two_sample_z_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.4_two_proportion_z_test_ff",
+    "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "5.1_variance_sd_ot",
     "5.1_variance_sd_two_dists_ot",
@@ -1892,6 +1895,7 @@
     "Descriptive Statistics: One Variable",
     "Hypothesis Test for Slope",
     "Moving Average Plot",
+    "Regression Prediction Intervals",
     "Scatterplot"
    ],
    "ot_walk": {},
@@ -2158,6 +2162,7 @@
     "12.3.1",
     "12.3.2",
     "12.3.3",
+    "12.3.4",
     "12.3.5",
     "12.3.6",
     "12.3.7",
@@ -2193,6 +2198,7 @@
     "12.3.1": "walked",
     "12.3.2": "walked",
     "12.3.3": "walked",
+    "12.3.4": "walked",
     "12.3.5": "walked",
     "12.3.6": "walked",
     "12.3.7": "walked",
@@ -2223,7 +2229,6 @@
    "kind": "language",
    "generic": false,
    "ot": [
-    "12.3.4",
     "12.4.1"
    ],
    "qb": [
@@ -2235,11 +2240,9 @@
     "Correlation Coefficient  r",
     "Multiple Regression",
     "Normal Probability Graph",
-    "Regression Prediction Intervals",
     "Simple Linear Regression"
    ],
    "ot_walk": {
-    "12.3.4": "walked",
     "12.4.1": "walked"
    },
    "desmos_help": [
@@ -2252,12 +2255,6 @@
    ],
    "wanted_keys": [],
    "tpl": [
-    "12.1_correlation_ff",
-    "12.1_r_squared_ff",
-    "12.2_regression_line_ff",
-    "12.3_prediction_interval_ff",
-    "12.3_slope_interval_ff",
-    "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"
    ]
   },
@@ -2762,6 +2759,7 @@
     "11.2_two_sample_t_test_ff",
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
+    "12.3_prediction_interval_ff",
     "3.3_percentile_value_file_ot",
     "3.3_percentile_value_ot"
    ]
@@ -2837,6 +2835,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "12.3_prediction_interval_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "3.1_mean_median_typed_ot",
@@ -3311,6 +3310,7 @@
    "wanted_keys": [],
    "tpl": [
     "11.2_two_sample_t_test_ff",
+    "12.3_prediction_interval_ff",
     "6.5_normal_approximation_ot",
     "7.2_sample_mean_left",
     "7.2_sample_mean_right",
@@ -3529,6 +3529,7 @@
     "10.4_one_proportion_z_test_ff",
     "10.7_association_ff",
     "11.4_two_proportion_z_test_ff",
+    "12.3_prediction_interval_ff",
     "3.1_frequency_mean_ot",
     "3.1_weighted_mean_ot"
    ]

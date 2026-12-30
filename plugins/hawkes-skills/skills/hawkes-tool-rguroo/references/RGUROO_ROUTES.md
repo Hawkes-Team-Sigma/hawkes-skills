@@ -94,15 +94,15 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Two-Sample t-Test (independent) | 11 | Create New Dataset, Import Dataset, Mean Inference > One & Two Population | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Two-Sample t-Test (paired) | 11 | Create New Dataset, Import Dataset, Mean Inference > One & Two Population | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
 | Two-Sample z-Test (means) | 11 | Create New Dataset, Import Dataset, Mean Inference > One & Two Population | 7 (7) | 2 | walked: walked in 7 of 7 OT panels |
-| Coefficient of Determination  r² | 12 | Linear Regression > Simple Regression | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
-| Confidence Interval for Slope | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 0 | walked: walked in 14 of 14 OT panels |
-| Confidence Intervals for Slope & y-Intercept | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 0 | walked: walked in 14 of 14 OT panels |
+| Coefficient of Determination  r² | 12 | Linear Regression > Simple Regression | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Confidence Interval for Slope | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 2 | walked: walked in 14 of 14 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 2 | walked: walked in 14 of 14 OT panels |
 | Correlation Coefficient  r | 12 | Scatterplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Hypothesis Test for Slope | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 0 | walked: walked in 14 of 14 OT panels |
-| Multiple Regression | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 0 | walked: walked in 14 of 14 OT panels |
-| Regression Prediction Intervals | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 0 | walked: walked in 14 of 14 OT panels |
+| Hypothesis Test for Slope | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 2 | walked: walked in 14 of 14 OT panels |
+| Multiple Regression | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 2 | walked: walked in 14 of 14 OT panels |
+| Regression Prediction Intervals | 12 | Linear Regression > Simple & Multiple Regression | 14 (14) | 2 | walked: walked in 14 of 14 OT panels |
 | Scatterplot | 12 | Scatterplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Simple Linear Regression | 12 | Linear Regression > Simple Regression | 1 (1) | 2 | walked: walked in 1 of 1 OT panels |
+| Simple Linear Regression | 12 | Linear Regression > Simple Regression | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 
 ## Routes with no quoted Rguroo source (0)
 
@@ -130,17 +130,17 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Continuous: F | distribution | 2 | 0 | 3 | rguroo_prob_calc |
 | Continuous: Normal | distribution | 30 | 34 | 6 | rguroo_prob_calc |
 | Continuous: Student t | distribution | 5 | 15 | 2 | rguroo_prob_calc |
-| Create New Dataset | data | 56 | 22 | 30 | rguroo_new_dataset, rguroo_create_dataset |
+| Create New Dataset | data | 56 | 24 | 30 | rguroo_new_dataset, rguroo_create_dataset |
 | Discrete: Binomial | distribution | 6 | 7 | 4 | rguroo_probability_calculator |
 | Discrete: Hypergeometric | distribution | 4 | 1 | 3 | rguroo_probability_calculator |
 | Discrete: Poisson | distribution | 7 | 8 | 4 | rguroo_probability_calculator |
 | Dotplot | plot | 1 | 0 | 1 | rguroo_dotplot |
 | Goodness of Fit | analytics | 2 | 0 | 1 | rguroo_gof |
 | Histogram | plot | 2 | 0 | 1 | rguroo_numerical_plots |
-| Import Dataset | data | 28 | 9 | 6 | rguroo_import |
+| Import Dataset | data | 28 | 11 | 6 | rguroo_import |
 | Level Editor | data | 5 | 0 | 5 | rguroo_level_editor |
-| Linear Regression > Simple & Multiple Regression | analytics | 14 | 0 | 8 | rguroo_linear_regression |
-| Linear Regression > Simple Regression | analytics | 1 | 2 | 2 | rguroo_simple_regression |
+| Linear Regression > Simple & Multiple Regression | analytics | 14 | 2 | 8 | rguroo_linear_regression |
+| Linear Regression > Simple Regression | analytics | 1 | 0 | 2 | rguroo_simple_regression |
 | Mean Inference > One & Two Population | analytics | 16 | 10 | 6 | rguroo_two_mean_ci, rguroo_two_mean_ci_data, rguroo_two_mean_test_hyp_value, rguroo_paired_needs_data |
 | Mean Inference > One Population | analytics | 9 | 4 | 6 | rguroo_mean_ci, rguroo_mean_ht |
 | Median Inference > One Population | analytics | 0 | 0 | 1 | rguroo_median |

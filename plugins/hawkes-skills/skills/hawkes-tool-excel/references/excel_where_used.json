@@ -557,7 +557,8 @@
    "tool_docs_key": "excel_correl",
    "mentioned_only": {},
    "tpl": [
-    "12.1_correlation_ff"
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared"
    ]
   },
   "COUNT": {
@@ -1147,7 +1148,9 @@
     "12.2.6",
     "12.3.4"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_2_TH6"
+   ],
    "ff": [],
    "ot_walk": {
     "12.2.1": "walked",
@@ -1158,7 +1161,10 @@
    "microsoft": [],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff"
+   ]
   },
   "LET": {
    "ot": [
@@ -2066,6 +2072,7 @@
    "tool_docs_key": "excel_rsq",
    "mentioned_only": {},
    "tpl": [
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff"
    ]
   },
@@ -2101,7 +2108,9 @@
     "12.2.4",
     "12.2.6"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_2_TH6"
+   ],
    "ff": [],
    "ot_walk": {
     "12.2.1": "walked",
@@ -2115,7 +2124,9 @@
      "12.3.4"
     ]
    },
-   "tpl": []
+   "tpl": [
+    "12.2_regression_line_ff"
+   ]
   },
   "SMALL": {
    "ot": [
@@ -2478,7 +2489,9 @@
    "microsoft": [],
    "tool_docs_key": null,
    "mentioned_only": {},
-   "tpl": []
+   "tpl": [
+    "12.3_prediction_interval_ff"
+   ]
   },
   "SUBTOTAL": {
    "ot": [],
@@ -3013,9 +3026,7 @@
     "12.3.7",
     "12.4.1"
    ],
-   "qb": [
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb": [],
    "ff": [
     "Confidence Interval for Slope",
     "Confidence Intervals for Slope & y-Intercept",
@@ -3045,8 +3056,6 @@
    "tool_docs_key": null,
    "mentioned_only": {},
    "tpl": [
-    "12.2_regression_line_ff",
-    "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"

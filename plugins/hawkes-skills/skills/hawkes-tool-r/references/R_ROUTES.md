@@ -104,7 +104,7 @@ Panels and QB files with no catalog function in their code: OT none; QB none.
 | Scatterplot | 12 | c, plot, read.csv | 4 (4) | 0 | walked: walked in 4 of 4 OT panels |
 | Simple Linear Regression | 12 | c, fitted, lines, lm, plot, sort, summary | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 
-## Functions with no quoted R help page (10)
+## Functions with no quoted R help page (11)
 
 Helpers (generic) are listed too; only non-helper functions make an operation a gap.
 
@@ -118,6 +118,7 @@ Helpers (generic) are listed too; only non-helper functions make an operation a 
 - read.csv (helper) (utils help topic read.table; OT 0, QB 0, FF 2)
 - resid (stats help topic residuals; OT 4, QB 0, FF 0)
 - sigma (stats help topic sigma; OT 2, QB 0, FF 0)
+- with (helper) (base help topic with; OT 0, QB 1, FF 0)
 
 ## Functions not in the catalog
 
@@ -142,7 +143,7 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | binom.test | stats/binom.test | 0 | 0 | 1 | yes |
 | boxplot | graphics/boxplot | 0 | 0 | 1 | yes |
 | bxp | graphics/bxp | 1 | 0 | 1 | yes |
-| c | base/c | 69 | 28 | 57 | yes |
+| c | base/c | 69 | 29 | 57 | yes |
 | chisq.test | stats/chisq.test | 4 | 2 | 2 | yes |
 | choose | base/Special | 8 | 5 | 1 | yes |
 | coef | stats/coef | 1 | 0 | 0 | **no** |
@@ -233,5 +234,6 @@ Names typed in code that the catalog does not know (user variables such as `x(` 
 | var.test | stats/var.test | 0 | 0 | 1 | yes |
 | weighted.mean | stats/weighted.mean | 2 | 3 | 2 | yes |
 | wilcox.test | stats/wilcox.test | 0 | 0 | 2 | yes |
+| with | base/with | 0 | 1 | 0 | **no** |
 | BSDA::z.test | BSDA/z.test | 0 | 0 | 2 | yes |
 | BSDA::zsum.test | BSDA/zsum.test | 10 | 4 | 4 | yes |

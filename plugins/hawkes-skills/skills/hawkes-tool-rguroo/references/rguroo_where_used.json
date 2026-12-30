@@ -539,6 +539,8 @@
    "qb": [
     "BEG_4e_10_7_TH10",
     "BEG_4e_10_7_TH5",
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
@@ -672,6 +674,14 @@
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff",
     "3.1_frequency_mean_ot",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
@@ -947,6 +957,8 @@
    "qb": [
     "BEG_4e_10_7_TH10",
     "BEG_4e_10_7_TH5",
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_5_1_CQ2_elite",
     "BEG_4e_5_1_RD2",
     "BEG_4e_8_3_RD1",
@@ -1008,6 +1020,14 @@
     "11.4_two_proportion_z_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
+    "12.3_slope_interval_ff",
+    "12.3_slope_test_ff",
+    "12.4_multiple_regression_ff",
     "5.1_expected_value_ot",
     "5.1_variance_sd_ot",
     "5.1_variance_sd_two_dists_ot",
@@ -1069,7 +1089,10 @@
     "12.3.7",
     "12.4.1"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
    "ff": [
     "Confidence Interval for Slope",
     "Confidence Intervals for Slope & y-Intercept",
@@ -1104,6 +1127,11 @@
    ],
    "wanted_keys": [],
    "tpl": [
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
+    "12.2_regression_line_ff",
+    "12.2_slope_two_refits",
     "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
@@ -1116,10 +1144,7 @@
    "ot": [
     "12.1.6"
    ],
-   "qb": [
-    "BEG_4e_12_1_TH6",
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb": [],
    "ff": [
     "Coefficient of Determination  r²",
     "Simple Linear Regression"
@@ -1134,10 +1159,7 @@
     "rguroo_simple_regression"
    ],
    "wanted_keys": [],
-   "tpl": [
-    "12.1_r_squared_ff",
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "Mean Inference > One & Two Population": {
    "kind": "analytics",
@@ -1992,9 +2014,7 @@
    "wanted_keys": [
     "rguroo_scatterplot"
    ],
-   "tpl": [
-    "12.1_correlation_ff"
-   ]
+   "tpl": []
   },
   "Scientific Calculator (Desmos)": {
    "kind": "applet",

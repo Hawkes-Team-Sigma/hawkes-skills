@@ -1,6 +1,6 @@
 # Desmos tech-block template drift (2026-12-30)
 
-111 templates in tech_block_templates.json; 111 have a Desmos card. Findings: C 2, D 21, E 2, R 69.
+113 templates in tech_block_templates.json; 113 have a Desmos card. Findings: B 1, C 1, D 25, E 2, R 71.
 
 A template fix goes in its source too (question, OT panel or Finder card, and the recipe in tech_block_templates.json), so QB-source/tools/make_tech_block_templates.py rebuilds the same card. Drift goes to Hala as a fix list first; nothing here edits a template.
 
@@ -8,16 +8,15 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 
 - none
 
-## B. Cards with no route recognised (0)
+## B. Cards with no route recognised (1)
 
-- none
+- 12.2_slope_two_refits: no Desmos route recognised in the card
 
-## C. Template routes the Finder card does not teach (2)
+## C. Template routes the Finder card does not teach (1)
 
-- 12.3_slope_interval_ff: teaches Regression (~); the Finder card (Confidence Interval for Slope) teaches Menu: Confidence Interval, ttest
-- 12.3_slope_test_ff: teaches Regression (~); the Finder card (Hypothesis Test for Slope) teaches Menu: Export to the expression list, Menu: Hypothesis Test, ttest
+- 12.3_slope_interval_ff: teaches Menu: Export to the expression list; the Finder card (Confidence Interval for Slope) teaches Menu: Confidence Interval, ttest
 
-## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (21)
+## D. Cards that differ from a rebuild from their source (the source changed after the template, or the template was edited by hand) (25)
 
 - 7.3_sample_proportion_outside: differs from a rebuild from its source (ch07/Example_7.3.4_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 3.1_mean_median_mode_ot: differs from a rebuild from its source (ch03/Example_3.1.8a_other_technologies_inline.html); run make_tech_block_templates.py --only 3.1_mean_median_mode_ot
@@ -34,14 +33,18 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.5_variance_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.2_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 9.5_sd_ratio_interval_ot: differs from a rebuild from its source (ch09/Example_9.5.3_other_technologies_inline.html); chapter locked (audited): review, then rebuild with --unlock
 - 11.6_anova_ff: differs from a rebuild from its source (ANOVA (One-Way)); run make_tech_block_templates.py --only 11.6_anova_ff
+- 12.1_correlation_ff: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff
+- 12.1_r_squared_ff: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff
+- 12.2_regression_line_ff: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff
 - 12.3_slope_interval_ff: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff
 - 12.3_slope_test_ff: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff
 - 12.3_prediction_interval_ff: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff
+- 12.4_multiple_regression_ff: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff
 - 3.2_sample_variance_two_lists_ot: differs from a rebuild from its source (ch03/Example_3.2.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.2_sample_variance_two_lists_ot
 - 3.3_percentile_value_ot: differs from a rebuild from its source (ch03/Example_3.3.1_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_value_ot
 - 3.3_percentile_rank_ot: differs from a rebuild from its source (ch03/Example_3.3.2_other_technologies_inline.html); run make_tech_block_templates.py --only 3.3_percentile_rank_ot
 
-## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (69)
+## R. Templates whose recipe no longer rebuilds (the whole template, every tool) (71)
 
 - 3.2_sample_variance_ot: its recipe no longer rebuilds from the source (ch03/Example_3.2.2_other_technologies_inline.html): 3.2_sample_variance_ot: post_re pattern not found: Copy the values, click cell <b>A1</b>, and paste \(<b>Ctrl</
 - 7.3_sample_proportion_left: its recipe no longer rebuilds from the source (ch07/Example_7.3.2_other_technologies_inline.html): 7.3_sample_proportion_left: no label for column AX
@@ -93,6 +96,8 @@ A template fix goes in its source too (question, OT panel or Finder card, and th
 - 9.3_paired_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.3.3_other_technologies_inline.html): 9.3_paired_interval_ot: post_re pattern not found: Click the three-dot button beside the interval to read <b>Lo
 - 9.4_two_proportion_interval_ot: its recipe no longer rebuilds from the source (ch09/Example_9.4.2_other_technologies_inline.html): 9.4_two_proportion_interval_ot: post_re pattern not found: (?:&minus;|<span aria-hidden="true">&minus;</span><span clas
 - 9.5_f_critical_ot: its recipe no longer rebuilds from the source (ch09/Example_9.5.1_other_technologies_inline.html): 9.5_f_critical_ot: post_re pattern not found: (Choose <b>Lower Tail</b> and type (?:<span style="backgroun
+- 12.1_correlation_r_squared: its recipe no longer rebuilds from the source (?): KeyError: 'op'
+- 12.2_slope_two_refits: its recipe no longer rebuilds from the source (?): KeyError: 'op'
 - 6.2_area_one_z_ot: its recipe no longer rebuilds from the source (ch06/Example_6.3.1_other_technologies_inline.html): 6.2_area_one_z_ot: no label for column W
 - 6.2_area_between_z_ot: its recipe no longer rebuilds from the source (ch06/Example_6.3.3a_other_technologies_inline.html): 6.2_area_between_z_ot: no label for column AF
 - 6.3_area_right_of_x_ot: its recipe no longer rebuilds from the source (ch06/Example_6.3.2_other_technologies_inline.html): 6.3_area_right_of_x_ot: no label for column X

@@ -2,13 +2,14 @@
  "meta": {
   "built": "2026-12-30",
   "tool": "Excel",
-  "templates": 111,
-  "with_card": 111,
+  "templates": 113,
+  "with_card": 113,
   "findings": {
-   "R": 69,
-   "D": 25,
+   "R": 71,
+   "D": 26,
    "E": 11,
-   "B": 1
+   "C": 2,
+   "B": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1323,12 +1324,14 @@
    "source": "Simple Linear Regression",
    "card": true,
    "routes": [
-    "ToolPak: Regression"
+    "INTERCEPT",
+    "SLOPE"
    ],
    "operations": [
     "Simple Linear Regression"
    ],
    "findings": [
+    "C: teaches INTERCEPT, SLOPE; the Finder card (Simple Linear Regression) teaches ToolPak: Regression",
     "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
    ]
   },
@@ -1368,14 +1371,18 @@
    "source": "Regression Prediction Intervals",
    "card": true,
    "routes": [
+    "INTERCEPT",
     "SQRT",
-    "T.INV.2T",
-    "ToolPak: Regression"
+    "STEYX",
+    "T.INV.2T"
    ],
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches INTERCEPT, STEYX; the Finder card (Regression Prediction Intervals) teaches DEVSQ, T.INV.2T, ToolPak: Regression",
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
+   ]
   },
   {
    "template": "12.4_multiple_regression_ff",
@@ -1390,6 +1397,35 @@
    ],
    "findings": [
     "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
+  },
+  {
+   "template": "12.1_correlation_r_squared",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "CORREL",
+    "RSQ"
+   ],
+   "operations": [
+    "Correlation Coefficient  r",
+    "Coefficient of Determination  r²"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
+  },
+  {
+   "template": "12.2_slope_two_refits",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [],
+   "operations": [],
+   "findings": [
+    "B: no Excel route recognised in the card",
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
    ]
   },
   {

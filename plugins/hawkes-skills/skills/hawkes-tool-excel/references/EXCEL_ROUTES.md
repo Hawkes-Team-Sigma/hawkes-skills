@@ -93,19 +93,19 @@ Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 35, ga
 | Two-Sample t-Test (paired) | 11 | ToolPak: t-Test: Paired Two Sample for Means | 2 (2) | 1 | walked: walked in 2 of 2 OT panels |
 | Two-Sample z-Test (means) | 11 | ABS, NORM.S.DIST, NORM.S.INV, SQRT, ToolPak: z-Test: Two Sample for Means | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
 | Coefficient of Determination  r² | 12 | RSQ | 1 (1) | 1 | walked: walked in 1 of 1 OT panels |
-| Confidence Interval for Slope | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
-| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Confidence Interval for Slope | 12 | ToolPak: Regression | 10 (10) | 0 | walked: walked in 10 of 10 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | ToolPak: Regression | 10 (10) | 0 | walked: walked in 10 of 10 OT panels |
 | Correlation Coefficient  r | 12 | CORREL | 6 (6) | 1 | walked: walked in 6 of 6 OT panels |
-| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
-| Multiple Regression | 12 | IF, ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
-| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 11 (11) | 1 | walked: walked in 11 of 11 OT panels |
+| Hypothesis Test for Slope | 12 | ToolPak: Regression, Formula: typed arithmetic | 10 (10) | 0 | walked: walked in 10 of 10 OT panels |
+| Multiple Regression | 12 | IF, ToolPak: Regression | 10 (10) | 0 | walked: walked in 10 of 10 OT panels |
+| Regression Prediction Intervals | 12 | AVERAGE, DEVSQ, SQRT, T.INV.2T, ToolPak: Regression | 11 (11) | 0 | walked: walked in 11 of 11 OT panels |
 | Scatterplot | 12 | Chart: Scatter | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Simple Linear Regression | 12 | ToolPak: Regression | 10 (10) | 1 | walked: walked in 10 of 10 OT panels |
+| Simple Linear Regression | 12 | ToolPak: Regression | 10 (10) | 0 | walked: walked in 10 of 10 OT panels |
 
 ## Routes with no Microsoft source (3)
 
-- INTERCEPT (OT 4, QB 0, FF 0)
-- SLOPE (OT 3, QB 0, FF 0)
+- INTERCEPT (OT 4, QB 1, FF 0)
+- SLOPE (OT 3, QB 1, FF 0)
 - STEYX (OT 1, QB 0, FF 0)
 
 ## Where used
@@ -150,7 +150,7 @@ Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 35, ga
 | HYPGEOM.DIST | 4 | 0 | 3 | yes |
 | IF | 1 | 0 | 4 | yes |
 | INT | 1 | 0 | 0 | yes |
-| INTERCEPT | 4 | 0 | 0 | **no** |
+| INTERCEPT | 4 | 1 | 0 | **no** |
 | LET | 1 | 0 | 1 | yes |
 | MAX | 1 | 0 | 1 | yes |
 | MEDIAN | 7 | 2 | 2 | yes |
@@ -182,7 +182,7 @@ Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 35, ga
 | ROWS | 2 | 1 | 1 | yes |
 | RSQ | 1 | 1 | 1 | yes |
 | SEQUENCE | 1 | 0 | 2 | yes |
-| SLOPE | 3 | 0 | 0 | **no** |
+| SLOPE | 3 | 1 | 0 | **no** |
 | SMALL | 1 | 2 | 1 | yes |
 | SORTBY | 1 | 0 | 1 | yes |
 | SQRT | 41 | 16 | 22 | yes |
@@ -207,7 +207,7 @@ Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 35, ga
 | ToolPak: F-Test Two-Sample for Variances | 0 | 0 | 1 | yes |
 | ToolPak: Histogram | 0 | 0 | 1 | yes |
 | ToolPak: Moving Average | 0 | 0 | 1 | yes |
-| ToolPak: Regression | 10 | 1 | 9 | yes |
+| ToolPak: Regression | 10 | 0 | 9 | yes |
 | ToolPak: t-Test: Paired Two Sample for Means | 2 | 1 | 1 | yes |
 | ToolPak: t-Test: Two-Sample Assuming Equal Variances | 0 | 0 | 2 | yes |
 | ToolPak: t-Test: Two-Sample Assuming Unequal Variances | 1 | 0 | 2 | yes |

@@ -2,11 +2,11 @@
  "meta": {
   "built": "2026-12-30",
   "tool": "TI-84",
-  "templates": 111,
-  "with_card": 111,
+  "templates": 113,
+  "with_card": 113,
   "findings": {
-   "R": 69,
-   "D": 15,
+   "R": 71,
+   "D": 18,
    "E": 11,
    "C": 1,
    "B": 1
@@ -1199,15 +1199,14 @@
    "source": "Simple Linear Regression",
    "card": true,
    "routes": [
-    "STAT CALC 4:LinReg(ax+b)",
-    "STAT CALC 8:LinReg(a+bx)",
-    "STAT EDIT 1:Edit (list editor)",
-    "VARS Statistics / Y-Vars"
+    "STAT CALC 8:LinReg(a+bx)"
    ],
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
+   ]
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1215,9 +1214,7 @@
    "source": "Confidence Interval for Slope",
    "card": true,
    "routes": [
-    "STAT EDIT 1:Edit (list editor)",
-    "STAT TESTS G:LinRegTInt",
-    "VARS Statistics / Y-Vars"
+    "STAT TESTS G:LinRegTInt"
    ],
    "operations": [
     "Confidence Interval for Slope"
@@ -1232,14 +1229,14 @@
    "source": "Hypothesis Test for Slope",
    "card": true,
    "routes": [
-    "DISTR 4:invT(",
-    "STAT EDIT 1:Edit (list editor)",
     "STAT TESTS F:LinRegTTest"
    ],
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
+   ]
   },
   {
    "template": "12.3_prediction_interval_ff",
@@ -1250,7 +1247,9 @@
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
+   ]
   },
   {
    "template": "12.4_multiple_regression_ff",
@@ -1262,6 +1261,40 @@
     "Multiple Regression"
    ],
    "findings": []
+  },
+  {
+   "template": "12.1_correlation_r_squared",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "CATALOG DiagnosticOn",
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "operations": [
+    "Correlation Coefficient  r",
+    "Coefficient of Determination  r²"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
+  },
+  {
+   "template": "12.2_slope_two_refits",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "STAT CALC 8:LinReg(a+bx)"
+   ],
+   "operations": [
+    "Correlation Coefficient  r",
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
   },
   {
    "template": "6.2_area_one_z_ot",

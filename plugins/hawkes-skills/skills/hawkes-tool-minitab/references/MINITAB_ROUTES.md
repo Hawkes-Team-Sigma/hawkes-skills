@@ -1,6 +1,6 @@
 # Minitab routes (built 2026-12-30)
 
-Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 20, gap 14, not in Minitab 1. OT Minitab panels walked: 180 of 180. QB books scanned: BEG4 (110 files with a Minitab card). Minitab now: web-2026-12-29.
+Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 20, gap 14, not in Minitab 1. OT Minitab panels walked: 180 of 180. QB books scanned: BEG4 (111 files with a Minitab card). Minitab now: web-2026-12-29.
 
 Panels and QB files where no route was recognised (check the catalog): OT none; QB none.
 
@@ -93,15 +93,15 @@ Panels and QB files where no route was recognised (check the catalog): OT none; 
 | Two-Sample t-Test (independent) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > 2-Sample t | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
 | Two-Sample t-Test (paired) | 11 | Calc > Probability Distributions > Inverse Cumulative Distribution Function; Stat > Basic Statistics > Paired t | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
 | Two-Sample z-Test (means) | 11 | Calc > Make Patterned Data > Arbitrary Set of Numbers; Calc > Probability Distributions > Inverse Cumulative Distribution Function; Macro: TwoZTest.mac | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
-| Coefficient of Determination  r² | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
-| Confidence Interval for Slope | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
-| Confidence Intervals for Slope & y-Intercept | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
-| Correlation Coefficient  r | 12 | Stat > Basic Statistics > Correlation | 5 (5) | 0 | walked: walked in 5 of 5 OT panels |
-| Hypothesis Test for Slope | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
-| Multiple Regression | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 0 | walked: walked in 13 of 13 OT panels |
+| Coefficient of Determination  r² | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Confidence Interval for Slope | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Confidence Intervals for Slope & y-Intercept | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Correlation Coefficient  r | 12 | Stat > Basic Statistics > Correlation | 5 (5) | 1 | walked: walked in 5 of 5 OT panels |
+| Hypothesis Test for Slope | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
+| Multiple Regression | 12 | Stat > Regression > Fit Regression Model | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Regression Prediction Intervals | 12 | Stat > Regression > Predict | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Scatterplot | 12 | Graph > Scatterplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
-| Simple Linear Regression | 12 | Stat > Regression > Fit Regression Model; Stat > Regression > Fitted Line Plot | 13 (13) | 1 | walked: walked in 13 of 13 OT panels |
+| Simple Linear Regression | 12 | Stat > Regression > Fit Regression Model; Stat > Regression > Fitted Line Plot | 13 (13) | 2 | walked: walked in 13 of 13 OT panels |
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | not in Minitab: Minitab has no route for it (source: minitab_graphs_list) |
 
 ## Routes with no Minitab source (0)
@@ -169,7 +169,7 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Basic Statistics > 2 Proportions | 4 | 6 | 2 | 1 | yes |
 | Stat > Basic Statistics > 2 Variances | 5 | 2 | 2 | 0 | yes |
 | Stat > Basic Statistics > 2-Sample t | 5 | 3 | 2 | 0 | yes |
-| Stat > Basic Statistics > Correlation | 5 | 0 | 2 | 0 | yes |
+| Stat > Basic Statistics > Correlation | 5 | 1 | 2 | 0 | yes |
 | Stat > Basic Statistics > Display Descriptive Statistics | 11 | 5 | 1 | 1 | yes |
 | Stat > Basic Statistics > Normality Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Basic Statistics > Paired t | 4 | 5 | 2 | 1 | yes |
@@ -179,8 +179,8 @@ Minitab Web App has Calc > Probability Distributions > Cumulative Distribution F
 | Stat > Nonparametrics > Mann-Whitney | 0 | 0 | 1 | 0 | yes |
 | Stat > Nonparametrics > Runs Test | 0 | 0 | 1 | 0 | yes |
 | Stat > Power and Sample Size > Sample Size for Estimation | 4 | 1 | 1 | 1 | yes |
-| Stat > Regression > Fit Regression Model | 13 | 0 | 6 | 0 | yes |
-| Stat > Regression > Fitted Line Plot | 0 | 1 | 3 | 0 | yes |
+| Stat > Regression > Fit Regression Model | 13 | 2 | 6 | 0 | yes |
+| Stat > Regression > Fitted Line Plot | 0 | 0 | 3 | 0 | yes |
 | Stat > Regression > Predict | 2 | 0 | 1 | 0 | yes |
 | Stat > Tables > Chi-Square Goodness-of-Fit Test (One Variable) | 2 | 0 | 1 | 0 | yes |
 | Stat > Tables > Chi-Square Test for Association | 2 | 1 | 1 | 0 | yes |

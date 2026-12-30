@@ -64,6 +64,7 @@
    "wanted_keys": [],
    "tpl": [
     "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff"
    ]
   },
@@ -271,7 +272,6 @@
     "10.3_t_test_ff",
     "11.2_two_sample_t_test_ff",
     "11.2_welch_test_critical_value",
-    "12.3_slope_test_ff",
     "8.2_critical_t",
     "9.2_welch_critical_t"
    ]
@@ -871,9 +871,7 @@
     "ti_ref_linreg"
    ],
    "wanted_keys": [],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "STAT CALC 8:LinReg(a+bx)": {
    "kind": "calc",
@@ -897,8 +895,10 @@
    "wanted_keys": [],
    "tpl": [
     "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff",
-    "12.2_regression_line_ff"
+    "12.2_regression_line_ff",
+    "12.2_slope_two_refits"
    ]
   },
   "STAT EDIT 1:Edit (list editor)": {
@@ -973,9 +973,6 @@
     "11.2_two_sample_t_test_ff",
     "11.5_f_test_ff",
     "11.6_anova_ff",
-    "12.2_regression_line_ff",
-    "12.3_slope_interval_ff",
-    "12.3_slope_test_ff",
     "3.1_mean_median_mode_ot",
     "3.1_mean_median_ot",
     "3.1_mean_median_typed_ot",
@@ -1556,8 +1553,6 @@
    "tool_docs_keys": [],
    "wanted_keys": [],
    "tpl": [
-    "12.2_regression_line_ff",
-    "12.3_slope_interval_ff",
     "3.2_population_variance",
     "3.2_sample_variance_ot",
     "3.2_sample_variance_two_lists_ot",

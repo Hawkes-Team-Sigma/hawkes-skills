@@ -512,6 +512,7 @@
     "BEG_4e_10_7_TH5",
     "BEG_4e_11_3_TH1",
     "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6",
     "BEG_4e_3_1_CQ6",
     "BEG_4e_3_1_CQ7",
     "BEG_4e_3_1_RD1",
@@ -681,7 +682,11 @@
     "11.3_paired_test_statistic",
     "11.4_two_proportion_z_test_ff",
     "11.6_anova_ff",
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared",
+    "12.1_r_squared_ff",
     "12.2_regression_line_ff",
+    "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "12.4_multiple_regression_ff",
@@ -893,7 +898,8 @@
     "r_var"
    ],
    "tpl": [
-    "12.1_correlation_ff"
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared"
    ]
   },
   "cor.test": {
@@ -981,7 +987,9 @@
    },
    "r_help": [],
    "tool_docs_keys": [],
-   "tpl": []
+   "tpl": [
+    "12.3_prediction_interval_ff"
+   ]
   },
   "dbinom": {
    "package": "stats",
@@ -1299,9 +1307,7 @@
    "tool_docs_keys": [
     "r_help_fitted"
    ],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "fivenum": {
    "package": "stats",
@@ -1550,9 +1556,7 @@
    "tool_docs_keys": [
     "r_help_lines"
    ],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "list": {
    "package": "base",
@@ -1627,8 +1631,11 @@
     "r_help_lm"
    ],
    "tpl": [
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff",
     "12.2_regression_line_ff",
+    "12.2_slope_two_refits",
+    "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"
@@ -2120,9 +2127,7 @@
    "tool_docs_keys": [
     "r_plot_type"
    ],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "pnorm": {
    "package": "stats",
@@ -2301,7 +2306,9 @@
    "tool_docs_keys": [
     "r_help_predict_lm"
    ],
-   "tpl": []
+   "tpl": [
+    "12.3_prediction_interval_ff"
+   ]
   },
   "prop.table": {
    "package": "base",
@@ -3094,9 +3101,7 @@
    "tool_docs_keys": [
     "r_sort"
    ],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "sqrt": {
    "package": "base",
@@ -3368,8 +3373,8 @@
    "tool_docs_keys": [],
    "tpl": [
     "11.6_anova_ff",
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff",
-    "12.2_regression_line_ff",
     "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"
    ]
@@ -3648,6 +3653,20 @@
    "tool_docs_keys": [
     "r_help_wilcox_test"
    ],
+   "tpl": []
+  },
+  "with": {
+   "package": "base",
+   "help_topic": "with",
+   "generic": true,
+   "ot": [],
+   "qb": [
+    "BEG_4e_12_2_TH6"
+   ],
+   "ff": [],
+   "ot_walk": {},
+   "r_help": [],
+   "tool_docs_keys": [],
    "tpl": []
   },
   "BSDA::z.test": {

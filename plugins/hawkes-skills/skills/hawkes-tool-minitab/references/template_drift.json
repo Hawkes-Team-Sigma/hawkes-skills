@@ -2,13 +2,13 @@
  "meta": {
   "built": "2026-12-30",
   "tool": "Minitab",
-  "templates": 111,
-  "with_card": 111,
+  "templates": 113,
+  "with_card": 113,
   "findings": {
-   "R": 69,
-   "D": 21,
+   "R": 71,
+   "D": 28,
    "E": 14,
-   "C": 3
+   "C": 4
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1241,7 +1241,9 @@
    "operations": [
     "Correlation Coefficient  r"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
+   ]
   },
   {
    "template": "12.1_r_squared_ff",
@@ -1254,7 +1256,9 @@
    "operations": [
     "Coefficient of Determination  r²"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff"
+   ]
   },
   {
    "template": "12.2_regression_line_ff",
@@ -1262,13 +1266,14 @@
    "source": "Simple Linear Regression",
    "card": true,
    "routes": [
-    "Stat > Regression > Fit Regression Model",
-    "Stat > Regression > Fitted Line Plot"
+    "Stat > Regression > Fit Regression Model"
    ],
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
+   ]
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1281,7 +1286,9 @@
    "operations": [
     "Confidence Interval for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Confidence Interval for Slope); run make_tech_block_templates.py --only 12.3_slope_interval_ff"
+   ]
   },
   {
    "template": "12.3_slope_test_ff",
@@ -1294,7 +1301,9 @@
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
+   ]
   },
   {
    "template": "12.3_prediction_interval_ff",
@@ -1302,12 +1311,16 @@
    "source": "Regression Prediction Intervals",
    "card": true,
    "routes": [
+    "Stat > Regression > Fit Regression Model",
     "Stat > Regression > Predict"
    ],
    "operations": [
     "Regression Prediction Intervals"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches Stat > Regression > Fit Regression Model; the Finder card (Regression Prediction Intervals) teaches Stat > Regression > Predict",
+    "D: differs from a rebuild from its source (Regression Prediction Intervals); run make_tech_block_templates.py --only 12.3_prediction_interval_ff"
+   ]
   },
   {
    "template": "12.4_multiple_regression_ff",
@@ -1320,7 +1333,51 @@
    "operations": [
     "Multiple Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
+  },
+  {
+   "template": "12.1_correlation_r_squared",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "Stat > Basic Statistics > Correlation",
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "operations": [
+    "Correlation Coefficient  r",
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
+  },
+  {
+   "template": "12.2_slope_two_refits",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "Stat > Regression > Fit Regression Model"
+   ],
+   "operations": [
+    "Coefficient of Determination  r²",
+    "Simple Linear Regression",
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
   },
   {
    "template": "6.2_area_one_z_ot",

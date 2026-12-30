@@ -1937,7 +1937,9 @@
     "12.2.4",
     "12.2.6"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_1_TH6"
+   ],
    "ff": [
     "Correlation Coefficient  r",
     "Spearman Rank Correlation"
@@ -1959,7 +1961,8 @@
     "minitab_correlation_results"
    ],
    "tpl": [
-    "12.1_correlation_ff"
+    "12.1_correlation_ff",
+    "12.1_correlation_r_squared"
    ]
   },
   "Stat > Basic Statistics > Display Descriptive Statistics": {
@@ -2218,7 +2221,10 @@
     "12.3.7",
     "12.4.1"
    ],
-   "qb": [],
+   "qb": [
+    "BEG_4e_12_1_TH6",
+    "BEG_4e_12_2_TH6"
+   ],
    "ff": [
     "Coefficient of Determination  r²",
     "Confidence Interval for Slope",
@@ -2256,8 +2262,11 @@
     "minitab_reg_results"
    ],
    "tpl": [
+    "12.1_correlation_r_squared",
     "12.1_r_squared_ff",
     "12.2_regression_line_ff",
+    "12.2_slope_two_refits",
+    "12.3_prediction_interval_ff",
     "12.3_slope_interval_ff",
     "12.3_slope_test_ff",
     "12.4_multiple_regression_ff"
@@ -2265,9 +2274,7 @@
   },
   "Stat > Regression > Fitted Line Plot": {
    "ot": [],
-   "qb": [
-    "BEG_4e_12_2_TH6"
-   ],
+   "qb": [],
    "ff": [
     "Fitted Line Plot with Confidence Interval",
     "Fitted Line Plot with Prediction Interval",
@@ -2281,9 +2288,7 @@
    "tool_docs_keys": [
     "minitab_fitted_line_plot"
    ],
-   "tpl": [
-    "12.2_regression_line_ff"
-   ]
+   "tpl": []
   },
   "Stat > Regression > Predict": {
    "ot": [

@@ -2,12 +2,13 @@
  "meta": {
   "built": "2026-12-30",
   "tool": "Rguroo",
-  "templates": 111,
-  "with_card": 111,
+  "templates": 113,
+  "with_card": 113,
   "findings": {
-   "R": 69,
-   "D": 20,
-   "E": 17
+   "R": 71,
+   "D": 25,
+   "E": 17,
+   "C": 3
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1292,12 +1293,17 @@
    "source": "Correlation Coefficient  r",
    "card": true,
    "routes": [
-    "Scatterplot"
+    "Create New Dataset",
+    "Import Dataset",
+    "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
     "Correlation Coefficient  r"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches Linear Regression > Simple & Multiple Regression; the Finder card (Correlation Coefficient  r) teaches Scatterplot",
+    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_ff"
+   ]
   },
   {
    "template": "12.1_r_squared_ff",
@@ -1305,12 +1311,17 @@
    "source": "Coefficient of Determination  r²",
    "card": true,
    "routes": [
-    "Linear Regression > Simple Regression"
+    "Create New Dataset",
+    "Import Dataset",
+    "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
     "Coefficient of Determination  r²"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches Linear Regression > Simple & Multiple Regression; the Finder card (Coefficient of Determination  r²) teaches Linear Regression > Simple Regression",
+    "D: differs from a rebuild from its source (Coefficient of Determination  r²); run make_tech_block_templates.py --only 12.1_r_squared_ff"
+   ]
   },
   {
    "template": "12.2_regression_line_ff",
@@ -1318,12 +1329,17 @@
    "source": "Simple Linear Regression",
    "card": true,
    "routes": [
-    "Linear Regression > Simple Regression"
+    "Create New Dataset",
+    "Import Dataset",
+    "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
     "Simple Linear Regression"
    ],
-   "findings": []
+   "findings": [
+    "C: teaches Linear Regression > Simple & Multiple Regression; the Finder card (Simple Linear Regression) teaches Linear Regression > Simple Regression",
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_regression_line_ff"
+   ]
   },
   {
    "template": "12.3_slope_interval_ff",
@@ -1331,6 +1347,8 @@
    "source": "Confidence Interval for Slope",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
@@ -1346,12 +1364,16 @@
    "source": "Hypothesis Test for Slope",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
     "Hypothesis Test for Slope"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Hypothesis Test for Slope); run make_tech_block_templates.py --only 12.3_slope_test_ff"
+   ]
   },
   {
    "template": "12.3_prediction_interval_ff",
@@ -1359,6 +1381,8 @@
    "source": "Regression Prediction Intervals",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
@@ -1374,12 +1398,56 @@
    "source": "Multiple Regression",
    "card": true,
    "routes": [
+    "Create New Dataset",
+    "Import Dataset",
     "Linear Regression > Simple & Multiple Regression"
    ],
    "operations": [
     "Multiple Regression"
    ],
-   "findings": []
+   "findings": [
+    "D: differs from a rebuild from its source (Multiple Regression); run make_tech_block_templates.py --only 12.4_multiple_regression_ff"
+   ]
+  },
+  {
+   "template": "12.1_correlation_r_squared",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "Create New Dataset",
+    "Import Dataset",
+    "Linear Regression > Simple & Multiple Regression"
+   ],
+   "operations": [
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope",
+    "Regression Prediction Intervals"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
+  },
+  {
+   "template": "12.2_slope_two_refits",
+   "kind": "ff",
+   "source": "?",
+   "card": true,
+   "routes": [
+    "Linear Regression > Simple & Multiple Regression"
+   ],
+   "operations": [
+    "Confidence Intervals for Slope & y-Intercept",
+    "Multiple Regression",
+    "Confidence Interval for Slope",
+    "Hypothesis Test for Slope",
+    "Regression Prediction Intervals"
+   ],
+   "findings": [
+    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+   ]
   },
   {
    "template": "6.2_area_one_z_ot",
