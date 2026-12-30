@@ -1,5 +1,5 @@
 {
- "accepted": "2026-12-06",
+ "accepted": "2026-12-30",
  "operations": {
   "Random Samples": {
    "cards": [
@@ -35,7 +35,7 @@
    "routes": [
     "Barplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Dot Plot": {
    "cards": [
@@ -53,7 +53,7 @@
    "routes": [
     "Histogram"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Line Graph": {
    "cards": [
@@ -62,7 +62,7 @@
    "routes": [
     "Scatterplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Pareto Chart": {
    "cards": [
@@ -71,7 +71,7 @@
    "routes": [
     "Barplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Pie Chart": {
    "cards": [
@@ -80,7 +80,7 @@
    "routes": [
     "Pie Chart"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Stem-and-Leaf Plot": {
    "cards": [
@@ -89,17 +89,17 @@
    "routes": [
     "Stem-and-Leaf"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Descriptive Statistics: One Variable": {
    "cards": [
     "Descriptive Statistics: One Variable"
    ],
    "routes": [
-    "Numerical Summaries",
-    "Summary Statistic"
+    "Art of Stat > Explore Quantitative Data",
+    "Numerical Summaries"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Percentile": {
    "cards": [
@@ -110,16 +110,17 @@
     "Numerical Summaries",
     "Tabulation > Numerical (Binning)"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Box Plot": {
    "cards": [
     "Box Plot"
    ],
    "routes": [
+    "Art of Stat > Explore Quantitative Data",
     "Boxplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Combination  (nCr)": {
    "cards": [
@@ -129,7 +130,7 @@
     "Scientific Calculator (Desmos)",
     "nCr"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Factorial  (n!)": {
    "cards": [
@@ -139,7 +140,7 @@
     "!",
     "Scientific Calculator (Desmos)"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Permutation  (nPr)": {
    "cards": [
@@ -149,7 +150,7 @@
     "Scientific Calculator (Desmos)",
     "nPr"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Distinguishable Permutations": {
    "cards": [
@@ -159,7 +160,7 @@
     "!",
     "Scientific Calculator (Desmos)"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Binomial Distribution": {
    "cards": [
@@ -172,7 +173,7 @@
     "Discrete: Binomial",
     "Probability Calculator > Discrete"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Poisson Distribution": {
    "cards": [
@@ -185,7 +186,7 @@
     "Discrete: Poisson",
     "Probability Calculator > Discrete"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Hypergeometric Distribution": {
    "cards": [
@@ -197,7 +198,7 @@
     "Discrete: Hypergeometric",
     "Probability Calculator > Discrete"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Normal Probability": {
    "cards": [
@@ -221,7 +222,7 @@
     "Probability => Values (inverse)",
     "Probability Calculator > Continuous"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Inverse t  (t critical value)": {
    "cards": [
@@ -232,7 +233,7 @@
     "Probability => Values (inverse)",
     "Probability Calculator > Continuous"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "z-Interval (mean, sigma known)": {
    "cards": [
@@ -241,7 +242,7 @@
    "routes": [
     "Mean Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "t-Interval (mean, sigma unknown)": {
    "cards": [
@@ -250,7 +251,7 @@
    "routes": [
     "Mean Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Proportion": {
    "cards": [
@@ -259,7 +260,7 @@
    "routes": [
     "Proportion Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Standard Deviation": {
    "cards": [
@@ -268,7 +269,7 @@
    "routes": [
     "Variance Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Variance": {
    "cards": [
@@ -277,7 +278,7 @@
    "routes": [
     "Variance Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample z-Interval (means)": {
    "cards": [
@@ -286,7 +287,7 @@
    "routes": [
     "Mean Inference > One & Two Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample t-Interval (independent)": {
    "cards": [
@@ -295,7 +296,7 @@
    "routes": [
     "Mean Inference > One & Two Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample t-Interval (paired)": {
    "cards": [
@@ -304,7 +305,7 @@
    "routes": [
     "Mean Inference > One & Two Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample Proportions z-Interval": {
    "cards": [
@@ -313,7 +314,16 @@
    "routes": [
     "Proportion Inference > Two Populations"
    ],
-   "status": "built, not walked"
+   "status": "walked"
+  },
+  "Confidence Interval: Ratio of Two Variances": {
+   "cards": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "routes": [
+    "Variance Inference > Two Population"
+   ],
+   "status": "walked"
   },
   "z-Test (mean, sigma known)": {
    "cards": [
@@ -322,7 +332,7 @@
    "routes": [
     "Mean Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "t-Test (mean, sigma unknown)": {
    "cards": [
@@ -331,7 +341,7 @@
    "routes": [
     "Mean Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "One-Proportion z-Test": {
    "cards": [
@@ -340,7 +350,7 @@
    "routes": [
     "Proportion Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Test for a Variance / Standard Deviation": {
    "cards": [
@@ -349,7 +359,7 @@
    "routes": [
     "Variance Inference > One Population"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Critical Value": {
    "cards": [
@@ -380,7 +390,7 @@
    "routes": [
     "Goodness of Fit"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Test for Association": {
    "cards": [
@@ -389,7 +399,7 @@
    "routes": [
     "Contingency Table"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample z-Test (means)": {
    "cards": [
@@ -455,7 +465,7 @@
    "routes": [
     "Scatterplot"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Correlation Coefficient  r": {
    "cards": [
@@ -464,7 +474,7 @@
    "routes": [
     "Scatterplot"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Coefficient of Determination  r²": {
    "cards": [
@@ -473,7 +483,7 @@
    "routes": [
     "Linear Regression > Simple Regression"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Simple Linear Regression": {
    "cards": [
@@ -482,7 +492,7 @@
    "routes": [
     "Linear Regression > Simple Regression"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Intervals for Slope & y-Intercept": {
    "cards": [
@@ -491,7 +501,7 @@
    "routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Multiple Regression": {
    "cards": [
@@ -500,7 +510,7 @@
    "routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Minimum Sample Size": {
    "cards": [
@@ -510,16 +520,16 @@
     "Art of Stat > Find Sample Size",
     "Transform"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Discrete Random Variable": {
    "cards": [
     "Discrete Random Variable"
    ],
    "routes": [
-    "Summary Statistic"
+    "Numerical Summaries"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "F Critical Value": {
    "cards": [
@@ -549,7 +559,7 @@
    "routes": [
     "Barplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Stacked Bar Chart": {
    "cards": [
@@ -558,7 +568,7 @@
    "routes": [
     "Barplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Time Series Plot": {
    "cards": [
@@ -567,7 +577,7 @@
    "routes": [
     "Scatterplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval for Slope": {
    "cards": [
@@ -576,7 +586,7 @@
    "routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Hypothesis Test for Slope": {
    "cards": [
@@ -585,7 +595,7 @@
    "routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Regression Prediction Intervals": {
    "cards": [
@@ -594,7 +604,7 @@
    "routes": [
     "Linear Regression > Simple & Multiple Regression"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "t-Probability (cdf)": {
    "cards": [
@@ -604,7 +614,7 @@
     "Continuous: Student t",
     "Probability Calculator > Continuous"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   }
  }
 }

@@ -1,6 +1,6 @@
 # SPSS routes (built 2026-12-30)
 
-Operations: 95 (Function Finder). walked 55, built, not walked 0, FF only 39, gap 1, not in SPSS 0. OT SPSS panels walked: 180 of 180. QB books scanned: BEG4 (111 files with a SPSS card).
+Operations: 95 (Function Finder). walked 60, built, not walked 0, FF only 34, gap 1, not in SPSS 0. OT SPSS panels walked: 180 of 180. QB books scanned: BEG4 (111 files with a SPSS card).
 
 Panels and QB files with no catalog route: OT none; QB none.
 
@@ -9,13 +9,8 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Operation | BEG4 ch | Routes | OT (walked) | QB | Status |
 |---|---|---|---|---|---|
 | Choropleth Map (County) | 2 | - | 0 (0) | 0 | gap: no SPSS card in the Function Finder |
-| Bar Charts | 2 | Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data) |
-| Line Graph | 2 | File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (File > New > Data) |
 | Qualitative Frequency Distribution | 2 | Analyze > Descriptive Statistics > Frequencies, Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Quantitative Frequency Distribution | 2 | Analyze > Descriptive Statistics > Frequencies, Edit > Paste with Variable Names, File > New > Data, Transform > Visual Binning | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
-| Side-by-Side Bar Chart | 2 | Data > Weight Cases, File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (Data > Weight Cases, File > New > Data) |
-| Stacked Bar Chart | 2 | Data > Weight Cases, File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (Data > Weight Cases, File > New > Data) |
-| Time Series Plot | 2 | Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: only shared helpers or a template (Edit > Paste with Variable Names, File > New > Data) |
 | t-Probability (cdf) | 8 | File > New > Data, Function: CDF.T, Transform > Compute Variable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | Two-Sample z-Interval (means) | 9 | Analyze > Descriptive Statistics > Descriptives, File > New > Data, Transform > Compute Variable | 0 (0) | 0 | FF only: not yet in an OT panel or QB question of its chapter |
 | ANOVA (Two-Way) | - | Analyze > General Linear Model > Univariate, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
@@ -49,11 +44,16 @@ Panels and QB files with no catalog route: OT none; QB none.
 | Wilcoxon Signed-Rank Test | - | Analyze > Nonparametric Tests > Legacy Dialogs > 2 Related Samples, Edit > Paste with Variable Names, File > New > Data | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | q Critical Value (Tukey) | - | File > New > Data, Function: IDF.SRANGE, Transform > Compute Variable | 0 (0) | 0 | FF only: no BEG4 chapter (DIS/DBS only) |
 | Random Samples | 1 | Data > Select Cases > Random sample, File > New > Data, Function: RV.UNIFORM, Function: TRUNC, Transform > Compute Variable, Transform > Random Number Generators | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Bar Charts | 2 | Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Graphs > Bar > Simple | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Dot Plot | 2 | File > New > Data, Graphs > Chart Builder, Graphs > Scatter/Dot | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Histogram | 2 | Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Graphs > Chart Builder, Graphs > Histogram | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
+| Line Graph | 2 | File > New > Data, Graphs > Line > Simple | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pareto Chart | 2 | Analyze > Quality Control > Pareto Charts, Edit > Paste with Variable Names, File > New > Data | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Pie Chart | 2 | Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data, Graphs > Pie | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Side-by-Side Bar Chart | 2 | Data > Weight Cases, File > New > Data, Graphs > Bar > Clustered | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
+| Stacked Bar Chart | 2 | Data > Weight Cases, File > New > Data, Graphs > Bar > Stacked | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Stem-and-Leaf Plot | 2 | Analyze > Descriptive Statistics > Explore, Edit > Paste with Variable Names, File > New > Data | 3 (3) | 0 | walked: walked in 3 of 3 OT panels |
+| Time Series Plot | 2 | Edit > Paste with Variable Names, File > New > Data, Graphs > Line > Simple | 1 (1) | 0 | walked: walked in 1 of 1 OT panels |
 | Box Plot | 3 | Edit > Paste with Variable Names, File > New > Data, Graphs > Chart Builder, Graphs > Chart Builder > Boxplot | 2 (2) | 0 | walked: walked in 2 of 2 OT panels |
 | Descriptive Statistics: One Variable | 3 | Analyze > Descriptive Statistics > Descriptives, Analyze > Descriptive Statistics > Explore, Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Population Descriptives, Edit > Paste with Variable Names, File > New > Data, Pivot table > Cell Format decimals | 16 (16) | 11 | walked: walked in 16 of 16 OT panels |
 | Percentile | 3 | Analyze > Descriptive Statistics > Frequencies, Analyze > Descriptive Statistics > Percentiles, Edit > Paste with Variable Names, File > New > Data | 11 (11) | 9 | walked: walked in 11 of 11 OT panels |
@@ -185,9 +185,13 @@ Helpers are listed too; only non-helper routes make an operation a gap. `wanted`
 | Function: SIG.CHISQ | function | 1 | 0 | 2 | spss_sig_chisq |
 | Function: SQRT | function | 30 | 21 | 7 | spss_arithmetic_functions |
 | Function: TRUNC | function | 1 | 0 | 1 | spss_trunc, spss_arithmetic_functions |
+| Graphs > Bar > Clustered | graph | 1 | 0 | 1 | spss_bar_clustered |
+| Graphs > Bar > Simple | graph | 1 | 0 | 1 | spss_bar_simple |
+| Graphs > Bar > Stacked | graph | 1 | 0 | 1 | spss_bar_stacked |
 | Graphs > Chart Builder | graph | 3 | 0 | 6 | spss_chartbuilder_percent |
 | Graphs > Chart Builder > Boxplot | graph | 1 | 0 | 1 | spss_boxplot_raw |
 | Graphs > Histogram | graph | 1 | 0 | 1 | spss_histogram |
+| Graphs > Line > Simple | graph | 1 | 0 | 2 | spss_line_simple |
 | Graphs > Pie | graph | 1 | 0 | 1 | spss_pie_groups |
 | Graphs > Scatter/Dot | graph | 5 | 0 | 5 | spss_dot_plot |
 | Pivot table > Cell Format decimals | output | 21 | 9 | 4 | spss_cell_properties, spss_format_value |

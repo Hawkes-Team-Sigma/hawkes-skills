@@ -3255,6 +3255,72 @@
    "wanted_keys": [],
    "tpl": []
   },
+  "Graphs > Bar > Clustered": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.5"
+   ],
+   "qb": [],
+   "ff": [
+    "Side-by-Side Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.5": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_clustered"
+   ],
+   "wanted_keys": [],
+   "tpl": []
+  },
+  "Graphs > Bar > Simple": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.3"
+   ],
+   "qb": [],
+   "ff": [
+    "Bar Charts"
+   ],
+   "ot_walk": {
+    "2.2.3": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_simple"
+   ],
+   "wanted_keys": [],
+   "tpl": []
+  },
+  "Graphs > Bar > Stacked": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.2.6"
+   ],
+   "qb": [],
+   "ff": [
+    "Stacked Bar Chart"
+   ],
+   "ot_walk": {
+    "2.2.6": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_bar_stacked"
+   ],
+   "wanted_keys": [],
+   "tpl": []
+  },
   "Graphs > Chart Builder": {
    "kind": "graph",
    "generic": false,
@@ -3326,6 +3392,29 @@
    ],
    "tool_docs_keys": [
     "spss_histogram"
+   ],
+   "wanted_keys": [],
+   "tpl": []
+  },
+  "Graphs > Line > Simple": {
+   "kind": "graph",
+   "generic": false,
+   "ot": [
+    "2.3.8"
+   ],
+   "qb": [],
+   "ff": [
+    "Line Graph",
+    "Time Series Plot"
+   ],
+   "ot_walk": {
+    "2.3.8": "walked"
+   },
+   "ibm_help": [
+    "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html"
+   ],
+   "tool_docs_keys": [
+    "spss_line_simple"
    ],
    "wanted_keys": [],
    "tpl": []

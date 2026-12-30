@@ -176,21 +176,30 @@
    "routes": [
     "Data > Weight Cases",
     "Edit > Paste with Variable Names",
-    "File > New > Data"
+    "File > New > Data",
+    "Graphs > Bar > Simple"
    ],
-   "key_routes": [],
+   "key_routes": [
+    "Graphs > Bar > Simple"
+   ],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_25.0.0/statistics_mainhelp_ddita/spss/base/map_bar_simple_groups.html",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "2.2.3"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "2.2.3"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases, Edit > Paste with Variable Names, File > New > Data)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Choropleth Map (County)",
@@ -335,20 +344,29 @@
     "Line Graph"
    ],
    "routes": [
-    "File > New > Data"
+    "File > New > Data",
+    "Graphs > Line > Simple"
    ],
-   "key_routes": [],
+   "key_routes": [
+    "Graphs > Line > Simple"
+   ],
    "sources": [
     "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_graph.html"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "2.3.8"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "2.3.8"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "only shared helpers or a template (File > New > Data)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Pareto Chart",
@@ -3807,21 +3825,30 @@
    ],
    "routes": [
     "Data > Weight Cases",
-    "File > New > Data"
+    "File > New > Data",
+    "Graphs > Bar > Clustered"
    ],
-   "key_routes": [],
+   "key_routes": [
+    "Graphs > Bar > Clustered"
+   ],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_clustered_vars.html",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "2.2.5"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "2.2.5"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases, File > New > Data)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Stacked Bar Chart",
@@ -3842,21 +3869,30 @@
    ],
    "routes": [
     "Data > Weight Cases",
-    "File > New > Data"
+    "File > New > Data",
+    "Graphs > Bar > Stacked"
    ],
-   "key_routes": [],
+   "key_routes": [
+    "Graphs > Bar > Stacked"
+   ],
    "sources": [
     "https://www.ibm.com/docs/SSLVMB_26.0.0/statistics_mainhelp_ddita/spss/base/map_bar_stacked_groups.html",
     "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-weight-cases"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "2.2.6"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "2.2.6"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "only shared helpers or a template (Data > Weight Cases, File > New > Data)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Time Series Plot",
@@ -3877,21 +3913,30 @@
    ],
    "routes": [
     "Edit > Paste with Variable Names",
-    "File > New > Data"
+    "File > New > Data",
+    "Graphs > Line > Simple"
    ],
-   "key_routes": [],
+   "key_routes": [
+    "Graphs > Line > Simple"
+   ],
    "sources": [
     "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_mainhelp_ddita/spss/base/whatsnew_25.html",
     "https://www.ibm.com/docs/en/SSLVMB_32.0.0/statistics_reference_project_ddita/spss/base/syn_graph.html"
    ],
    "typed_inference": [],
-   "ot_examples": [],
+   "ot_examples": [
+    "2.3.8"
+   ],
    "qb_files": [],
-   "ot_versions": [],
-   "ot_walked": [],
+   "ot_versions": [
+    "unknown (before manifest)"
+   ],
+   "ot_walked": [
+    "2.3.8"
+   ],
    "ot_not_walked": [],
-   "status": "FF only",
-   "why": "only shared helpers or a template (Edit > Paste with Variable Names, File > New > Data)"
+   "status": "walked",
+   "why": "walked in 1 of 1 OT panels"
   },
   {
    "operation": "Kruskal-Wallis Test",

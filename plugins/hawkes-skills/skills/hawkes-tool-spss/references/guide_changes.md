@@ -8,6 +8,15 @@ and screenshots in this guide were first made with.", then one row per SPSS chan
 steps, results or grading. Earlier SPSS entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-30: 11 rows and one source link (Hala "Yes" to the before/after page)
+- "Functions and differences by section": new 9.5 row Confidence Interval: Ratio of Two Variances. 8.1, 8.4, 8.5 Minimum
+  Sample Size names a route for each of mean, proportion and standard deviation. 9.4 drops Compute Variable (no longer
+  taught). 10.4, 10.6, 10.7, 11.2, 11.3, 11.4 and 11.6 name the critical-value function; 11.4 also names Weight Cases.
+  12.3 slope row: the three-decimal-places note.
+- Sources: Pareto Charts goes to the IBM SPSS Statistics 32 page quoted as `spss_pareto`.
+- Audit fix the same day: the builder now reads "Graphs > Bar, keep Simple" and "Graphs > Line, keep Simple" (five false
+  route changes). PDF reprinted; snapshot accepted.
+
 ## 2026-12-30: OT walk chapter 12 (Hala "Yes, all. All 75 fixes and my 3 recommendations", 2026-12-30)
 - 12.1 row split in two: the correlation coefficient r is Analyze > Correlate > Bivariate; the coefficient of determination stays
   Regression > Linear, Model Summary. Same route as the panels and the Function Finder card.

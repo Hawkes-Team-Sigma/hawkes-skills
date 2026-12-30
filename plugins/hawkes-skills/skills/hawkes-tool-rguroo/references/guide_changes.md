@@ -8,6 +8,12 @@ in this guide were first made with.", then one row per Rguroo change that made u
 results or grading. Earlier Rguroo entries, if any, are in `hawkes-ot-walk/references/guide_changes.md`
 (the shared log for tools without an expert skill).
 
+## 2026-12-30: 11 rows (Hala "Yes" to the before/after page)
+- "Functions and differences by section": new 9.5 row Confidence Interval: Ratio of Two Variances. 1.3 names Random
+  Selection. 3.3 Descriptive Statistics and Box Plot start with Art of Stat, Exclusive Method. 6.2-6.5, 6.4, 7.2-7.3 and
+  8.2 name the distribution. 11.6 names the critical value. 12.3 rows name Simple & Multiple Regression only, with the
+  Details section that holds each interval. PDF reprinted; snapshot accepted.
+
 ## 2026-12-30: OT walk chapter 12 (Hala "Yes, all. All 75 fixes and my 3 recommendations", 2026-12-30)
 - The link text "User's Guide" uses a straight apostrophe, as on the panels.
   PDF reprinted with Edge headless (`--print-to-pdf --no-pdf-header-footer`).

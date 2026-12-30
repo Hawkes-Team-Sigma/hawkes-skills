@@ -75,12 +75,12 @@ DIALOGS = [
     # Graphs
     ('Graphs > Chart Builder', 'graph', ['spss_chartbuilder_percent'], r'Chart Builder'),
     ('Graphs > Chart Builder > Boxplot', 'graph', ['spss_boxplot_raw'], r'Chart Builder[^.]{0,120}?Box ?plot|Gallery[^.]{0,60}Box ?plot'),
-    ('Graphs > Bar > Simple', 'graph', ['spss_bar_simple'], r'Bar›Simple'),
-    ('Graphs > Bar > Clustered', 'graph', ['spss_bar_clustered'], r'Bar›Clustered'),
-    ('Graphs > Bar > Stacked', 'graph', ['spss_bar_stacked'], r'Bar›Stacked'),
+    ('Graphs > Bar > Simple', 'graph', ['spss_bar_simple'], r'Bar›Simple|Graphs›Bar\s*,\s*(?:keep|choose)\s+Simple'),
+    ('Graphs > Bar > Clustered', 'graph', ['spss_bar_clustered'], r'Bar›Clustered|Graphs›Bar\s*,\s*(?:keep|choose)\s+Clustered'),
+    ('Graphs > Bar > Stacked', 'graph', ['spss_bar_stacked'], r'Bar›Stacked|Graphs›Bar\s*,\s*(?:keep|choose)\s+Stacked'),
     ('Graphs > Pie', 'graph', ['spss_pie_groups'], r'Graphs›Pie'),
     ('Graphs > Histogram', 'graph', ['spss_histogram'], r'Graphs›Histogram'),
-    ('Graphs > Line > Simple', 'graph', ['spss_line_simple'], r'Line›Simple'),
+    ('Graphs > Line > Simple', 'graph', ['spss_line_simple'], r'Line›Simple|Graphs›Line\s*,\s*(?:keep|choose)\s+Simple'),
     ('Graphs > Scatter/Dot', 'graph', ['spss_dot_plot'], r'Scatter/Dot'),
     # Transform
     ('Transform > Compute Variable', 'transform', ['spss_compute'], r'Compute Variable'),

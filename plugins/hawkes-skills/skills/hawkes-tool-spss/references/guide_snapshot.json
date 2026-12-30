@@ -1,5 +1,5 @@
 {
- "accepted": "2026-12-06",
+ "accepted": "2026-12-30",
  "operations": {
   "Random Samples": {
    "cards": [
@@ -38,7 +38,7 @@
    "routes": [
     "Graphs > Bar > Simple"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Dot Plot": {
    "cards": [
@@ -48,7 +48,7 @@
     "Graphs > Chart Builder",
     "Graphs > Scatter/Dot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Histogram": {
    "cards": [
@@ -58,7 +58,7 @@
     "Graphs > Chart Builder",
     "Graphs > Histogram"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Line Graph": {
    "cards": [
@@ -67,7 +67,7 @@
    "routes": [
     "Graphs > Line > Simple"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Pareto Chart": {
    "cards": [
@@ -76,7 +76,7 @@
    "routes": [
     "Analyze > Quality Control > Pareto Charts"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Pie Chart": {
    "cards": [
@@ -85,7 +85,7 @@
    "routes": [
     "Graphs > Pie"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Stem-and-Leaf Plot": {
    "cards": [
@@ -94,7 +94,7 @@
    "routes": [
     "Analyze > Descriptive Statistics > Explore"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Descriptive Statistics: One Variable": {
    "cards": [
@@ -106,7 +106,7 @@
     "Analyze > Descriptive Statistics > Frequencies",
     "Analyze > Descriptive Statistics > Population Descriptives"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Percentile": {
    "cards": [
@@ -117,7 +117,7 @@
     "Analyze > Descriptive Statistics > Frequencies",
     "Analyze > Descriptive Statistics > Percentiles"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Box Plot": {
    "cards": [
@@ -127,7 +127,7 @@
     "Graphs > Chart Builder",
     "Graphs > Chart Builder > Boxplot"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Combination  (nCr)": {
    "cards": [
@@ -137,7 +137,7 @@
     "Function: EXP",
     "Function: LNGAMMA"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Factorial  (n!)": {
    "cards": [
@@ -147,7 +147,7 @@
     "Function: EXP",
     "Function: LNGAMMA"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Permutation  (nPr)": {
    "cards": [
@@ -157,7 +157,7 @@
     "Function: EXP",
     "Function: LNGAMMA"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Distinguishable Permutations": {
    "cards": [
@@ -167,7 +167,7 @@
     "Function: EXP",
     "Function: LNGAMMA"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Binomial Distribution": {
    "cards": [
@@ -180,7 +180,7 @@
     "Function: CDF.BINOM",
     "Function: PDF.BINOM"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Poisson Distribution": {
    "cards": [
@@ -191,10 +191,9 @@
    ],
    "routes": [
     "Function: CDF.POISSON",
-    "Function: MEAN",
     "Function: PDF.POISSON"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Hypergeometric Distribution": {
    "cards": [
@@ -206,7 +205,7 @@
     "Function: CDF.HYPER",
     "Function: PDF.HYPER"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Normal Probability": {
    "cards": [
@@ -227,7 +226,7 @@
    "routes": [
     "Function: IDF.NORMAL"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Inverse t  (t critical value)": {
    "cards": [
@@ -236,7 +235,7 @@
    "routes": [
     "Function: IDF.T"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "z-Interval (mean, sigma known)": {
    "cards": [
@@ -245,7 +244,7 @@
    "routes": [
     "Function: IDF.NORMAL"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "t-Interval (mean, sigma unknown)": {
    "cards": [
@@ -257,7 +256,7 @@
     "Syntax: MATRIX DATA",
     "Syntax: ONEWAY"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Proportion": {
    "cards": [
@@ -266,7 +265,7 @@
    "routes": [
     "Analyze > Compare Means and Proportions > One-Sample Proportions"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Standard Deviation": {
    "cards": [
@@ -275,7 +274,7 @@
    "routes": [
     "Function: IDF.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval: Variance": {
    "cards": [
@@ -284,7 +283,7 @@
    "routes": [
     "Function: IDF.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample z-Interval (means)": {
    "cards": [
@@ -303,7 +302,7 @@
     "Analyze > Compare Means and Proportions > Independent-Samples T Test",
     "Analyze > Compare Means and Proportions > Summary Independent-Samples T Test"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample t-Interval (paired)": {
    "cards": [
@@ -312,17 +311,25 @@
    "routes": [
     "Analyze > Compare Means and Proportions > Paired-Samples T Test"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample Proportions z-Interval": {
    "cards": [
     "Two-Sample Proportions z-Interval"
    ],
    "routes": [
-    "Analyze > Compare Means and Proportions > Independent-Samples Proportions",
-    "Function: IDF.NORMAL"
+    "Analyze > Compare Means and Proportions > Independent-Samples Proportions"
    ],
-   "status": "built, not walked"
+   "status": "walked"
+  },
+  "Confidence Interval: Ratio of Two Variances": {
+   "cards": [
+    "Confidence Interval: Ratio of Two Variances"
+   ],
+   "routes": [
+    "Function: IDF.F"
+   ],
+   "status": "walked"
   },
   "z-Test (mean, sigma known)": {
    "cards": [
@@ -333,7 +340,7 @@
     "Function: CDF.NORMAL",
     "Function: IDF.NORMAL"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "t-Test (mean, sigma unknown)": {
    "cards": [
@@ -344,7 +351,7 @@
     "Function: CDF.T",
     "Function: IDF.T"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "One-Proportion z-Test": {
    "cards": [
@@ -354,7 +361,7 @@
     "Analyze > Compare Means and Proportions > One-Sample Proportions",
     "Function: IDF.NORMAL"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Test for a Variance / Standard Deviation": {
    "cards": [
@@ -363,9 +370,10 @@
    "routes": [
     "Data > Aggregate",
     "Function: CDF.CHISQ",
-    "Function: IDF.CHISQ"
+    "Function: IDF.CHISQ",
+    "Function: MIN"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Critical Value": {
    "cards": [
@@ -374,7 +382,7 @@
    "routes": [
     "Function: IDF.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Probability": {
    "cards": [
@@ -385,7 +393,7 @@
     "Function: CDF.CHISQ",
     "Function: SIG.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Test for Goodness of Fit": {
    "cards": [
@@ -395,7 +403,7 @@
     "Analyze > Nonparametric Tests > Legacy Dialogs > Chi-square",
     "Function: IDF.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Chi-Square Test for Association": {
    "cards": [
@@ -405,7 +413,7 @@
     "Analyze > Descriptive Statistics > Crosstabs",
     "Function: IDF.CHISQ"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Two-Sample z-Test (means)": {
    "cards": [
@@ -478,16 +486,16 @@
    "routes": [
     "Graphs > Scatter/Dot"
    ],
-   "status": "FF only"
+   "status": "walked"
   },
   "Correlation Coefficient  r": {
    "cards": [
     "Correlation Coefficient  r"
    ],
    "routes": [
-    "Analyze > Regression > Linear"
+    "Analyze > Correlate > Bivariate"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Coefficient of Determination  r²": {
    "cards": [
@@ -496,7 +504,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Simple Linear Regression": {
    "cards": [
@@ -505,7 +513,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Intervals for Slope & y-Intercept": {
    "cards": [
@@ -514,7 +522,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Multiple Regression": {
    "cards": [
@@ -523,13 +531,14 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Minimum Sample Size": {
    "cards": [
     "Minimum Sample Size"
    ],
    "routes": [
+    "Analyze > Power Analysis > Proportions > One-Sample Binomial Test > Precision",
     "Function: IDF.NORMAL",
     "Function: SIG.CHISQ",
     "Syntax: DESCRIPTIVES",
@@ -537,7 +546,7 @@
     "Syntax: LOOP",
     "Syntax: SELECT IF"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Discrete Random Variable": {
    "cards": [
@@ -546,7 +555,7 @@
    "routes": [
     "Analyze > Descriptive Statistics > Population Descriptives"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "F Critical Value": {
    "cards": [
@@ -573,7 +582,7 @@
    "routes": [
     "Graphs > Bar > Clustered"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Stacked Bar Chart": {
    "cards": [
@@ -582,7 +591,7 @@
    "routes": [
     "Graphs > Bar > Stacked"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Time Series Plot": {
    "cards": [
@@ -591,7 +600,7 @@
    "routes": [
     "Graphs > Line > Simple"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Confidence Interval for Slope": {
    "cards": [
@@ -600,7 +609,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Hypothesis Test for Slope": {
    "cards": [
@@ -609,7 +618,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "Regression Prediction Intervals": {
    "cards": [
@@ -618,7 +627,7 @@
    "routes": [
     "Analyze > Regression > Linear"
    ],
-   "status": "built, not walked"
+   "status": "walked"
   },
   "t-Probability (cdf)": {
    "cards": [

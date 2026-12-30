@@ -5,10 +5,10 @@
   "templates": 113,
   "with_card": 113,
   "findings": {
-   "R": 71,
-   "D": 27,
+   "R": 69,
+   "D": 29,
    "E": 11,
-   "C": 1
+   "C": 2
   },
   "about": "Written by hawkes-qb-method-blocks/scripts/template_drift.py; do not hand-edit."
  },
@@ -1505,7 +1505,7 @@
   {
    "template": "12.1_correlation_r_squared",
    "kind": "ff",
-   "source": "?",
+   "source": "Correlation Coefficient  r",
    "card": true,
    "routes": [
     "Analyze > Correlate > Bivariate",
@@ -1514,38 +1514,26 @@
     "File > New > Data"
    ],
    "operations": [
-    "Correlation Coefficient  r",
-    "Coefficient of Determination  r²",
-    "Simple Linear Regression",
-    "Confidence Intervals for Slope & y-Intercept",
-    "Multiple Regression",
-    "Confidence Interval for Slope",
-    "Hypothesis Test for Slope",
-    "Regression Prediction Intervals"
+    "Correlation Coefficient  r"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+    "C: teaches Analyze > Regression > Linear; the Finder card (Correlation Coefficient  r) teaches Analyze > Correlate > Bivariate",
+    "D: differs from a rebuild from its source (Correlation Coefficient  r); run make_tech_block_templates.py --only 12.1_correlation_r_squared"
    ]
   },
   {
    "template": "12.2_slope_two_refits",
    "kind": "ff",
-   "source": "?",
+   "source": "Simple Linear Regression",
    "card": true,
    "routes": [
     "Analyze > Regression > Linear"
    ],
    "operations": [
-    "Coefficient of Determination  r²",
-    "Simple Linear Regression",
-    "Confidence Intervals for Slope & y-Intercept",
-    "Multiple Regression",
-    "Confidence Interval for Slope",
-    "Hypothesis Test for Slope",
-    "Regression Prediction Intervals"
+    "Simple Linear Regression"
    ],
    "findings": [
-    "R: its recipe no longer rebuilds from the source (?): KeyError: 'op'"
+    "D: differs from a rebuild from its source (Simple Linear Regression); run make_tech_block_templates.py --only 12.2_slope_two_refits"
    ]
   },
   {
