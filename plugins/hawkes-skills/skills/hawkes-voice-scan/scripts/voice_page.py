@@ -52,6 +52,8 @@ def main():
     R, other = {}, []
     for f in a.returns:
         t = open(f, encoding='utf-8').read(); arr, end = json.JSONDecoder().raw_decode(t[t.index('['):])
+        m = re.match(r'\s*READ: (P\d+) to (P\d+)', t)             # short form: only the passages to change are listed
+        if m: R.update({i: dict(id=i, verdict='ok') for i in P if int(m[1][1:]) <= int(i[1:]) <= int(m[2][1:])})
         for r in arr: R[r['id']] = r
         other += [x.strip() for x in t[t.index('[') + end:].splitlines() if re.search(r'P\d{3}', x)]
     missing = sorted(set(P) - set(R))

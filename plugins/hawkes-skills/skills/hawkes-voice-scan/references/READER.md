@@ -51,3 +51,14 @@ One JSON array and nothing else, one object for every passage in the packet, in 
 `{"id": "P001", "verdict": "fine"}` or
 `{"id": "P002", "verdict": "change", "codes": ["dash"], "quote": "<the words at fault>", "rewrite": "<full new passage>", "model": "<phrase>"}`
 then, on a last line, `OTHER:` and any wrong facts or grammar slips, one line each with the id.
+
+## Widget packets (scan --all): these notes win where they differ
+- Passages are in page order. Read them as one activity: scenario, questions, choices, feedback, conclusion.
+- `#` is a value or a short phrase the widget fills in. `[a/b]` means the widget shows one of these.
+- A symbol followed directly by words, such as "α = 0.05alpha equals 0.05", is the symbol and its hidden screen-reader
+  text. That is not an error, and spelled-out math ("d bar", "mu sub d") is right.
+- Choices are often wrong on purpose. Judge how a choice is worded, not whether it is true.
+- House wording here, never marked: "Not quite.", "Almost.", "Correct.", "Great job!", "Check Your Understanding",
+  "Explore the Concept", "Activity type: ...", button names, "Choose another answer."
+- Return in this packet format to save space: the JSON array lists ONLY the passages to change, each with "verdict": "change".
+  Before the array write one line: `READ: <first id> to <last id>, <count> passages`. Read every passage.

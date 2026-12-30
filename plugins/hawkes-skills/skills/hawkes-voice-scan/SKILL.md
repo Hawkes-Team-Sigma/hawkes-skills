@@ -15,6 +15,8 @@ the walk's fixes are in and before Elite. It changes no content.
 1. **Scan** (about 15 seconds):
    `python scripts/voice_scan.py scan --chapter 11 --out "<QB-source>/Claude outputs/BEG4_Ch11_voice_scan_<date>"`
    For guides or any other files: `scan --files <.html .docx .json .txt> --out <folder>`.
+   For widgets add `--all --per-packet 230`: the readers get every passage in page order. The script finds almost
+   nothing in widgets, so a sample tells little (Chapter 11: 40 passages gave 1 finding, all 1,072 gave 20).
    Exit code 1 with "NOT SCANNED" means a file gave almost no text: fix the reading of it, never report it as clean.
 2. **Chapter text for the readers:** `pdftotext -enc UTF-8 "<BEG3 chapter PDF>" <scratchpad>/book_chNN.txt`.
 3. **Readers:** one fresh subagent per `packet_<n>.md`, brief `references/READER.md`. Copy the packets to the scratchpad and

@@ -100,18 +100,74 @@ def strings(o):
     return []
 
 
+def js_tokens(js):
+    """(kind, text, start) for strings and single characters; comments and regular expressions are skipped."""
+    i, n, prev = 0, len(js), ''
+    while i < n:
+        c = js[i]
+        if c in '"\'`':
+            j = i + 1
+            while j < n and js[j] != c and not (c != '`' and js[j] == '\n'): j += 2 if js[j] == '\\' else 1
+            s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda x: chr(int(x[1], 16)), js[i + 1:j])
+            s = re.sub(r'\\x([0-9a-fA-F]{2})', lambda x: chr(int(x[1], 16)), s).replace('\\n', ' ')
+            yield 's', re.sub(r'\$\{[^}]*\}', '#', re.sub(r'\\(.)', r'\1', s)); i = j + 1; prev = 's'; continue
+        if js.startswith('//', i): i = js.find('\n', i); i = n if i < 0 else i; continue
+        if js.startswith('/*', i): i = js.find('*/', i) + 2 or n; i = n if i < 2 else i; continue
+        if c == '/' and (prev in '(,=:[!&|?{};+' or prev == ''):
+            m = re.compile(r'/(?:[^/\\\[\n]|\\.|\[(?:[^\]\\\n]|\\.)*\])+/[a-z]*').match(js, i)
+            if m: i = m.end(); prev = 'r'; continue
+        if not c.isspace(): yield 'c', c; prev = c
+        i += 1
+
+
+def js_texts(js):
+    """Texts as the student sees them: 'a' + x + 'b' becomes 'a # b'; a choice between short words becomes [reject/fail to reject]."""
+    T = list(js_tokens(js)); out = []
+    def chain(i):                                       # T[i] is a string; returns text, next index
+        txt = '# ' if i and T[i - 1] == ('c', '+') else ''
+        while True:
+            txt += T[i][1]; i += 1
+            while i < len(T) and T[i] == ('c', '+'):
+                i += 1
+                if i < len(T) and T[i][0] == 's': break
+                depth, alts = 0, []
+                while i < len(T):
+                    k, v = T[i]
+                    if k == 's':
+                        s, i = chain(i); alts.append(s); out.append(s); continue
+                    if v in '([{': depth += 1
+                    elif v in ')]}':
+                        if depth == 0: break
+                        depth -= 1
+                    elif depth == 0 and v in '+,;:?': break
+                    i += 1
+                w = [a for a in dict.fromkeys(plain(a).strip() for a in alts) if re.search('[a-z]{2}', a) and len(words(a)) < 9]
+                txt += '[' + '/'.join(w) + ']' if len(w) > 1 else '#'
+            else: return txt, i
+    i = 0
+    while i < len(T):
+        if T[i][0] == 's': s, i = chain(i); out.append(s)
+        else: i += 1
+    return out
+
+
+CODE = re.compile(r'[{};]\s*$|=>|===|&&|\|\||function\s*\(|\breturn\b|[a-z]\.\w+\(|\dpx\b|azurestatic|https?://|\[role|:focus|stroke[:=]|'
+                  r'="#?|\w:\w+,|^[.#@][\w-]|^\W*(?:[MLCQAZ] ?#|[\w-]+: ?#)|sans-serif|monospace')
+
+
 def html_units(path):
     raw = open(path, encoding='utf-8', errors='ignore').read()
     out = [('page text', plain(raw))]
+    names = r'(?:aria-label|aria-description|alt|title|placeholder)="([^"]{12,})"'
+    body = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', raw)
+    out += [('screen-reader text', plain(x)) for x in re.findall(names, body)]
     for js in re.findall(r'(?is)<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', raw):
         if 'MathJax' in js[:3000] and len(js) > 500000: continue      # an inlined library, not our text
         js = re.sub(r'data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+', '', js)
-        for m in re.finditer(r'"((?:[^"\\\n]|\\.){20,1500})"|\'((?:[^\'\\\n]|\\.){20,1500})\'|`((?:[^`\\]|\\.){20,3000})`', js):
-            s = m[1] or m[2] or m[3]
-            s = re.sub(r'\\u([0-9a-fA-F]{4})', lambda x: chr(int(x[1], 16)), s).replace("\\'", "'").replace('\\"', '"')
-            s = plain(re.sub(r'\$\{[^}]*\}', '#', s))
-            if len(words(s)) >= 5 and not re.search(r'[{};]\s*$|=>|===|function\s*\(|\breturn\b|\.\w+\(|px\b|azurestatic|https?://|aria-|\[role|:focus|stroke:|="#?|\w:\w+,|^[.#,]\S', s):
-                out.append(('text shown by the script', s))
+        for s in js_texts(js):
+            for p in [plain(s)] + [plain(x) for x in re.findall(names, s)]:
+                p = '\n'.join(re.sub(r'\s+([.,;:?])', r'\1', x).strip() for x in p.split('\n') if not CODE.search(x.strip()))
+                if len(words(p)) >= 4: out.append(('text shown by the script', p))
     return out
 
 
@@ -254,7 +310,15 @@ def packets(a, data, hits):
         m['why'] |= set(v)
         if k[1] != m['file']: m['also'].append(k[1])
     items = [dict(m, why=sorted(m['why'])) for m in merged.values()]
-    for s, f, us in data:
+    if a.all:                                                # every passage once, in the order of the page
+        items, seen = [], {}
+        for s, f, us in data:
+            for p, t in us:
+                if len(words(t)) < 5: continue
+                if t in seen: seen[t]['also'] += [f] if f != seen[t]['file'] and f not in seen[t]['also'] else []; continue
+                seen[t] = dict(file=f, place=p, text=t, why=sorted(merged[t]['why']) if t in merged else [], src='listed' if t in merged else 'sample', also=[])
+                items.append(seen[t])
+    for s, f, us in [] if a.all else data:
         pool = [(p, t) for p, t in us if t not in merged and len(words(t)) >= 14 and not HOUSE.search(t)]
         for p, t in rnd.sample(pool, min(a.sample, len(pool))):
             items.append(dict(file=f, place=p, text=t, why=[], src='sample'))
@@ -263,10 +327,11 @@ def packets(a, data, hits):
         pool = [p for p in book_paragraphs(b[f]) if 25 <= len(words(p)) <= 90 and p[0].isupper() and p[-1] == '.'
                 and len(re.findall(r'\d', p)) < 6]
         names = [x['file'] for x in items if x['src'] == 'sample']
-        for p in rnd.sample(pool, min(12, len(pool))): items.append(dict(file=rnd.choice(names), place='Part 1 Solution', text=p, why=[], src='book'))
-        for p in PLANTED: items.append(dict(file=rnd.choice(names), place='Part 1 Solution', text=p, why=[], src='planted'))
+        for p, src in [(p, 'book') for p in rnd.sample(pool, min(12, len(pool)))] + [(p, 'planted') for p in PLANTED]:
+            i = rnd.randrange(len(items)); f = items[i]['file'] if a.all else rnd.choice(names)
+            items.insert(i, dict(file=f, place='text shown by the script' if f.endswith('.html') else 'Part 1 Solution', text=p, why=[], src=src))
     sec = lambda f: re.search(r'(\d+[._]\d+)', os.path.basename(f))
-    items.sort(key=lambda x: (sec(x['file'])[1].replace('_', '.') if sec(x['file']) else '', os.path.basename(x['file']),
+    if not a.all: items.sort(key=lambda x: (sec(x['file'])[1].replace('_', '.') if sec(x['file']) else '', os.path.basename(x['file']),
                               hashlib.md5(x['text'].encode()).hexdigest()))
     for n, x in enumerate(items, 1): x['id'] = f'P{n:03d}'
     for old in glob.glob(os.path.join(a.out, 'packet_*.md')): os.remove(old)
@@ -289,6 +354,7 @@ if __name__ == '__main__':
     g.add_argument('--chapter', type=int); g.add_argument('--files', nargs='+')
     s.add_argument('--out', required=True); s.add_argument('--sample', type=int, default=3, help='unlisted passages per file')
     s.add_argument('--per-packet', type=int, default=110); s.add_argument('--seed', type=int, default=1)
+    s.add_argument('--all', action='store_true', help='the readers get every passage, in page order (short files, widgets)')
     s.add_argument('--controls', action='store_true', help='mix in book passages and planted AI sentences to test the reader')
     a = p.parse_args()
     baseline() if a.cmd == 'baseline' else scan(a)
