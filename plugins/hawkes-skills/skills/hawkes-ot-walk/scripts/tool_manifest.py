@@ -172,6 +172,8 @@ def cmd_build(m):
             rec = m["panels"].get(key, {})
             if rec.get("hash") != hsh:          # pictures changed since the last record
                 rec = {"tool_version": "unknown (before manifest)", "source": "git history"}
+            if rec.get("same_capture") == hsh:   # only cropped since the capture (black edges, 2026-12-30):
+                rec["file"] = f; n += 1; continue   # keep the capture's own date and version
             rec.update({"hash": hsh, "file": f,
                         "pictures_changed": since[k][0] if since[k] else "uncommitted",
                         "commit": since[k][1] if since[k] else ""})
