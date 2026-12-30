@@ -53,7 +53,11 @@ Every lane is an independent agent. Lanes never read each other's files.
    ```powershell
    python "<skill>\scripts\capture_walk.py" <run folder>\widgets <run folder>\walk
    ```
-   then run the math harness. Every lane reads the same material, so one lane's browser session can't change what another sees.
+   then run the math harness, and write the voice lane's packets (Hala 2026-12-30: the voice scan runs inside every walk):
+   ```powershell
+   python "<hawkes-voice-scan>\scripts\voice_scan.py" scan --files "<run folder>\widgets\*.html" --all --controls --per-packet 230 --out "<run folder>\voice"
+   ```
+   Only the `voice` lane opens `voice/`. Every lane reads the same material, so one lane's browser session can't change what another sees.
 5. **Write `COMMON_BRIEF.md`** from `references/COMMON_BRIEF_TEMPLATE.md`. Fill in:
    - the widgets
    - the run folder
@@ -70,6 +74,7 @@ Every lane is an independent agent. Lanes never read each other's files.
    Lanes are read-only for the widget files.
    - **Subagents can't write findings files** (the harness blocks it; TH10 and 7.1 pilots). Each lane returns its checklist and findings in its final message. The main session saves them as `checklist_<lane>.md` and `findings_<lane>.md`, word for word, with `scripts/save_lane.py <run folder> <lane> <agent jsonl>`. The task `.output` file is empty; the report is in `C:\Users\hassaf\.claude\projects\<project>\<session id>\subagents\agent-<agent id>.jsonl`. The merger's list is saved the same way (`--merged`, `--draft` for the draft).
    - **The a11y lane needs Hala's screen for NVDA.** Before that run, tell Hala in plain words that the screen will be busy (memories gui-captures-need-the-screen, nvda-run-method). Without NVDA, the lane does the jsdom, browser and accessibility-tree checks and says NVDA was not run.
+6b. **Check the voice lane (BLOCKING).** `python "<hawkes-voice-scan>\scripts\voice_check.py" "<run folder>"` must pass: every passage read, the hidden test passages judged right. It prints the finding IDs that came from test passages; delete those rows from `findings_voice.md`. If it fails, run the voice lane again.
 7. **Launch the merger** once every `findings_<lane>.md` exists. It reads all of them and returns a draft `MERGED_FINDINGS.md`.
 7b. **Measure the reach inside the lesson (before anything goes to Hala).** For every item the draft says may reach more than one widget, the main session measures it across every widget OF THIS LESSON (harness, grep or script) and saves it in `reach/`. When the measurement needs a new audit check (memory hawkes-tool-is-ours), build it now and run it on this lesson's widgets; the tool change is part of this walk. Send the results back to the merger (SendMessage), which audits each finding against its rule, writes the exact fix per widget and returns the final `MERGED_FINDINGS.md`. No item may say "not measured" or "probably" about this lesson.
    - Other lessons are not measured or fixed here. A pure code problem goes to the code sweep list; anything that needs judgment goes to `CARRY_FORWARD.md` (see "Two kinds of work").
@@ -94,7 +99,7 @@ Every lane is an independent agent. Lanes never read each other's files.
 
    Then one re-capture and a check of the fixed items only. One review per widget set, one batch of fixes, one check (memories review-rounds-cap, fix-all-findings-before-checks).
    - **Hala's one answer covers the whole fix (BINDING; Hala 2026-12-04: "One decision on fix unless new issues come up").** When the check finds an approved item only partly met, or a measured gap left behind (a pie at 100.1%, a loose phrase, 12 px text, a guessing rate still high), fix it at once in the same batch and re-check. Never report it back to Hala as an "open point", "still open" or "known". Ask her only about a NEW issue: a regression the fixes caused or a problem no lane raised, and then send its fix in one question. What waits only on an outside step (NVDA on her screen, the VPN, a GT capture) is named as waiting, not as open. (Lesson 2.2, 2026-12-04: five measured leftovers were listed as open after "Yes all".)
-10. **Close the walk.** Append "Applied" to `MERGED_FINDINGS.md`: what was fixed (commits), what Hala declined, what waits on an outside step. Add the walk's Code sweep and Carry forward lines to the two files in the walks folder, and mark this lesson in the "Checked in" column of each carry-forward item its lanes checked. Then sync Content.Interactives once for every changed widget (memory content-interactives-sync).
+10. **Close the walk.** Run `voice_check.py "<run folder>" --accept` (with `--declined P012 ...` for a change Hala declined), then `voice_scan.py quick --files` on the fixed widgets: it must end with 0 passages to fix. Append "Applied" to `MERGED_FINDINGS.md`: what was fixed (commits), what Hala declined, what waits on an outside step. Add the walk's Code sweep and Carry forward lines to the two files in the walks folder, and mark this lesson in the "Checked in" column of each carry-forward item its lanes checked. Then sync Content.Interactives once for every changed widget (memory content-interactives-sync).
 
 ## Code sweeps (pure code problems, all widgets, no agents)
 

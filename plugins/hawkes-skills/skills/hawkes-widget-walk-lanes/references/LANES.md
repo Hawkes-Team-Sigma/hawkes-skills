@@ -155,6 +155,18 @@ Use `walk/<widget>/overflow.json` first, then confirm each item on the screensho
 
 Each finding quotes the book's wording to use instead.
 
+**Voice scan packets (Hala 2026-12-30, BINDING).** After your own read, read every passage in `voice\packet_*.md` under
+the brief `hawkes-voice-scan\references\READER.md` (its codes, its rewrite rules; the team rules win where they differ).
+Open nothing else in `voice\`. A passage to change becomes a finding in your table like any other (one finding when you
+already had it). End your findings with this part, one line per passage to change and none for the rest:
+```
+## Voice scan
+READ: P001 to P120, 120 passages
+P012 CHANGE | dash | VOICE-3
+```
+The range must cover every passage; the walk stops (voice_check.py) when it does not. Some passages are there
+to test the reading, so judge each one the same way.
+
 ---
 
 ## 6. `consistency`: same kind, same behaviour

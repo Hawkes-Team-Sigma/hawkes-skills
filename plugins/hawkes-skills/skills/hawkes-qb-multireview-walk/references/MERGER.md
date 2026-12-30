@@ -23,6 +23,8 @@ to Hala as that conflict. The same check applies to walk 2: every new item from 
    such items and bring them back as findings, with the decision quoted beside them. Why: 9.2.CQ3 Parts 2-3
    ("The first blank holds the smaller amount. What number belongs in the first blank?") were dropped by two
    reviewers as "decided in fab878b2"; Hala found the giveaway in Learn.
+   **Voice scan test passages (Hala 2026-12-30).** The voice reviewer's packets hold a few hidden test passages. A voice
+   finding whose quoted text is not in the question file it names is one of them: drop it without listing it.
 2. **Merge duplicates.** The same problem seen by several reviewers is one item listing every reviewer ID; agreement
    across lanes raises confidence.
 3. **Find conflicts:** two fixes touching the same text, or a fix for one rule that breaks another reviewer's rule.

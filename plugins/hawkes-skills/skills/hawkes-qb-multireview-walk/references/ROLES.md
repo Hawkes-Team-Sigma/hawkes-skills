@@ -108,8 +108,19 @@ book's voice, not like an AI chat: no "Let's", "Great job", "Notice that", "Here
 filler, hedging, exclamation, rhetorical questions, "this choice"; formal verbs in hints; no vague back-references
 (name the thing); no "So …"/"Thus …" sentence that repeats the Therefore line; complete sentences; the book's terms
 (compare the book section); grammar, spelling, punctuation (closer period inside the quotes, rule 7c).
-Skills: hawkes-beg-authoring-rules (language rules), TEAM_CONTENT_RULES (C1, C3, C5, C11).
+Skills: hawkes-beg-authoring-rules (language rules), TEAM_CONTENT_RULES (C1, C3, C5, C11), hawkes-voice-scan.
 Memories: book-voice-not-chat, step-prompts-ask-only, feedback-what-went-wrong-and-fix, years-plain-text.
+**Voice scan packets (Hala 2026-12-30, BINDING).** After your own read, read every passage in `voice\packet_*.md` under
+the brief `hawkes-voice-scan\references\READER.md` (its codes, its rewrite rules; the team rules win where they differ).
+Open nothing else in `voice\`. A passage to change becomes a finding in your table like any other (one finding when you
+already had it). End your findings with this part, one line per passage to change and none for the rest:
+```
+## Voice scan
+READ: P001 to P120, 120 passages
+P012 CHANGE | dash | VOICE-3
+```
+The range must cover every passage; scripts/check_merged.py fails the walk when it does not. Some passages are there
+to test the reading, so judge each one the same way.
 
 ## sme
 Read as a critical statistics professor. Is the statistics right? Is the method appropriate? Are the conditions met

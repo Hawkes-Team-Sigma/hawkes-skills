@@ -61,6 +61,9 @@ the approved findings of every earlier gate review.json, and an earlier Learn wa
 DECIDED; 9.2 walk, 2026-12-05). Pass `--notes-glob` so it finds them (e.g. "Claude outputs/BEG4_9*2*").
 prep_walk also writes HINTS.md (scripts/hint_table.py): every Hint on its own row (H01, H02, ...) with the
 Solution's formulas and the key; the math reviewer gives each one PASS or FAIL (Hala 2026-12-07).
+prep_walk also runs the voice scan (hawkes-voice-scan; Hala 2026-12-30: "yes, inside every walk") and writes its
+packets to `voice/` for the voice reviewer; its findings go to the merger with the rest, on the same page. A thread's
+two guides are in the packets too. If it prints VOICE SCAN FAILED, fix that before Step 2.
 Then copy `references/COMMON_BRIEF.md` to the walk folder and fill every {{…}}.
 
 ## Step 2: run the review
@@ -80,7 +83,8 @@ Run `scripts/workflow.js` with the Workflow tool (scriptPath) and args
   "Remember ..." Explain Error text, whole quote, against the C10 limit (120); a Hint that starts "Recall" is not
   counted (Ch6 walk 2026-12-05). Label each feedback quote "EE" or put "Explain Error" in the item's screen. Exit 1 = the list is not ready: trim each failing text (the
   shortest change that keeps its meaning), update MERGED_FINDINGS.md and merged_findings.json, rerun until it passes.
-  Hala never sees a list it fails. It also fails when any Hint in HINTS.md has no PASS/FAIL line in
+  Hala never sees a list it fails. It also fails when the voice reviewer did not read every voice passage or missed the
+  hidden test passages (rerun the voice lane), and when any Hint in HINTS.md has no PASS/FAIL line in
   findings_math.md (2026-12-07). Why: 8.1 item 6 was shown at "(125)", approved and applied; MERGER.md already
   said "check every fix against length limits".
 
@@ -179,6 +183,10 @@ changed after its walk is not a leftover to report: walk it, fix it, recheck it,
   commit gate blocks only what a commit adds, so old findings stay unless this step clears them: on 2026-12-08
   four Ch7 files still carried C10 feedback-length errors from before, and 7.2.RD1/RD2 reached Elite with a JMP
   label and Excel cell text no check looked at. A finding is fixed, never listed as open (validator-flags rule).
+- **Quick voice check before Elite (Hala 2026-12-30).** `python <hawkes-voice-scan>/scripts/voice_check.py "<walk folder>"
+  --accept` (add `--declined P012 ...` for a change Hala declined), then `voice_scan.py quick --files "<the section's
+  files>"` must end with 0 passages to fix. What it lists slipped in with the fixes: fix it. Before Elite reviews a
+  chapter, run `quick --chapter N`. A chapter walked before 2026-12-31 has not had the readers: run one full scan first.
 - **Commit the walk folder (Hala 2026-12-07).** The whole walk folder (checklists, findings, HINTS.md,
   HINTS_changed.md, MERGED_FINDINGS.md, DECIDED.md, fixes) is committed to QB-source with the close, so a later
   question about what the walk checked can be answered from the record. The 7.2 and 7.3 walk folders were never

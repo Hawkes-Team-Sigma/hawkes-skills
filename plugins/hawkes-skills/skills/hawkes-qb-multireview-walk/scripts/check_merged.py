@@ -18,6 +18,8 @@ Checks:
   Hint verdicts  every id in WALK_DIR/HINTS.md (hint_table.py) has "Hnn PASS" or "Hnn FAIL" in
               findings_math.md (Hala 2026-12-07, BEG4 Ch7: 11 Hints passed two walks because no one had to give
               every Hint a verdict).
+  Voice scan  the voice reviewer read every passage in WALK_DIR/voice and passed the hidden test passages, and no item
+              is built on a test passage (hawkes-voice-scan voice_check.py; Hala 2026-12-30).
 Exit 1 when anything fails; fix the item (shortest change that keeps its meaning) and rerun.
 """
 import json, os, re, sys
@@ -61,7 +63,23 @@ def main(walk):
         print("FAIL %s: no PASS/FAIL verdict in findings_math.md (HINTS.md)" % h)
     if os.path.exists(os.path.join(walk, "HINTS.md")):
         print("%d hint(s) without a verdict" % len(missing))
-    return 1 if bad or missing else 0
+    voice = voice_problems(walk, items)
+    for v in voice:
+        print("FAIL voice scan: %s" % v)
+    return 1 if bad or missing or voice else 0
+
+
+def voice_problems(walk, items):
+    if not os.path.exists(os.path.join(walk, "voice")):
+        return ["no voice folder: run prep_walk.py again"] if walk_date(walk) >= "2026-12-31" else []
+    sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hawkes-voice-scan", "scripts")))
+    import voice_check
+    return voice_check.check(walk)[0] + ["item %s quotes a hidden test passage: remove it" % i for i in voice_check.test_text_in(walk, items)]
+
+
+def walk_date(walk):
+    m = re.search(r"\d{4}-\d{2}-\d{2}", os.path.basename(os.path.normpath(walk)))
+    return m.group(0) if m else "9999"
 
 
 def hint_verdicts_missing(walk):

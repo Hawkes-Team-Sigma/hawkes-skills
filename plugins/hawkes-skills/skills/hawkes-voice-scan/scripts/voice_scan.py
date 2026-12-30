@@ -238,9 +238,37 @@ def inflected(w, vocab):
                (("'s", ''), ('s', ''), ('es', ''), ('ed', ''), ('ed', 'e'), ('ing', ''), ('ing', 'e'), ('ly', ''), ('d', ''), ('ies', 'y')))
 
 
+ACCEPTED = 'C:/Users/hassaf/GitHub/QB-source/tools/voice_scan_accepted.json'
+
+
+def key(t): return hashlib.sha1(re.sub(r'\W+', ' ', t.lower()).strip().encode()).hexdigest()[:16]
+
+
+def quick(a):
+    """No readers: every pattern the authors almost never use, minus the passages a voice reviewer already read and passed."""
+    ok = json.load(open(ACCEPTED, encoding='utf-8')) if os.path.exists(ACCEPTED) else {}
+    files = chapter_files(a.chapter) if a.chapter else [('Files', f) for f in expand(a.files)]
+    if not files: sys.exit('no files to check')
+    bad, empty, passed = [], [], 0
+    for s, f in files:
+        us = units(f)
+        if sum(len(words(t)) for _, t in us) < 40: empty.append(f)
+        for place, t in dict.fromkeys(us):
+            m = [x for i, _, rx, k in RX if k == 'always' or i == 'dash' for x in rx.finditer(t) if not HOUSE.search(t[max(0, x.start() - 12):x.end() + 12])]
+            if m and key(t) in ok: passed += 1
+            elif m: bad.append((os.path.basename(f), place, sorted({x[0].strip() for x in m}), t))
+    for f, place, w, t in bad: print(f'{f} | {place} | {w}\n    {t[:220]}')
+    for f in empty: print('NOT READ (almost no text):', f)
+    print(f'{len(files)} files: {len(bad)} passages to fix or have read, {passed} already read and kept')
+    sys.exit(1 if bad or empty else 0)
+
+
+def expand(fs): return [x.replace('\\', '/') for f in fs for x in (sorted(glob.glob(f)) if re.search(r'[*?]', f) else [f])]
+
+
 def scan(a):
     base = json.load(open(BASELINE, encoding='utf-8')); vocab = set(base['vocabulary'])
-    files = chapter_files(a.chapter) if a.chapter else [('Files', f) for f in a.files]
+    files = chapter_files(a.chapter) if a.chapter else [('Files', f) for f in expand(a.files)]
     if not files: sys.exit('no files to scan')
     os.makedirs(a.out, exist_ok=True)
     data = [(s, f, units(f)) for s, f in files]
@@ -298,6 +326,11 @@ PLANTED = [
 ]
 
 
+def file_chapter(data):
+    n = [int(m[1]) for _, f, _ in data for m in [re.search(r'(?<!\d)(\d+)[._]\d+', re.sub(r'BEG_?\d?e?_', '', os.path.basename(f)))] if m and 1 <= int(m[1]) <= 12]
+    return collections.Counter(n).most_common(1)[0][0] if n else 11
+
+
 def packets(a, data, hits):
     """Every listed passage plus a sample of the unlisted ones, so the reader can also catch what the patterns miss."""
     rnd = random.Random(a.seed); by = collections.OrderedDict()
@@ -323,7 +356,7 @@ def packets(a, data, hits):
         for p, t in rnd.sample(pool, min(a.sample, len(pool))):
             items.append(dict(file=f, place=p, text=t, why=[], src='sample'))
     if a.controls:
-        b = book_text(); f = sorted(b, key=lambda x: int(re.search(r'Chapter (\d+)', x)[1]))[(a.chapter or 11) - 1]
+        b = book_text(); f = sorted(b, key=lambda x: int(re.search(r'Chapter (\d+)', x)[1]))[(a.chapter or file_chapter(data)) - 1]
         pool = [p for p in book_paragraphs(b[f]) if 25 <= len(words(p)) <= 90 and p[0].isupper() and p[-1] == '.'
                 and len(re.findall(r'\d', p)) < 6]
         names = [x['file'] for x in items if x['src'] == 'sample']
@@ -356,5 +389,8 @@ if __name__ == '__main__':
     s.add_argument('--per-packet', type=int, default=110); s.add_argument('--seed', type=int, default=1)
     s.add_argument('--all', action='store_true', help='the readers get every passage, in page order (short files, widgets)')
     s.add_argument('--controls', action='store_true', help='mix in book passages and planted AI sentences to test the reader')
+    q = sp.add_parser('quick', help='script only, before Elite: exit 1 when a passage still has wording the authors do not use')
+    g = q.add_mutually_exclusive_group(required=True)
+    g.add_argument('--chapter', type=int); g.add_argument('--files', nargs='+')
     a = p.parse_args()
-    baseline() if a.cmd == 'baseline' else scan(a)
+    {'baseline': lambda a: baseline(), 'scan': scan, 'quick': quick}[a.cmd](a)

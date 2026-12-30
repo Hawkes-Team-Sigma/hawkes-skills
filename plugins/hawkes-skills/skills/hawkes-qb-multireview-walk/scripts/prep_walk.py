@@ -208,6 +208,16 @@ if a.thread:
     open(os.path.join(TO, "checks.txt"), "w", encoding="utf-8").write("\n".join(checks) + "\n")
     print("thread material ->", TO)
 
+# The voice scan's packets for the voice reviewer (Hala 2026-12-30: "yes, inside every walk"). A thread's guides are in it too.
+import subprocess  # noqa: E402
+VS = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hawkes-voice-scan", "scripts", "voice_scan.py"))
+voice = subprocess.run([sys.executable, VS, "scan", "--controls", "--out", os.path.join(OUT, "voice"), "--files",
+                        os.path.join(OUT, "questions", "*.json")] + ([os.path.join(os.path.abspath(a.thread), "*.docx")] if a.thread else []),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+print("voice scan ->", os.path.join(OUT, "voice"), "|", (voice.stdout.strip().splitlines() or ["no output"])[-1])
+if voice.returncode:
+    print("VOICE SCAN FAILED: fix it before the walk\n", voice.stdout[-600:], voice.stderr[-1500:])
+
 if not a.no_shots:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
@@ -231,3 +241,4 @@ if not a.no_shots:
             print("shot", name)
         br.close()
 print("done:", len(files), "questions ->", OUT)
+sys.exit(1 if voice.returncode else 0)

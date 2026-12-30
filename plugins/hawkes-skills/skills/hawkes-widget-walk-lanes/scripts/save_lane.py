@@ -28,6 +28,11 @@ def last_report(src):
                 b.get("text", "") for b in (c or []) if isinstance(b, dict) and b.get("type") == "text")
             if txt.strip():
                 last = txt
+            for b in (c if isinstance(c, list) else []):      # a report handed back through a tool call
+                if isinstance(b, dict) and b.get("type") == "tool_use" and "andback" in b.get("name", ""):
+                    s = max((v for v in (b.get("input") or {}).values() if isinstance(v, str)), key=len, default="")
+                    if s.strip():
+                        return s
     return last
 
 

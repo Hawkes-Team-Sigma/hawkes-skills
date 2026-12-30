@@ -38,7 +38,8 @@ Return the checklist and the findings as text in checklist_md and findings_md (d
 phase('Review')
 const STUDENT_THREAD = THREAD ? 'Thread mode: work the questions in the order of thread/ORDER.md as one investigation. Also record, per question, whether it stands on its own when Learn shows it out of order (Learn shuffles practice questions 4 onward), and where the story stops making sense to you.' : ''
 const studentP = agent(reviewPrompt('student', STUDENT_THREAD), { label: 'student', phase: 'Review', schema: REVIEW })
-const others = KEYS.filter(k => k !== 'student').map(k => agent(reviewPrompt(k), { label: k, phase: 'Review', schema: REVIEW }))
+const VOICE = `Also read every passage in ${DIR}\\voice\\packet_*.md and end findings_md with the "## Voice scan" part your role describes (a READ line that covers every passage, then one CHANGE line per passage to change).`
+const others = KEYS.filter(k => k !== 'student').map(k => agent(reviewPrompt(k, k === 'voice' ? VOICE : ''), { label: k, phase: 'Review', schema: REVIEW }))
 const tagsP = studentP.then(s => agent(reviewPrompt('tags',
   `The student reviewer's "Student effort record" (use it for the LOD check; it is the student's own run, independent of you):\n${s ? (s.findings_md.split(/Student effort record/i)[1] || '(no record returned)').slice(0, 12000) : '(student reviewer failed)'}`),
   { label: 'tags', phase: 'Review', schema: REVIEW }))

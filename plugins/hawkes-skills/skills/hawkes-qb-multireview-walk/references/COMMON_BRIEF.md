@@ -21,6 +21,7 @@ Scratch work (scripts, copies) goes in `{{WALK}}\work_<role>\`.
 - `preview\<name>_all.html`, `_v1.html`: the Learn-look page (Learn's CSS, MathJax 4.1.0, Learn's page scripts).
 - `shots\<name>_v1.png` (+ `.txt`, the rendered innerText with the assistive MathML twin): version 1 with Hint and
   Solution opened.
+- `voice\packet_*.md`: passages for the voice reviewer only; other reviewers do not open `voice\`.
 - `DECIDED.md`: everything already decided (commit messages, settled rulings, earlier walk/gate/note folders).
 - Not in the material: live Learn grading, Explain Error as Learn draws it, Try Similar, choice shuffling. Grading is
   covered by the grading reviewer running the content gate on copies. {{LIVE_WALK_NOTE}}
